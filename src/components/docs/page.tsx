@@ -56,6 +56,7 @@ export function DocsPage({
                       )}
                       <Link
                         href={step.href}
+                        prefetch={false}
                         className="rounded-sm py-1 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         {step.title}
@@ -223,7 +224,7 @@ export function PropsTable({
   rows: [React.ReactNode, string, React.ReactNode][]
 }) {
   return (
-    <div className="overflow-hidden rounded-xl border bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring">
+    <div className="overflow-hidden rounded-xl border bg-card has-[>:focus-visible]:ring-2 has-[>:focus-visible]:ring-ring">
       <div
         tabIndex={0}
         role="region"
