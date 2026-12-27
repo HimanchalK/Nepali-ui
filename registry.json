@@ -746,6 +746,68 @@
       ]
     },
     {
+      "name": "nepali-exchange-rates",
+      "type": "registry:ui",
+      "title": "Nepali Exchange Rates",
+      "description": "The day’s exchange rates of Nepal Rastra Bank with the unit of each currency, and a converter to and from rupees that uses the buying or selling rate.",
+      "dependencies": [
+        "cn",
+        "date-fns",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input-group",
+        "native-select"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/ui/nepali-exchange-rates.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-amount-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-display.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-exchange-rates.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-amount.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-relative-time.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-now.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "nepali-event-calendar",
       "type": "registry:ui",
       "title": "Nepali Event Calendar",

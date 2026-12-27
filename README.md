@@ -41,6 +41,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-land-area` | `NepaliLandAreaInput`, land in ropani, aana, paisa and daam or in bigha, kattha and dhur, with square feet and square metres |
 | `nepali-data-table` | `NepaliDataTable`, a table that sorts क to ज्ञ, finds names in either script and shows BS dates |
 | `nepali-receipt` | `NepaliReceipt`, a paper bill or tax invoice with a BS date, VAT and the amount in words, and `printReceipt` |
+| `nepali-exchange-rates` | `NepaliExchangeRates` and `NepaliCurrencyConverter`, with the day’s rates of Nepal Rastra Bank, and `fetchExchangeRates` |
 | `nepali-event-calendar` | `NepaliEventCalendar`, a BS month with your own events and holidays on it |
 | `nepali-tithi` | `getTithi` and `tithiInfo`: the tithi of any day, on its own or in the calendars |
 | `nepali-holidays` | `getHolidays` and `holidayInfo`: public holidays from the Gazette, with who each is for |

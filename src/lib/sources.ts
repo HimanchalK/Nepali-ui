@@ -403,6 +403,30 @@ export const SOURCES: SourceGroup[] = [
     note: "Tax rules change with the yearly budget. Ask an accountant before you rely on them.",
   },
   {
+    title: "Exchange rates",
+    summary: "The rates that Nepal Rastra Bank publishes for each day.",
+    checked: "2026-12-28",
+    usedBy: ["/docs/components/exchange-rates"],
+    sources: [
+      {
+        title: "Forex API",
+        by: "Nepal Rastra Bank",
+        href: "https://www.nrb.org.np/api-docs-v1",
+        use: "The rates, and the unit of each currency: 100 for INR and KRW, 10 for JPY, and 1 for the rest.",
+        official: true,
+      },
+      {
+        title: "Foreign exchange rates",
+        by: "Nepal Rastra Bank",
+        href: "https://www.nrb.org.np/forex/",
+        use: "The same units, and the note that the rates of other banks may differ.",
+        compared: true,
+        official: true,
+      },
+    ],
+    note: "The rates go straight from the bank to the page, and we don’t change them. Your own bank may buy and sell at others.",
+  },
+  {
     title: "Phone numbers",
     summary: "The numbering plan of the Nepal Telecommunications Authority, and Google’s libphonenumber.",
     checked: "2026-12-27",

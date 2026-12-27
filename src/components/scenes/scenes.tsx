@@ -14,6 +14,10 @@ import {
   groupDigits,
 } from "@/registry/nepali/lib/nepali-amount"
 import {
+  toRupees,
+  type ExchangeRate,
+} from "@/registry/nepali/lib/nepali-exchange-rates"
+import {
   BS_MONTHS,
   convertBSToAD,
   formatBSDate,
@@ -767,6 +771,42 @@ function ReceiptScene({ step }: SceneProps) {
   )
 }
 
+/** Fixed, of 28 December 2026. */
+const EXCHANGED: [amount: number, rate: ExchangeRate][] = [
+  [500, { code: "INR", name: "Indian Rupee", unit: 100, buy: 160, sell: 160.15 }],
+  [100, { code: "USD", name: "U.S. Dollar", unit: 1, buy: 148.4, sell: 149 }],
+  [5000, { code: "JPY", name: "Japanese Yen", unit: 10, buy: 9.16, sell: 9.2 }],
+]
+
+function ExchangeScene({ step }: SceneProps) {
+  const [amount, rate] = EXCHANGED[step]
+  return (
+    <Hang>
+      <div className={cn(PAPER, "w-[15em] px-[1.1em] py-[0.9em]")}>
+        {/* A new element for each currency, so that it slides in. */}
+        <div
+          key={rate.code}
+          className="transition-[translate,opacity] duration-500 ease-out motion-reduce:transition-none starting:-translate-y-[0.6em] starting:opacity-0"
+        >
+          <p className="flex items-baseline justify-between text-[1.5em] leading-none font-medium tabular-nums">
+            {toDevanagariDigits(formatAmount(amount))}
+            <span className="text-[0.6em] text-muted-foreground">{rate.code}</span>
+          </p>
+          <p
+            lang="ne"
+            className="mt-[0.45em] border-t pt-[0.5em] text-[2.1em] leading-none font-semibold text-primary tabular-nums"
+          >
+            रु. {formatAmount(toRupees(amount, rate), "ne")}
+          </p>
+          <p lang="ne" className="mt-[0.8em] text-[0.95em] leading-none text-muted-foreground tabular-nums">
+            {toDevanagariDigits(rate.unit)} {rate.code} = रु. {formatAmount(rate.buy, "ne")}
+          </p>
+        </div>
+      </div>
+    </Hang>
+  )
+}
+
 /** Row, column, length and name. */
 const PLANS = [
   [0, 2, 3, "परीक्षा"],
@@ -1329,6 +1369,7 @@ export const SCENES = {
   "data-table": scene(TableScene, 4, 900),
   "wheel-picker": scene(WheelScene, 6, 1100),
   receipt: scene(ReceiptScene, 7, 420),
+  "exchange-rates": scene(ExchangeScene, EXCHANGED.length, 1300),
   "event-calendar": scene(EventsScene, 7, 550),
   tithi: scene(TithiScene, 15, 180),
   holidays: scene(HolidaysScene, 7, 420),
