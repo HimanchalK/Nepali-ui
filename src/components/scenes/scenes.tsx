@@ -43,6 +43,11 @@ import {
   PROVINCE_SHAPES,
 } from "@/registry/nepali/lib/nepali-map-data"
 import { getFestivals } from "@/registry/nepali/lib/nepali-festivals"
+import {
+  getOpeningState,
+  type WeekHours,
+} from "@/registry/nepali/lib/nepali-opening-hours"
+import { formatNepaliTime } from "@/registry/nepali/lib/nepali-time"
 import { getTithi, tithiName } from "@/registry/nepali/lib/nepali-tithi"
 import { sortNepali } from "@/registry/nepali/lib/nepali-sort"
 import { preetiToUnicode } from "@/registry/nepali/lib/nepali-preeti"
@@ -990,6 +995,50 @@ function UpcomingScene({ step }: SceneProps) {
   )
 }
 
+const SHOP_DAY = { from: "10:00", to: "17:00" }
+const SHOP_HOURS: WeekHours = {
+  sunday: SHOP_DAY,
+  monday: SHOP_DAY,
+  tuesday: SHOP_DAY,
+  wednesday: SHOP_DAY,
+  thursday: SHOP_DAY,
+  friday: SHOP_DAY,
+  saturday: "closed",
+}
+const SHOP_CLOCK = ["16:59", "17:00", "21:30", "08:30", "09:59", "10:00"]
+
+/** The clock goes on, and the sign turns when the shop closes and opens. */
+function OpeningScene({ step }: SceneProps) {
+  const time = SHOP_CLOCK[Math.min(step, SHOP_CLOCK.length - 1)]
+  const { status } = getOpeningState(
+    { hours: SHOP_HOURS },
+    new Date(`2026-12-28T${time}:00+05:45`)
+  )
+  const isOpen = status === "open"
+  return (
+    <Hang>
+      <div lang="ne" className={cn(PAPER, "w-[15em] px-[1.2em] pt-[1.2em] pb-[1em] text-center")}>
+        <p className="text-[1.1em] leading-none text-muted-foreground tabular-nums">
+          {formatNepaliTime(time, "ne")}
+        </p>
+        {/* A new element for each state, so that it slides in. */}
+        <p
+          key={status}
+          className={cn(
+            "mt-[0.4em] text-[2.6em] leading-[1.2] font-semibold transition-[translate,opacity] duration-300 ease-out motion-reduce:transition-none starting:-translate-y-[0.2em] starting:opacity-0",
+            isOpen ? "text-primary" : "text-muted-foreground"
+          )}
+        >
+          {isOpen ? "खुला छ" : "बन्द छ"}
+        </p>
+        <p className="mt-[0.6em] border-t pt-[0.8em] leading-none whitespace-nowrap tabular-nums">
+          {formatNepaliTime(SHOP_DAY.from, "ne")} – {formatNepaliTime(SHOP_DAY.to, "ne")}
+        </p>
+      </div>
+    </Hang>
+  )
+}
+
 const PROGRESS = ["दर्ता", "जाँच", "अन्तर्वार्ता", "स्वीकृति"]
 
 function TimelineScene({ step }: SceneProps) {
@@ -1375,6 +1424,7 @@ export const SCENES = {
   holidays: scene(HolidaysScene, 7, 420),
   festivals: scene(FestivalsScene, FEASTS.length, 1100),
   "upcoming-days": scene(UpcomingScene, 7, 550),
+  "opening-hours": scene(OpeningScene, SHOP_CLOCK.length, 1100),
   timeline: scene(TimelineScene, 6, 800),
   "activity-graph": scene(ActivityScene, 17, 160),
   "date-filter": scene(FilterScene, 5, 1200),

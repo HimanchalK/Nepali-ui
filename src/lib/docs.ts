@@ -196,6 +196,18 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         sample: "४ दिन बिदा",
         keywords: "aaune आउने bida बिदा long weekend lamo लामो holiday",
       }),
+      component({
+        slug: "opening-hours",
+        isNew: true,
+        title: "Opening hours",
+        fullTitle: "Opening Hours",
+        searchTitle: "Opening Hours with Nepal Time and Holidays",
+        description:
+          "The week’s hours of a shop or office, and whether it is open now in Nepal.",
+        sample: "अहिले खुला छ",
+        keywords:
+          "khulne खुल्ने samaya समय banda बन्द khula खुला pasal पसल karyalaya कार्यालय business hours open now closed shop office clinic",
+      }),
     ],
   },
   {

@@ -74,6 +74,7 @@ export const SAMPLES = {
   "Lakeside, Pokhara": "लेकसाइड, पोखरा",
   "Chicken momo": "चिकेन मःम",
   "Milk tea": "दूध चिया",
+  "Winter hours": "हिउँदको समय",
 
   // Events and steps
   "Term exams": "त्रैमासिक परीक्षा",

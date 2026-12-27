@@ -1063,6 +1063,58 @@
       }
     },
     {
+      "name": "nepali-opening-hours",
+      "type": "registry:ui",
+      "title": "Nepali Opening Hours",
+      "description": "The week’s hours of a shop, clinic or office, with seasons, special days and public holidays, and whether it is open now by the clock of Nepal.",
+      "dependencies": [
+        "cn",
+        "date-fns"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/ui/nepali-opening-hours.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-opening-hours.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-time.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-holidays.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-holidays-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-day-info.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-now.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "nepali-timeline",
       "type": "registry:ui",
       "title": "Nepali Timeline",
