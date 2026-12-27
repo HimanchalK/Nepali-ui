@@ -105,6 +105,8 @@ Compared with four published npm datasets, then with calendar sites:
 
 2096 (364 days) and 2099 match Hamro Patro and were left alone.
 
+Compared again on 2026-12-27 with `bikram-sambat`, `@sbmdkl/nepali-date-converter`, `ad-bs-converter` and `nepali-datetime`: all four agree with every month from 2000 to 2083. Before that they differ on 1975, 1989, 1991 and 1993 only. `nepali-datetime` differs on every year from 2084. Six months of 2084 and 2085 match Hamro Patro. The first table was put together by the owner from public GitHub repositories, which ones is not known any more.
+
 ## Address data (2026-12-24)
 
 - From `sagautam5/local-states-nepal` (MIT). Compared with `nepali-geo-pro-max` and Wikipedia: all 753 local levels match, and the total of 6,743 wards is the official one.

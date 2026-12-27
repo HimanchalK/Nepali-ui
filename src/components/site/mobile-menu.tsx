@@ -39,7 +39,7 @@ export function MobileMenu() {
           <Link href="/docs/components" onClick={close} className={link}>
             All Components
           </Link>
-          {DOCS.slice(1).map(({ title }) => (
+          {DOCS.filter(({ pages }) => pages.some(({ scene }) => scene)).map(({ title }) => (
             <Link
               key={title}
               href={`/docs/components#${slugify(title)}`}

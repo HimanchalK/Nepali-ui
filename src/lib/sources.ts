@@ -1,19 +1,25 @@
 export interface Source {
   title: string
-  href: string
-  /** What was taken from it, or checked against it. */
+  href?: string
+  /** What was taken from it, or compared with it. */
   use: string
+  /** It only confirms what was taken from the others. */
+  compared?: boolean
 }
 
 export interface SourceGroup {
   title: string
+  /** The short answer, for the list at the top of the page. */
+  summary: string
   /** Day it was last compared, as yyyy-MM-dd. */
   checked: string
   /** What is made with it, as addresses in `docs.ts`. */
   usedBy: string[]
   sources: Source[]
-  /** What is not certain. */
-  open?: string
+  /** How sure each part of it is. */
+  parts?: { title: string; text: string }[]
+  /** Its limits. */
+  note?: string
 }
 
 /**
@@ -22,7 +28,98 @@ export interface SourceGroup {
  */
 export const SOURCES: SourceGroup[] = [
   {
+    title: "Dates",
+    summary: "126 years of month lengths, compared with four packages and Hamro Patro.",
+    checked: "2026-12-27",
+    usedBy: [
+      "/docs/components/date-picker",
+      "/docs/components/calendar",
+      "/docs/date-functions",
+    ],
+    parts: [
+      {
+        title: "2000 to 2083 BS",
+        text: "All 1,008 months are the same in our table and in four separate packages.",
+      },
+      {
+        title: "1975 to 1999 BS",
+        text: "21 of 25 years are the same in every package that goes back this far. The packages differ among themselves on 1975, 1989, 1991 and 1993.",
+      },
+      {
+        title: "2084 BS onwards",
+        text: "Worked out ahead, up to 2100, so that you can plan. The official calendar comes out year by year, and may move a month by a day.",
+      },
+    ],
+    sources: [
+      {
+        title: "Public repositories on GitHub",
+        use: "The first table of month lengths, put together from several of them. Every year was then compared with the packages below.",
+      },
+      {
+        title: "Hamro Patro",
+        href: "https://www.hamropatro.com",
+        use: "Month lengths of 2062, 2083 and 2087, corrected after its calendar. Six months of 2084 and 2085 were compared too, and match.",
+      },
+      {
+        title: "Rat32 Nepali Calendar",
+        href: "https://nepalicalendar.rat32.com",
+        use: "Month lengths of 1993, corrected after its calendar.",
+      },
+      {
+        title: "bikram-sambat",
+        href: "https://www.npmjs.com/package/bikram-sambat",
+        use: "1975 to 2090. Differs on 1975 and 1989.",
+        compared: true,
+      },
+      {
+        title: "@sbmdkl/nepali-date-converter",
+        href: "https://www.npmjs.com/package/@sbmdkl/nepali-date-converter",
+        use: "1978 to 2099. Differs on 1989 and 2099.",
+        compared: true,
+      },
+      {
+        title: "ad-bs-converter",
+        href: "https://www.npmjs.com/package/ad-bs-converter",
+        use: "1975 to 2100. Differs on 1991 and 1993.",
+        compared: true,
+      },
+      {
+        title: "nepali-datetime",
+        href: "https://www.npmjs.com/package/nepali-datetime",
+        use: "2000 to 2099. Differs on every year from 2084.",
+        compared: true,
+      },
+    ],
+    note: "Public holidays, festivals and tithi are not included yet.",
+  },
+  {
+    title: "Places",
+    summary: "All 753 local levels and 6,743 wards, with about 100 spellings corrected by us.",
+    checked: "2026-12-24",
+    usedBy: ["/docs/components/address-picker", "/docs/components/map-picker"],
+    sources: [
+      {
+        title: "local-states-nepal",
+        href: "https://github.com/sagautam5/local-states-nepal",
+        use: "Provinces, districts, local levels and wards, with about 100 spellings corrected, mostly after Wikipedia. MIT, Sagar Gautam.",
+      },
+      {
+        title: "nepali-geo-pro-max",
+        href: "https://www.npmjs.com/package/nepali-geo-pro-max",
+        use: "All 753 local levels match.",
+        compared: true,
+      },
+      {
+        title: "nepal-geojson",
+        href: "https://github.com/Acesmndr/nepal-geojson",
+        use: "Outlines of the map, simplified. MIT, Aashish Manandhar.",
+      },
+    ],
+    note: "The number of wards in Janakpurdham and Ilam is disputed. Spellings have not been checked against a government list.",
+  },
+  {
     title: "Bills and tax",
+    summary: "The tax department’s form of a tax invoice, and the VAT Act.",
     checked: "2026-12-26",
     usedBy: ["/docs/components/receipt"],
     sources: [
@@ -42,59 +139,28 @@ export const SOURCES: SourceGroup[] = [
         use: "How to find the VAT in a price that has it: rate ÷ (100 + rate).",
       },
     ],
-    open: "Tax rules change with the yearly budget. Ask an accountant before you rely on them.",
+    note: "Tax rules change with the yearly budget. Ask an accountant before you rely on them.",
   },
   {
-    title: "Dates",
-    checked: "2026-12-22",
-    usedBy: ["/docs/components/calendar", "/docs/date-functions"],
-    sources: [
-      {
-        title: "Hamro Patro",
-        href: "https://www.hamropatro.com",
-        use: "Month lengths of BS 2062, 2083, 2087, 2096 and 2099, where published datasets disagree.",
-      },
-      {
-        title: "Rat32 Nepali Calendar",
-        href: "https://nepalicalendar.rat32.com",
-        use: "Month lengths of BS 1993.",
-      },
-    ],
-    open: "BS 1991 is only backed by two datasets. BS 2084 onwards is not official until it is published.",
-  },
-  {
-    title: "Places",
-    checked: "2026-12-24",
-    usedBy: ["/docs/components/address-picker", "/docs/components/map-picker"],
-    sources: [
-      {
-        title: "local-states-nepal",
-        href: "https://github.com/sagautam5/local-states-nepal",
-        use: "Provinces, districts, local levels and wards, with about 100 spellings corrected. MIT, Sagar Gautam.",
-      },
-      {
-        title: "nepali-geo-pro-max",
-        href: "https://www.npmjs.com/package/nepali-geo-pro-max",
-        use: "Compared with it: all 753 local levels match.",
-      },
-      {
-        title: "nepal-geojson",
-        href: "https://github.com/Acesmndr/nepal-geojson",
-        use: "Outlines of the map, simplified. MIT, Aashish Manandhar.",
-      },
-    ],
-    open: "The number of wards in Janakpurdham and Ilam is disputed. Spellings have not been checked against a government list.",
-  },
-  {
-    title: "Phone numbers and typing",
+    title: "Phone numbers",
+    summary: "Google’s libphonenumber, for the area codes.",
     checked: "2026-12-26",
-    usedBy: ["/docs/components/phone-input", "/docs/text-functions"],
+    usedBy: ["/docs/components/phone-input"],
     sources: [
       {
         title: "libphonenumber",
         href: "https://github.com/google/libphonenumber",
         use: "Area codes of landlines.",
       },
+    ],
+    note: "Mobile numbers are only checked for how they begin and how long they are, because operators keep getting new prefixes.",
+  },
+  {
+    title: "Preeti",
+    summary: "The keys of the font, from two open packages.",
+    checked: "2026-12-26",
+    usedBy: ["/docs/text-functions"],
+    sources: [
       {
         title: "preeti2unicode",
         href: "https://www.npmjs.com/package/preeti2unicode",

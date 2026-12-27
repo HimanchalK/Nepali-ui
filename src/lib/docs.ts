@@ -44,13 +44,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         description: "Every field and block, and what each of them does.",
         keywords: "list overview",
       },
-      {
-        href: "/docs/sources",
-        title: "Sources",
-        description:
-          "Where the tax rules, dates and places come from, and what is still open.",
-        keywords: "srot स्रोत reference law rules data official license credits",
-      },
     ],
   },
   {
@@ -306,6 +299,18 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         scene: "text-functions",
         sample: "प्रीति",
         keywords: "preeti प्रीति font unicode slug digits numbers",
+      },
+    ],
+  },
+  {
+    title: "About",
+    pages: [
+      {
+        href: "/docs/sources",
+        title: "Sources",
+        description:
+          "Where the dates, places and tax rules come from, and how they were checked.",
+        keywords: "srot स्रोत reference law rules data official license credits",
       },
     ],
   },
