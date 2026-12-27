@@ -3,7 +3,7 @@ import Link from "next/link"
 import { Logo } from "@/components/site/logo"
 import { LanguagePicker } from "@/components/site/language-picker"
 import { MobileMenu } from "@/components/site/mobile-menu"
-import { NavLink } from "@/components/site/nav-link"
+import { NavLinks } from "@/components/site/nav-links"
 import { Search } from "@/components/site/search"
 import { ThemePicker } from "@/components/site/theme-picker"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -54,12 +54,7 @@ export function Header({
         </div>
         <div className="-mr-2.5 flex items-center">
           <nav aria-label="Main" className="mr-1 flex items-center">
-            <NavLink href="/docs" className={link}>
-              Docs
-            </NavLink>
-            <NavLink href="/docs/components" className={link}>
-              Components
-            </NavLink>
+            <NavLinks className={link} />
             <a
               href={GITHUB_URL}
               aria-label="GitHub"
