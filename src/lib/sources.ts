@@ -427,6 +427,29 @@ export const SOURCES: SourceGroup[] = [
     note: "The rates go straight from the bank to the page, and we don’t change them. Your own bank may buy and sell at others.",
   },
   {
+    title: "National Identity Number",
+    summary: "The Department of National ID and Civil Registration, and the District Administration Office of Kaski.",
+    checked: "2026-12-28",
+    usedBy: ["/docs/components/national-id-input"],
+    sources: [
+      {
+        title: "Citizen portal",
+        by: "Department of National ID and Civil Registration",
+        href: "https://citizenportal.donidcr.gov.np/en",
+        use: "Where the dashes go: xxx-xxx-xxx-x. The English message of its forms says so, and the forms check it.",
+        official: true,
+      },
+      {
+        title: "Questions about the national identity card (in Nepali)",
+        by: "District Administration Office, Kaski",
+        href: "https://daokaski.moha.gov.np/assets/8/faq_nin.pdf/file",
+        use: "The number has 10 digits and is never given twice. It stays the same when details on the card are corrected.",
+        official: true,
+      },
+    ],
+    note: "The Nepali message of the portal reads xx-xxx-xxx-x, which is a digit short. The check itself is for 10 in both languages.",
+  },
+  {
     title: "Phone numbers",
     summary: "The numbering plan of the Nepal Telecommunications Authority, and Google’s libphonenumber.",
     checked: "2026-12-27",

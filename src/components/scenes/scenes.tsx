@@ -24,6 +24,10 @@ import {
   toDevanagariDigits,
 } from "@/registry/nepali/lib/nepali-date"
 import { formatPhone } from "@/registry/nepali/lib/nepali-phone"
+import {
+  groupNationalId,
+  maskNationalId,
+} from "@/registry/nepali/lib/nepali-national-id"
 import { getPostalCode } from "@/registry/nepali/lib/nepali-postal"
 import {
   LAND_SYSTEMS,
@@ -463,6 +467,29 @@ function PhoneScene({ step }: SceneProps) {
       </div>
       <Appear when={isDone} className="mt-[1.4em]">
         <p className="font-mono text-[1.15em]">{`"+977${NUMBER}"`}</p>
+      </Appear>
+    </Hang>
+  )
+}
+
+const NIN = "1234567890"
+
+function NationalIdScene({ step }: SceneProps) {
+  return (
+    <Hang>
+      <div
+        className={cn(
+          PAPER,
+          "flex h-[4.8em] w-[17em] items-center px-[1.2em] pt-[0.4em]"
+        )}
+      >
+        <span className="text-[1.9em] leading-none font-semibold whitespace-nowrap tabular-nums">
+          {groupNationalId(NIN.slice(0, step))}
+          <Caret />
+        </span>
+      </div>
+      <Appear when={step > NIN.length} className="mt-[1.4em]">
+        <p className="font-mono text-[1.15em]">{maskNationalId(NIN)}</p>
       </Appear>
     </Hang>
   )
@@ -1360,6 +1387,7 @@ export const SCENES = {
   "date-converter": scene(ConverterScene, OCCASIONS.length, 1300),
   "date-input": scene(DateInputScene, TYPED_DATE.length + 2, 260),
   "phone-input": scene(PhoneScene, NUMBER.length + 2, 200),
+  "national-id-input": scene(NationalIdScene, NIN.length + 2, 200),
   "name-input": scene(NameScene, FULL_NAME.length + 1, 200),
   search: scene(SearchScene, LOOKED_FOR.length + 1, 240),
   display: scene(DisplayScene, SHOWN.length + 1, 600),
