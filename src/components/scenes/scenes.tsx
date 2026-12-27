@@ -59,7 +59,6 @@ import {
   getOpeningState,
   type WeekHours,
 } from "@/registry/nepali/lib/nepali-opening-hours"
-import { formatNepaliTime } from "@/registry/nepali/lib/nepali-time"
 import { getTithi, tithiName } from "@/registry/nepali/lib/nepali-tithi"
 import { sortNepali } from "@/registry/nepali/lib/nepali-sort"
 import { preetiToUnicode } from "@/registry/nepali/lib/nepali-preeti"
