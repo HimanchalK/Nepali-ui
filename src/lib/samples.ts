@@ -43,6 +43,7 @@ export const SAMPLES = {
   "Rs. 30 a packet": "रु. ३० प्रति पाकेट",
   "Sold out": "सकियो",
   "Land area": "जग्गाको क्षेत्रफल",
+  "National Identity Number": "राष्ट्रिय परिचय नम्बर",
 
   // Receipts
   Print: "प्रिन्ट",

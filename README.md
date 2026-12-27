@@ -28,6 +28,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-postal-code-input` | `NepaliPostalCodeInput`, the postal code of 2025 with 5 or 7 digits, which fills in the address and the other way round |
 | `nepali-amount-input` | `NepaliAmountInput` for rupees, with lakh and crore commas, and functions for formatting and words |
 | `nepali-phone-input` | `NepaliPhoneInput`, and functions to read and format phone numbers |
+| `nepali-national-id-input` | `NepaliNationalIdInput`, the 10 digits of a National Identity Number, and functions to read, format and mask it |
 | `nepali-text-input` | `NepaliTextInput`, which turns romanized Nepali into Devanagari as you type |
 | `nepali-name-input` | `NepaliNameInput`, a name in English and Nepali: type one and the other is written |
 | `nepali-date-filter` | `NepaliDateFilter`, a bar with today, this month, this fiscal year or dates of your own |

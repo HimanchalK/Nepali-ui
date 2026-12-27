@@ -229,6 +229,17 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         keywords: "phone फोन mobile मोबाइल number नम्बर",
       }),
       component({
+        slug: "national-id-input",
+        isNew: true,
+        title: "National ID input",
+        fullTitle: "Nepal National ID Number Input",
+        description:
+          "The 10 digits of a National Identity Number (NIN), in either script, with the dashes put in for you.",
+        sample: "१२३-४५६",
+        keywords:
+          "nin rastriya राष्ट्रिय parichaya परिचय parichayapatra परिचयपत्र number नम्बर identity card mask",
+      }),
+      component({
         slug: "avatar",
         title: "Avatar",
         fullTitle: "Nepali Avatar",

@@ -465,6 +465,36 @@
       ]
     },
     {
+      "name": "nepali-national-id-input",
+      "type": "registry:ui",
+      "title": "Nepali National ID Input",
+      "description": "National Identity Number of Nepal, in either script, with the dashes put in while you type.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/ui/nepali-national-id-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-national-id.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "nepali-text-input",
       "type": "registry:ui",
       "title": "Nepali Text Input",
