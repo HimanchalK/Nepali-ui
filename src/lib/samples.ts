@@ -42,6 +42,7 @@ export const SAMPLES = {
   "Rs. 320 a litre": "रु. ३२० प्रति लिटर",
   "Rs. 30 a packet": "रु. ३० प्रति पाकेट",
   "Sold out": "सकियो",
+  "Land area": "जग्गाको क्षेत्रफल",
 
   // Receipts
   Print: "प्रिन्ट",
