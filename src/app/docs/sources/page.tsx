@@ -1,15 +1,23 @@
+import { ArrowDownIcon, BadgeCheckIcon } from "lucide-react"
 import Link from "next/link"
 
 import { DocsPage, Text } from "@/components/docs/page"
 import { DOCS_PAGES, docsMetadata, slugify, titleCase } from "@/lib/docs"
 import { GITHUB_URL } from "@/lib/site"
 import { SOURCES, type Source, type SourceGroup } from "@/lib/sources"
+import { cn } from "@/lib/utils"
 import { NepaliDate } from "@/registry/nepali/ui/nepali-display"
 
 export const metadata = docsMetadata("/docs/sources")
 
 const link =
-  "rounded-sm underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
+  "rounded-sm underline decoration-foreground/30 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
+
+/** Every list on the page has the same two columns, so the eye keeps one edge. */
+const row =
+  "gap-x-6 px-4 py-2.5 leading-normal text-pretty sm:grid sm:grid-cols-[13.5rem_minmax(0,1fr)] sm:px-5"
+
+const card = "overflow-hidden rounded-xl border bg-card"
 
 export default function Page() {
   return (
@@ -19,20 +27,39 @@ export default function Page() {
         {
           title: "At a glance",
           content: (
-            <dl className="divide-y border-y">
-              {SOURCES.map(({ title, summary }) => (
-                <Row
-                  key={title}
-                  title={
-                    <a href={`#${slugify(title)}`} className={link}>
-                      {titleCase(title)}
+            <>
+              <ul className={cn(card, "divide-y")}>
+                {SOURCES.map(({ title, summary }) => (
+                  <li key={title}>
+                    <a
+                      href={`#${slugify(title)}`}
+                      className={cn(
+                        row,
+                        "group block outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                      )}
+                    >
+                      <span className="flex items-center gap-1.5 self-start font-medium">
+                        {titleCase(title)}
+                        <ArrowDownIcon
+                          aria-hidden
+                          className="size-4 text-muted-foreground opacity-0 transition-[opacity,translate] duration-200 ease-out group-hover:translate-y-0.5 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                        />
+                      </span>
+                      <span className="block text-muted-foreground max-sm:mt-0.5">
+                        {summary}
+                      </span>
                     </a>
-                  }
-                >
-                  {summary}
-                </Row>
-              ))}
-            </dl>
+                  </li>
+                ))}
+              </ul>
+              <p className="flex items-start gap-2 text-[0.9375rem] leading-normal text-muted-foreground">
+                <BadgeCheckIcon
+                  aria-hidden
+                  className="mt-[0.1875rem] size-4 shrink-0 text-primary"
+                />
+                Marks a source published by a government office or a UN agency.
+              </p>
+            </>
           ),
         },
         ...SOURCES.map((group) => ({
@@ -57,81 +84,79 @@ function Group({ checked, usedBy, parts, sources, note }: SourceGroup) {
   return (
     <>
       {parts && (
-        <dl className="divide-y border-y">
+        <dl className={cn(card, "divide-y")}>
           {parts.map(({ title, text }) => (
-            <Row key={title} title={title}>
-              {text}
-            </Row>
+            <div key={title} className={row}>
+              <dt className="font-medium">{title}</dt>
+              <dd className="text-muted-foreground max-sm:mt-0.5">{text}</dd>
+            </div>
           ))}
         </dl>
       )}
-      <List
-        title="Taken from"
-        sources={sources.filter(({ compared }) => !compared)}
-      />
-      <List
-        title="Compared with"
-        sources={sources.filter(({ compared }) => compared)}
-      />
-      {note && (
-        <div className="pt-2">
-          <h3 className="mb-1 font-semibold">Good to know</h3>
-          <Text>{note}</Text>
-        </div>
-      )}
-      <p className="pt-2 text-[0.9375rem] text-muted-foreground">
-        Used by{" "}
-        {usedBy.map((href, i) => (
-          <span key={href}>
-            {i > 0 && (i === usedBy.length - 1 ? " and " : ", ")}
-            <Link href={href} className={`${link} text-foreground`}>
-              {DOCS_PAGES.find((page) => page.href === href)!.title}
-            </Link>
-          </span>
-        ))}
-        . Checked on <NepaliDate value={checked} showGregorian />
+      <div className={cn(card, "divide-y")}>
+        <List
+          title="Taken from"
+          sources={sources.filter(({ compared }) => !compared)}
+        />
+        <List
+          title="Compared with"
+          sources={sources.filter(({ compared }) => compared)}
+        />
+      </div>
+      {note && <Text>{note}</Text>}
+      <p className="flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem] leading-normal text-muted-foreground">
+        <span>
+          Used by{" "}
+          {usedBy.map((href, i) => (
+            <span key={href}>
+              {i > 0 && (i === usedBy.length - 1 ? " and " : ", ")}
+              <Link href={href} className={cn(link, "text-foreground")}>
+                {DOCS_PAGES.find((page) => page.href === href)!.title}
+              </Link>
+            </span>
+          ))}
+        </span>
+        <span>
+          Checked on <NepaliDate value={checked} showGregorian />
+        </span>
       </p>
     </>
-  )
-}
-
-/** A name and what there is to say of it, side by side where there is room. */
-function Row({
-  title,
-  children,
-}: {
-  title: React.ReactNode
-  children: string
-}) {
-  return (
-    <div className="gap-x-6 py-3 leading-normal sm:grid sm:grid-cols-[10rem_minmax(0,1fr)]">
-      <dt className="font-medium">{title}</dt>
-      <dd className="text-muted-foreground max-sm:mt-0.5">{children}</dd>
-    </div>
   )
 }
 
 function List({ title, sources }: { title: string; sources: Source[] }) {
   if (sources.length === 0) return null
   return (
-    <div className="pt-2">
-      <h3 className="mb-2 font-semibold">{title}</h3>
-      <ul className="space-y-3">
-        {sources.map(({ title, href, use, official }) => (
-          <li key={title} className="leading-normal">
-            {href ? (
-              <a href={href} className={`${link} me-2 font-medium break-words text-primary`}>
-                {title}
-              </a>
-            ) : (
-              <span className="font-medium">{title}</span>
-            )}
-            {official && (
-              <span className="inline-block rounded-full border px-2 text-sm text-foreground">
-                Official
-              </span>
-            )}
-            <p className="mt-0.5 max-w-prose text-muted-foreground">{use}</p>
+    <div>
+      <h3 className="border-b bg-code px-4 py-2 text-[0.9375rem] leading-normal font-medium sm:px-5">
+        {title}
+      </h3>
+      <ul className="divide-y">
+        {sources.map(({ title, by, href, use, official }) => (
+          <li key={title} className={row}>
+            <div className="min-w-0">
+              {href ? (
+                <a
+                  href={href}
+                  className={cn(link, "font-medium break-words text-primary")}
+                >
+                  {title}
+                </a>
+              ) : (
+                <span className="font-medium">{title}</span>
+              )}
+              <p className="mt-0.5 flex items-start gap-1.5 text-[0.9375rem] text-muted-foreground">
+                {official && (
+                  <BadgeCheckIcon
+                    role="img"
+                    aria-label="Official"
+                    className="mt-[0.1875rem] size-4 shrink-0 text-primary"
+                  />
+                )}
+                {by}
+              </p>
+            </div>
+            <p className="text-muted-foreground max-sm:mt-1">{use}</p>
           </li>
         ))}
       </ul>

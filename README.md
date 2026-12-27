@@ -4,7 +4,7 @@ Components for Nepal, for [shadcn/ui](https://ui.shadcn.com): Bikram Sambat (BS)
 
 Try every field at [nepali-ui.vercel.app](https://nepali-ui.vercel.app). Switch between ENG and NP at the top to see the components, and their code, in either language.
 
-> **More components are on the way.** There are 34 items today, and the library is still growing. See [What comes next](#what-comes-next).
+> **More components are on the way.** The library is still growing. See [What comes next](#what-comes-next).
 
 The calendar is styled after the printed Nepali wall calendar. Saturdays are red, the AD date sits in small print beside each BS date, and the day you pick gets a pen ring.
 

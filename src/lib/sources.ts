@@ -1,5 +1,7 @@
 export interface Source {
   title: string
+  /** Who publishes it. */
+  by: string
   href?: string
   /** What was taken from it, or compared with it. */
   use: string
@@ -62,21 +64,25 @@ export const SOURCES: SourceGroup[] = [
     ],
     sources: [
       {
-        title: "Public repositories on GitHub",
+        title: "Public repositories",
+        by: "GitHub",
         use: "The first table of month lengths, put together from several of them. Every year was then compared with the packages below.",
       },
       {
         title: "Hamro Patro",
+        by: "Online calendar",
         href: "https://www.hamropatro.com",
         use: "Month lengths of 2062, 2083 and 2087, corrected after its calendar. Six months of 2084 and 2085 were compared too, and match.",
       },
       {
         title: "Rat32 Nepali Calendar",
+        by: "Online calendar",
         href: "https://nepalicalendar.rat32.com",
         use: "Month lengths of 1993, corrected after its calendar.",
       },
       {
-        title: "Ministry of Home Affairs: public holidays, in the Nepal Gazette",
+        title: "Public holidays, in the Nepal Gazette",
+        by: "Ministry of Home Affairs",
         href: "https://moha.gov.np/en/page/holidays",
         use: "The notices of 2080, 2081, 2082 and 2083 list every Saturday of the year. All of them match.",
         compared: true,
@@ -84,30 +90,33 @@ export const SOURCES: SourceGroup[] = [
       },
       {
         title: "bikram-sambat",
+        by: "npm package",
         href: "https://www.npmjs.com/package/bikram-sambat",
         use: "1975 to 2090. Differs on 1975 and 1989.",
         compared: true,
       },
       {
         title: "@sbmdkl/nepali-date-converter",
+        by: "npm package",
         href: "https://www.npmjs.com/package/@sbmdkl/nepali-date-converter",
         use: "1978 to 2099. Differs on 1989 and 2099.",
         compared: true,
       },
       {
         title: "ad-bs-converter",
+        by: "npm package",
         href: "https://www.npmjs.com/package/ad-bs-converter",
         use: "1975 to 2100. Differs on 1991 and 1993.",
         compared: true,
       },
       {
         title: "nepali-datetime",
+        by: "npm package",
         href: "https://www.npmjs.com/package/nepali-datetime",
         use: "2000 to 2099. Differs on every year from 2084.",
         compared: true,
       },
     ],
-    note: "Tithi, holidays and festivals have their own sources, below.",
   },
   {
     title: "Tithi",
@@ -126,29 +135,34 @@ export const SOURCES: SourceGroup[] = [
     ],
     sources: [
       {
-        title: "Rashtriya Panchangam 2083, Panchanga committee of Nepal",
+        title: "Rashtriya Panchangam 2083",
+        by: "Panchanga committee of Nepal",
         href: "https://giwmscdnone.gov.np/media/pages/files/FORMAT-2083-A_7f75xmb.pdf",
         official: true,
         use: "The tithi, the time it ends and the sunrise of every day, to check ours.",
       },
       {
-        title: "Rashtriya Panchangam 2082, Panchanga committee of Nepal",
+        title: "Rashtriya Panchangam 2082",
+        by: "Panchanga committee of Nepal",
         href: "https://giwmscdnone.gov.np/media/pages/files/npnbs_2082_ussfian.pdf",
         official: true,
-        use: "The same for the year before.",
+        use: "The same, for 2082.",
       },
       {
-        title: "Surya Siddhanta, translated by Ebenezer Burgess",
+        title: "Surya Siddhanta",
+        by: "Translated by Ebenezer Burgess",
         href: "https://www.swaveda.com/texts/surya-siddhanta/1/",
         use: "How to work out the places of the sun and the moon. One number, the turns of the moon’s apogee, is the one that fits the almanac, not that of the text.",
       },
       {
-        title: "Onlinekhabar: notice of the committee",
+        title: "Notice of the Panchanga committee",
+        by: "Onlinekhabar",
         href: "https://www.onlinekhabar.com/2026/09/2015441/calendar-decision-development-committee-calls-on-those-who-want-to-publish-calendars",
         use: "That calendars in Nepal have to follow the Surya Siddhanta.",
       },
       {
         title: "Hamro Patro",
+        by: "Online calendar",
         href: "https://www.hamropatro.com",
         use: "14 months of tithi.",
         compared: true,
@@ -164,17 +178,20 @@ export const SOURCES: SourceGroup[] = [
     sources: [
       {
         title: "Nepal Gazette, Part 5, Volume 75, No. 67 (2082/11/18)",
+        by: "Ministry of Home Affairs",
         href: "https://moha.gov.np/en/page/government-and-public-holidays-in-2083",
         official: true,
-        use: "The notice of public holidays of 2083, on the site of the Ministry of Home Affairs: each holiday, its day and who it is for.",
+        use: "The notice of public holidays of 2083: each holiday, its day and who it is for.",
       },
       {
-        title: "Nepal Press: holidays in Poush 2083",
+        title: "Holidays in Poush 2083",
+        by: "Nepal Press",
         href: "https://dev.nepalpress.com/2026/12/24/793260/4-consecutive-days-of-public-holidays-from-today-145-days-in-2083-bs/",
         use: "That Sundays were still off in December 2026.",
       },
       {
-        title: "Al Jazeera: two-day weekends",
+        title: "Two-day weekends",
+        by: "Al Jazeera",
         href: "https://www.aljazeera.com/news/2026/4/5/nepal-announces-two-day-weekends-as-fuel-crisis-caused-by-iran-war-deepens",
         use: "That government offices close on Sundays too, since April 2026.",
       },
@@ -198,13 +215,15 @@ export const SOURCES: SourceGroup[] = [
     usedBy: ["/docs/components/festivals"],
     sources: [
       {
-        title: "Rashtriya Panchangam 2083, Panchanga committee of Nepal",
+        title: "Rashtriya Panchangam 2083",
+        by: "Panchanga committee of Nepal",
         href: "https://giwmscdnone.gov.np/media/pages/files/FORMAT-2083-A_7f75xmb.pdf",
         official: true,
         use: "The day of each festival. Those that are also holidays agree with the Gazette.",
       },
       {
-        title: "Panchanga committee: notice of Dashain 2083",
+        title: "Notice of Dashain 2083",
+        by: "Panchanga committee of Nepal",
         href: "https://giwmscdnone.gov.np/media/pdf_upload/Dashain%202083_dzoktsj.pdf",
         official: true,
         use: "The days from Ghatasthapana to Kojagrat Purnima are the same.",
@@ -212,6 +231,7 @@ export const SOURCES: SourceGroup[] = [
       },
       {
         title: "Nepal Gazette, Part 5, Volume 75, No. 67 (2082/11/18)",
+        by: "Ministry of Home Affairs",
         href: "https://moha.gov.np/en/page/government-and-public-holidays-in-2083",
         official: true,
         use: "Every festival that is also a public holiday is on the same day.",
@@ -228,18 +248,21 @@ export const SOURCES: SourceGroup[] = [
     sources: [
       {
         title: "local-states-nepal",
+        by: "Sagar Gautam, MIT",
         href: "https://github.com/sagautam5/local-states-nepal",
-        use: "Provinces, districts, local levels and wards, with about 100 spellings corrected, mostly after Wikipedia. MIT, Sagar Gautam.",
+        use: "Provinces, districts, local levels and wards, with about 100 spellings corrected, mostly after Wikipedia.",
       },
       {
-        title: "Survey Department of Nepal: boundaries, published by the United Nations",
+        title: "Boundaries of Nepal",
+        by: "Survey Department, through the United Nations",
         href: "https://data.humdata.org/dataset/cod-ab-npl",
         use: "The same 7 provinces, 77 districts and 753 local levels, each in the same district.",
         compared: true,
         official: true,
       },
       {
-        title: "General Post Office: list of postal codes",
+        title: "List of postal codes",
+        by: "General Post Office",
         href: GPO,
         use: "All 753 local levels are in the same districts, with the same number of wards.",
         compared: true,
@@ -247,14 +270,16 @@ export const SOURCES: SourceGroup[] = [
       },
       {
         title: "nepali-geo-pro-max",
+        by: "npm package",
         href: "https://www.npmjs.com/package/nepali-geo-pro-max",
         use: "All 753 local levels match.",
         compared: true,
       },
       {
         title: "nepal-geojson",
+        by: "Aashish Manandhar, MIT",
         href: "https://github.com/Acesmndr/nepal-geojson",
-        use: "Outlines of the map, simplified. MIT, Aashish Manandhar.",
+        use: "The outlines of the map, simplified.",
       },
     ],
     note: "Places are often spelled in more than one way. Mahakali in Kanchanpur is also called Dodhara Chandani.",
@@ -288,24 +313,28 @@ export const SOURCES: SourceGroup[] = [
     ],
     sources: [
       {
-        title: "General Post Office: list of postal codes",
+        title: "List of postal codes",
+        by: "General Post Office",
         href: GPO,
         use: "All 753 new codes, and the wards of each. Read from the copy that the Internet Archive made on 1 October 2026.",
         official: true,
       },
       {
-        title: "Wikipedia: postal codes in Nepal",
+        title: "Postal codes in Nepal",
+        by: "Wikipedia",
         href: "https://en.wikipedia.org/wiki/Postal_codes_in_Nepal",
         use: "The 917 old codes, to tell which district one was from, and the year of the change.",
       },
       {
-        title: "Universal Postal Union: addresses in Nepal",
+        title: "Addresses in Nepal",
+        by: "Universal Postal Union",
         href: "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/nplEn.pdf",
         use: "What the digits of the old codes stood for, and where the code goes: after the name of the city.",
         official: true,
       },
       {
         title: "Nepal Postal Codes",
+        by: "Website",
         href: "https://nepalpostalcodes.com",
         use: "The codes of seven large cities match.",
         compared: true,
@@ -320,13 +349,15 @@ export const SOURCES: SourceGroup[] = [
     usedBy: ["/docs/components/receipt"],
     sources: [
       {
-        title: "Inland Revenue Department: VAT Rules, 2053",
+        title: "VAT Rules, 2053",
+        by: "Inland Revenue Department",
         href: "https://ird.gov.np/content/13412/value-added-tax-rules--2053--with-twenty-seventh/",
         use: "With all 27 amendments. What a कर बीजक has to show (अनुसूची ५), HS codes (rule 17), and how to find the VAT in a price that has it: rate ÷ (100 + rate) (rule 18).",
         official: true,
       },
       {
-        title: "Inland Revenue Department: VAT Act, 2052",
+        title: "VAT Act, 2052",
+        by: "Inland Revenue Department",
         href: "https://ird.gov.np/content/13407/value-added-tax-act--2052--as-amended/",
         use: "The rate of 13% (section 7), and goods without VAT, such as rice and fresh vegetables (अनुसूची १).",
         official: true,
@@ -342,18 +373,21 @@ export const SOURCES: SourceGroup[] = [
     sources: [
       {
         title: "libphonenumber",
+        by: "Google",
         href: "https://github.com/google/libphonenumber",
         use: "Area codes of landlines.",
       },
       {
-        title: "Nepal Telecommunications Authority: National Numbering Allocation Plan",
+        title: "National Numbering Allocation Plan",
+        by: "Nepal Telecommunications Authority",
         href: "https://nta.gov.np/content/national-numbering-allocation-plan",
         use: "Mobile numbers have 10 digits and begin with 96, 97 or 98. Landlines have 8, with the area code.",
         compared: true,
         official: true,
       },
       {
-        title: "International Telecommunication Union: numbering in Nepal",
+        title: "Numbering in Nepal",
+        by: "International Telecommunication Union",
         href: "https://www.itu.int/oth/T0202000095/en",
         use: "Every area code that Nepal announced in 2003 is in ours.",
         compared: true,
@@ -370,13 +404,15 @@ export const SOURCES: SourceGroup[] = [
     sources: [
       {
         title: "preeti2unicode",
+        by: "npm package, MIT",
         href: "https://www.npmjs.com/package/preeti2unicode",
-        use: "Keys of the Preeti font. MIT.",
+        use: "Keys of the Preeti font.",
       },
       {
         title: "nepali-keyboard-layouts",
+        by: "npm package, MIT",
         href: "https://www.npmjs.com/package/nepali-keyboard-layouts",
-        use: "Keys of the Preeti font, a second time. MIT.",
+        use: "The same keys, from a second author.",
       },
     ],
   },
