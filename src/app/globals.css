@@ -286,7 +286,14 @@
     /* The Nepali shapes of झ, ५ and ८, also where the text has no lang. */
     font-language-override: "NEP";
     -webkit-tap-highlight-color: transparent;
-    scroll-padding-top: calc(var(--header) + 1.5rem);
+    --covered: calc(var(--header) + 1.5rem);
+    scroll-padding-top: var(--covered);
+  }
+  /* The header itself lies in the strip that the padding counts as covered.
+     Without this, the page scrolls whenever something in the header gets the
+     focus, as when a language is chosen. */
+  .site-header * {
+    scroll-margin-block: calc(-1 * var(--covered)) var(--covered);
   }
   @media (pointer: fine) {
     html {
