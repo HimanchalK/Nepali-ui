@@ -117,7 +117,7 @@ function List({ title, sources }: { title: string; sources: Source[] }) {
     <div className="pt-2">
       <h3 className="mb-2 font-semibold">{title}</h3>
       <ul className="space-y-3">
-        {sources.map(({ title, href, use }) => (
+        {sources.map(({ title, href, use, official }) => (
           <li key={title} className="leading-normal">
             {href ? (
               <a href={href} className={`${link} font-medium break-words text-primary`}>
@@ -125,6 +125,11 @@ function List({ title, sources }: { title: string; sources: Source[] }) {
               </a>
             ) : (
               <span className="font-medium">{title}</span>
+            )}
+            {official && (
+              <span className="ms-2 inline-block rounded-full border px-2 text-sm text-foreground">
+                Official
+              </span>
             )}
             <p className="mt-0.5 max-w-prose text-muted-foreground">{use}</p>
           </li>

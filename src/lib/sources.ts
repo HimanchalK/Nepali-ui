@@ -5,6 +5,8 @@ export interface Source {
   use: string
   /** It only confirms what was taken from the others. */
   compared?: boolean
+  /** Published by a government office or a UN agency. */
+  official?: boolean
 }
 
 export interface SourceGroup {
@@ -114,11 +116,13 @@ export const SOURCES: SourceGroup[] = [
       {
         title: "Rashtriya Panchangam 2083, Panchanga committee of Nepal",
         href: "https://giwmscdnone.gov.np/media/pages/files/FORMAT-2083-A_7f75xmb.pdf",
+        official: true,
         use: "The tithi, the time it ends and the sunrise of every day, to check ours.",
       },
       {
         title: "Rashtriya Panchangam 2082, Panchanga committee of Nepal",
         href: "https://giwmscdnone.gov.np/media/pages/files/npnbs_2082_ussfian.pdf",
+        official: true,
         use: "The same for the year before.",
       },
       {
@@ -147,9 +151,10 @@ export const SOURCES: SourceGroup[] = [
     usedBy: ["/docs/components/holidays", "/docs/components/upcoming-days"],
     sources: [
       {
-        title: "Ministry of Home Affairs: public holidays of 2083",
+        title: "Nepal Gazette, Part 5, Volume 75, No. 67 (2082/11/18)",
         href: "https://moha.gov.np/en/page/government-and-public-holidays-in-2083",
-        use: "The notice in the Nepal Gazette (Part 5, Volume 75, No. 67, 2082/11/18): each holiday, its day and who it is for.",
+        official: true,
+        use: "The notice of public holidays of 2083, on the site of the Ministry of Home Affairs: each holiday, its day and who it is for.",
       },
       {
         title: "Nepal Press: holidays in Poush 2083",
@@ -183,7 +188,22 @@ export const SOURCES: SourceGroup[] = [
       {
         title: "Rashtriya Panchangam 2083, Panchanga committee of Nepal",
         href: "https://giwmscdnone.gov.np/media/pages/files/FORMAT-2083-A_7f75xmb.pdf",
+        official: true,
         use: "The day of each festival. Those that are also holidays agree with the Gazette.",
+      },
+      {
+        title: "Panchanga committee: notice of Dashain 2083",
+        href: "https://giwmscdnone.gov.np/media/pdf_upload/Dashain%202083_dzoktsj.pdf",
+        official: true,
+        use: "The days from Ghatasthapana to Kojagrat Purnima are the same.",
+        compared: true,
+      },
+      {
+        title: "Nepal Gazette, Part 5, Volume 75, No. 67 (2082/11/18)",
+        href: "https://moha.gov.np/en/page/government-and-public-holidays-in-2083",
+        official: true,
+        use: "Every festival that is also a public holiday is on the same day.",
+        compared: true,
       },
     ],
     note: "Families and places keep some festivals on another day. Hours for rituals and wedding dates are left out on purpose.",
