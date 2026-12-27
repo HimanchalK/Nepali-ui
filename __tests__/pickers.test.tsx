@@ -435,3 +435,15 @@ it("forgets text that was no date once it is given one", () => {
   expect(field).toHaveValue("")
   expect(field).not.toHaveAttribute("aria-invalid", "true")
 })
+
+it("keeps text that is no date, and its error, when the parent is slow", () => {
+  const props = { "aria-label": "Date" }
+  const { rerender } = render(<NepaliDateInput {...props} value={bs(2083, 1, 1)} />)
+  const field = screen.getByLabelText("Date")
+  fireEvent.change(field, { target: { value: "2083-01-40" } })
+  fireEvent.blur(field)
+  rerender(<NepaliDateInput {...props} value={bs(2083, 1, 1)} />)
+  rerender(<NepaliDateInput {...props} value={undefined} />)
+  expect(field).toHaveValue("2083-01-40")
+  expect(field).toHaveAttribute("aria-invalid", "true")
+})
