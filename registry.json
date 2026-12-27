@@ -624,6 +624,37 @@
       ]
     },
     {
+      "name": "nepali-photo-input",
+      "type": "registry:ui",
+      "title": "Nepali Photo Input",
+      "description": "A photo for an application form, moved and zoomed in a frame and saved as a JPEG within the pixels and KB you set.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/ui/nepali-photo-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-photo.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "nepali-map-picker",
       "type": "registry:ui",
       "title": "Nepali Map Picker",

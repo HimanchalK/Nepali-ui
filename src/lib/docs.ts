@@ -261,6 +261,16 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         keywords: "naam नाम photo फोटो initials picture",
       }),
       component({
+        slug: "photo-input",
+        title: "Photo input",
+        fullTitle: "Nepali Photo Input",
+        description:
+          "A photo for an application form, moved and zoomed in a frame and saved within the pixels and KB you set.",
+        sample: "५० KB",
+        keywords: "photo फोटो passport size upload crop resize jpeg kb signature हस्ताक्षर",
+        isNew: true,
+      }),
+      component({
         slug: "code-input",
         title: "Code input",
         fullTitle: "Nepali Code Input",

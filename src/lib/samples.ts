@@ -120,6 +120,8 @@ export const SAMPLES = {
   "Only a demo": "डेमो मात्र हो",
   "Still missing:": "अझै बाँकी:",
   Ward: "वडा",
+  Photo: "फोटो",
+  Signature: "हस्ताक्षर",
 } as const
 
 export type Sample = keyof typeof SAMPLES

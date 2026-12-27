@@ -40,6 +40,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-form-steps` | `NepaliStepForm` and `NepaliSteps`, a long form in steps, १, २, ३ |
 | `nepali-display` | `NepaliDate`, `NepaliRelativeTime` ("३ दिन अघि") and `NepaliAmount` for tables and text |
 | `nepali-avatar` | `NepaliAvatar`, a photo or initials. श्रेष्ठ is श्रे, not श |
+| `nepali-photo-input` | `NepaliPhotoInput`, a photo for an application form, cropped and saved as a JPEG within the pixels and KB you set |
 | `nepali-map-picker` | `NepaliMapPicker`, a province or district chosen on a map of Nepal |
 | `nepali-land-area` | `NepaliLandAreaInput`, land in ropani, aana, paisa and daam or in bigha, kattha and dhur, with square feet and square metres |
 | `nepali-data-table` | `NepaliDataTable`, a table that sorts क to ज्ञ, finds names in either script and shows BS dates |
