@@ -22,6 +22,9 @@ export interface SourceGroup {
   note?: string
 }
 
+const GPO =
+  "https://web.archive.org/web/20261001113959/https://gpo.gov.np/pages/postal-code-1259614658//"
+
 /**
  * Where the facts come from, for the page at /docs/sources. A new component or
  * tool that states a rate, a rule or a list adds what it is based on here.
@@ -188,7 +191,7 @@ export const SOURCES: SourceGroup[] = [
   {
     title: "Places",
     summary: "All 753 local levels and 6,743 wards, with about 100 spellings corrected by us.",
-    checked: "2026-12-24",
+    checked: "2026-12-27",
     usedBy: ["/docs/components/address-picker", "/docs/components/map-picker"],
     sources: [
       {
@@ -203,12 +206,70 @@ export const SOURCES: SourceGroup[] = [
         compared: true,
       },
       {
+        title: "General Post Office: list of postal codes",
+        href: GPO,
+        use: "All 753 local levels are in the same districts, with the same number of wards.",
+        compared: true,
+      },
+      {
         title: "nepal-geojson",
         href: "https://github.com/Acesmndr/nepal-geojson",
         use: "Outlines of the map, simplified. MIT, Aashish Manandhar.",
       },
     ],
-    note: "The number of wards in Janakpurdham and Ilam is disputed. Spellings have not been checked against a government list.",
+    note: "Places are often spelled in more than one way. Mahakali in Kanchanpur is also called Dodhara Chandani.",
+  },
+  {
+    title: "Postal codes",
+    summary: "The General Post Office’s list of 2025, and how it differs from the old codes.",
+    checked: "2026-12-27",
+    usedBy: ["/docs/components/postal-code-input"],
+    parts: [
+      {
+        title: "New, 5 digits",
+        text: "One code for each municipality. In 30608, 3 is Bagmati Province, 06 is Kathmandu district and 08 is Kathmandu Metropolitan City. Write this one on forms.",
+      },
+      {
+        title: "New, 7 digits",
+        text: "The same code with the ward after it. 3060816 is ward 16 of Kathmandu. It is the most exact, but many forms take only 5 digits.",
+      },
+      {
+        title: "Old, from 1991",
+        text: "One code for each post office. In 44600, 4 is a region, 46 is Kathmandu district and 00 is its main post office. Replaced in 2025.",
+      },
+      {
+        title: "Why you see both",
+        text: "Many websites, and forms with an old list behind them, still have the codes of 1991. If a form turns down the new code, it may only know the old one.",
+      },
+      {
+        title: "Don’t mix them",
+        text: "67 numbers are in both systems, for different places. 10101 was in Darchula, and is now Phaktanglung in Taplejung.",
+      },
+    ],
+    sources: [
+      {
+        title: "General Post Office: list of postal codes",
+        href: GPO,
+        use: "All 753 new codes, and the wards of each. Read from the copy that the Internet Archive made on 1 October 2026.",
+      },
+      {
+        title: "Wikipedia: postal codes in Nepal",
+        href: "https://en.wikipedia.org/wiki/Postal_codes_in_Nepal",
+        use: "The 917 old codes, to tell which district one was from, and the year of the change.",
+      },
+      {
+        title: "Universal Postal Union: addresses in Nepal",
+        href: "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/nplEn.pdf",
+        use: "What the digits of the old codes stood for, and where the code goes: after the name of the city.",
+      },
+      {
+        title: "Nepal Postal Codes",
+        href: "https://nepalpostalcodes.com",
+        use: "The codes of seven large cities match.",
+        compared: true,
+      },
+    ],
+    note: "An old code can’t be turned into a new one with certainty, because it belonged to a post office and not to a municipality.",
   },
   {
     title: "Bills and tax",

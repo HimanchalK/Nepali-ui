@@ -24,6 +24,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-date-input` | `NepaliDateInput`, a text field for typed dates, and everything above |
 | `nepali-fiscal-year-picker` | `NepaliFiscalYearPicker` for a fiscal year, quarter or month, and functions for them |
 | `nepali-address-picker` | `NepaliAddressPicker` for province, district, municipality and ward, and the lists behind it |
+| `nepali-postal-code-input` | `NepaliPostalCodeInput`, the postal code of 2025 with 5 or 7 digits, which fills in the address and the other way round |
 | `nepali-amount-input` | `NepaliAmountInput` for rupees, with lakh and crore commas, and functions for formatting and words |
 | `nepali-phone-input` | `NepaliPhoneInput`, and functions to read and format phone numbers |
 | `nepali-text-input` | `NepaliTextInput`, which turns romanized Nepali into Devanagari as you type |
@@ -102,6 +103,17 @@ const [address, setAddress] = React.useState<NepaliAddress>({}) // ids
 
 formatNepaliAddress(address) // "Pokhara Metropolitan City-6, Kaski, Gandaki Province"
 formatShortAddress(address)  // "Pokhara-6, Kaski"
+```
+
+```tsx
+import { NepaliPostalCodeInput } from "@/components/ui/nepali-postal-code-input"
+import { getPostalCode, parsePostalCode } from "@/lib/nepali-postal"
+
+// Shares its value with the address picker. Each fills in the other.
+<NepaliPostalCodeInput value={address} onValueChange={setAddress} />
+
+getPostalCode(address)                 // "40504"
+getPostalCode(address, { ward: true }) // "4050406"
 ```
 
 ```tsx

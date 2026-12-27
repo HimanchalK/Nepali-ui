@@ -316,6 +316,23 @@
       ]
     },
     {
+      "name": "nepali-postal-code-input",
+      "type": "registry:ui",
+      "title": "Nepali Postal Code Input",
+      "description": "Postal code of 2025 for any address in Nepal, with 5 or 7 digits. Fills in the address from a code, and the code from an address.",
+      "dependencies": ["cn", "lucide-react"],
+      "registryDependencies": ["input-group"],
+      "files": [
+        { "path": "src/registry/nepali/ui/nepali-postal-code-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/nepali/lib/nepali-postal.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-postal-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-address.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-address-data.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
+        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+      ]
+    },
+    {
       "name": "nepali-amount-input",
       "type": "registry:ui",
       "title": "Nepali Amount Input",
