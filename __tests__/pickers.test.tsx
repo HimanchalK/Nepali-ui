@@ -67,6 +67,16 @@ describe("NepaliCalendar", () => {
     expect(caption()).toBe("Aswin 2083")
   })
 
+  it.each([
+    ["date picker", <NepaliDatePicker key="p" value={bs(2081, 1, 15)} />],
+    ["range picker", <NepaliDateRangePicker key="r" shortcuts value={{ from: bs(2081, 1, 15), to: bs(2081, 1, 20) }} />],
+    ["date input", <NepaliDateInput key="i" value={bs(2081, 1, 15)} />],
+  ])("opens the %s on the chosen day", (_, picker) => {
+    render(picker)
+    fireEvent.click(screen.getByRole("button"))
+    expect(document.activeElement!.getAttribute("aria-label")).toContain("Baishakh 15th, 2081")
+  })
+
   it("moves focus by day, week and month from the keyboard", () => {
     render(<NepaliCalendar mode="single" autoFocus defaultMonth={bs(2081, 1, 31)} selected={bs(2081, 1, 31)} />)
     const press = (key: string) => fireEvent.keyDown(document.activeElement!, { key })

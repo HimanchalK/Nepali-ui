@@ -2,7 +2,7 @@ import { useState } from "react"
 import { act, fireEvent, render, screen } from "@testing-library/react"
 
 import { fromRomanizedLayout } from "@/registry/nepali/lib/nepali-layout"
-import { createWordList, followText, suggestWords, toNepaliText, transliterate } from "@/registry/nepali/lib/nepali-text"
+import { createWordList, followText, romanSpellings, suggestWords, toNepaliText, transliterate } from "@/registry/nepali/lib/nepali-text"
 import { WORDS } from "@/registry/nepali/lib/nepali-words"
 import { NepaliTextInput } from "@/registry/nepali/ui/nepali-text-input"
 
@@ -36,6 +36,32 @@ describe("suggestWords", () => {
     ["saman", "सामान"], ["dokan", "दोकान"], ["store", "स्टोर"], ["packet", "प्याकेट"], ["kg", "केजी"], ["liter", "लिटर"],
     ["pant", "पन्त"], ["mal", "मल्ल"], ["bata", "बाट"], // not पाइन्ट, माल and वटा
   ])("puts the usual spelling of %s first", (roman, nepali) => expect(suggestWords(roman)[0]).toBe(nepali))
+
+  it.each([
+    ["शिक्षा", "shiksha shikshya sikshya sichhya"], ["परीक्षा", "pariksha parikshya parichhya"], ["कक्षा", "kaksha kakshya"],
+    ["विद्यार्थी", "vidyarthi bidyarthi vidhyarthi bidhyarthi"], ["विद्यालय", "vidyalaya bidyalaya vidhyalaya bidhyalaya"], ["विद्या", "vidya vidhya bidhya"],
+    ["विश्वविद्यालय", "bishwabidhyalaya vishwavidyalaya"], ["शिक्षक", "shikshak shikshyak"], ["अध्यक्ष", "adhyaksha adhyakshya"], ["लक्ष्य", "lakshya lachhya"],
+    ["सुरक्षा", "suraksha surakshya"], ["रक्षा", "raksha rakshya"], ["क्षेत्र", "kshetra kshyetra chhetra"], ["दक्षिण", "dakshin dakshyin"], ["क्षमता", "kshamata kshyamata"],
+    ["उद्योग", "udyog udhyog"], ["खाद्य", "khadya khadhya"], ["वैद्य", "vaidya baidhya"], ["विद्युत्", "vidyut bidhyut"], ["ध्यान", "dhyan"], ["मध्य", "madhya"], ["माध्यम", "madhyam"],
+    ["ज्ञान", "gyan jnan"], ["विज्ञान", "bigyan vigyan bijnan"], ["योग्य", "yogya"], ["राजनीति", "rajniti"], ["छ्याङ", "chhyang"], ["अध्यापक", "adhyapak"], ["कृषि", "krishi krisi"], ["उज्यालो", "ujyalo"],
+    ["शिक्षाको", "shikshyako"], ["विद्यालयमा", "bidhyalayama"],
+  ])("finds %s as it is said: %s", (nepali, romans) => {
+    for (const roman of romans.split(" ")) expect([roman, suggestWords(roman)[0]]).toEqual([roman, nepali])
+  })
+
+  it("hears kshy and dhy in words it doesn't know, too", () => {
+    expect(suggestWords("dhikshyal")[0]).toBe("धिक्षल")
+    expect(suggestWords("dhikshyal")).toContain("धिक्ष्यल")
+    expect(suggestWords("todhya")).toContain("तोद्या")
+    expect(suggestWords("dhikshyal", { limit: 1 })).toHaveLength(1)
+  })
+
+  it("offers every word in its list", () => {
+    for (const entry of WORDS.trim().split(/\s+/)) {
+      const [word] = entry.split(":")
+      expect(suggestWords(romanSpellings(word)[0])).toContain(word)
+    }
+  })
 
   it("follows the rules for words it doesn't know", () => {
     expect(suggestWords("jhilimili")[0]).toBe("झिलिमिली")

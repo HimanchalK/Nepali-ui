@@ -14,6 +14,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
+import { NewTag } from "@/components/site/new-tag"
 import { DOCS } from "@/lib/docs"
 
 export function DocsSidebar() {
@@ -31,7 +32,7 @@ export function DocsSidebar() {
               </SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
-                  {group.pages.map(({ href, title }) => (
+                  {group.pages.map(({ href, title, isNew }) => (
                     <SidebarMenuItem key={href}>
                       <SidebarMenuButton
                         asChild
@@ -44,6 +45,7 @@ export function DocsSidebar() {
                           onClick={() => setOpenMobile(false)}
                         >
                           <span>{title}</span>
+                          {isNew && <NewTag className="ml-auto" />}
                         </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>

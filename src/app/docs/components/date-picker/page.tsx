@@ -72,7 +72,7 @@ const [range, setRange] = React.useState<DateRange>()
 </Field>`}>
 <DateOfBirthDemo />
 </Example>
-<Text>Pass <code>disabled</code> a function when it needs today&apos;s date. <code>{"{ after: new Date() }"}</code> reads the clock while the page is prerendered, which stops <code>next build</code> when <code>cacheComponents</code> is on, as in new Next.js projects.</Text>
+<Text>When the limit is today, give <code>disabled</code> a function, as here. The object <code>{"{ after: new Date() }"}</code> reads the clock while the page is prerendered, which stops <code>next build</code> when <code>cacheComponents</code> is on, as in new Next.js projects.</Text>
 <Heading>In Nepali</Heading>
 <Example fixed code={`<NepaliDatePicker locale="ne" captionLayout="dropdown" />`}>
 <NepaliDemo />

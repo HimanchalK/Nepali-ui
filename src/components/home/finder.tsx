@@ -5,6 +5,7 @@ import Link from "next/link"
 import { SearchIcon } from "lucide-react"
 
 import { countResults, NothingFound } from "@/components/site/search"
+import { NewTag } from "@/components/site/new-tag"
 import { PageSample } from "@/components/site/sample"
 import { slugify, START_HERE } from "@/lib/docs"
 import { searchDocs } from "@/lib/search-docs"
@@ -125,7 +126,10 @@ export function Finder() {
                     href={page.href}
                     className="flex min-h-12 items-baseline justify-between gap-4 rounded-lg px-3 pt-3 pb-1.5 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <span className="font-medium">{page.title}</span>
+                    <span className="font-medium">
+                      {page.title}
+                      {page.isNew && <NewTag className="ml-2" />}
+                    </span>
                     <span
                       aria-hidden
                       lang="ne"

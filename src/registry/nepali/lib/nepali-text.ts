@@ -109,6 +109,10 @@ export const foldRoman = (word: string) =>
     .replace(/ee|ii/g, "i")
     .replace(/oo|uu/g, "u")
     .replace(/ou/g, "au")
+    // क्ष, द्य and ज्ञ as they are said: "shikshya", "bidhyalaya", "jnan".
+    .replace(/ksh?y|chhy(?=a$)/g, "ks")
+    .replace(/dhy/g, "dy")
+    .replace(/^jn|jny/g, "gy")
     .replace(/x/g, "ks")
     .replace(/chh/g, "ch")
     .replace(/sh/g, "s")
@@ -248,6 +252,13 @@ export function suggestWords(
     return [word, ...suggestWords(word.toLowerCase(), { words, limit })].slice(0, limit)
   }
   const exact = transliterate(word)
+  // In a word that isn't known, the y of "kshya" is only heard, and "dhya" may
+  // be द्य as well as ध्य.
+  const heard = word.replace(/kshy/g, "ksh")
+  if (heard !== word && !/[~\\]|.[A-Z]/.test(word)) {
+    const found = suggestWords(heard, { words, limit })
+    return [...new Set([...found, exact])].slice(0, limit)
+  }
   // Nepali words rarely end in a short इ, and a written "a" at the end of a
   // longer word is a long one: "pokhara" is पोखरा. Not in names like राजेन्द्र.
   const usual = exact
@@ -267,7 +278,7 @@ export function suggestWords(
     .filter((found) => !word.includes("aa") || /[ाआ]/.test(found))
   const guesses = isExplicit
     ? [exact, ...known]
-    : [...known, usual, exact, swapDental(usual), transliterate(word.replace(/^([^a]*)a(?![aiu])/, "$1aa"))]
+    : [...known, usual, exact, usual.replace(/ध्य/g, "द्य"), swapDental(usual), transliterate(word.replace(/^([^a]*)a(?![aiu])/, "$1aa"))]
   return [...new Set(guesses)].slice(0, limit)
 }
 

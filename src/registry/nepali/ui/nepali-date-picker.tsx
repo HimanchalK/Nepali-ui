@@ -143,6 +143,8 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
         align="start"
       >
         <NepaliCalendar
+          // Opens on a day, where the arrow keys work, and not on a button.
+          autoFocus
           defaultMonth={date}
           {...calendarProps}
           locale={locale}
@@ -338,6 +340,7 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
             />
           )}
           <NepaliCalendar
+            autoFocus
             defaultMonth={range?.from}
             {...calendarProps}
             // Phones have room for one month; the arrows still reach the rest.

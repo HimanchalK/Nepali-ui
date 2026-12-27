@@ -54,6 +54,7 @@ export default function Page() {
                 <SceneCard
                   href={page.href}
                   title={page.title}
+                  isNew={page.isNew}
                   description={page.description}
                   scene={page.scene!}
                 >

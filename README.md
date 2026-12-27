@@ -76,7 +76,16 @@ const [date, setDate] = React.useState<Date>()
 <NepaliDateRangePicker shortcuts /> // this month, last 30 days, this fiscal year
 ```
 
-These go in a client component (`"use client"`). For limits based on today, pass a function as above: `disabled={{ after: new Date() }}` reads the clock while the page is prerendered, which stops `next build` in projects with `cacheComponents` on, the default for new Next.js apps.
+These go in a client component (`"use client"`).
+
+`disabled` takes a function or an object. When the limit is today, use the function:
+
+```tsx
+<NepaliDatePicker disabled={(date) => date > new Date()} />  // yes
+<NepaliDatePicker disabled={{ after: new Date() }} />        // may stop `next build`
+```
+
+The object reads the clock while the page is prerendered. That stops the build in projects with `cacheComponents` on, the default for new Next.js apps. The function reads it in the browser. For a fixed date, the object is fine.
 
 In a form, `name` sends the AD date as `2024-04-27`, and `required` works as on a native input. Range and fiscal year pickers send `name-from` and `name-to`.
 
@@ -115,6 +124,16 @@ import { getPostalCode, parsePostalCode } from "@/lib/nepali-postal"
 getPostalCode(address)                 // "40504"
 getPostalCode(address, { ward: true }) // "4050406"
 ```
+
+Nepal got new postal codes in 2025, and the old ones are still all over the internet:
+
+| Kind | Example | What it is |
+| --- | --- | --- |
+| New | `30608` | The municipality, here Kathmandu. The one for most forms |
+| New, with ward | `3060816` | The same, and then the ward: ward 16 |
+| Old | `44600` | A post office, from 1991. No longer in use |
+
+The field takes both new kinds. For an old code it says which district it was from, and `parsePostalCode` returns `null`.
 
 ```tsx
 import { NepaliAmountInput } from "@/components/ui/nepali-amount-input"

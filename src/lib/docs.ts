@@ -10,6 +10,8 @@ export interface DocsEntry {
   source?: string
   /** The film that shows it. */
   scene?: SceneName
+  /** Came with the latest version. Take these out before the next one. */
+  isNew?: boolean
   /** What it is about, in a word or two of Nepali. */
   sample?: string
   /**
@@ -127,6 +129,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
     pages: [
       component({
         slug: "tithi",
+        isNew: true,
         title: "Tithi",
         source: "src/registry/nepali/lib/nepali-tithi.ts",
         description:
@@ -136,6 +139,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "holidays",
+        isNew: true,
         title: "Holidays",
         source: "src/registry/nepali/lib/nepali-holidays.ts",
         description:
@@ -145,6 +149,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "festivals",
+        isNew: true,
         title: "Festivals",
         source: "src/registry/nepali/lib/nepali-festivals.ts",
         description:
@@ -154,6 +159,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "upcoming-days",
+        isNew: true,
         title: "Upcoming days",
         description:
           "What comes next, from any holidays, festivals and events, with long weekends in one piece.",
@@ -220,6 +226,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "postal-code-input",
+        isNew: true,
         title: "Postal code input",
         description:
           "The new postal code of any address, filled in from the municipality. Or type a code to find the place.",

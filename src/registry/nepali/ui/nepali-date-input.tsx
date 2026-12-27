@@ -224,6 +224,7 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
             onClick={(event) => event.stopPropagation()}
           >
             <NepaliCalendar
+              autoFocus
               defaultMonth={date}
               {...calendarProps}
               locale={locale}

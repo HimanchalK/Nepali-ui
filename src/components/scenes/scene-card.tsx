@@ -4,6 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { RotateCcwIcon } from "lucide-react"
 
+import { NewTag } from "@/components/site/new-tag"
 import type { SceneName } from "@/components/scenes/scenes"
 import { useReducedMotion } from "@/components/scenes/use-step"
 
@@ -16,12 +17,14 @@ const Scene = React.lazy(() =>
 export function SceneCard({
   href,
   title,
+  isNew,
   description,
   scene,
   children,
 }: {
   href: string
   title: string
+  isNew?: boolean
   description: string
   scene: SceneName
   /** The `StillScene`. */
@@ -45,6 +48,7 @@ export function SceneCard({
       <span className="block px-4 pt-3.5 pb-4">
         <span className="block text-lg leading-snug font-semibold transition-colors group-hover:text-primary">
           {title}
+          {isNew && <NewTag className="ml-2 align-[0.1em]" />}
         </span>
         <span className="mt-0.5 block leading-snug text-pretty text-muted-foreground">
           {description}

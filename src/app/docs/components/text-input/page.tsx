@@ -74,7 +74,7 @@ const [name, setName] = React.useState("")
           title: "Spelling exactly",
           content: (
             <>
-<Text>Around 1,800 common words, names and places are known however they are spelled, also with endings: <code>ramko</code> gives रामको. Other words follow these rules. The ones you need are mostly the capitals.</Text>
+<Text>Over 2,200 common words, names and places are known however they are spelled, also with endings: <code>ramko</code> gives रामको. Words are found as they are said, too: <code>shikshya</code> and <code>shiksha</code> both give शिक्षा. Other words follow these rules. The ones you need are mostly the capitals.</Text>
 <PropsTable label="Spelling rules" headings={["Type", "Get", "Example"]} rows={[
             ["aa, ii, uu", "ा, ी, ू", "raamro, राम्रो"],
             ["T Th D Dh N", "ट ठ ड ढ ण", "paaTan, पाटन. Not at the start of a word, where a capital is a habit."],

@@ -52,7 +52,7 @@ export const SOURCES: SourceGroup[] = [
       },
       {
         title: "1975 to 1999 BS",
-        text: "21 of 25 years are the same in every package that goes back this far. The packages differ among themselves on 1975, 1989, 1991 and 1993.",
+        text: "21 of 25 years are the same in every package that goes back this far. The packages differ among themselves on 1975, 1989, 1991 and 1993. For 1991 no calendar was found to settle it, so our table follows two of the packages.",
       },
       {
         title: "2084 BS onwards",
