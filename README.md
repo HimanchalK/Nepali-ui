@@ -34,6 +34,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-wheel-picker` | `NepaliWheelPicker`, year, month and day on wheels, for a date of birth on a phone |
 | `nepali-search` | `NepaliSearch`, a dropdown where typing "shrestha" finds श्रेष्ठ in your own list |
 | `nepali-code-input` | `NepaliCodeInput`, a code from a text message in either kind of digits, with "send again" |
+| `nepali-citizenship-input` | `NepaliCitizenshipInput`, the number, district, date and type of a citizenship certificate |
 | `nepali-form-steps` | `NepaliStepForm` and `NepaliSteps`, a long form in steps, १, २, ३ |
 | `nepali-display` | `NepaliDate`, `NepaliRelativeTime` ("३ दिन अघि") and `NepaliAmount` for tables and text |
 | `nepali-avatar` | `NepaliAvatar`, a photo or initials. श्रेष्ठ is श्रे, not श |

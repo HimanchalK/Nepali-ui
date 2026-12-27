@@ -1304,6 +1304,118 @@
       ]
     },
     {
+      "name": "nepali-citizenship-input",
+      "type": "registry:ui",
+      "title": "Nepali Citizenship Input",
+      "description": "Number, district and date of issue, and type of a Nepali citizenship certificate, with the former districts of older ones.",
+      "dependencies": [
+        "cn",
+        "date-fns",
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "input-group",
+        "native-select",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/ui/nepali-citizenship-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-date-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-date-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-picker-parts.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-calendar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-search.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-citizenship.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/open-on-click.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-lib.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-ranges.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-fiscal-year.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-search.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-text.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-words.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-address-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-now.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-saturday": "var(--saturday)"
+        },
+        "light": {
+          "saturday": "oklch(0.55 0.21 20)"
+        },
+        "dark": {
+          "saturday": "oklch(0.74 0.15 18)"
+        }
+      }
+    },
+    {
       "name": "nepali-countdown",
       "type": "registry:ui",
       "title": "Nepali Countdown",

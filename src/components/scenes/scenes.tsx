@@ -25,6 +25,10 @@ import { formatRelativeTime } from "@/registry/nepali/lib/nepali-relative-time"
 import { searchNepali } from "@/registry/nepali/lib/nepali-search"
 import { suggestWords, toNepaliText } from "@/registry/nepali/lib/nepali-text"
 import { getInitials } from "@/registry/nepali/lib/nepali-initials"
+import {
+  CITIZENSHIP_TYPES,
+  getCitizenshipDistrict,
+} from "@/registry/nepali/lib/nepali-citizenship"
 import { NepaliAvatar } from "@/registry/nepali/ui/nepali-avatar"
 import {
   MAP_HEIGHT,
@@ -1081,6 +1085,39 @@ function CodeScene({ step }: SceneProps) {
   )
 }
 
+/** Not a real number: it only counts up. */
+const CERTIFICATE = [
+  ["नागरिकता नम्बर", toDevanagariDigits("12-34-56-78901")],
+  ["जारी जिल्ला", getCitizenshipDistrict("former-nawalparasi")!.name.ne],
+  ["जारी मिति", toDevanagariDigits("2060-01-15")],
+  ["किसिम", CITIZENSHIP_TYPES[0].name.ne],
+]
+
+function CitizenshipScene({ step }: SceneProps) {
+  return (
+    <Hang>
+      <div lang="ne" className={cn(PAPER, "w-[18em] px-[1.2em] pt-[1em] pb-[0.8em]")}>
+        <p className="text-center text-[1.15em] leading-tight font-bold">
+          नागरिकताको प्रमाणपत्र
+        </p>
+        <dl className="mt-[0.6em]">
+          {CERTIFICATE.map(([label, answer], i) => (
+            <div
+              key={label}
+              className="flex h-[1.95em] items-center justify-between border-t pt-[0.15em] whitespace-nowrap"
+            >
+              <dt className="text-[0.9em] text-muted-foreground">{label}</dt>
+              <dd className="text-[1.1em] font-semibold">
+                <Appear when={i < step}>{answer}</Appear>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </Hang>
+  )
+}
+
 function CountdownScene({ step }: SceneProps) {
   const days = 12 - step
   return (
@@ -1297,6 +1334,7 @@ export const SCENES = {
   "date-filter": scene(FilterScene, 5, 1200),
   "form-steps": scene(StepsScene, 6, 850),
   "code-input": scene(CodeScene, 7, 380),
+  "citizenship-input": scene(CitizenshipScene, 6, 650),
   countdown: scene(CountdownScene, 6, 1000),
   "text-functions": scene(PreetiScene, 8, 900),
   calendar: scene(CalendarScene, VISITS.length, 1300),
