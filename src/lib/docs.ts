@@ -279,6 +279,19 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         sample: "७ प्रदेश",
         keywords: "naksa नक्सा thegana ठेगाना jilla जिल्ला pradesh प्रदेश",
       }),
+      component({
+        slug: "land-area",
+        isNew: true,
+        title: "Land area input",
+        fullTitle: "Nepali Land Area Input",
+        searchTitle: "Ropani, Aana, Bigha and Kattha Input",
+        description:
+          "Land in ropani, aana, paisa and daam, or in bigha, kattha and dhur, with the square feet and square metres.",
+        source: "src/registry/nepali/ui/nepali-land-area-input.tsx",
+        sample: "२-४-१-३",
+        keywords:
+          "jagga जग्गा kshetrafal क्षेत्रफल ropani रोपनी aana आना paisa पैसा daam दाम bigha बिघा kattha कठ्ठा कट्ठा dhur धुर sq ft square feet metre converter",
+      }),
     ],
   },
   {

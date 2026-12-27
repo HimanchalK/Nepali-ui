@@ -629,6 +629,40 @@
       ]
     },
     {
+      "name": "nepali-land-area",
+      "type": "registry:ui",
+      "title": "Nepali Land Area Input",
+      "description": "Area of land in ropani, aana, paisa and daam or in bigha, kattha and dhur, with square feet and square metres.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/ui/nepali-land-area-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-land-area.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-amount.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "nepali-wheel-picker",
       "type": "registry:ui",
       "title": "Nepali Wheel Picker",

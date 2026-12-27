@@ -21,6 +21,13 @@ import {
 } from "@/registry/nepali/lib/nepali-date"
 import { formatPhone } from "@/registry/nepali/lib/nepali-phone"
 import { getPostalCode } from "@/registry/nepali/lib/nepali-postal"
+import {
+  LAND_SYSTEMS,
+  LAND_UNITS,
+  formatSquareFeet,
+  joinLandArea,
+  splitLandArea,
+} from "@/registry/nepali/lib/nepali-land-area"
 import { formatRelativeTime } from "@/registry/nepali/lib/nepali-relative-time"
 import { searchNepali } from "@/registry/nepali/lib/nepali-search"
 import { suggestWords, toNepaliText } from "@/registry/nepali/lib/nepali-text"
@@ -603,6 +610,40 @@ function MapScene({ step }: SceneProps) {
       </svg>
       <p lang="ne" className="mt-[-1.6em] mb-[0.3em] self-start pl-[1.6em] text-[1.7em] leading-none font-bold">
         {PROVINCES.find((province) => province.id === id)!.name.ne}
+      </p>
+    </Hang>
+  )
+}
+
+const PLOT = { ropani: 2, aana: 12, paisa: 1, daam: 3 }
+
+/** Aana are added one by one, until 16 of them are another ropani. */
+function LandScene({ step }: SceneProps) {
+  const area = joinLandArea({ ...PLOT, aana: PLOT.aana + step })
+  const parts = splitLandArea(area)
+  return (
+    <Hang>
+      <div lang="ne" className="flex gap-[0.4em]">
+        {LAND_SYSTEMS.hills.map((unit) => (
+          <div
+            key={unit}
+            className={cn(PAPER, "w-[4em] pt-[0.9em] pb-[0.75em] text-center")}
+          >
+            {/* A new element for each number, so that it slides in. */}
+            <p
+              key={parts[unit]}
+              className="text-[2.5em] leading-none font-semibold tabular-nums transition-[translate,opacity] duration-300 ease-out motion-reduce:transition-none starting:-translate-y-[0.25em] starting:opacity-0"
+            >
+              {toDevanagariDigits(parts[unit]!)}
+            </p>
+            <p className="mt-[0.35em] leading-none text-muted-foreground">
+              {LAND_UNITS[unit].ne}
+            </p>
+          </div>
+        ))}
+      </div>
+      <p lang="ne" className="mt-[1em] text-[1.35em] leading-none font-medium tabular-nums">
+        {formatSquareFeet(area, "ne")}
       </p>
     </Hang>
   )
@@ -1284,6 +1325,7 @@ export const SCENES = {
   display: scene(DisplayScene, SHOWN.length + 1, 600),
   avatar: scene(AvatarScene, FACES.length * 2, 800),
   "map-picker": scene(MapScene, JOURNEY.length, 650),
+  "land-area": scene(LandScene, 6, 750),
   "data-table": scene(TableScene, 4, 900),
   "wheel-picker": scene(WheelScene, 6, 1100),
   receipt: scene(ReceiptScene, 7, 420),

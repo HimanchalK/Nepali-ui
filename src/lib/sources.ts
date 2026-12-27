@@ -343,6 +343,43 @@ export const SOURCES: SourceGroup[] = [
     note: "An old code can’t be turned into a new one with certainty, because it belonged to a post office and not to a municipality.",
   },
   {
+    title: "Land area",
+    summary: "The table of units of a Land Revenue Office, and the foot in the Standard Measurement and Weight Act.",
+    checked: "2026-12-28",
+    usedBy: ["/docs/components/land-area"],
+    sources: [
+      {
+        title: "Units of land (जग्गा मापक इकाई)",
+        by: "Land Revenue Office, Panchthar",
+        href: "https://web.archive.org/web/20210730135016/http://panchthar.dolrm.gov.np/office/2/content/66",
+        use: "How many of each unit are in the next, and the square feet: 5,476 in a ropani and 72,900 in a bigha. Read from the copy that the Internet Archive made on 30 July 2021.",
+        official: true,
+      },
+      {
+        title: "Standard Measurement and Weight Act, 2025 (1968)",
+        by: "Nepal Law Commission",
+        href: "https://web.archive.org/web/20220521000914/https://www.lawcommission.gov.np/en/wp-content/uploads/2018/10/standard-measurement-and-weight-act-2025-1968.pdf",
+        use: "A foot is 0.3048 metres, so a square foot is 0.09290304 square metres. The Act does not mention ropani or bigha.",
+        official: true,
+      },
+      {
+        title: "Land converter",
+        by: "Hamro Patro",
+        href: "https://www.hamropatro.com/land-converter",
+        use: "Every unit matches: the square feet exactly, the square metres to two decimals.",
+        compared: true,
+      },
+      {
+        title: "Nepalese customary units of measurement",
+        by: "Wikipedia",
+        href: "https://en.wikipedia.org/wiki/Nepalese_customary_units_of_measurement",
+        use: "The square feet match. The square metres match in its first table.",
+        compared: true,
+      },
+    ],
+    note: "The Land Revenue Office gives a ropani as 508.72 square metres in one table and 508.74 in another. With the exact foot it is 508.737.",
+  },
+  {
     title: "Bills and tax",
     summary: "The VAT Act and Rules, as published by the Inland Revenue Department.",
     checked: "2026-12-27",
