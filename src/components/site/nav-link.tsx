@@ -3,10 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-/**
- * A link of the header. The one of the part you are in hangs from the line on
- * top, as a letter does.
- */
+/** A link of the header. The one of the part you are in stays lit. */
 export function NavLink({
   href,
   className,
@@ -26,7 +23,7 @@ export function NavLink({
     <Link
       href={href}
       aria-current={path === href ? "page" : part === href ? "true" : undefined}
-      className={`${className} relative before:absolute before:inset-x-2.5 before:-top-0.5 before:h-1.5 before:origin-top before:scale-y-0 before:rounded-b-sm before:bg-brand before:transition-[scale] before:duration-200 before:ease-out aria-[current]:text-foreground aria-[current]:before:scale-y-100 motion-reduce:before:transition-none`}
+      className={`${className} aria-[current]:bg-card/70 aria-[current]:text-foreground`}
     >
       <span className="leading-none">{children}</span>
     </Link>

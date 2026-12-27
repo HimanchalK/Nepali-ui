@@ -22,9 +22,8 @@ function GitHubMark() {
 }
 
 /**
- * The line on top of ने runs across the whole page, and everything else sits
- * below it. The line ends 1.55rem from the top. The logo comes first on every
- * page, so that it stays where it is from one page to the next.
+ * The logo comes first on every page, so that it stays where it is from one
+ * page to the next.
  */
 export function Header({
   menu,
@@ -33,20 +32,20 @@ export function Header({
   menu?: React.ReactNode
 }) {
   return (
-    <header className="site-header sticky top-0 z-30 overflow-x-clip bg-sky pt-[env(safe-area-inset-top)]">
+    <header className="site-header sticky top-0 z-30 bg-sky pt-[env(safe-area-inset-top)]">
       <a
         href="#content"
         className="fixed top-2 left-2 z-50 -translate-y-20 rounded-md bg-foreground px-4 py-2 text-background outline-none focus:translate-y-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         Skip to content
       </a>
-      <div className="flex h-(--header) w-full items-end justify-between gap-1 px-4 pb-1 sm:px-6">
-        <div className="flex items-end">
+      <div className="flex h-(--header) w-full items-center justify-between gap-1 px-4 sm:px-6">
+        <div className="flex items-center">
           <Link
             href="/"
-            className="relative -ml-1 inline-flex h-11 items-center rounded-md pr-1.5 pl-[4.4rem] text-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="press -ml-1.5 inline-flex h-12 items-center gap-2.5 rounded-md pr-1.5 pl-0.5 text-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <Logo line className="absolute -top-[1.5rem] left-1 size-14" />
+            <Logo className="size-12 shrink-0 max-sm:size-11" />
             <span translate="no" className="leading-none whitespace-nowrap max-[24.3rem]:sr-only">
               {SITE_NAME}
             </span>
