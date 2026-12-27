@@ -123,7 +123,7 @@ const TEXT = {
     received: "बुझेको",
     change: "फिर्ता",
     due: "तिर्न बाँकी",
-    signature: "बिक्रेताको सही",
+    signature: "विक्रेताको सही",
   },
 }
 

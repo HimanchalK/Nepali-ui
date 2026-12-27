@@ -27,6 +27,21 @@ describe("data", () => {
   })
 })
 
+describe("Nepal Gazette", () => {
+  // The first Saturday of each month, from the Home Ministry's yearly notice
+  // of public holidays, which lists them all: moha.gov.np/en/page/holidays
+  it.each([
+    [2080, [2, 6, 2, 6, 2, 6, 4, 2, 7, 6, 5, 3]],
+    [2081, [1, 5, 1, 5, 1, 5, 3, 1, 6, 5, 3, 2]],
+    [2082, [6, 3, 7, 3, 7, 4, 1, 6, 5, 3, 2, 7]],
+    [2083, [5, 2, 6, 2, 6, 3, 7, 5, 4, 2, 1, 6]],
+  ])("has the Saturdays of %i", (year, saturdays) => {
+    expect(
+      saturdays.map((day, i) => convertBSToAD(bs(year, i + 1, day))?.getDay())
+    ).toEqual(Array(12).fill(6))
+  })
+})
+
 describe("conversion", () => {
   // Published dates that pin the table to the real calendar.
   it.each([

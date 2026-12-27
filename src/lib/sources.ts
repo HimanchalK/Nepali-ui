@@ -34,7 +34,7 @@ const GPO =
 export const SOURCES: SourceGroup[] = [
   {
     title: "Dates",
-    summary: "126 years of month lengths, compared with four packages and Hamro Patro.",
+    summary: "126 years of month lengths, compared with the Nepal Gazette, Hamro Patro and four packages.",
     checked: "2026-12-27",
     usedBy: [
       "/docs/components/date-picker",
@@ -42,6 +42,10 @@ export const SOURCES: SourceGroup[] = [
       "/docs/date-functions",
     ],
     parts: [
+      {
+        title: "2080 to 2083 BS",
+        text: "Every Saturday falls on the day that the government printed in the Nepal Gazette.",
+      },
       {
         title: "2000 to 2083 BS",
         text: "All 1,008 months are the same in our table and in four separate packages.",
@@ -69,6 +73,13 @@ export const SOURCES: SourceGroup[] = [
         title: "Rat32 Nepali Calendar",
         href: "https://nepalicalendar.rat32.com",
         use: "Month lengths of 1993, corrected after its calendar.",
+      },
+      {
+        title: "Ministry of Home Affairs: public holidays, in the Nepal Gazette",
+        href: "https://moha.gov.np/en/page/holidays",
+        use: "The notices of 2080, 2081, 2082 and 2083 list every Saturday of the year. All of them match.",
+        compared: true,
+        official: true,
       },
       {
         title: "bikram-sambat",
@@ -210,7 +221,7 @@ export const SOURCES: SourceGroup[] = [
   },
   {
     title: "Places",
-    summary: "All 753 local levels and 6,743 wards, with about 100 spellings corrected by us.",
+    summary: "All 753 local levels and 6,743 wards, compared with the Survey Department and the General Post Office.",
     checked: "2026-12-27",
     usedBy: ["/docs/components/address-picker", "/docs/components/map-picker"],
     sources: [
@@ -220,15 +231,23 @@ export const SOURCES: SourceGroup[] = [
         use: "Provinces, districts, local levels and wards, with about 100 spellings corrected, mostly after Wikipedia. MIT, Sagar Gautam.",
       },
       {
-        title: "nepali-geo-pro-max",
-        href: "https://www.npmjs.com/package/nepali-geo-pro-max",
-        use: "All 753 local levels match.",
+        title: "Survey Department of Nepal: boundaries, published by the United Nations",
+        href: "https://data.humdata.org/dataset/cod-ab-npl",
+        use: "The same 7 provinces, 77 districts and 753 local levels, each in the same district.",
         compared: true,
+        official: true,
       },
       {
         title: "General Post Office: list of postal codes",
         href: GPO,
         use: "All 753 local levels are in the same districts, with the same number of wards.",
+        compared: true,
+        official: true,
+      },
+      {
+        title: "nepali-geo-pro-max",
+        href: "https://www.npmjs.com/package/nepali-geo-pro-max",
+        use: "All 753 local levels match.",
         compared: true,
       },
       {
@@ -271,6 +290,7 @@ export const SOURCES: SourceGroup[] = [
         title: "General Post Office: list of postal codes",
         href: GPO,
         use: "All 753 new codes, and the wards of each. Read from the copy that the Internet Archive made on 1 October 2026.",
+        official: true,
       },
       {
         title: "Wikipedia: postal codes in Nepal",
@@ -281,6 +301,7 @@ export const SOURCES: SourceGroup[] = [
         title: "Universal Postal Union: addresses in Nepal",
         href: "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/nplEn.pdf",
         use: "What the digits of the old codes stood for, and where the code goes: after the name of the city.",
+        official: true,
       },
       {
         title: "Nepal Postal Codes",
@@ -293,38 +314,49 @@ export const SOURCES: SourceGroup[] = [
   },
   {
     title: "Bills and tax",
-    summary: "The tax department’s form of a tax invoice, and the VAT Act.",
-    checked: "2026-12-26",
+    summary: "The VAT Act and Rules, as published by the Inland Revenue Department.",
+    checked: "2026-12-27",
     usedBy: ["/docs/components/receipt"],
     sources: [
       {
-        title: "Inland Revenue Department: form of a tax invoice, 2081",
-        href: "https://bizsewa.com/wp-content/uploads/2024/07/New-Vat-Bill-Format.pdf",
-        use: "What a कर बीजक has to show (अनुसूची ५), and HS codes. This is a copy on another site.",
+        title: "Inland Revenue Department: VAT Rules, 2053",
+        href: "https://ird.gov.np/content/13412/value-added-tax-rules--2053--with-twenty-seventh/",
+        use: "With all 27 amendments. What a कर बीजक has to show (अनुसूची ५), HS codes (rule 17), and how to find the VAT in a price that has it: rate ÷ (100 + rate) (rule 18).",
+        official: true,
       },
       {
-        title: "VAT Act, Schedule 1: goods without VAT",
-        href: "https://nepallaws.com/Laws/value-added-tax-act-2052/schedule-1-relating-to-sub-section-3-of-section-5-of-value-added-tax-act-2052-1996/list-of-vat-exempt-goods-and-services/",
-        use: "Rice and vegetables are exempt.",
-      },
-      {
-        title: "Nepal Taxes: rules for invoices",
-        href: "https://nepaltaxes.com/provisions-relating-to-invoices-guide-to-invoice-abbreviated-tax-invoice/",
-        use: "How to find the VAT in a price that has it: rate ÷ (100 + rate).",
+        title: "Inland Revenue Department: VAT Act, 2052",
+        href: "https://ird.gov.np/content/13407/value-added-tax-act--2052--as-amended/",
+        use: "The rate of 13% (section 7), and goods without VAT, such as rice and fresh vegetables (अनुसूची १).",
+        official: true,
       },
     ],
     note: "Tax rules change with the yearly budget. Ask an accountant before you rely on them.",
   },
   {
     title: "Phone numbers",
-    summary: "Google’s libphonenumber, for the area codes.",
-    checked: "2026-12-26",
+    summary: "The numbering plan of the Nepal Telecommunications Authority, and Google’s libphonenumber.",
+    checked: "2026-12-27",
     usedBy: ["/docs/components/phone-input"],
     sources: [
       {
         title: "libphonenumber",
         href: "https://github.com/google/libphonenumber",
         use: "Area codes of landlines.",
+      },
+      {
+        title: "Nepal Telecommunications Authority: National Numbering Allocation Plan",
+        href: "https://nta.gov.np/content/national-numbering-allocation-plan",
+        use: "Mobile numbers have 10 digits and begin with 96, 97 or 98. Landlines have 8, with the area code.",
+        compared: true,
+        official: true,
+      },
+      {
+        title: "International Telecommunication Union: numbering in Nepal",
+        href: "https://www.itu.int/oth/T0202000095/en",
+        use: "Every area code that Nepal announced in 2003 is in ours.",
+        compared: true,
+        official: true,
       },
     ],
     note: "Mobile numbers are only checked for how they begin and how long they are, because operators keep getting new prefixes.",

@@ -107,13 +107,20 @@ Compared with four published npm datasets, then with calendar sites:
 
 Compared again on 2026-12-27 with `bikram-sambat`, `@sbmdkl/nepali-date-converter`, `ad-bs-converter` and `nepali-datetime`: all four agree with every month from 2000 to 2083. Before that they differ on 1975, 1989, 1991 and 1993 only. `nepali-datetime` differs on every year from 2084. Six months of 2084 and 2085 match Hamro Patro. The first table was put together by the owner from public GitHub repositories, which ones is not known any more.
 
+## Official sources (2026-12-27)
+
+- `official` in `sources.ts` is for government offices and UN agencies. Only list what was compared.
+- The Home Ministry's holiday notice in the Nepal Gazette lists every Saturday of the year, which fixes the month lengths. The first Saturdays of 2080 to 2083 are a test in `nepali-date.test.ts`. Add each new year, usually out by Falgun.
+- The VAT Rules and Act were read at ird.gov.np. The NTA plan gives 90 to machines (IoT); `nepali-phone.ts` accepts 900, as libphonenumber does.
+- Did not answer: mofaga, sthaniya, dos, nsonepal, lawcommission and gpo (.gov.np).
+
 ## Address data (2026-12-24)
 
 - From `sagautam5/local-states-nepal` (MIT). Compared with `nepali-geo-pro-max` and Wikipedia: all 753 local levels match, and the total of 6,743 wards is the official one.
 - Two ward counts were disputed: Janakpurdham (25, `nepali-geo-pro-max` has 24) and Ilam (12, Wikipedia has 10). The General Post Office list of 2025 has ours, and the same count for all 753.
 - Postal codes (2026-12-27): `nepali-postal-data.ts` is made from that list, read from the Internet Archive, because gpo.gov.np did not answer. 707 names matched as they are, the rest by spelling within their district. Mahakali in Kanchanpur is चाँदनी-दोधारा there. The old codes are recognised by district number (01 to 75), not by a list. 67 numbers are in both systems, and the new meaning wins.
 - `NepaliPostalCodeInput` is an add-on: the address picker does not know of it. They share a `NepaliAddress`.
-- About 100 English and Nepali spellings were corrected, mostly after Wikipedia. Not checked against a government list.
+- About 100 English and Nepali spellings were corrected, mostly after Wikipedia. The Survey Department boundaries (OCHA COD-AB, on data.humdata.org) have the same 753 in the same districts, once 22 areas of parks and Lumbini are left out (`adm3_srcid` ending in 95 to 98). Their spellings often differ from ours.
 - Mergers of local levels were being discussed in 2026. Add new ids; never reuse old ones.
 
 ## Verified after the merge (2026-12-22)
@@ -201,6 +208,6 @@ From the owner's list. None is decided or designed.
 - [x] Domain for now: `nepali-ui.vercel.app`. If it changes, update `SITE_URL` in `src/lib/site.ts`, `homepage` in package.json and registry.json, the README, `public/robots.txt` and the shadcn directory entry.
 - [ ] BS 1991 is only backed by two npm datasets. Check it against a published calendar if one turns up.
 - [ ] BS 1989: `bikram-sambat` and `@sbmdkl/nepali-date-converter` disagree with our table. Check it too.
-- [ ] BS 2084 onwards is not official yet (2084 expected around late January 2027). Check the table when it is published; it also sets the end of fiscal year 2083/84.
-- [ ] Check address spellings against a government list. The General Post Office list (`.claude/research/postal/`, 2026-12-27) has every place, but is itself carelessly spelled.
+- [ ] BS 2084 onwards is not official yet (2084 expected around late January 2027). Check the table when it is published (the holiday notice at moha.gov.np has it); it also sets the end of fiscal year 2083/84.
+- [ ] Check Nepali address spellings against a government list. The Survey Department data is in English only. The General Post Office list (`.claude/research/postal/`, 2026-12-27) has every place, but is itself carelessly spelled.
 - [ ] Have a Nepali speaker read the number words in `nepali-amount.ts`. Two npm packages agree on every number, but spell some differently.

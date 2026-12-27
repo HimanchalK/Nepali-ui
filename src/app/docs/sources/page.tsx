@@ -120,14 +120,14 @@ function List({ title, sources }: { title: string; sources: Source[] }) {
         {sources.map(({ title, href, use, official }) => (
           <li key={title} className="leading-normal">
             {href ? (
-              <a href={href} className={`${link} font-medium break-words text-primary`}>
+              <a href={href} className={`${link} me-2 font-medium break-words text-primary`}>
                 {title}
               </a>
             ) : (
               <span className="font-medium">{title}</span>
             )}
             {official && (
-              <span className="ms-2 inline-block rounded-full border px-2 text-sm text-foreground">
+              <span className="inline-block rounded-full border px-2 text-sm text-foreground">
                 Official
               </span>
             )}

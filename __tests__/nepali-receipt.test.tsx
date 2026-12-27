@@ -80,7 +80,7 @@ describe("NepaliReceipt", () => {
         items={[{ name: "ल्यापटप", detail: "१४ इन्च", hsCode: "8471", rate: 98000, quantity: 5 }]} />
     )
     const bill = screen.getByRole("article", { name: "कर बीजक, बिल नं. १०२४" })
-    for (const text of ["सि.नं.", "८४७१", "१४ इन्च", "९८,०००.००", "४,९०,०००.००", "झापा", "३०००००००१", "२०८३ पौष १२", "बिक्रेताको सही", "प्रतिलिपि २", "रु. ५,५३,७००.००"])
+    for (const text of ["सि.नं.", "८४७१", "१४ इन्च", "९८,०००.००", "४,९०,०००.००", "झापा", "३०००००००१", "२०८३ पौष १२", "विक्रेताको सही", "प्रतिलिपि २", "रु. ५,५३,७००.००"])
       expect(bill).toHaveTextContent(text)
     expect(screen.getAllByRole("columnheader")).toHaveLength(6)
   })
