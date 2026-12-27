@@ -302,6 +302,17 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         sample: "रसिद",
         keywords: "paisa पैसा bill बिल rasid रसिद invoice tax kar कर bijak बीजक vat pan print",
       }),
+      component({
+        slug: "exchange-rates",
+        isNew: true,
+        title: "Exchange rates",
+        fullTitle: "Nepali Exchange Rates and Converter",
+        searchTitle: "Nepal Exchange Rates and Currency Converter",
+        description:
+          "The day’s rates of Nepal Rastra Bank, and a converter to and from rupees. INR is counted per 100, as the bank quotes it.",
+        sample: "विनिमय दर",
+        keywords: "binimaya विनिमय dar दर mudra मुद्रा currency converter nrb rastra bank forex dollar डलर usd inr भारु",
+      }),
     ],
   },
   {
