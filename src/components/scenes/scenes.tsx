@@ -1111,6 +1111,56 @@ function CountdownScene({ step }: SceneProps) {
   )
 }
 
+/** Days that people know by one date and need by the other. */
+const OCCASIONS = [
+  [0, 1, "नयाँ वर्ष"],
+  [1, 15, "गणतन्त्र दिवस"],
+  [5, 3, "संविधान दिवस"],
+] as [month: number, day: number, name: string][]
+
+function ConverterScene({ step }: SceneProps) {
+  const [month, day, name] = OCCASIONS[step]
+  const date = convertBSToAD({ year: 2083, month, day })!
+  return (
+    <Hang>
+      <div className="flex items-start gap-[0.9em]">
+        {[
+          ["वि.सं. २०८३", BS_MONTHS.ne[month], toDevanagariDigits(day)],
+          [
+            `AD ${date.getFullYear()}`,
+            date.toLocaleDateString("en-US", { month: "long" }),
+            String(date.getDate()),
+          ],
+        ].map(([era, monthName, dayText]) => (
+          <div
+            key={era.slice(0, 2)}
+            className={cn(PAPER, "w-[8.2em] pt-[0.9em] pb-[0.8em] text-center")}
+          >
+            <p className="text-[0.95em] leading-none text-muted-foreground">
+              {era}
+            </p>
+            {/* A new element for each day, so that it slides in. */}
+            <div
+              key={dayText}
+              className="transition-[translate,opacity] duration-500 ease-out motion-reduce:transition-none starting:-translate-y-[0.6em] starting:opacity-0"
+            >
+              <p className="mt-[0.3em] text-[3.3em] leading-none font-semibold tabular-nums">
+                {dayText}
+              </p>
+              <p className="mt-[0.35em] text-[1.25em] leading-none font-medium text-primary">
+                {monthName}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p lang="ne" className="mt-[0.7em] text-[1.1em] leading-none font-medium">
+        {name}
+      </p>
+    </Hang>
+  )
+}
+
 const OLD_TEXTS = ["g]kfn", "gd:t]", "ljBfno", "lzIff"]
 
 function PreetiScene({ step }: SceneProps) {
@@ -1226,6 +1276,7 @@ export const SCENES = {
   "postal-code-input": scene(PostalScene, 6, 650),
   "amount-input": scene(AmountScene, RUPEES.length + 1, 420),
   "fiscal-year-picker": scene(FiscalScene, 14, 150),
+  "date-converter": scene(ConverterScene, OCCASIONS.length, 1300),
   "date-input": scene(DateInputScene, TYPED_DATE.length + 2, 260),
   "phone-input": scene(PhoneScene, NUMBER.length + 2, 200),
   "name-input": scene(NameScene, FULL_NAME.length + 1, 200),

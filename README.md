@@ -4,7 +4,7 @@ Components for Nepal, for [shadcn/ui](https://ui.shadcn.com): Bikram Sambat (BS)
 
 Try every field at [nepali-ui.vercel.app](https://nepali-ui.vercel.app). Switch between ENG and NP at the top to see the components, and their code, in either language.
 
-> **More components are on the way.** There are 33 items today, and the library is still growing. See [What comes next](#what-comes-next).
+> **More components are on the way.** There are 34 items today, and the library is still growing. See [What comes next](#what-comes-next).
 
 The calendar is styled after the printed Nepali wall calendar. Saturdays are red, the AD date sits in small print beside each BS date, and the day you pick gets a pen ring.
 
@@ -22,6 +22,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | --- | --- |
 | `nepali-date-picker` | `NepaliDatePicker`, `NepaliDateRangePicker` and the calendar |
 | `nepali-date-input` | `NepaliDateInput`, a text field for typed dates, and everything above |
+| `nepali-date-converter` | `NepaliDateConverter`, BS and AD side by side: type either one and the other follows |
 | `nepali-fiscal-year-picker` | `NepaliFiscalYearPicker` for a fiscal year, quarter or month, and functions for them |
 | `nepali-address-picker` | `NepaliAddressPicker` for province, district, municipality and ward, and the lists behind it |
 | `nepali-postal-code-input` | `NepaliPostalCodeInput`, the postal code of 2025 with 5 or 7 digits, which fills in the address and the other way round |
@@ -90,6 +91,13 @@ The object reads the clock while the page is prerendered. That stops the build i
 In a form, `name` sends the AD date as `2024-04-27`, and `required` works as on a native input. Range and fiscal year pickers send `name-from` and `name-to`.
 
 Other props are passed to the calendar, which takes the props of [React DayPicker](https://daypicker.dev). Set `showGregorian={false}` to hide the AD dates.
+
+```tsx
+import { NepaliDateConverter } from "@/components/ui/nepali-date-converter"
+
+<NepaliDateConverter defaultValue={new Date(2026, 3, 14)} /> // 1 Baishakh 2083
+<NepaliDateConverter locale="ne" timeZone="Asia/Kathmandu" />
+```
 
 ```tsx
 import { NepaliFiscalYearPicker } from "@/components/ui/nepali-fiscal-year-picker"

@@ -38,6 +38,7 @@ export const SOURCES: SourceGroup[] = [
     checked: "2026-12-27",
     usedBy: [
       "/docs/components/date-picker",
+      "/docs/components/date-converter",
       "/docs/components/calendar",
       "/docs/date-functions",
     ],

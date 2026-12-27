@@ -8,6 +8,8 @@ export interface DocsEntry {
   title: string
   /** The heading of the page, for people who come from a search engine. */
   fullTitle?: string
+  /** For the results of a search engine, where it should say more than that. */
+  searchTitle?: string
   description: string
   /** The file on GitHub the page is about. */
   source?: string
@@ -79,6 +81,17 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
           "Type a Bikram Sambat date in English or Nepali digits, or pick it from a calendar.",
         sample: "२०५५-०४-१२",
         keywords: "miti मिति janma जन्म birthday dob",
+      }),
+      component({
+        slug: "date-converter",
+        isNew: true,
+        title: "Date converter",
+        fullTitle: "Nepali Date Converter",
+        searchTitle: "Nepali Date Converter: BS to AD and AD to BS",
+        description:
+          "Convert between Bikram Sambat (BS), the calendar of Nepal, and AD. Type either date, and the other follows.",
+        sample: "वि.सं. ⇄ ई.सं.",
+        keywords: "miti मिति rupantaran रूपान्तरण parivartan परिवर्तन convert bs to ad ad to bs english date",
       }),
       component({
         slug: "date-filter",
@@ -465,7 +478,8 @@ export function docsMetadata(href: string): Metadata {
   const { description } = page
   const heading = page.fullTitle ?? page.title
   const isComponent = href.startsWith("/docs/components/")
-  const title = isComponent ? `${heading} for React` : heading
+  const title =
+    page.searchTitle ?? (isComponent ? `${heading} for React` : heading)
   const images = [
     { url: shareImage(href), width: 1200, height: 630, alt: heading },
   ]

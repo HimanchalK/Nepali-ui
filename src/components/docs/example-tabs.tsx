@@ -41,7 +41,7 @@ export function ExampleTabs({
         value="preview"
         forceMount
         tabIndex={-1}
-        className="squared flex min-h-52 rounded-b-[inherit] items-center justify-center p-5 outline-none data-[state=inactive]:hidden sm:p-10 [&_[data-slot=input-group]]:bg-card [&_[data-slot=native-select]]:bg-card"
+        className="squared flex min-h-52 rounded-b-[inherit] items-center justify-center p-5 outline-none data-[state=inactive]:hidden sm:p-10 [&_[data-slot=input-group]]:bg-card dark:[&_[data-slot=input]]:bg-card [&_[data-slot=input]]:bg-card [&_[data-slot=native-select]]:bg-card"
       >
         {children}
       </Tabs.Content>

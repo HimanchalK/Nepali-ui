@@ -2,6 +2,7 @@ import { DocsPage, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
+import Link from "next/link"
 
 export const metadata = docsMetadata("/docs/date-functions")
 
@@ -23,7 +24,7 @@ export default function Page() {
           title: "Convert",
           content: (
             <>
-<Text>Months count from 0 (Baishakh), like <code>Date.getMonth()</code>. Both return null for dates that don&apos;t exist or are outside 1975 to 2100 BS.</Text>
+<Text>Months count from 0 (Baishakh), like <code>Date.getMonth()</code>. Both return null for dates that don&apos;t exist or are outside 1975 to 2100 BS. To try a date, or to give people a converter, see the <Link href="/docs/components/date-converter">date converter</Link>.</Text>
 <CodeBlock code={`import { convertADToBS, convertBSToAD } from "@/lib/nepali-date"
 
 convertADToBS(new Date(2024, 3, 13))            // { year: 2081, month: 0, day: 1 }
