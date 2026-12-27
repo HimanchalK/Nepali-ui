@@ -162,6 +162,18 @@ New Next.js apps turn it on, and `next build` then fails on `new Date()` in a pr
 - Checked in a desktop browser at desktop and phone sizes, and by installing all 28 items in a new Vite project with Base UI. Not checked on a real phone.
 - If new Tailwind classes don't show up in `next dev`, stop it and delete `.next/dev/cache`.
 
+## Calendar add-ons (2026-12-27, branch `tithi-holidays`)
+
+- Added: `nepali-tithi`, `nepali-holidays`, `nepali-festivals` and `nepali-upcoming-days`. Research and measurements are in `tithi-holidays-research.md`.
+- The calendars know no days. They take `dayInfo`, a function of a date; without it their HTML is the same as before. `joinDays` puts several together.
+- `nepali-tithi.ts` follows the Surya Siddhanta and matches the Rashtriya Panchangam on all 730 days of 2082 and 2083 (`__tests__/fixtures/panchangam.json`). Don't replace it with modern astronomy, which differs on 60 of them.
+- Festivals are copied from the Panchangam by hand. They don't all go by the tithi at sunrise.
+- Holidays for some people only are left out unless `audience` asks for them.
+- `nepali-upcoming-days` has no data. The weekend is Saturday and Sunday by default, and `[6]` for Saturday only.
+- [ ] Each year, once published: add the holidays to `HOLIDAY_YEARS` with the day checked, the festivals to `YEARS`, and update `sources.ts` and the docs pages. Never from a forecast. 2084 is expected around the end of January 2027.
+- [ ] Add Eid al-Fitr 2083 when it is announced.
+- [ ] Have a Nepali speaker read the festival names and `TEXT` of the new files.
+
 ## Ideas not started
 
 From the owner's list. None is decided or designed.

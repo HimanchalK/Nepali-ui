@@ -81,6 +81,7 @@ export const SAMPLES = {
   "School trip": "शैक्षिक भ्रमण",
   Lumbini: "लुम्बिनी",
   "Fees are due": "शुल्क बुझाउने म्याद",
+  "Office picnic": "अफिस वनभोज",
   "Library week": "पुस्तकालय सप्ताह",
   "Application received": "निवेदन दर्ता",
   "No. 234": "दर्ता नं. २३४",

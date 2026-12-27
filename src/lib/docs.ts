@@ -19,7 +19,7 @@ export interface DocsEntry {
 const component = ({
   slug,
   ...entry
-}: { slug: SceneName } & Omit<DocsEntry, "href" | "source" | "scene">) => ({
+}: { slug: SceneName } & Omit<DocsEntry, "href" | "scene">) => ({
   href: `/docs/components/${slug}`,
   source: `src/registry/nepali/ui/nepali-${slug}.tsx`,
   scene: slug,
@@ -112,6 +112,46 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
           "“SEE सुरु हुन १२ दिन बाँकी”, or boxes that count days, hours, minutes and seconds.",
         sample: "१२ दिन",
         keywords: "miti मिति din दिन baki बाँकी exam timer",
+      }),
+    ],
+  },
+  {
+    title: "Calendar add-ons",
+    pages: [
+      component({
+        slug: "tithi",
+        title: "Tithi",
+        source: "src/registry/nepali/lib/nepali-tithi.ts",
+        description:
+          "The lunar day under each date, worked out the way the official Panchangam does it.",
+        sample: "एकादशी",
+        keywords: "तिथि patro पात्रो panchang पञ्चाङ्ग purnima पूर्णिमा aunsi औंसी ekadashi lunar",
+      }),
+      component({
+        slug: "holidays",
+        title: "Holidays",
+        source: "src/registry/nepali/lib/nepali-holidays.ts",
+        description:
+          "Public holidays from the Nepal Gazette, in red on the calendar, with who each one is for.",
+        sample: "बिदा",
+        keywords: "bida बिदा chhutti छुट्टी sarbajanik सार्वजनिक public gazette",
+      }),
+      component({
+        slug: "festivals",
+        title: "Festivals",
+        source: "src/registry/nepali/lib/nepali-festivals.ts",
+        description:
+          "Dashain, Tihar, Teej and the rest of the year, on the days of the official Panchangam.",
+        sample: "तिहार",
+        keywords: "chad चाड parba पर्व dashain दसैँ tihar तिहार jatra जात्रा",
+      }),
+      component({
+        slug: "upcoming-days",
+        title: "Upcoming days",
+        description:
+          "What comes next, from any holidays, festivals and events, with long weekends in one piece.",
+        sample: "४ दिन बिदा",
+        keywords: "aaune आउने bida बिदा long weekend lamo लामो holiday",
       }),
     ],
   },

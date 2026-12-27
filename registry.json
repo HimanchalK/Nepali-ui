@@ -8,11 +8,22 @@
       "type": "registry:lib",
       "title": "Nepali Date",
       "description": "Convert, format and parse Bikram Sambat dates.",
-      "dependencies": ["date-fns"],
+      "dependencies": [
+        "date-fns"
+      ],
       "files": [
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -20,14 +31,37 @@
       "type": "registry:ui",
       "title": "Nepali Calendar",
       "description": "A Bikram Sambat calendar styled after the Nepali wall patro.",
-      "dependencies": ["cn", "date-fns", "lucide-react", "react-day-picker"],
+      "dependencies": [
+        "cn",
+        "date-fns",
+        "lucide-react",
+        "react-day-picker"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-calendar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/open-on-click.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-lib.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        }
       ],
       "cssVars": {
         "theme": {
@@ -46,20 +80,61 @@
       "type": "registry:ui",
       "title": "Nepali Date Picker",
       "description": "Single and range date pickers in Bikram Sambat.",
-      "dependencies": ["cn", "date-fns", "lucide-react", "react-day-picker"],
-      "registryDependencies": ["button", "popover"],
+      "dependencies": [
+        "cn",
+        "date-fns",
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "button",
+        "popover"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-date-picker.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-picker-parts.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-ranges.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-date-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-picker-parts.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-calendar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/open-on-click.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-lib.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-ranges.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-fiscal-year.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
       ],
       "cssVars": {
         "theme": {
@@ -78,21 +153,66 @@
       "type": "registry:ui",
       "title": "Nepali Date Input",
       "description": "Text field for typed Bikram Sambat dates, with a calendar popover.",
-      "dependencies": ["cn", "date-fns", "lucide-react", "react-day-picker"],
-      "registryDependencies": ["button", "input-group", "popover"],
+      "dependencies": [
+        "cn",
+        "date-fns",
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "button",
+        "input-group",
+        "popover"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-date-input.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-date-picker.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-picker-parts.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-ranges.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-date-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-date-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-picker-parts.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-calendar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/open-on-click.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-lib.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-ranges.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-fiscal-year.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
       ],
       "cssVars": {
         "theme": {
@@ -111,16 +231,44 @@
       "type": "registry:ui",
       "title": "Nepali Fiscal Year Picker",
       "description": "Picks a Nepali fiscal year (Shrawan to Asar), or a quarter or month of one.",
-      "dependencies": ["cn", "date-fns", "lucide-react"],
-      "registryDependencies": ["button", "popover"],
+      "dependencies": [
+        "cn",
+        "date-fns",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "popover"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-fiscal-year-picker.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-picker-parts.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-fiscal-year-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-picker-parts.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-fiscal-year.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -128,16 +276,43 @@
       "type": "registry:ui",
       "title": "Nepali Address Picker",
       "description": "Province, district, municipality and ward of Nepal, in English and Nepali, with a search by name.",
-      "dependencies": ["cn", "lucide-react"],
-      "registryDependencies": ["input-group", "native-select"],
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input-group",
+        "native-select"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-address-picker.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-address-search.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-address-search.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-address.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-address-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-address-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-address-search.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-address-search.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-address.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/open-on-click.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-address-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -145,12 +320,25 @@
       "type": "registry:ui",
       "title": "Nepali Amount Input",
       "description": "Rupee input that groups digits in lakh and crore, and writes the amount in words.",
-      "dependencies": ["cn"],
-      "registryDependencies": ["input-group"],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "input-group"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-amount-input.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-amount-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-amount.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -158,11 +346,22 @@
       "type": "registry:ui",
       "title": "Nepali Phone Input",
       "description": "Nepali mobile or landline number, typed any way people write it.",
-      "registryDependencies": ["input-group"],
+      "registryDependencies": [
+        "input-group"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-phone-input.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-phone.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-phone-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-phone.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -170,14 +369,34 @@
       "type": "registry:ui",
       "title": "Nepali Text Input",
       "description": "Text field that turns romanized Nepali into Devanagari as you type.",
-      "dependencies": ["cn", "lucide-react"],
-      "registryDependencies": ["input-group"],
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input-group"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-text-input.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-text.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-words.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-layout.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-text-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-text.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-words.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-layout.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -185,15 +404,39 @@
       "type": "registry:ui",
       "title": "Nepali Name Input",
       "description": "A name in English and Nepali. Type it in English and the Nepali is written beside it.",
-      "dependencies": ["cn", "lucide-react"],
-      "registryDependencies": ["input", "input-group"],
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "input-group"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-name-input.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-text-input.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-text.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-words.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-layout.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-name-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-text-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-text.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-words.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-layout.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -201,14 +444,34 @@
       "type": "registry:ui",
       "title": "Nepali Search",
       "description": "Searchable dropdown that finds Nepali names by their English spelling, and the other way round.",
-      "dependencies": ["cn", "lucide-react"],
-      "registryDependencies": ["input-group"],
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input-group"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-search.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-search.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-text.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-words.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-search.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-search.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-text.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-words.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -216,10 +479,18 @@
       "type": "registry:ui",
       "title": "Nepali Avatar",
       "description": "Photo or initials of a person. Nepali initials are whole syllables: श्रे, not श.",
-      "dependencies": ["cn"],
+      "dependencies": [
+        "cn"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-avatar.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-initials.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-avatar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-initials.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -227,14 +498,34 @@
       "type": "registry:ui",
       "title": "Nepali Map Picker",
       "description": "Choose a province or district of Nepal on a map.",
-      "dependencies": ["cn", "lucide-react"],
-      "registryDependencies": ["button"],
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-map-picker.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-address.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-address-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-map-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-map-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-address.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-address-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-map-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -242,14 +533,34 @@
       "type": "registry:ui",
       "title": "Nepali Wheel Picker",
       "description": "Bikram Sambat date on three wheels for year, month and day, for dates of birth on a phone.",
-      "dependencies": ["cn", "date-fns"],
-      "registryDependencies": ["button"],
+      "dependencies": [
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-wheel-picker.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-wheel-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -257,17 +568,47 @@
       "type": "registry:ui",
       "title": "Nepali Receipt",
       "description": "Paper bill or tax invoice with a Bikram Sambat date, lakh commas, VAT and the amount in words, which prints without the page around it.",
-      "dependencies": ["cn", "date-fns"],
+      "dependencies": [
+        "cn",
+        "date-fns"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-receipt.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-receipt.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-receipt-print.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/nepali/ui/nepali-receipt.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-amount.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-receipt.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-receipt-print.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-relative-time.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-display.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -275,16 +616,243 @@
       "type": "registry:ui",
       "title": "Nepali Event Calendar",
       "description": "A Bikram Sambat month with your own events and holidays on it, and a list of them below.",
-      "dependencies": ["cn", "date-fns", "lucide-react"],
-      "registryDependencies": ["button"],
+      "dependencies": [
+        "cn",
+        "date-fns",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-event-calendar.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-events.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-event-calendar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-events.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-relative-time.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-now.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-saturday": "var(--saturday)"
+        },
+        "light": {
+          "saturday": "oklch(0.55 0.21 20)"
+        },
+        "dark": {
+          "saturday": "oklch(0.74 0.15 18)"
+        }
+      }
+    },
+    {
+      "name": "nepali-tithi",
+      "type": "registry:lib",
+      "title": "Nepali Tithi",
+      "description": "The tithi of any day by the Surya Siddhanta, as in the official Panchangam, for the calendars or on its own.",
+      "dependencies": [
+        "cn",
+        "date-fns"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/lib/nepali-tithi.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-day-info.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-day-notes.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-saturday": "var(--saturday)"
+        },
+        "light": {
+          "saturday": "oklch(0.55 0.21 20)"
+        },
+        "dark": {
+          "saturday": "oklch(0.74 0.15 18)"
+        }
+      }
+    },
+    {
+      "name": "nepali-holidays",
+      "type": "registry:lib",
+      "title": "Nepali Holidays",
+      "description": "Public holidays of Nepal from the Gazette, with who each is for, for the calendars or on their own.",
+      "dependencies": [
+        "cn",
+        "date-fns"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/lib/nepali-holidays.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-holidays-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-day-info.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-day-notes.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-saturday": "var(--saturday)"
+        },
+        "light": {
+          "saturday": "oklch(0.55 0.21 20)"
+        },
+        "dark": {
+          "saturday": "oklch(0.74 0.15 18)"
+        }
+      }
+    },
+    {
+      "name": "nepali-festivals",
+      "type": "registry:lib",
+      "title": "Nepali Festivals",
+      "description": "Festivals of Nepal on the days of the official Panchangam, for the calendars or on their own.",
+      "dependencies": [
+        "cn",
+        "date-fns"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/lib/nepali-festivals.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-day-info.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-day-notes.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-saturday": "var(--saturday)"
+        },
+        "light": {
+          "saturday": "oklch(0.55 0.21 20)"
+        },
+        "dark": {
+          "saturday": "oklch(0.74 0.15 18)"
+        }
+      }
+    },
+    {
+      "name": "nepali-upcoming-days",
+      "type": "registry:ui",
+      "title": "Nepali Upcoming Days",
+      "description": "The next holidays, festivals and events you give it, with long weekends found for you.",
+      "dependencies": [
+        "cn",
+        "date-fns"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/ui/nepali-upcoming-days.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-long-weekends.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-events.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-relative-time.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-now.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        }
       ],
       "cssVars": {
         "theme": {
@@ -303,15 +871,39 @@
       "type": "registry:ui",
       "title": "Nepali Timeline",
       "description": "The steps of an application or a history, with Bikram Sambat dates.",
-      "dependencies": ["cn", "date-fns"],
+      "dependencies": [
+        "cn",
+        "date-fns"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-timeline.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-timeline.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-relative-time.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-display.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-amount.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -319,16 +911,43 @@
       "type": "registry:ui",
       "title": "Nepali Display",
       "description": "Shows BS dates, relative times and rupee amounts with lakh and crore, in English or Nepali.",
-      "dependencies": ["cn", "date-fns"],
+      "dependencies": [
+        "cn",
+        "date-fns"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/ui/nepali-relative-time.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-display.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-amount.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-relative-time.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-relative-time.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-now.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -336,22 +955,68 @@
       "type": "registry:ui",
       "title": "Nepali Data Table",
       "description": "Table that sorts Nepali names in alphabetical order, finds them typed in either script, and shows BS dates and lakh and crore.",
-      "dependencies": ["cn", "date-fns", "lucide-react"],
-      "registryDependencies": ["button", "input-group"],
+      "dependencies": [
+        "cn",
+        "date-fns",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input-group"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-data-table.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-search.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-text.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-words.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-sort.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/ui/nepali-display.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-relative-time.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-data-table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-amount.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-relative-time.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-search.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-text.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-words.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-sort.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-display.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-relative-time.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-now.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -359,14 +1024,35 @@
       "type": "registry:ui",
       "title": "Nepali Activity Graph",
       "description": "A square for each day by Bikram Sambat month, for attendance, habits or sales.",
-      "dependencies": ["cn", "date-fns"],
+      "dependencies": [
+        "cn",
+        "date-fns"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-activity-graph.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-activity-graph.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-relative-time.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-now.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -374,22 +1060,69 @@
       "type": "registry:ui",
       "title": "Nepali Date Filter",
       "description": "Filter bar with today, this month, this fiscal year or a range of dates in Bikram Sambat.",
-      "dependencies": ["cn", "date-fns", "lucide-react", "react-day-picker"],
-      "registryDependencies": ["button", "popover"],
+      "dependencies": [
+        "cn",
+        "date-fns",
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "button",
+        "popover"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-date-filter.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-date-ranges.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/ui/nepali-date-picker.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/ui/nepali-picker-parts.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-date-filter.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-ranges.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-fiscal-year.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-now.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-date-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-calendar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-lib.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/open-on-click.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-picker-parts.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
       ],
       "cssVars": {
         "theme": {
@@ -408,13 +1141,31 @@
       "type": "registry:ui",
       "title": "Nepali Form Steps",
       "description": "A long form in steps with Nepali numbers, where each step is checked before the next.",
-      "dependencies": ["cn", "date-fns", "lucide-react"],
-      "registryDependencies": ["button"],
+      "dependencies": [
+        "cn",
+        "date-fns",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-form-steps.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-form-steps.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -422,14 +1173,34 @@
       "type": "registry:ui",
       "title": "Nepali Code Input",
       "description": "Field for a code from a text message in English or Nepali digits, with a countdown to send it again.",
-      "dependencies": ["cn", "date-fns"],
-      "registryDependencies": ["button"],
+      "dependencies": [
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-code-input.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-code-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -437,14 +1208,35 @@
       "type": "registry:ui",
       "title": "Nepali Countdown",
       "description": "Days, hours, minutes and seconds left, in English or Nepali.",
-      "dependencies": ["cn", "date-fns"],
+      "dependencies": [
+        "cn",
+        "date-fns"
+      ],
       "files": [
-        { "path": "src/registry/nepali/ui/nepali-countdown.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-relative-time.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-now.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/ui/nepali-countdown.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-relative-time.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-now.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -453,7 +1245,10 @@
       "title": "Nepali Digits",
       "description": "Convert numbers between English and Nepali digits, and read them.",
       "files": [
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -462,7 +1257,10 @@
       "title": "Preeti to Unicode",
       "description": "Turn text typed in the Preeti font into Unicode.",
       "files": [
-        { "path": "src/registry/nepali/lib/nepali-preeti.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/lib/nepali-preeti.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -471,7 +1269,10 @@
       "title": "Nepali Slug",
       "description": "Write Nepali titles in English letters for web addresses.",
       "files": [
-        { "path": "src/registry/nepali/lib/nepali-slug.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/lib/nepali-slug.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -479,36 +1280,129 @@
       "type": "registry:block",
       "title": "Nepali Application Form",
       "description": "Job application form with names in both scripts, date of birth, phone, address and salary.",
-      "dependencies": ["cn", "date-fns", "lucide-react", "react-day-picker"],
-      "registryDependencies": ["button", "field", "input", "input-group", "native-select", "popover"],
+      "dependencies": [
+        "cn",
+        "date-fns",
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
+        "input-group",
+        "native-select",
+        "popover"
+      ],
       "files": [
-        { "path": "src/registry/nepali/blocks/nepali-application-form.tsx", "type": "registry:component" },
-        { "path": "src/registry/nepali/ui/nepali-name-input.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-text-input.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-text.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-words.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-layout.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/use-form-reset.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/ui/nepali-date-input.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-date-picker.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-picker-parts.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-calendar.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/open-on-click.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-lib.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-ranges.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-fiscal-year.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-digits.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-date-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/ui/nepali-phone-input.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-phone.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/ui/nepali-address-picker.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/ui/nepali-address-search.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-address-search.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-address.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/lib/nepali-address-data.ts", "type": "registry:lib" },
-        { "path": "src/registry/nepali/ui/nepali-amount-input.tsx", "type": "registry:ui" },
-        { "path": "src/registry/nepali/lib/nepali-amount.ts", "type": "registry:lib" }
+        {
+          "path": "src/registry/nepali/blocks/nepali-application-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-name-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-text-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-text.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-words.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-layout.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-date-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-date-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-picker-parts.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-calendar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/open-on-click.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-lib.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-ranges.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-fiscal-year.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-phone-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-phone.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-address-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-address-search.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-address-search.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-address.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-address-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-amount-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-amount.ts",
+          "type": "registry:lib"
+        }
       ],
       "cssVars": {
         "theme": {

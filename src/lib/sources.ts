@@ -90,7 +90,100 @@ export const SOURCES: SourceGroup[] = [
         compared: true,
       },
     ],
-    note: "Public holidays, festivals and tithi are not included yet.",
+    note: "Tithi, holidays and festivals have their own sources, below.",
+  },
+  {
+    title: "Tithi",
+    summary: "The rules of the Surya Siddhanta. All 730 days of 2082 and 2083 match the official Panchangam.",
+    checked: "2026-12-27",
+    usedBy: ["/docs/components/tithi"],
+    parts: [
+      {
+        title: "Against the official Panchangam",
+        text: "The tithi at sunrise is the same on all 730 days of 2082 and 2083, and ends within 3 minutes of the printed time. Modern astronomy gives another tithi on 60 of those days.",
+      },
+      {
+        title: "Against Hamro Patro",
+        text: "The same on 421 of 426 days, in 14 months between 2079 and 2083.",
+      },
+    ],
+    sources: [
+      {
+        title: "Rashtriya Panchangam 2083, Panchanga committee of Nepal",
+        href: "https://giwmscdnone.gov.np/media/pages/files/FORMAT-2083-A_7f75xmb.pdf",
+        use: "The tithi, the time it ends and the sunrise of every day, to check ours.",
+      },
+      {
+        title: "Rashtriya Panchangam 2082, Panchanga committee of Nepal",
+        href: "https://giwmscdnone.gov.np/media/pages/files/npnbs_2082_ussfian.pdf",
+        use: "The same for the year before.",
+      },
+      {
+        title: "Surya Siddhanta, translated by Ebenezer Burgess",
+        href: "https://www.swaveda.com/texts/surya-siddhanta/1/",
+        use: "How to work out the places of the sun and the moon. One number, the turns of the moon’s apogee, is the one that fits the almanac, not that of the text.",
+      },
+      {
+        title: "Onlinekhabar: notice of the committee",
+        href: "https://www.onlinekhabar.com/2026/09/2015441/calendar-decision-development-committee-calls-on-those-who-want-to-publish-calendars",
+        use: "That calendars in Nepal have to follow the Surya Siddhanta.",
+      },
+      {
+        title: "Hamro Patro",
+        href: "https://www.hamropatro.com",
+        use: "14 months of tithi.",
+        compared: true,
+      },
+    ],
+    note: "It is the tithi at sunrise in Kathmandu. Where one changes within five minutes of sunrise, a printed patro may differ, and the calendar says so. It is not for choosing the hour of a ritual.",
+  },
+  {
+    title: "Public holidays",
+    summary: "The Nepal Gazette, for 2083, and what was announced after it.",
+    checked: "2026-12-27",
+    usedBy: ["/docs/components/holidays", "/docs/components/upcoming-days"],
+    sources: [
+      {
+        title: "Ministry of Home Affairs: public holidays of 2083",
+        href: "https://moha.gov.np/en/page/government-and-public-holidays-in-2083",
+        use: "The notice in the Nepal Gazette (Part 5, Volume 75, No. 67, 2082/11/18): each holiday, its day and who it is for.",
+      },
+      {
+        title: "Nepal Press: holidays in Poush 2083",
+        href: "https://dev.nepalpress.com/2026/12/24/793260/4-consecutive-days-of-public-holidays-from-today-145-days-in-2083-bs/",
+        use: "That Sundays were still off in December 2026.",
+      },
+      {
+        title: "Al Jazeera: two-day weekends",
+        href: "https://www.aljazeera.com/news/2026/4/5/nepal-announces-two-day-weekends-as-fuel-crisis-caused-by-iran-war-deepens",
+        use: "That government offices close on Sundays too, since April 2026.",
+      },
+    ],
+    parts: [
+      {
+        title: "Added after the Gazette",
+        text: "Bakra Eid on Jestha 14, and Gen Z Martyrs’ Day on Bhadra 23, which the Gazette still had as a day with open offices.",
+      },
+      {
+        title: "Without a date",
+        text: "Eid al-Fitr, which goes by the moon, and Siruwa Pawani, for which the Gazette names no day.",
+      },
+    ],
+    note: "2084 is not published yet. The government can add a holiday the evening before, and provinces have up to six of their own, which are not included. One report counts four days added during the year; we found two for everyone.",
+  },
+  {
+    title: "Festivals",
+    summary: "The days printed in the official Panchangam of 2083.",
+    checked: "2026-12-27",
+    usedBy: ["/docs/components/festivals"],
+    sources: [
+      {
+        title: "Rashtriya Panchangam 2083, Panchanga committee of Nepal",
+        href: "https://giwmscdnone.gov.np/media/pages/files/FORMAT-2083-A_7f75xmb.pdf",
+        use: "The day of each festival. Those that are also holidays agree with the Gazette.",
+      },
+    ],
+    note: "Families and places keep some festivals on another day. Hours for rituals and wedding dates are left out on purpose.",
   },
   {
     title: "Places",

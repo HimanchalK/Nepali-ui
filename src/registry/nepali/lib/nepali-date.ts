@@ -92,6 +92,37 @@ export function convertBSToAD({ year, month, day }: BSDate): Date | null {
   return new Date(utc.getUTCFullYear(), utc.getUTCMonth(), utc.getUTCDate())
 }
 
+/** One line about a day, such as a holiday on it. */
+export interface NepaliDayNote {
+  kind: "holiday" | "festival" | "tithi" | "none"
+  text: string
+  /** Said after it in smaller print. */
+  detail?: string
+  /** Id of a holiday. */
+  id?: string
+  /** Id of a holiday this is only another name for. */
+  sameAs?: string
+}
+
+/** What `dayInfo` tells a calendar about a day. The calendars know no days. */
+export interface NepaliDayInfo {
+  /** A word under the date, such as "Ekadashi". */
+  tithi?: string
+  /** Written in red, like a Saturday. */
+  isHoliday?: boolean
+  /** Marked with a dot. */
+  isFestival?: boolean
+  /** Added to what screen readers say for the day. */
+  label?: string
+  /** What there is to read about the day once it is chosen. */
+  notes?: readonly NepaliDayNote[]
+}
+
+export type NepaliDayInfoOf = (
+  date: Date,
+  locale: NepaliLocale
+) => NepaliDayInfo | undefined
+
 /**
  * The date and time on a clock in that time zone, as a local Date: what
  * `formatBSDate` needs to show a moment as people there would write it.

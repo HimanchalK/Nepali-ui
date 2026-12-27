@@ -4,7 +4,7 @@ Components for Nepal, for [shadcn/ui](https://ui.shadcn.com): Bikram Sambat (BS)
 
 Try every field at [nepali-ui.vercel.app](https://nepali-ui.vercel.app). Switch between ENG and NP at the top to see the components, and their code, in either language.
 
-> **More components are on the way.** There are 28 items today, and the library is still growing. See [What comes next](#what-comes-next).
+> **More components are on the way.** There are 32 items today, and the library is still growing. See [What comes next](#what-comes-next).
 
 The calendar is styled after the printed Nepali wall calendar. Saturdays are red, the AD date sits in small print beside each BS date, and the day you pick gets a pen ring.
 
@@ -39,6 +39,10 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-data-table` | `NepaliDataTable`, a table that sorts क to ज्ञ, finds names in either script and shows BS dates |
 | `nepali-receipt` | `NepaliReceipt`, a paper bill or tax invoice with a BS date, VAT and the amount in words, and `printReceipt` |
 | `nepali-event-calendar` | `NepaliEventCalendar`, a BS month with your own events and holidays on it |
+| `nepali-tithi` | `getTithi` and `tithiInfo`: the tithi of any day, on its own or in the calendars |
+| `nepali-holidays` | `getHolidays` and `holidayInfo`: public holidays from the Gazette, with who each is for |
+| `nepali-festivals` | `getFestivals` and `festivalInfo`: festivals on the days of the official Panchangam |
+| `nepali-upcoming-days` | `NepaliUpcomingDays`, the next holidays, festivals and events, with long weekends |
 | `nepali-timeline` | `NepaliTimeline`, the steps of an application or a history, with BS dates |
 | `nepali-activity-graph` | `NepaliActivityGraph`, a square for each day by BS month, for attendance or habits |
 | `nepali-countdown` | `NepaliCountdown`, "SEE सुरु हुन १२ दिन बाँकी" |
@@ -157,6 +161,29 @@ import { NepaliRelativeTime } from "@/components/ui/nepali-relative-time"
 <NepaliRelativeTime value={paidAt} locale="ne" /> // ३ दिन अघि
 <NepaliAmount value={1234567} compact />         // Rs. 12.35 lakh
 ```
+
+Tithi, holidays and festivals are add-ons. The calendars and pickers bring none of them, and take what you add through `dayInfo`:
+
+```tsx
+import { NepaliCalendar } from "@/components/ui/nepali-calendar"
+import { NepaliDayNotes } from "@/components/ui/nepali-day-notes"
+import { joinDays } from "@/lib/nepali-day-info"
+import { festivalInfo } from "@/lib/nepali-festivals"
+import { holidayInfo } from "@/lib/nepali-holidays"
+import { tithiInfo } from "@/lib/nepali-tithi"
+
+const dayInfo = joinDays(holidayInfo(), festivalInfo, tithiInfo) // or any one of them
+
+<NepaliCalendar
+  mode="single"
+  selected={date}
+  onSelect={setDate}
+  dayInfo={dayInfo}
+  footer={<NepaliDayNotes date={date} dayInfo={dayInfo} />}
+/>
+```
+
+Holidays and festivals are there for 2083 BS. A year is added once it is published, never guessed.
 
 Colours come from your theme: `--primary` for the ring and ranges, `--muted` for today. The install adds one more, `--saturday`.
 

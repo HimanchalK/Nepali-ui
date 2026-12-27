@@ -15,6 +15,7 @@ import {
   getDaysInBSMonth,
   toDayNumber,
   toDevanagariDigits,
+  type NepaliDayInfoOf,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-date"
 import {
@@ -40,6 +41,11 @@ export interface NepaliEventCalendarProps<
   renderEvent?: (event: Event) => React.ReactNode
   /** Show the AD dates in small print. */
   showGregorian?: boolean
+  /**
+   * What there is to say about a day, such as its tithi. Pass holidays and
+   * festivals as events, which have room for their names.
+   */
+  dayInfo?: NepaliDayInfoOf
   /** The clock that says which day a moment is on, and which is today. */
   timeZone?: string
   locale?: NepaliLocale
@@ -93,6 +99,7 @@ export function NepaliEventCalendar<Event extends NepaliEvent>({
   onSelectDate,
   renderEvent,
   showGregorian = true,
+  dayInfo,
   timeZone,
   locale = "en",
   className,
@@ -156,6 +163,8 @@ export function NepaliEventCalendar<Event extends NepaliEvent>({
       ? start <= toDayNumber(selected) && end >= toDayNumber(selected)
       : start < firstNumber + days && end >= firstNumber
   )
+
+  const about = selected && dayInfo?.(selected, locale)?.notes
 
   function turn(to: number) {
     if (to < FIRST_MONTH || to > LAST_MONTH || to === month) return
@@ -283,8 +292,11 @@ export function NepaliEventCalendar<Event extends NepaliEvent>({
                   (bar) =>
                     bar.column <= column && bar.column + bar.span > column
                 )
+                const info = isInMonth(day) ? dayInfo?.(date, locale) : undefined
                 const isRed =
-                  column === 6 || here.some(({ placed }) => placed.event.holiday)
+                  column === 6 ||
+                  info?.isHoliday ||
+                  here.some(({ placed }) => placed.event.holiday)
                 const isSelected =
                   selected !== undefined && toDayNumber(selected) === day
                 const isToday = today !== null && toDayNumber(today) === day
@@ -306,6 +318,7 @@ export function NepaliEventCalendar<Event extends NepaliEvent>({
                       aria-label={[
                         formatBSDate(date, "PPPP", locale),
                         here.length > 0 && text.count(here.length),
+                        info?.label,
                       ]
                         .filter(Boolean)
                         .join(", ")}
@@ -325,12 +338,27 @@ export function NepaliEventCalendar<Event extends NepaliEvent>({
                         <span
                           className={cn(
                             "relative flex h-7 min-w-7 items-center justify-center leading-none font-medium @max-xl:mt-1.5 @max-xl:text-[0.9375rem]",
-                            isSelected && "font-bold"
+                            isSelected && "font-bold",
+                            info?.tithi && "@max-xl:mt-0"
                           )}
                         >
                           {isSelected && <PenRing />}
                           {digits(convertADToBS(date)?.day ?? date.getDate())}
                         </span>
+                        {info?.tithi && (
+                          <span
+                            data-slot="tithi"
+                            className={cn(
+                              "whitespace-nowrap text-muted-foreground @max-4xl:absolute @max-xl:inset-x-0 @max-xl:bottom-3.5 @xl:bottom-1 @xl:left-2 @xl:text-[0.6875rem] @4xl:mr-auto @4xl:pl-1",
+                              locale === "ne"
+                                ? "text-[0.625rem] tracking-tight"
+                                : "text-[0.53rem] tracking-[-0.07em] @xl:tracking-tight",
+                              "leading-none"
+                            )}
+                          >
+                            {info.tithi}
+                          </span>
+                        )}
                         {showGregorian && (
                           <span className="absolute top-0.5 right-1 text-[0.5625rem] leading-none text-muted-foreground @xl:static @xl:text-xs">
                             {date.getDate()}
@@ -347,7 +375,10 @@ export function NepaliEventCalendar<Event extends NepaliEvent>({
                         ))}
                       </span>
                       {hidden > 0 && (
-                        <span className="hidden text-xs leading-none text-muted-foreground @xl:block">
+                        <span className={cn(
+                            "hidden text-xs leading-none text-muted-foreground @xl:block",
+                            info?.tithi && "self-end"
+                          )}>
                           +{digits(hidden)}
                         </span>
                       )}
@@ -402,6 +433,14 @@ export function NepaliEventCalendar<Event extends NepaliEvent>({
             </button>
           )}
         </div>
+        {about?.map(({ text, detail }) => (
+          <p key={text} className="pb-1.5 text-sm">
+            {text}
+            {detail && (
+              <span className="text-muted-foreground"> · {detail}</span>
+            )}
+          </p>
+        ))}
         {listed.length === 0 ? (
           <p className="text-sm text-muted-foreground">{text.none}</p>
         ) : (

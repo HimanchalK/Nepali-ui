@@ -23,6 +23,7 @@ import {
   convertBSToAD,
   formatBSDate,
   inTimeZone,
+  type NepaliDayInfoOf,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-date"
 import { nepaliDateLib } from "@/registry/nepali/lib/nepali-date-lib"
@@ -38,7 +39,17 @@ export type NepaliCalendarProps = WithoutLocale<DayPickerProps> & {
   locale?: NepaliLocale
   /** Show the Gregorian (AD) dates in small print. */
   showGregorian?: boolean
+  /**
+   * What there is to say about a day: its tithi, a holiday or a festival. The
+   * calendar has none of its own. Needs a `mode`.
+   */
+  dayInfo?: NepaliDayInfoOf
 }
+
+const DayInfo = React.createContext<{
+  of: NepaliDayInfoOf
+  locale: NepaliLocale
+} | null>(null)
 
 const FIRST_MONTH = convertBSToAD({ year: BS_MIN_YEAR, month: 0, day: 1 })!
 const LAST_MONTH = convertBSToAD({ year: BS_MAX_YEAR, month: 11, day: 1 })!
@@ -102,13 +113,16 @@ function gregorianMonths(month: Date) {
 }
 
 /** The loop people draw around a date on a paper calendar. */
-function PenRing() {
+function PenRing({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 46 40"
       fill="none"
       aria-hidden
-      className="pointer-events-none absolute top-[45%] left-1/2 aspect-[46/40] h-[78%] max-w-full -translate-1/2 group-data-[gregorian=false]/calendar:top-1/2 text-primary"
+      className={cn(
+        "pointer-events-none absolute top-[45%] left-1/2 aspect-[46/40] h-[78%] max-w-full -translate-1/2 group-data-[gregorian=false]/calendar:top-1/2 text-primary",
+        className
+      )}
     >
       <path
         d="M36 4C24-1 5 5 3 19c-2 13 12 19 24 17 12-1 18-10 16-19C41 7 28 2 11 9"
@@ -156,6 +170,14 @@ const Day: CustomComponents["Day"] = ({
 const DAY_CLASS =
   "relative flex h-(--cell-height) w-full items-center justify-center pb-1 text-lg leading-none group-data-[gregorian=false]/calendar:pb-0"
 
+/** For every day of a calendar with a tithi in it, so that they line up. */
+const WITH_TITHI = {
+  day: "group-has-data-[slot=tithi]/calendar:min-h-12 group-has-data-[slot=tithi]/calendar:pb-3.5! group-has-data-[slot=tithi]/calendar:text-[1.0625rem]",
+  gregorian:
+    "group-has-data-[slot=tithi]/calendar:top-0.5 group-has-data-[slot=tithi]/calendar:right-0.5 group-has-data-[slot=tithi]/calendar:bottom-auto group-has-data-[slot=tithi]/calendar:text-[0.53rem]",
+  ring: "group-has-data-[slot=tithi]/calendar:top-[36%]! group-has-data-[slot=tithi]/calendar:h-[62%]",
+}
+
 const DayButton: CustomComponents["DayButton"] = ({
   day,
   modifiers,
@@ -167,19 +189,33 @@ const DayButton: CustomComponents["DayButton"] = ({
   React.useEffect(() => {
     if (modifiers.focused) ref.current?.focus()
   }, [modifiers.focused])
+  const dayInfo = React.useContext(DayInfo)
+  // The days of other months stay plain.
+  const info = modifiers.outside
+    ? undefined
+    : dayInfo?.of(day.date, dayInfo.locale)
 
   const gregorianDay = (
     <span
       aria-hidden
       data-slot="gregorian-day"
-      className="absolute right-1 bottom-0.5 text-[0.625rem] font-normal text-muted-foreground group-data-[gregorian=false]/calendar:hidden"
+      className={cn(
+        "absolute right-1 bottom-0.5 text-[0.625rem] font-normal text-muted-foreground group-data-[gregorian=false]/calendar:hidden",
+        dayInfo && WITH_TITHI.gregorian
+      )}
     >
       {day.date.getDate()}
     </span>
   )
   if (useIsReadOnly(modifiers.outside)) {
     return (
-      <span className={cn(DAY_CLASS, "cursor-default text-muted-foreground")}>
+      <span
+        className={cn(
+          DAY_CLASS,
+          "cursor-default text-muted-foreground",
+          dayInfo && WITH_TITHI.day
+        )}
+      >
         {children}
         {gregorianDay}
       </span>
@@ -195,18 +231,49 @@ const DayButton: CustomComponents["DayButton"] = ({
         "outline-none hover:bg-accent hover:text-accent-foreground focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none",
         muted
           ? "text-muted-foreground"
-          : day.date.getDay() === 6
+          : day.date.getDay() === 6 || info?.isHoliday
             ? "font-medium text-saturday hover:text-saturday"
             : "font-medium",
         modifiers.disabled && "line-through opacity-60",
         modifiers.selected && "font-bold",
+        dayInfo && WITH_TITHI.day,
         className
       )}
       {...props}
+      aria-label={
+        info?.label
+          ? [props["aria-label"], info.label].filter(Boolean).join(", ")
+          : props["aria-label"]
+      }
     >
-      {modifiers.selected && !modifiers.range_middle && <PenRing />}
+      {modifiers.selected && !modifiers.range_middle && (
+        <PenRing className={dayInfo ? WITH_TITHI.ring : undefined} />
+      )}
       {children}
       {gregorianDay}
+      {info?.isFestival && (
+        <span
+          aria-hidden
+          data-slot="festival"
+          className="absolute top-1 left-1 size-1.25 rounded-full bg-[var(--festival,oklch(0.62_0.12_75))]"
+        />
+      )}
+      {info?.tithi && (
+        <span
+          aria-hidden
+          data-slot="tithi"
+          className={cn(
+            "absolute inset-x-0 bottom-1 text-center font-normal whitespace-nowrap text-muted-foreground",
+            // The names are longer in English letters.
+            dayInfo?.locale === "ne"
+              ? "text-[0.625rem] tracking-tight"
+              : "text-[0.5625rem] tracking-[-0.07em]",
+            "leading-3"
+          )}
+        >
+          {info.tithi}
+        </span>
+      )}
     </button>
   )
 }
@@ -262,6 +329,7 @@ export function NepaliCalendar(props: NepaliCalendarProps) {
 function Calendar({
   locale = "en",
   showGregorian = true,
+  dayInfo,
   className,
   classNames,
   components,
@@ -282,7 +350,7 @@ function Calendar({
   const weekEndsOnSaturday =
     !props.weekStartsOn && !props.ISOWeek && !props.broadcastCalendar
 
-  return (
+  const picker = (
     <DayPicker
       showOutsideDays
       today={today}
@@ -293,6 +361,7 @@ function Calendar({
       data-gregorian={showGregorian}
       className={cn(
         "group/calendar w-fit p-3 [--cell-height:--spacing(11)] [--cell-size:--spacing(10)]",
+        dayInfo && "has-data-[slot=tithi]:[--cell-size:--spacing(11)]",
         className
       )}
       classNames={{
@@ -311,4 +380,6 @@ function Calendar({
       formatters={formatters}
     />
   )
+  if (!dayInfo) return picker
+  return <DayInfo value={{ of: dayInfo, locale }}>{picker}</DayInfo>
 }

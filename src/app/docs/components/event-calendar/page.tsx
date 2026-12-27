@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { EventCalendarDemo } from "@/components/docs/demos/event-calendar"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
 import { InstallCommand } from "@/components/site/install-command"
@@ -43,6 +45,7 @@ const events: NepaliEvent[] = [
           content: (
             <>
 <Text>The calendar has no holidays of its own. The government announces them each year and sometimes changes them, so a list inside a component would go wrong without anyone noticing. Pass yours as events with <code>holiday: true</code>, and their days turn red like Saturdays.</Text>
+<Text>For the public holidays of Nepal, add <Link href="/docs/components/holidays">the holidays</Link>: a list from the Gazette with the day it was checked, which you can correct. <Link href="/docs/components/festivals">Festivals</Link> and <Link href="/docs/components/tithi">tithi</Link> are add-ons too.</Text>
             </>
           ),
         },
@@ -74,6 +77,7 @@ const events: NepaliEvent[] = [
             ["onMonthChange", "(month: Date) => void", "Called with the first day of a month, to load its events."],
             ["onSelectDate", "(date?: Date) => void", "Called when a day is chosen, and with undefined when it is let go."],
             ["renderEvent", "(event) => ReactNode", "Draws an event in the list yourself, with buttons for example."],
+            ["dayInfo", "(date, locale) => NepaliDayInfo", "Writes a tithi beside each date, and its details when a day is chosen."],
             ["showGregorian", "boolean", "The AD dates in small print. Shown by default."],
             ["timeZone", "string", 'Whose day it is, such as "Asia/Kathmandu".'],
             ["locale", '"en" | "ne"', "Language of the calendar. Defaults to English."],

@@ -30,6 +30,8 @@ import {
   MAP_WIDTH,
   PROVINCE_SHAPES,
 } from "@/registry/nepali/lib/nepali-map-data"
+import { getFestivals } from "@/registry/nepali/lib/nepali-festivals"
+import { getTithi, tithiName } from "@/registry/nepali/lib/nepali-tithi"
 import { sortNepali } from "@/registry/nepali/lib/nepali-sort"
 import { preetiToUnicode } from "@/registry/nepali/lib/nepali-preeti"
 
@@ -729,6 +731,137 @@ function EventsScene({ step }: SceneProps) {
   )
 }
 
+/** Fourteen days of Kartik 2083, from a Sunday. */
+const TIHAR = Array.from({ length: 14 }, (_, i) => {
+  const day = 15 + i
+  const date = convertBSToAD({ year: 2083, month: 6, day })!
+  return {
+    day,
+    tithi: tithiName(getTithi(date)!.number, "ne"),
+    festival: getFestivals(2083).festivals.find(
+      (festival) => festival.date.getTime() === date.getTime()
+    )?.name.ne,
+  }
+})
+const HOLIDAYS = [22, 26]
+const isOff = (day: number) => day >= HOLIDAYS[0] && day <= HOLIDAYS[1]
+
+/** Two weeks, with a word under each date. */
+function Fortnight({
+  isRed = () => false,
+  children,
+}: {
+  isRed?: (day: number) => boolean
+  children?: (day: (typeof TIHAR)[number], i: number) => React.ReactNode
+}) {
+  return (
+    <div lang="ne" className={cn(PAPER, "w-[19em] px-[0.7em] pt-[0.8em] pb-[0.8em]")}>
+      <p className="mb-[0.4em] text-[1.15em] leading-none font-semibold">कात्तिक २०८३</p>
+      <div className="grid grid-cols-7 border-t border-l">
+        {TIHAR.map((day, i) => (
+          <span
+            key={day.day}
+            className={cn(
+              "relative flex h-[3.05em] justify-center border-r border-b pt-[0.55em] leading-none transition-colors duration-300 motion-reduce:transition-none",
+              (i % 7 === 6 || isRed(day.day)) && "text-saturday"
+            )}
+          >
+            <span className="text-[1.1em] font-medium">{toDevanagariDigits(day.day)}</span>
+            {children?.(day, i)}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function TithiScene({ step }: SceneProps) {
+  return (
+    <Hang>
+      <Fortnight>
+        {({ tithi }, i) => (
+          <span
+            className={cn(
+              "absolute inset-x-0 bottom-[0.55em] text-center text-[0.58em] whitespace-nowrap text-muted-foreground transition-opacity duration-300 motion-reduce:transition-none",
+              i >= step && "opacity-0"
+            )}
+          >
+            {tithi}
+          </span>
+        )}
+      </Fortnight>
+    </Hang>
+  )
+}
+
+function HolidaysScene({ step }: SceneProps) {
+  return (
+    <Hang>
+      <Fortnight isRed={(day) => isOff(day) && day < HOLIDAYS[0] + step} />
+      <Appear when={step > 5} className="mt-[0.7em]">
+        <p lang="ne" className="text-[1.25em] leading-none font-semibold">तिहार बिदा, ५ दिन</p>
+      </Appear>
+    </Hang>
+  )
+}
+
+const FEASTS = TIHAR.filter(({ festival }) => festival)
+
+function FestivalsScene({ step }: SceneProps) {
+  const at = FEASTS[Math.min(step, FEASTS.length - 1)]
+  return (
+    <Hang>
+      <Fortnight isRed={isOff}>
+        {({ day, festival }) =>
+          festival && (
+            <>
+              <span className="absolute bottom-[0.45em] size-[0.4em] rounded-full bg-[oklch(0.62_0.12_75)]" />
+              {day === at.day && <Ring key={at.day} />}
+            </>
+          )
+        }
+      </Fortnight>
+      <p lang="ne" className="mt-[0.7em] text-[1.25em] leading-none font-semibold">
+        {at.festival}
+      </p>
+    </Hang>
+  )
+}
+
+const AHEAD = [
+  ["२५–२७", "पौष", "पृथ्वी जयन्ती", "३ दिन बिदा"],
+  ["१–३", "माघ", "माघे सङ्क्रान्ति", "३ दिन बिदा"],
+  ["२२–२५", "फागुन", "महाशिवरात्रि", "४ दिन बिदा"],
+] as const
+
+function UpcomingScene({ step }: SceneProps) {
+  return (
+    <Hang>
+      <ul lang="ne" className={cn(PAPER, "w-[19em] divide-y px-[1em] py-[0.3em]")}>
+        {AHEAD.map(([days, month, name, off], i) => (
+          <li key={name} className="py-[0.55em]">
+            <Appear when={step > i * 2} className="flex items-center gap-[0.7em]">
+              <span className="w-[3.4em] text-center leading-[1.15]">
+                <span className="block text-[1.05em] font-semibold whitespace-nowrap text-saturday">{days}</span>
+                <span className="block text-[0.7em] text-muted-foreground">{month}</span>
+              </span>
+              <span className="flex-1 font-medium whitespace-nowrap">{name}</span>
+              <span
+                className={cn(
+                  "rounded-full bg-primary/10 px-[0.7em] pt-[0.3em] pb-[0.15em] text-[0.72em] whitespace-nowrap transition-opacity duration-300 motion-reduce:transition-none",
+                  step <= i * 2 + 1 && "opacity-0"
+                )}
+              >
+                {off}
+              </span>
+            </Appear>
+          </li>
+        ))}
+      </ul>
+    </Hang>
+  )
+}
+
 const PROGRESS = ["दर्ता", "जाँच", "अन्तर्वार्ता", "स्वीकृति"]
 
 function TimelineScene({ step }: SceneProps) {
@@ -1056,6 +1189,10 @@ export const SCENES = {
   "wheel-picker": scene(WheelScene, 6, 1100),
   receipt: scene(ReceiptScene, 7, 420),
   "event-calendar": scene(EventsScene, 7, 550),
+  tithi: scene(TithiScene, 15, 180),
+  holidays: scene(HolidaysScene, 7, 420),
+  festivals: scene(FestivalsScene, FEASTS.length, 1100),
+  "upcoming-days": scene(UpcomingScene, 7, 550),
   timeline: scene(TimelineScene, 6, 800),
   "activity-graph": scene(ActivityScene, 17, 160),
   "date-filter": scene(FilterScene, 5, 1200),
