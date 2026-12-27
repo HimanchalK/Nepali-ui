@@ -86,6 +86,8 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
   const [draft, setDraft] = React.useState<string | null>(null)
   const [typing, setTyping] = React.useState(false)
   const date = ("value" in props ? value : internal) ?? undefined
+  // A date from outside takes the place of text that was none, for good.
+  if (date && draft !== null && !typing) setDraft(null)
   const invalid = draft !== null && !typing && !date
 
   // Stops a plain form from submitting the text, as with a native date input.

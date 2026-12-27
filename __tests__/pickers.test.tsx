@@ -423,3 +423,15 @@ describe("dropdowns", () => {
     expect(showPicker).not.toHaveBeenCalled()
   })
 })
+
+it("forgets text that was no date once it is given one", () => {
+  const { rerender } = render(<NepaliDateInput aria-label="Date" value={undefined} />)
+  const field = screen.getByLabelText("Date")
+  fireEvent.change(field, { target: { value: "2083-01-40" } })
+  fireEvent.blur(field)
+  expect(field).toHaveValue("2083-01-40")
+  rerender(<NepaliDateInput aria-label="Date" value={new Date(2026, 3, 14)} />)
+  rerender(<NepaliDateInput aria-label="Date" value={undefined} />)
+  expect(field).toHaveValue("")
+  expect(field).not.toHaveAttribute("aria-invalid", "true")
+})

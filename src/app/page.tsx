@@ -29,8 +29,8 @@ const CHECKS = [
     "The date tests run from Pago Pago to Kiritimati, so a birthday stays on its day.",
   ],
   [
-    "Every new year",
-    "The official calendar comes out year by year. BS 2084 onwards is worked out ahead, and checked again once it is published.",
+    "2084 onwards",
+    "Worked out ahead, so that you can plan. Each year is checked again once its official calendar is published.",
   ],
 ]
 

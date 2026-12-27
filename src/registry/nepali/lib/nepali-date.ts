@@ -49,6 +49,8 @@ const EPOCH =
  * date is out of range. Uses UTC maths, so DST can't shift the result.
  */
 export function toDayNumber(date: Date): number {
+  // `Date.UTC` takes the year 26 for 1926.
+  if (date.getFullYear() < 100) return -1
   return (
     Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / MS_PER_DAY -
     EPOCH

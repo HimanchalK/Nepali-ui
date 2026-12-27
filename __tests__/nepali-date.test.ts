@@ -143,3 +143,9 @@ describe("parseBSDate", () => {
 })
 
 it("converts digits", () => expect(toDevanagariDigits("2081/9")).toBe("२०८१/९"))
+
+it("does not take the year 26 for 1926", () => {
+  const date = new Date(2026, 3, 14)
+  date.setFullYear(26)
+  expect(convertADToBS(date)).toBeNull()
+})
