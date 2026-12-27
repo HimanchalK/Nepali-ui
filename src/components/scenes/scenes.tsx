@@ -33,6 +33,7 @@ import {
   splitLandArea,
 } from "@/registry/nepali/lib/nepali-land-area"
 import { formatRelativeTime } from "@/registry/nepali/lib/nepali-relative-time"
+import { formatNepaliTime } from "@/registry/nepali/lib/nepali-time"
 import { searchNepali } from "@/registry/nepali/lib/nepali-search"
 import { suggestWords, toNepaliText } from "@/registry/nepali/lib/nepali-text"
 import { getInitials } from "@/registry/nepali/lib/nepali-initials"
@@ -737,6 +738,34 @@ function WheelScene({ step }: SceneProps) {
   )
 }
 
+const HOURS_OF_A_DAY = ["06:00", "13:15", "17:30", "19:45", "23:00"]
+
+/** The day goes by, and the word changes with it. */
+function TimeScene({ step }: SceneProps) {
+  const time = HOURS_OF_A_DAY[step]
+  const [word, digits] = formatNepaliTime(time, "ne").split(" ")
+  return (
+    <Hang>
+      <div className={cn(PAPER, "w-[13em] px-[1.1em] py-[1em] text-center")}>
+        {/* A new element for each time, so that it slides in. */}
+        <div
+          key={time}
+          lang="ne"
+          className="transition-[translate,opacity] duration-500 ease-out motion-reduce:transition-none starting:-translate-y-[0.6em] starting:opacity-0"
+        >
+          <p className="text-[1.5em] leading-[1.3] font-medium text-primary">{word}</p>
+          <p className="mt-[0.15em] text-[3.2em] leading-none font-semibold tabular-nums">
+            {digits}
+          </p>
+        </div>
+        <p className="mt-[0.9em] border-t pt-[0.7em] leading-none text-muted-foreground tabular-nums">
+          {time}
+        </p>
+      </div>
+    </Hang>
+  )
+}
+
 const BOUGHT = [
   ["चामल", 3700],
   ["चिनी", 142.5],
@@ -1368,6 +1397,7 @@ export const SCENES = {
   "land-area": scene(LandScene, 6, 750),
   "data-table": scene(TableScene, 4, 900),
   "wheel-picker": scene(WheelScene, 6, 1100),
+  "time-input": scene(TimeScene, HOURS_OF_A_DAY.length, 1200),
   receipt: scene(ReceiptScene, 7, 420),
   "exchange-rates": scene(ExchangeScene, EXCHANGED.length, 1300),
   "event-calendar": scene(EventsScene, 7, 550),

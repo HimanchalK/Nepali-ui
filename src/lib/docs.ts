@@ -112,6 +112,18 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         keywords: "miti मिति janma जन्म birthday dob mobile",
       }),
       component({
+        slug: "time-input",
+        isNew: true,
+        title: "Time input",
+        fullTitle: "Nepali Time Input",
+        description:
+          "Type a time or choose it from a list, with बिहान, दिउँसो, साँझ, बेलुकी and रात in place of AM and PM.",
+        source: "src/registry/nepali/ui/nepali-time-input.tsx",
+        sample: "बेलुकी ७:३०",
+        keywords:
+          "samay समय baje बजे ghadi घडी bihana बिहान diuso दिउँसो sanjha साँझ beluka बेलुका बेलुकी rati रात clock hour minute time picker am pm",
+      }),
+      component({
         slug: "calendar",
         title: "Calendar",
         fullTitle: "Nepali Calendar",
