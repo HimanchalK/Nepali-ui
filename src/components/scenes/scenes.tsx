@@ -37,6 +37,9 @@ import { searchNepali } from "@/registry/nepali/lib/nepali-search"
 import { suggestWords, toNepaliText } from "@/registry/nepali/lib/nepali-text"
 import { getInitials } from "@/registry/nepali/lib/nepali-initials"
 import { NepaliAvatar } from "@/registry/nepali/ui/nepali-avatar"
+import { CheckIcon } from "lucide-react"
+import { DRAWN_PERSON, DRAWN_SIZE } from "@/lib/drawn-photo"
+import { formatPhotoKB, formatPhotoPixels, getPhotoArea } from "@/registry/nepali/lib/nepali-photo"
 import {
   MAP_HEIGHT,
   MAP_WIDTH,
@@ -587,6 +590,55 @@ function AvatarScene({ step }: SceneProps) {
               {getInitials(name)}
             </span>
           </p>
+        </div>
+      </div>
+    </Hang>
+  )
+}
+
+const FORM_PHOTO = { width: 300, height: 400 }
+/** The whole photo, then moved to the person, and then closer. */
+const FRAMED = [
+  { x: 0.29, y: 0.5, zoom: 1 },
+  { x: 0.55, y: 0.5, zoom: 1 },
+  { x: 0.55, y: 0.47, zoom: 1.3 },
+]
+const DRAWN_URL = `data:image/svg+xml,${encodeURIComponent(DRAWN_PERSON)}`
+
+function PhotoScene({ step }: SceneProps) {
+  const view = FRAMED[Math.min(step, FRAMED.length - 1)]
+  const area = getPhotoArea(DRAWN_SIZE, FORM_PHOTO, view)
+  const isReady = step >= FRAMED.length
+  const shift = (way: number, whole: number) => `${(-way / whole) * view.zoom * 100}%`
+  return (
+    <Hang>
+      <div className="flex items-start gap-[1.3em]">
+        <div className={cn(PAPER, "p-[0.5em] pt-0")}>
+          <div className="relative h-[9.2em] w-[6.9em] overflow-hidden rounded-b-[0.25em]">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a drawing in the page itself */}
+            <img
+              src={DRAWN_URL}
+              alt=""
+              className="absolute top-0 left-0 h-full max-w-none origin-top-left transition-transform duration-700 ease-in-out motion-reduce:transition-none"
+              style={{
+                transform: `translate(${shift(area.x, DRAWN_SIZE.width)}, ${shift(area.y, DRAWN_SIZE.height)}) scale(${view.zoom})`,
+              }}
+            />
+          </div>
+        </div>
+        <div lang="ne" className="w-[8.6em] pt-[2.2em]">
+          <p className="text-[1.05em] leading-none font-medium tabular-nums">
+            {formatPhotoPixels(FORM_PHOTO, "ne")}
+          </p>
+          <p className={cn("mt-[1.1em] leading-none tabular-nums transition-opacity duration-300", isReady && "line-through opacity-50")}>
+            {formatPhotoKB(3120 * 1024, "ne")}
+          </p>
+          <Appear when={isReady} className="mt-[0.45em] flex items-center gap-[0.25em]">
+            <span className="text-[1.75em] leading-tight font-bold tabular-nums">
+              {formatPhotoKB(38.2 * 1024, "ne")}
+            </span>
+            <CheckIcon className="size-[1.3em]" />
+          </Appear>
         </div>
       </div>
     </Hang>
@@ -1364,6 +1416,7 @@ export const SCENES = {
   search: scene(SearchScene, LOOKED_FOR.length + 1, 240),
   display: scene(DisplayScene, SHOWN.length + 1, 600),
   avatar: scene(AvatarScene, FACES.length * 2, 800),
+  "photo-input": scene(PhotoScene, 4, 950),
   "map-picker": scene(MapScene, JOURNEY.length, 650),
   "land-area": scene(LandScene, 6, 750),
   "data-table": scene(TableScene, 4, 900),
