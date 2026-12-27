@@ -65,14 +65,12 @@ const leave = (input: HTMLInputElement) =>
 const boxOf = (input: HTMLInputElement) =>
   input.closest<HTMLElement>("[data-slot=input-group]") ?? input
 
-/** Leaves no list open and no search half typed. */
+/** Leaves no list open and no field marked. */
 export function tidy({ root, caret }: Stage) {
   caret.hidden = true
   root
     .querySelectorAll("[data-acting]")
     .forEach((box) => box.removeAttribute("data-acting"))
-  const search = root.querySelector<HTMLInputElement>("input[role=combobox]")
-  if (search?.value) enter(search, "")
   root.querySelectorAll<HTMLInputElement>("input").forEach(leave)
 }
 
@@ -231,11 +229,12 @@ export async function playForm(
   option.click()
   done(search)
   if (!still) {
-    // Province, district, municipality and ward follow from that one choice.
+    // The postal code, province, district, municipality and ward follow from
+    // that one choice.
     root
-      .querySelectorAll("[data-part=address] select")
-      .forEach((select, i) =>
-        select.animate?.(
+      .querySelectorAll("[data-part=postal] input, [data-part=places] select")
+      .forEach((field, i) =>
+        field.animate?.(
           [{ opacity: 0, transform: "translateY(-0.4rem)" }, {}],
           {
             duration: 380,

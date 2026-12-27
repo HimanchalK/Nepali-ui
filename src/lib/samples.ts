@@ -116,6 +116,8 @@ export const SAMPLES = {
   Send: "पठाउनुहोस्",
   Sent: "पठाइयो",
   "Only a demo": "डेमो मात्र हो",
+  "Still missing:": "अझै बाँकी:",
+  Ward: "वडा",
 } as const
 
 export type Sample = keyof typeof SAMPLES

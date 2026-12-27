@@ -54,7 +54,7 @@ const [address, setAddress] = React.useState<NepaliAddress>({})
           content: (
             <>
 <Heading>Search</Heading>
-<Text>Finds a place by its name, in either script, and fills in the province and district. Add a number for the ward: try <code>birtamod 5</code> or <code>पोखरा ६</code>. Common spellings and small typing mistakes are forgiven.</Text>
+<Text>Finds a place by its name, in either script, and fills in the province and district. Add a number for the ward: try <code>birtamod 5</code> or <code>पोखरा ६</code>. Common spellings and small typing mistakes are forgiven. The field then shows the chosen place, and emptying it clears the address.</Text>
 <Example code={`<NepaliAddressPicker search />`}>
 <AddressSearchDemo />
 </Example>

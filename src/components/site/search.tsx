@@ -6,24 +6,17 @@ import { useRouter } from "next/navigation"
 import { SearchIcon, XIcon } from "lucide-react"
 import { Dialog } from "radix-ui"
 
-import { DOCS_PAGES, type DocsEntry } from "@/lib/docs"
+import { PageSample } from "@/components/site/sample"
+import { DOCS_PAGES, START_HERE, type DocsEntry } from "@/lib/docs"
 import type { DocsGroup } from "@/lib/search-docs"
 import { GITHUB_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
-
-const START = [
-  "/docs",
-  "/docs/components/date-picker",
-  "/docs/components/text-input",
-  "/docs/components/address-picker",
-  "/docs/components/amount-input",
-]
 
 /** Shown before anything is typed. */
 const SUGGESTIONS: DocsGroup[] = [
   {
     title: "Good Places to Start",
-    pages: START.map((href) => DOCS_PAGES.find((page) => page.href === href)!),
+    pages: [DOCS_PAGES.find(({ href }) => href === "/docs")!, ...START_HERE],
   },
 ]
 
@@ -288,7 +281,7 @@ function Result({
           lang="ne"
           className="shrink-0 whitespace-nowrap text-primary max-sm:hidden"
         >
-          {page.sample}
+          <PageSample page={page} />
         </span>
       )}
     </Link>

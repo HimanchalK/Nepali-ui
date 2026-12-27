@@ -2,6 +2,8 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 
 import { SelfFillingForm } from "@/components/home/self-filling-form"
 import { Search } from "@/components/site/search"
+import { Finder } from "@/components/home/finder"
+import { formatBSDate } from "@/registry/nepali/lib/nepali-date"
 import { setLanguage } from "@/lib/language"
 
 const push = jest.fn()
@@ -108,6 +110,8 @@ describe("the form on the home page", () => {
       "पोखरा महानगरपालिका"
     )
     expect(screen.getByLabelText("वडा")).toHaveDisplayValue("६")
+    expect(screen.getByLabelText("ठाउँ खोज्नुहोस्")).toHaveValue("पोखरा-६")
+    expect(screen.getByLabelText("हुलाक कोड")).toHaveValue("४०५०४")
     expect(screen.getByLabelText("बचत रकम")).toHaveValue("१,५०,०००")
     expect(button("पठाइयो")).toBeVisible()
     expect(button("Play Again")).toBeVisible()
@@ -138,11 +142,32 @@ describe("the form on the home page", () => {
     await wait(0)
     expect(name().closest("[inert]")).toBeNull()
     expect(screen.getByLabelText("वडा")).toHaveDisplayValue("६")
-    expect(screen.getByLabelText("ठाउँ खोज्नुहोस्")).toHaveValue("")
+    expect(screen.getByLabelText("ठाउँ खोज्नुहोस्")).toHaveValue("पोखरा-६")
     expect(screen.queryByRole("listbox")).toBeNull()
     fireEvent.change(name(), { target: { value: "Ram" } })
     await wait(20000)
     expect(name()).toHaveValue("Ram")
+  })
+
+  test("finds the place of a postal code, and says what is missing", async () => {
+    delete document.documentElement.dataset.language
+    render(<SelfFillingForm />)
+    await wait(100)
+    const code = screen.getByLabelText("Postal code")
+    fireEvent.change(code, { target: { value: "30608" } })
+    fireEvent.blur(code)
+    expect(screen.getByLabelText("Search for a place")).toHaveValue("Kathmandu")
+    fireEvent.change(screen.getByLabelText("Savings"), { target: { value: "" } })
+    fireEvent.click(button("Send")!)
+    expect(screen.getByRole("alert")).toHaveTextContent("Still missing: Ward, Savings")
+    expect(screen.getByLabelText("Ward")).toHaveFocus()
+    expect(button("Sent")).toBeNull()
+    fireEvent.change(screen.getByLabelText("Ward"), { target: { value: "3" } })
+    expect(screen.getByRole("alert")).toHaveTextContent(/^Still missing: Savings$/)
+    fireEvent.change(screen.getByLabelText("Savings"), { target: { value: "500" } })
+    fireEvent.click(button("Send")!)
+    expect(screen.getByRole("alert")).toBeEmptyDOMElement()
+    expect(button("Sent")).toBeVisible()
   })
 
   test("is left alone if it is used before it starts", async () => {
@@ -161,5 +186,21 @@ describe("the form on the home page", () => {
     await wait(1000)
     expect(button("Stop")).toBeVisible()
     expect(name()).not.toHaveValue("Sita Shrestha")
+  })
+})
+
+describe("the list on the home page", () => {
+  test("starts with four components, until something is searched", () => {
+    render(<Finder />)
+    const start = () => screen.queryByRole("region", { name: "Start Here" })
+    expect(start()!.querySelectorAll("a")).toHaveLength(4)
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "miti" } })
+    expect(start()).toBeNull()
+  })
+
+  test("shows the date of today", () => {
+    render(<Finder />)
+    const today = formatBSDate(new Date(), "yyyy LLLL d", "ne")
+    expect(screen.getAllByText(today).length).toBeGreaterThan(0)
   })
 })

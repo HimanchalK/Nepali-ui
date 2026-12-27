@@ -12,6 +12,11 @@ export interface DocsEntry {
   scene?: SceneName
   /** What it is about, in a word or two of Nepali. */
   sample?: string
+  /**
+   * The same from today's date, in this format. A date that is a day behind
+   * looks like a mistake. `sample` is there until the page is in a browser.
+   */
+  sampleToday?: string
   /** More words people search with, in Nepali and in English letters. */
   keywords?: string
 }
@@ -54,7 +59,8 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         title: "Date picker",
         description:
           "Pick one Bikram Sambat date, or a range of them, from a calendar.",
-        sample: "२०८३ पौष ११",
+        sample: "मिति",
+        sampleToday: "yyyy LLLL d",
         keywords: "miti मिति din दिन bida बिदा leave booking range",
       }),
       component({
@@ -86,7 +92,8 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         title: "Calendar",
         description:
           "A Bikram Sambat calendar that stays open on the page, with AD dates in small print.",
-        sample: "पौष",
+        sample: "पात्रो",
+        sampleToday: "LLLL",
         keywords: "miti मिति patro पात्रो",
       }),
       component({
@@ -383,6 +390,14 @@ for (const group of DOCS) {
 }
 
 export const DOCS_PAGES = DOCS.flatMap((group) => group.pages)
+
+/** What most forms need. For whoever is new and faces the whole list. */
+export const START_HERE = [
+  "date-picker",
+  "address-picker",
+  "amount-input",
+  "name-input",
+].map((slug) => DOCS_PAGES.find((page) => page.scene === slug)!)
 
 export function docsMetadata(href: string): Metadata {
   const { title, description } = DOCS_PAGES.find((page) => page.href === href)!

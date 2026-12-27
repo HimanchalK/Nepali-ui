@@ -26,6 +26,7 @@ import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
 
 const TEXT = {
   en: {
+    example: "e.g. ",
     copy: "Copy postal code",
     copied: "Copied",
     failed: "Could not copy the code.",
@@ -36,6 +37,7 @@ const TEXT = {
     or: " or ",
   },
   ne: {
+    example: "जस्तै ",
     copy: "हुलाक कोड कपी गर्नुहोस्",
     copied: "कपी भयो",
     failed: "कोड कपी गर्न सकिएन।",
@@ -193,7 +195,10 @@ export function NepaliPostalCodeInput(props: NepaliPostalCodeInputProps) {
           inputMode="numeric"
           autoComplete="postal-code"
           className="tabular-nums"
-          placeholder={placeholder ?? localize(ward ? "3060801" : "30608")}
+          placeholder={
+            placeholder ??
+            text.example + localize(ward ? "3060801" : "30608")
+          }
           required={required}
           disabled={disabled}
           aria-describedby={

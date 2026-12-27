@@ -87,7 +87,8 @@ export function NepaliApplicationForm({
     id: `${id}-address`,
     name: "permanent-address",
     value: address.text,
-    placeholder: locale === "ne" ? "बिर्तामोड-५, झापा" : "Birtamod-5, Jhapa",
+    placeholder: 
+      locale === "ne" ? "जस्तै बिर्तामोड-५, झापा" : "e.g. Birtamod-5, Jhapa",
     required: true,
   }
   const editAddress = (text: string) =>
@@ -99,7 +100,12 @@ export function NepaliApplicationForm({
         <NepaliNameInput
           name="name"
           labels={text.name}
-          placeholders={{ ne: "hari bahadur thapa" }}
+          placeholders={{
+            ne:
+              locale === "ne"
+                ? "जस्तै hari bahadur thapa"
+                : "e.g. hari bahadur thapa",
+          }}
           locale={locale}
           value={name}
           onValueChange={setName}

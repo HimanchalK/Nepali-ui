@@ -1,6 +1,6 @@
 import { SceneCard } from "@/components/scenes/scene-card"
 import { StillScene } from "@/components/scenes/scenes"
-import { DOCS, DOCS_PAGES, docsMetadata, slugify } from "@/lib/docs"
+import { DOCS, DOCS_PAGES, docsMetadata, slugify, START_HERE } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components")
 
@@ -8,10 +8,13 @@ const { title, description } = DOCS_PAGES.find(
   ({ href }) => href === "/docs/components"
 )!
 
-const GROUPS = DOCS.map((group) => ({
-  ...group,
-  pages: group.pages.filter((page) => page.scene),
-})).filter(({ pages }) => pages.length > 0)
+const GROUPS = [
+  { title: "Start Here", pages: START_HERE },
+  ...DOCS.map(({ title, pages }) => ({
+    title,
+    pages: pages.filter((page) => page.scene),
+  })).filter(({ pages }) => pages.length > 0),
+]
 
 export default function Page() {
   return (
@@ -34,7 +37,18 @@ export default function Page() {
           >
             {group.title}
           </h2>
-          <ul className="mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          {group.pages === START_HERE && (
+            <p className="mt-1 text-muted-foreground">
+              The four that most forms need.
+            </p>
+          )}
+          <ul
+            className={
+              group.pages === START_HERE
+                ? "mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-4"
+                : "mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
+            }
+          >
             {group.pages.map((page) => (
               <li key={page.href} className="grid">
                 <SceneCard

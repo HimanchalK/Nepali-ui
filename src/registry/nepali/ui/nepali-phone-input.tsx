@@ -49,7 +49,9 @@ export function NepaliPhoneInput(props: NepaliPhoneInputProps) {
     onValueChange,
     landline,
     locale = "en",
-    placeholder = localizeDigits("984-1234567", locale),
+    placeholder = locale === "ne"
+      ? `जस्तै ${localizeDigits("984-1234567", locale)}`
+      : "e.g. 984-1234567",
     required,
     disabled,
     className,

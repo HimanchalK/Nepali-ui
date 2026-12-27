@@ -3,18 +3,21 @@
 import * as React from "react"
 import dynamic from "next/dynamic"
 import Link from "next/link"
-import { CheckIcon, RotateCcwIcon, SquareIcon } from "lucide-react"
+import { CheckIcon, CodeXmlIcon, RotateCcwIcon, SquareIcon } from "lucide-react"
 
 import { playForm, tidy, type Stage } from "@/components/home/play-form"
 import { useReducedMotion } from "@/components/scenes/use-step"
 import { useLanguage } from "@/lib/language"
+import type { Sample } from "@/lib/samples"
 import type { NepaliAddress } from "@/registry/nepali/lib/nepali-address"
 import { NepaliAddressPicker } from "@/registry/nepali/ui/nepali-address-picker"
+import { NepaliAddressSearch } from "@/registry/nepali/ui/nepali-address-search"
 import { NepaliAmountInput } from "@/registry/nepali/ui/nepali-amount-input"
 import {
   NepaliNameInput,
   type NepaliName,
 } from "@/registry/nepali/ui/nepali-name-input"
+import { NepaliPostalCodeInput } from "@/registry/nepali/ui/nepali-postal-code-input"
 
 const FormCalendar = dynamic(
   () =>
@@ -32,6 +35,8 @@ interface Values {
   amount: number | undefined
 }
 
+const label = "mb-2 block text-sm leading-snug font-medium"
+
 const EMPTY: Values = {
   name: { en: "", ne: "" },
   date: undefined,
@@ -45,6 +50,31 @@ const FILLED: Values = {
   amount: 150000,
 }
 
+/** What is still to fill in, and where. */
+function findMissing({ name, date, address, amount }: Values) {
+  const missing: { label: Sample; field: string }[] = []
+  if (!name.en.trim() || !name.ne.trim())
+    missing.push({
+      label: name.en.trim() ? "In Nepali" : "Full name",
+      field: `[data-part=name] input[lang=${name.en.trim() ? "ne" : "en"}]`,
+    })
+  if (!date)
+    missing.push({
+      label: "Joined on",
+      field: "[data-part=date] td button[tabindex='0']",
+    })
+  if (!address.municipality)
+    missing.push({ label: "Address", field: "[data-part=address] input" })
+  else if (!address.ward)
+    missing.push({
+      label: "Ward",
+      field: "[data-part=places] > * > :last-child select",
+    })
+  if (!amount)
+    missing.push({ label: "Savings", field: "[data-part=amount] input" })
+  return missing
+}
+
 /**
  * A form of real fields that a pointer fills in once, when it comes into view.
  * It stops, filled in, as soon as someone uses it. With reduced motion it is
@@ -55,6 +85,11 @@ export function SelfFillingForm() {
   const { locale, say } = useLanguage()
   const [values, setValues] = React.useState(FILLED)
   const [sent, setSent] = React.useState(false)
+  /** Whether it was sent too early. Says what is missing until it is not. */
+  const [asked, setAsked] = React.useState(false)
+  const missing = asked ? findMissing(values) : []
+  const isMissing = (...labels: Sample[]) =>
+    missing.some(({ label }) => labels.includes(label)) || undefined
   const [playing, setPlaying] = React.useState(false)
   const running = React.useRef<AbortController | null>(null)
   /** Whoever is here before it starts does not want it to start. */
@@ -90,6 +125,7 @@ export function SelfFillingForm() {
         still: reduced,
         empty: () => {
           setSent(false)
+          setAsked(false)
           setValues(EMPTY)
         },
       })
@@ -98,6 +134,7 @@ export function SelfFillingForm() {
       if (root.current) {
         tidy(getStage())
         setSent(false)
+        setAsked(false)
         setValues(FILLED)
       }
     }
@@ -169,9 +206,13 @@ export function SelfFillingForm() {
         aria-labelledby="form-title"
         onSubmit={(event) => {
           event.preventDefault()
-          setSent(true)
+          const [first] = findMissing(values)
+          setAsked(!!first)
+          setSent(!first)
+          if (first)
+            root.current?.querySelector<HTMLElement>(first.field)?.focus()
         }}
-        className="rounded-b-xl border border-t-0 bg-card px-4 pt-3 pb-4 text-card-foreground shadow-[0_1.25rem_3rem_-1rem_rgb(28_59_102/0.25)] sm:px-6 dark:shadow-none"
+        className="@container rounded-b-xl border border-t-0 bg-card px-4 pt-3 pb-4 text-card-foreground shadow-[0_1.25rem_3rem_-1rem_rgb(28_59_102/0.25)] sm:px-6 dark:shadow-none"
       >
         <div className="-mr-2 flex items-center justify-between gap-4">
           <h2 id="form-title" className="text-xl font-semibold">
@@ -201,11 +242,12 @@ export function SelfFillingForm() {
             touched.current = true
           }}
         >
-          <Part id="name" item="name-input" title="Name Input" inert={playing}>
+          <Part id="name" item="name-input" title="Name Input" inert={playing} narrow>
             <NepaliNameInput
               locale={locale}
               labels={{ en: say("Full name"), ne: say("In Nepali") }}
               autoComplete="off"
+              aria-invalid={isMissing("Full name", "In Nepali")}
               value={values.name}
               onValueChange={(name) => set({ name })}
               className="min-[22rem]:grid-cols-2"
@@ -222,24 +264,54 @@ export function SelfFillingForm() {
               />
             </div>
           </Part>
-          <Part
-            id="address"
-            item="address-picker"
-            title="Address Picker"
-            inert={playing}
-          >
-            <p aria-hidden className="mb-2 text-sm font-medium">
-              {say("Address")}
-            </p>
+          {/* The place by its name or by its code. Each fills in the other. */}
+          <div className="grid grid-cols-[1.2fr_1fr] gap-x-3 sm:grid-cols-2 sm:gap-x-4">
+            <Part
+              id="address"
+              item="address-picker"
+              title="Address Picker"
+              inert={playing}
+              narrow
+            >
+              <p aria-hidden className={label}>
+                {say("Address")}
+              </p>
+              <NepaliAddressSearch
+                locale={locale}
+                value={values.address}
+                onSelect={(address) => set({ address })}
+                // On a phone the list is wider than the field.
+                className="max-sm:[&>.absolute]:right-auto max-sm:[&>.absolute]:w-72"
+              />
+            </Part>
+            <Part
+              id="postal"
+              item="postal-code-input"
+              title="Postal Code Input"
+              inert={playing}
+              narrow
+            >
+              <label htmlFor="form-postal-code" className={label}>
+                {say("Postal code")}
+              </label>
+              <NepaliPostalCodeInput
+                id="form-postal-code"
+                locale={locale}
+                value={values.address}
+                onValueChange={(address) => set({ address })}
+              />
+            </Part>
+          </div>
+          <div data-part="places" inert={playing} className="pt-1 pb-1.5">
             <NepaliAddressPicker
               locale={locale}
-              search
               aria-label={say("Address")}
+              aria-invalid={isMissing("Address")}
               value={values.address}
               onValueChange={(address) => set({ address })}
-              className="grid-cols-[1.4fr_1fr] gap-x-3 gap-y-2.5 sm:grid-cols-2 sm:gap-x-4 [&>[data-slot=address-search]]:col-span-2"
+              className="grid-cols-[1.2fr_1fr] gap-x-3 gap-y-2.5 sm:grid-cols-2 sm:gap-x-4"
             />
-          </Part>
+          </div>
           <Part
             id="amount"
             item="amount-input"
@@ -248,7 +320,7 @@ export function SelfFillingForm() {
           >
             <label
               htmlFor="form-amount"
-              className="mb-2 block text-sm leading-snug font-medium"
+              className={label}
             >
               {say("Savings")}
             </label>
@@ -257,6 +329,7 @@ export function SelfFillingForm() {
                 id="form-amount"
                 locale={locale}
                 words
+                aria-invalid={isMissing("Savings")}
                 value={values.amount}
                 onValueChange={(amount) => set({ amount })}
               />
@@ -285,6 +358,10 @@ export function SelfFillingForm() {
             </div>
           </Part>
         </div>
+        <p role="alert" className="text-sm leading-snug text-destructive">
+          {missing.length > 0 &&
+            `${say("Still missing:")} ${missing.map(({ label }) => say(label)).join(", ")}`}
+        </p>
         <p role="status" lang="en" className="sr-only">
           {sent && !playing && "This is a demo. Nothing was sent."}
         </p>
@@ -340,18 +417,21 @@ function Pointer() {
   )
 }
 
-/** One field, with a link to its page in the corner. */
+/** One field, with a tag in the corner that leads to its page. */
 function Part({
   id,
   item,
   title,
   inert,
+  narrow,
   children,
 }: {
   id: string
   item: string
   title: string
   inert: boolean
+  /** Beside a label in half of the form. On a phone the tag is then only an icon. */
+  narrow?: boolean
   children: React.ReactNode
 }) {
   return (
@@ -362,9 +442,15 @@ function Part({
       <Link
         href={`/docs/components/${item}`}
         lang="en"
-        className="absolute top-0 -right-1 inline-flex h-9 items-center rounded-sm px-1 text-[0.9375rem] text-primary underline decoration-primary/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
+        title={`${title} in the docs`}
+        className="group absolute top-0 right-0 inline-flex h-8 min-w-8 items-center justify-end outline-none"
       >
-        {title}
+        <span className="inline-flex h-5.5 items-center gap-1 rounded-full border bg-muted/50 px-1.5 text-xs leading-none text-muted-foreground transition-colors group-hover:border-primary/50 group-hover:text-primary group-focus-visible:ring-2 group-focus-visible:ring-ring">
+          <CodeXmlIcon aria-hidden className="size-3.5" />
+          <span className={narrow ? "@max-[27rem]:sr-only" : undefined}>
+            {title}
+          </span>
+        </span>
       </Link>
     </div>
   )

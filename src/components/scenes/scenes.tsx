@@ -1255,9 +1255,6 @@ export const SCENES = {
 
 export type SceneName = keyof typeof SCENES
 
-export const isScene = (name: string): name is SceneName =>
-  Object.hasOwn(SCENES, name)
-
 /** What a scene is drawn on. */
 export function Stage({
   name,

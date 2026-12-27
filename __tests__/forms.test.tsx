@@ -47,11 +47,58 @@ describe("address search field", () => {
     fireEvent.change(search(), { target: { value: "birtamod 5" } })
     fireEvent.keyDown(search(), { key: "Enter" })
     expect(onValueChange).toHaveBeenLastCalledWith({ province: 1, district: 4, municipality: 28, ward: 5 })
-    expect(search()).toHaveValue("")
+    expect(search()).toHaveValue("Birtamod-5")
 
     fireEvent.change(search(), { target: { value: "damak" } })
     fireEvent.click(screen.getAllByRole("option", { name: /^Damak/ })[0])
     expect(screen.getByRole("combobox", { name: "Ward" })).toHaveFocus()
+  })
+
+  it("shows the chosen place, however it was chosen, in either language", () => {
+    const { rerender } = render(<NepaliAddressPicker search defaultValue={{ province: 1, district: 4, municipality: 28, ward: 5 }} />)
+    expect(search()).toHaveValue("Birtamod-5")
+    fireEvent.change(screen.getByRole("combobox", { name: "Ward" }), { target: { value: "6" } })
+    expect(search()).toHaveValue("Birtamod-6")
+    fireEvent.change(screen.getByRole("combobox", { name: "District" }), { target: { value: "" } })
+    expect(search()).toHaveValue("")
+    rerender(<NepaliAddressPicker search smallest="district" locale="ne" value={{ province: 1, district: 4 }} />)
+    expect(screen.getByRole("combobox", { name: "ठाउँ खोज्नुहोस्" })).toHaveValue("झापा")
+  })
+
+  it("goes back to the chosen place after half a search, and clears the address when emptied", () => {
+    const onValueChange = jest.fn()
+    render(<NepaliAddressPicker search defaultValue={{ province: 1, district: 4, municipality: 28, ward: 5 }} onValueChange={onValueChange} />)
+    fireEvent.change(search(), { target: { value: "dam" } })
+    fireEvent.blur(search())
+    expect(search()).toHaveValue("Birtamod-5")
+    expect(onValueChange).not.toHaveBeenCalled()
+    fireEvent.change(search(), { target: { value: "" } })
+    expect(onValueChange).not.toHaveBeenCalled()
+    fireEvent.blur(search())
+    expect(onValueChange.mock.calls).toEqual([[{}]])
+    expect(search()).toHaveValue("")
+  })
+
+  it("selects the chosen place on the first click only", () => {
+    render(<NepaliAddressPicker search defaultValue={{ province: 1, district: 4, municipality: 28, ward: 5 }} />)
+    const field = search() as HTMLInputElement
+    const select = jest.spyOn(field, "select")
+    const click = () => {
+      fireEvent.mouseDown(field)
+      field.focus()
+      fireEvent.click(field)
+    }
+    click()
+    click()
+    expect(select).toHaveBeenCalledTimes(1)
+  })
+
+  it("forgets what was typed when the form is reset", async () => {
+    const { container } = render(<form><NepaliAddressPicker search /></form>)
+    fireEvent.change(search(), { target: { value: "dam" } })
+    await reset(container.querySelector("form")!)
+    expect(search()).toHaveValue("")
+    expect(screen.queryByRole("listbox")).toBeNull()
   })
 
   it("never submits a form with Enter", () => {

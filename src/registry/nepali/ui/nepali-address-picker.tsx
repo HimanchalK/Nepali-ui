@@ -147,11 +147,11 @@ export function NepaliAddressPicker(props: NepaliAddressPickerProps) {
     onValueChange?.(next)
   }
 
-  /** Takes a found address. If its ward is still to choose, goes there next. */
+  /** Takes a found address, or {}. If only its ward is missing, goes there next. */
   function fill(found: NepaliAddress) {
     setInternal(found)
     onValueChange?.(found)
-    if (smallest === "ward" && !found.ward) setGoToWard(true)
+    if (smallest === "ward" && found.municipality && !found.ward) setGoToWard(true)
   }
 
   // Once the field is enabled, which takes the new address to be rendered.
@@ -177,6 +177,7 @@ export function NepaliAddressPicker(props: NepaliAddressPickerProps) {
     >
       {search && smallest !== "province" && (
         <NepaliAddressSearch
+          value={address}
           onSelect={fill}
           smallest={smallest}
           locale={locale}

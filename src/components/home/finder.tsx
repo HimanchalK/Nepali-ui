@@ -5,7 +5,8 @@ import Link from "next/link"
 import { SearchIcon } from "lucide-react"
 
 import { countResults, NothingFound } from "@/components/site/search"
-import { slugify } from "@/lib/docs"
+import { PageSample } from "@/components/site/sample"
+import { slugify, START_HERE } from "@/lib/docs"
 import { searchDocs } from "@/lib/search-docs"
 
 const EXAMPLES = ["birth date", "paisa", "ठेगाना", "naam"]
@@ -67,6 +68,44 @@ export function Finder() {
         {asked && countResults(count)}
       </p>
       <div className="mt-5">
+        {!asked && (
+          <section
+            aria-labelledby="find-start-here"
+            className="mb-6 rounded-xl bg-tint px-4 pt-4 pb-4 sm:px-6 sm:pt-5 sm:pb-6"
+          >
+            <h3
+              id="find-start-here"
+              className="text-xl leading-tight font-semibold"
+            >
+              Start Here
+            </h3>
+            <p className="mt-0.5 text-muted-foreground">
+              The four that most forms need.
+            </p>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {START_HERE.map((page) => (
+                <li key={page.href} className="grid">
+                  <Link
+                    href={page.href}
+                    className="press flex flex-col rounded-lg border bg-card px-4 pt-3.5 pb-3 outline-none hover:border-input focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span
+                      aria-hidden
+                      lang="ne"
+                      className="text-xl leading-snug whitespace-nowrap text-primary"
+                    >
+                      <PageSample page={page} />
+                    </span>
+                    <span className="mt-1 font-semibold">{page.title}</span>
+                    <span className="mt-0.5 text-[0.9375rem] leading-snug text-pretty text-muted-foreground">
+                      {page.description}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {groups.map((group) => (
           <section
             key={group.title}
@@ -92,7 +131,7 @@ export function Finder() {
                       lang="ne"
                       className="text-lg leading-none whitespace-nowrap text-primary"
                     >
-                      {page.sample}
+                      <PageSample page={page} />
                     </span>
                   </Link>
                 </li>
