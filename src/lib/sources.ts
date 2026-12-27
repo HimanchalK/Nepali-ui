@@ -202,7 +202,7 @@ export const SOURCES: SourceGroup[] = [
     title: "Public holidays",
     summary: "The Nepal Gazette, for 2083, and what was announced after it.",
     checked: "2026-12-27",
-    usedBy: ["/docs/components/holidays", "/docs/components/upcoming-days"],
+    usedBy: ["/docs/components/holidays", "/docs/components/upcoming-days", "/docs/components/opening-hours"],
     sources: [
       {
         title: "Nepal Gazette, Part 5, Volume 75, No. 67 (2082/11/18)",

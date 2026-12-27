@@ -51,6 +51,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-holidays` | `getHolidays` and `holidayInfo`: public holidays from the Gazette, with who each is for |
 | `nepali-festivals` | `getFestivals` and `festivalInfo`: festivals on the days of the official Panchangam |
 | `nepali-upcoming-days` | `NepaliUpcomingDays`, the next holidays, festivals and events, with long weekends |
+| `nepali-opening-hours` | `NepaliOpeningHours`, the week’s hours of a shop or office, and whether it is open now in Nepal |
 | `nepali-timeline` | `NepaliTimeline`, the steps of an application or a history, with BS dates |
 | `nepali-activity-graph` | `NepaliActivityGraph`, a square for each day by BS month, for attendance or habits |
 | `nepali-countdown` | `NepaliCountdown`, "SEE सुरु हुन १२ दिन बाँकी" |
