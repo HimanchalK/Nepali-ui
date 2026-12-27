@@ -2,11 +2,17 @@
 
 import * as React from "react"
 
+const LINK =
+  "block w-fit rounded-sm py-1 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+
 /** Links to the headings of a page, with the one being read marked. */
 export function TableOfContents({
   headings,
+  reportUrl,
 }: {
   headings: { id: string; title: string }[]
+  /** Where to say that something on the page is wrong. */
+  reportUrl: string
 }) {
   const [current, setCurrent] = React.useState(headings[0]?.id)
 
@@ -53,6 +59,20 @@ export function TableOfContents({
           </li>
         ))}
       </ul>
+      <div className="mt-4 space-y-1 text-muted-foreground">
+        <a href={reportUrl} className={LINK}>
+          Report a mistake
+        </a>
+        <a
+          href="#content"
+          // Nothing to go back to at the top. Its place is kept.
+          className={`${LINK} transition-[color,opacity,visibility] ${
+            current === headings[0]?.id ? "invisible opacity-0" : ""
+          }`}
+        >
+          Back to top
+        </a>
+      </div>
     </nav>
   )
 }

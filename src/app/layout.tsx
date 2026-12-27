@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Geist_Mono, Noto_Sans_Devanagari } from "next/font/google";
 import { ThemeProvider } from "@/providers/theme-provider";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { AUTHOR, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { LANGUAGE_SCRIPT } from "@/lib/language-script";
 import { THEME_SCRIPT } from "@/lib/themes";
 import "./globals.css";
@@ -32,7 +32,8 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   keywords: ["nepali ui", "nepali date picker", "bikram sambat", "bs calendar", "react date picker", "nepal", "nepali calendar", "nepali fiscal year", "nepal address picker", "nepal province district municipality ward", "nepali rupee input", "lakh crore formatting", "nepali number to words", "nepal phone number input", "nepali form components", "nepali event calendar", "nepal map", "preeti to unicode", "unicode to preeti", "nepali data table", "shadcn", "shadcn registry"],
-  authors: [{ name: "Himanchal Khatiwada", url: "https://himanchalk.com.np" }],
+  authors: [AUTHOR],
+  creator: AUTHOR.name,
   // Titles and descriptions of shared links come from each page.
   openGraph: {
     type: "website",

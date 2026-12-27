@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 
 import { SelfFillingForm } from "@/components/home/self-filling-form"
 import { Search } from "@/components/site/search"
+import { InstallCommand } from "@/components/site/install-command"
 import { Finder } from "@/components/home/finder"
 import { formatBSDate } from "@/registry/nepali/lib/nepali-date"
 import { setLanguage } from "@/lib/language"
@@ -202,5 +203,34 @@ describe("the list on the home page", () => {
     render(<Finder />)
     const today = formatBSDate(new Date(), "yyyy LLLL d", "ne")
     expect(screen.getAllByText(today).length).toBeGreaterThan(0)
+  })
+
+  test("opens the first page found with Enter", () => {
+    render(<Finder />)
+    const field = screen.getByRole("searchbox")
+    fireEvent.keyDown(field, { key: "Enter" })
+    expect(push).not.toHaveBeenCalled()
+    fireEvent.change(field, { target: { value: "ठेगाना" } })
+    fireEvent.keyDown(field, { key: "Enter", isComposing: true })
+    expect(push).not.toHaveBeenCalled()
+    fireEvent.keyDown(field, { key: "Enter" })
+    expect(push).toHaveBeenCalledWith("/docs/components/address-picker")
+  })
+})
+
+describe("the install command", () => {
+  test("uses the same package manager everywhere, and remembers it", () => {
+    const { unmount } = render(
+      <>
+        <InstallCommand item="nepali-date" />
+        <InstallCommand item="nepali-slug" />
+      </>
+    )
+    fireEvent.click(screen.getAllByRole("button", { name: "pnpm" })[0])
+    expect(screen.getAllByText(/^pnpm dlx shadcn/)).toHaveLength(2)
+    unmount()
+    render(<InstallCommand item="nepali-date" />)
+    expect(screen.getByText(/^pnpm dlx shadcn/)).toBeVisible()
+    localStorage.clear()
   })
 })

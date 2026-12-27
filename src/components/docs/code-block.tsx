@@ -27,7 +27,7 @@ export async function CodeBlock({
       )}
     >
       <div
-        className="min-w-0 flex-1 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:py-3.5 [&_pre]:pr-4 [&_pre]:pl-4 [&_pre]:outline-none [&_pre]:focus-visible:ring-2 [&_pre]:focus-visible:ring-ring"
+        className="min-w-0 flex-1 [&_pre]:scroll-fade-x [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:py-3.5 [&_pre]:pr-4 [&_pre]:pl-4 [&_pre]:outline-none [&_pre]:focus-visible:ring-2 [&_pre]:focus-visible:ring-ring"
         // Shiki escapes the code.
         dangerouslySetInnerHTML={{ __html: html }}
       />

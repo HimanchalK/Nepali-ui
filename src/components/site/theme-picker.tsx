@@ -99,7 +99,7 @@ export function ThemeCode({ className }: { className?: string }) {
         className
       )}
     >
-      <pre className="min-w-0 flex-1 overflow-x-auto px-4 py-3.5">
+      <pre className="scroll-fade-x min-w-0 flex-1 overflow-x-auto px-4 py-3.5">
         <code>{css(theme)}</code>
       </pre>
       <CopyButton text={css(theme)} label="Copy theme" className="m-1.5" />

@@ -1,12 +1,13 @@
 import Link from "next/link"
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "lucide-react"
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon } from "lucide-react"
 
 import { CodeBlock } from "@/components/docs/code-block"
 import { TableOfContents } from "@/components/docs/table-of-contents"
+import { DocsData } from "@/components/site/structured-data"
 import { ExampleTabs } from "@/components/docs/example-tabs"
 import { SceneOnce } from "@/components/scenes/scene-card"
 import { StillScene } from "@/components/scenes/scenes"
-import { DOCS, DOCS_PAGES, slugify, titleCase, type DocsEntry } from "@/lib/docs"
+import { DOCS_PAGES, docsTrail, slugify, titleCase, type DocsEntry } from "@/lib/docs"
 import { GITHUB_URL } from "@/lib/site"
 import { codeIn } from "@/lib/example-code"
 import { cn } from "@/lib/utils"
@@ -25,8 +26,10 @@ export function DocsPage({
   sections: DocsSection[]
 }) {
   const index = DOCS_PAGES.findIndex((page) => page.href === href)
-  const { title, description, source, scene } = DOCS_PAGES[index]
-  const group = DOCS.find(({ pages }) => pages.includes(DOCS_PAGES[index]))!
+  const page = DOCS_PAGES[index]
+  const { title, fullTitle = title, description, source, scene } = page
+  const trail = docsTrail(href)
+  const reportUrl = `${GITHUB_URL}/issues/new?title=${encodeURIComponent(`${title}: `)}`
   const headings = sections.map((section) => ({
     id: slugify(section.title),
     title: titleCase(section.title),
@@ -34,6 +37,7 @@ export function DocsPage({
 
   return (
     <div className="mx-auto flex w-full max-w-[64rem] gap-12 px-4 pt-8 sm:px-8 lg:pt-10">
+      <DocsData page={page} />
       <article className="min-w-0 flex-1">
         <header
           className={
@@ -42,11 +46,27 @@ export function DocsPage({
           }
         >
           <div className="min-w-0">
-            <p className="mb-2 text-[0.9375rem] text-muted-foreground">
-              {group.title}
-            </p>
+            {trail.length > 0 && (
+              <nav aria-label="Breadcrumb" className="mb-2">
+                <ol className="flex flex-wrap items-center gap-x-1.5 text-[0.9375rem] text-muted-foreground">
+                  {trail.map((step, i) => (
+                    <li key={step.href} className="flex items-center gap-1.5">
+                      {i > 0 && (
+                        <ChevronRightIcon aria-hidden className="size-3.5" />
+                      )}
+                      <Link
+                        href={step.href}
+                        className="rounded-sm py-1 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        {step.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
             <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight sm:text-[2.75rem]">
-              {title}
+              {fullTitle}
             </h1>
             <p className="mt-3 max-w-prose text-lg leading-snug text-muted-foreground">
               {description}
@@ -77,7 +97,7 @@ export function DocsPage({
             <section key={headings[i].id} aria-labelledby={headings[i].id}>
               <h2
                 id={headings[i].id}
-                className="mb-4 text-2xl leading-snug font-semibold tracking-tight"
+                className="found mb-4 w-fit text-2xl leading-snug font-semibold tracking-tight"
               >
                 <a
                   href={`#${headings[i].id}`}
@@ -104,7 +124,7 @@ export function DocsPage({
           <PagerLink page={DOCS_PAGES[index + 1]} next />
         </nav>
       </article>
-      <TableOfContents headings={headings} />
+      <TableOfContents headings={headings} reportUrl={reportUrl} />
     </div>
   )
 }
@@ -203,39 +223,41 @@ export function PropsTable({
   rows: [React.ReactNode, string, React.ReactNode][]
 }) {
   return (
-    <div
-      tabIndex={0}
-      role="region"
-      aria-label={label}
-      className="overflow-x-auto rounded-xl border bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      <table className="w-full text-[0.9375rem] leading-snug">
-        <thead className="border-b bg-code text-left">
-          <tr>
-            {headings.map((heading) => (
-              <th key={heading} scope="col" className="px-4 py-2.5 font-medium">
-                {heading}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y">
-          {rows.map(([name, type, description], i) => (
-            <tr key={i} className="hover:bg-accent/50">
-              <td
-                translate="no"
-                className="px-4 py-3 align-top font-mono text-[0.8125rem] font-medium text-primary"
-              >
-                {name}
-              </td>
-              <td className="px-4 py-3 align-top font-mono text-xs leading-5 text-muted-foreground">
-                {type}
-              </td>
-              <td className="min-w-56 px-4 py-3 align-top">{description}</td>
+    <div className="overflow-hidden rounded-xl border bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={label}
+        className="scroll-fade-x overflow-x-auto outline-none"
+      >
+        <table className="w-full text-[0.9375rem] leading-snug">
+          <thead className="border-b bg-code text-left">
+            <tr>
+              {headings.map((heading) => (
+                <th key={heading} scope="col" className="px-4 py-2.5 font-medium">
+                  {heading}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody className="divide-y">
+            {rows.map(([name, type, description], i) => (
+              <tr key={i} className="hover:bg-accent/50">
+                <td
+                  translate="no"
+                  className="px-4 py-3 align-top font-mono text-[0.8125rem] font-medium text-primary"
+                >
+                  {name}
+                </td>
+                <td className="px-4 py-3 align-top font-mono text-xs leading-5 text-muted-foreground">
+                  {type}
+                </td>
+                <td className="min-w-56 px-4 py-3 align-top">{description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }

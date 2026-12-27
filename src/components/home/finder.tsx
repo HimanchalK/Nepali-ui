@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { SearchIcon } from "lucide-react"
 
 import { countResults, NothingFound } from "@/components/site/search"
@@ -15,6 +16,7 @@ const EXAMPLES = ["birth date", "paisa", "ठेगाना", "naam"]
 /** Every component by what it is for, and a field that narrows the list. */
 export function Finder() {
   const [query, setQuery] = React.useState("")
+  const router = useRouter()
   const inputRef = React.useRef<HTMLInputElement>(null)
   const asked = query.trim()
   const groups = React.useMemo(
@@ -28,6 +30,8 @@ export function Finder() {
     [asked]
   )
   const count = groups.reduce((sum, { pages }) => sum + pages.length, 0)
+
+  const first = groups[0]?.pages[0]
 
   return (
     <div>
@@ -45,6 +49,12 @@ export function Finder() {
             placeholder="Try miti, ठेगाना or salary…"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              // Enter also ends a word in an input method.
+              if (event.key !== "Enter" || event.nativeEvent.isComposing) return
+              if (asked && first) router.push(first.href)
+            }}
+            enterKeyHint="go"
             className="h-15 min-w-0 flex-1 bg-transparent pt-1 pr-4 text-xl outline-none placeholder:text-muted-foreground"
           />
         </div>
@@ -58,11 +68,21 @@ export function Finder() {
                 setQuery(example)
                 inputRef.current?.focus({ preventScroll: true })
               }}
-              className="press h-10 cursor-pointer rounded-lg border bg-card px-3.5 text-[0.9375rem] outline-none hover:border-input hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+              aria-pressed={query === example}
+              className="press h-10 cursor-pointer rounded-lg border bg-card px-3.5 aria-pressed:border-primary aria-pressed:text-primary text-[0.9375rem] outline-none hover:border-input hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
             >
               {example}
             </button>
           ))}
+          {asked && first && (
+            <span
+              aria-hidden
+              className="ml-auto text-[0.9375rem] text-muted-foreground transition-opacity duration-150 starting:opacity-0 max-sm:hidden pointer-coarse:hidden"
+            >
+              {countResults(count)}. Enter opens{" "}
+              <span className="font-medium text-foreground">{first.title}</span>
+            </span>
+          )}
         </p>
       </div>
       <p role="status" className="sr-only">

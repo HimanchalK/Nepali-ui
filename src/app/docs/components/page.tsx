@@ -1,12 +1,11 @@
 import { SceneCard } from "@/components/scenes/scene-card"
 import { StillScene } from "@/components/scenes/scenes"
+import { DocsData } from "@/components/site/structured-data"
 import { DOCS, DOCS_PAGES, docsMetadata, slugify, START_HERE } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components")
 
-const { title, description } = DOCS_PAGES.find(
-  ({ href }) => href === "/docs/components"
-)!
+const page = DOCS_PAGES.find(({ href }) => href === "/docs/components")!
 
 const GROUPS = [
   { title: "Start Here", pages: START_HERE },
@@ -19,11 +18,12 @@ const GROUPS = [
 export default function Page() {
   return (
     <div className="mx-auto w-full max-w-[72rem] px-4 pt-8 pb-16 sm:px-8 lg:pt-10">
+      <DocsData page={page} />
       <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight sm:text-[2.75rem]">
-        {title}
+        {page.fullTitle}
       </h1>
       <p className="mt-3 max-w-prose text-lg leading-snug text-muted-foreground">
-        {description}
+        {page.description}
       </p>
       {GROUPS.map((group) => (
         <section
@@ -33,7 +33,7 @@ export default function Page() {
         >
           <h2
             id={slugify(group.title)}
-            className="text-2xl leading-snug font-semibold tracking-tight"
+            className="found w-fit text-2xl leading-snug font-semibold tracking-tight"
           >
             {group.title}
           </h2>

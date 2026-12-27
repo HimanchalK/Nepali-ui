@@ -228,11 +228,25 @@ function SearchPanel({ onDone }: { onDone: () => void }) {
       )}
       <p
         aria-hidden
-        className="flex shrink-0 gap-5 border-t px-4 pt-2.5 pb-2 text-sm text-muted-foreground max-sm:hidden pointer-coarse:hidden"
+        className="flex shrink-0 gap-5 border-t px-4 py-2.5 text-sm text-muted-foreground max-sm:hidden pointer-coarse:hidden"
       >
-        <span>↑ ↓ to move</span>
-        <span>Enter to open</span>
-        <span>Esc to close</span>
+        {[
+          ["↑", "↓", "to move"],
+          ["Enter", "to open"],
+          ["Esc", "to close"],
+        ].map((words) => (
+          <span key={words[0]} className="flex items-center gap-1.5">
+            {words.slice(0, -1).map((key) => (
+              <kbd
+                key={key}
+                className="inline-flex h-5.5 min-w-5.5 items-center justify-center rounded border border-b-2 bg-background px-1 font-sans text-xs leading-none"
+              >
+                {key}
+              </kbd>
+            ))}
+            <span className="leading-none">{words.at(-1)}</span>
+          </span>
+        ))}
       </p>
     </>
   )

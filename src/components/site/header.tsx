@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Logo } from "@/components/site/logo"
 import { LanguagePicker } from "@/components/site/language-picker"
 import { MobileMenu } from "@/components/site/mobile-menu"
+import { NavLink } from "@/components/site/nav-link"
 import { Search } from "@/components/site/search"
 import { ThemePicker } from "@/components/site/theme-picker"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -32,7 +33,7 @@ export function Header({
   menu?: React.ReactNode
 }) {
   return (
-    <header className="sticky top-0 z-30 overflow-x-clip bg-sky pt-[env(safe-area-inset-top)]">
+    <header className="site-header sticky top-0 z-30 overflow-x-clip bg-sky pt-[env(safe-area-inset-top)]">
       <a
         href="#content"
         className="fixed top-2 left-2 z-50 -translate-y-20 rounded-md bg-foreground px-4 py-2 text-background outline-none focus:translate-y-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
@@ -54,12 +55,12 @@ export function Header({
         </div>
         <div className="-mr-2.5 flex items-center">
           <nav aria-label="Main" className="mr-1 flex items-center">
-            <Link href="/docs" className={link}>
-              <span className="leading-none">Docs</span>
-            </Link>
-            <Link href="/docs/components" className={link}>
-              <span className="leading-none">Components</span>
-            </Link>
+            <NavLink href="/docs" className={link}>
+              Docs
+            </NavLink>
+            <NavLink href="/docs/components" className={link}>
+              Components
+            </NavLink>
             <a
               href={GITHUB_URL}
               aria-label="GitHub"

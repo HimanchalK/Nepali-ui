@@ -7,6 +7,7 @@ import { SelfFillingForm } from "@/components/home/self-filling-form"
 import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
 import { InstallCommand } from "@/components/site/install-command"
+import { HomeData } from "@/components/site/structured-data"
 import { ThemeCode, ThemeSwatches } from "@/components/site/theme-picker"
 
 const wrap = "mx-auto w-full max-w-6xl px-5 sm:px-8"
@@ -21,15 +22,15 @@ const CHECKS = [
   ],
   [
     "753 places",
-    "Every local level, with its wards. The total of 6,743 wards is the official one.",
+    "Every local level and its 6,743 wards, compared with the Survey Department and the General Post Office.",
   ],
   [
     "Six time zones",
     "The date tests run from Pago Pago to Kiritimati, so a birthday stays on its day.",
   ],
   [
-    "Still open",
-    "BS 2084 onwards is not official until it is published. Spellings of places have not been checked against a government list.",
+    "Every new year",
+    "The official calendar comes out year by year. BS 2084 onwards is worked out ahead, and checked again once it is published.",
   ],
 ]
 
@@ -40,7 +41,7 @@ function SectionHeading({
 }: {
   id: string
   title: string
-  children: string
+  children: React.ReactNode
 }) {
   return (
     <div>
@@ -50,7 +51,7 @@ function SectionHeading({
       >
         {title}
       </h2>
-      <p className="mt-2 max-w-prose text-lg leading-normal text-muted-foreground">
+      <p className="mt-2 max-w-prose text-lg leading-normal text-muted-foreground [&_a]:rounded-sm [&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/40 [&_a]:underline-offset-4 [&_a]:outline-none [&_a]:transition-colors [&_a]:hover:decoration-current [&_a]:focus-visible:ring-2 [&_a]:focus-visible:ring-ring">
         {children}
       </p>
     </div>
@@ -60,6 +61,7 @@ function SectionHeading({
 export default function HomePage() {
   return (
     <>
+      <HomeData />
       <Header />
       <main id="content" tabIndex={-1} className="outline-none">
         <div className="sky">
@@ -125,7 +127,8 @@ export default function HomePage() {
         >
           <SectionHeading id="checked" title="Checked Against Published Sources">
             BS month lengths follow no formula, so a wrong table means a wrong
-            birthday. Here is what was checked, and what is still open.
+            birthday. <Link href="/docs/sources">See every source</Link>, and
+            how it was compared.
           </SectionHeading>
           <dl>
             {CHECKS.map(([title, text]) => (

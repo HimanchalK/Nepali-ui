@@ -1,10 +1,13 @@
 import type { Metadata } from "next"
 
 import type { SceneName } from "@/components/scenes/scenes"
+import { SITE_NAME } from "@/lib/site"
 
 export interface DocsEntry {
   href: string
   title: string
+  /** The heading of the page, for people who come from a search engine. */
+  fullTitle?: string
   description: string
   /** The file on GitHub the page is about. */
   source?: string
@@ -41,6 +44,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       {
         href: "/docs",
         title: "Get started",
+        fullTitle: "Get Started with Nepali UI",
         description:
           "Add Nepali date, address, rupee and phone fields to any React project that uses shadcn/ui.",
         keywords: "install setup npm shadcn suru सुरु",
@@ -48,6 +52,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       {
         href: "/docs/components",
         title: "All components",
+        fullTitle: "All Nepali Components for React",
         description: "Every field and block, and what each of them does.",
         keywords: "list overview",
       },
@@ -59,6 +64,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "date-picker",
         title: "Date picker",
+        fullTitle: "Nepali Date Picker",
         description:
           "Pick one Bikram Sambat date, or a range of them, from a calendar.",
         sample: "मिति",
@@ -68,6 +74,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "date-input",
         title: "Date input",
+        fullTitle: "Nepali Date Input",
         description:
           "Type a Bikram Sambat date in English or Nepali digits, or pick it from a calendar.",
         sample: "२०५५-०४-१२",
@@ -76,6 +83,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "date-filter",
         title: "Date filter",
+        fullTitle: "Nepali Date Filter",
         description:
           "A bar above a list or report: today, this month, this fiscal year, or dates of your own.",
         sample: "यो महिना",
@@ -84,6 +92,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "wheel-picker",
         title: "Wheel picker",
+        fullTitle: "Nepali Date Wheel Picker",
         description:
           "Turn three wheels for the year, month and day. Made for a date of birth on a phone.",
         sample: "साउन १२",
@@ -92,6 +101,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "calendar",
         title: "Calendar",
+        fullTitle: "Nepali Calendar",
         description:
           "A Bikram Sambat calendar that stays open on the page, with AD dates in small print.",
         sample: "पात्रो",
@@ -101,6 +111,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "event-calendar",
         title: "Event calendar",
+        fullTitle: "Nepali Event Calendar",
         description:
           "A month in BS with your own events and holidays on it, and a list of them below.",
         sample: "दसैं",
@@ -109,6 +120,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "fiscal-year-picker",
         title: "Fiscal year picker",
+        fullTitle: "Nepali Fiscal Year Picker",
         description:
           "Pick a Nepali fiscal year, Shrawan to Asar, or one quarter or month of it.",
         sample: "२०८३/८४",
@@ -117,6 +129,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "countdown",
         title: "Countdown",
+        fullTitle: "Nepali Countdown",
         description:
           "“SEE सुरु हुन १२ दिन बाँकी”, or boxes that count days, hours, minutes and seconds.",
         sample: "१२ दिन",
@@ -131,6 +144,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         slug: "tithi",
         isNew: true,
         title: "Tithi",
+        fullTitle: "Nepali Tithi",
         source: "src/registry/nepali/lib/nepali-tithi.ts",
         description:
           "The lunar day under each date, worked out the way the official Panchangam does it.",
@@ -141,6 +155,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         slug: "holidays",
         isNew: true,
         title: "Holidays",
+        fullTitle: "Public Holidays of Nepal",
         source: "src/registry/nepali/lib/nepali-holidays.ts",
         description:
           "Public holidays from the Nepal Gazette, in red on the calendar, with who each one is for.",
@@ -151,6 +166,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         slug: "festivals",
         isNew: true,
         title: "Festivals",
+        fullTitle: "Festivals of Nepal",
         source: "src/registry/nepali/lib/nepali-festivals.ts",
         description:
           "Dashain, Tihar, Teej and the rest of the year, on the days of the official Panchangam.",
@@ -161,6 +177,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         slug: "upcoming-days",
         isNew: true,
         title: "Upcoming days",
+        fullTitle: "Upcoming Days",
         description:
           "What comes next, from any holidays, festivals and events, with long weekends in one piece.",
         sample: "४ दिन बिदा",
@@ -174,6 +191,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "name-input",
         title: "Name input",
+        fullTitle: "Nepali Name Input",
         description:
           "A name in English and Nepali side by side. Type the English, and the Nepali is written for you.",
         sample: "सीता",
@@ -182,6 +200,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "text-input",
         title: "Text input",
+        fullTitle: "Nepali Text Input",
         description:
           "Type romanized Nepali on any keyboard and get Devanagari, with spellings to choose from.",
         sample: "नमस्ते",
@@ -190,6 +209,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "phone-input",
         title: "Phone input",
+        fullTitle: "Nepal Phone Number Input",
         description:
           "Nepali mobile and landline numbers, typed any way people write them.",
         sample: "९८४१",
@@ -198,6 +218,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "avatar",
         title: "Avatar",
+        fullTitle: "Nepali Avatar",
         description:
           "A photo or initials that respect Nepali letters: श्रेष्ठ becomes श्रे, not श.",
         sample: "श्रे",
@@ -206,6 +227,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "code-input",
         title: "Code input",
+        fullTitle: "Nepali Code Input",
         description:
           "The code of a text message, in English or Nepali digits, with “send again” that counts down.",
         sample: "४ ८ २ १",
@@ -219,6 +241,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "address-picker",
         title: "Address picker",
+        fullTitle: "Nepal Address Picker",
         description:
           "Province, district, municipality and ward, step by step or found by name.",
         sample: "कास्की",
@@ -228,6 +251,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         slug: "postal-code-input",
         isNew: true,
         title: "Postal code input",
+        fullTitle: "Nepal Postal Code Input",
         description:
           "The new postal code of any address, filled in from the municipality. Or type a code to find the place.",
         sample: "३०६०८",
@@ -236,6 +260,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "map-picker",
         title: "Map picker",
+        fullTitle: "Nepal Map Picker",
         description:
           "Choose a province or a district on a map of Nepal. Shares its values with the address picker.",
         sample: "७ प्रदेश",
@@ -249,6 +274,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "amount-input",
         title: "Amount input",
+        fullTitle: "Nepali Rupee Input",
         description:
           "Rupees with lakh and crore commas as you type, and the amount in words.",
         sample: "१,५०,०००",
@@ -257,6 +283,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "receipt",
         title: "Receipt",
+        fullTitle: "Nepali Receipt and Tax Invoice",
         description:
           "A paper bill or tax invoice with a BS date, VAT and the amount in words. It prints without the page around it.",
         sample: "रसिद",
@@ -270,6 +297,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "search",
         title: "Search",
+        fullTitle: "Nepali Search",
         description:
           "A dropdown that finds श्रेष्ठ when you type “shrestha”, in any list you give it.",
         sample: "shrestha",
@@ -278,6 +306,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "data-table",
         title: "Data table",
+        fullTitle: "Nepali Data Table",
         description:
           "Sorts क to ज्ञ, finds names typed in English letters, and shows BS dates and lakh and crore.",
         sample: "क–ज्ञ",
@@ -286,6 +315,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "display",
         title: "Display",
+        fullTitle: "Nepali Date and Amount Display",
         description:
           "Show BS dates, “३ दिन अघि” and lakh and crore amounts in tables, cards and text.",
         sample: "३ दिन अघि",
@@ -294,6 +324,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "timeline",
         title: "Timeline",
+        fullTitle: "Nepali Timeline",
         description:
           "What happened when, in BS: the steps of an application, or a history by month or year.",
         sample: "२०७९",
@@ -302,6 +333,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "activity-graph",
         title: "Activity graph",
+        fullTitle: "Nepali Activity Graph",
         description:
           "A square for each day, by Nepali month. For attendance, habits, sales or study.",
         sample: "हाजिरी",
@@ -315,6 +347,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       {
         href: "/docs/forms",
         title: "Forms guide",
+        fullTitle: "Nepali Dates in Forms",
         description:
           "Use the fields in a plain form or with React Hook Form, and send dates to a server safely.",
         keywords: "faram फारम submit validation server",
@@ -322,6 +355,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "form-steps",
         title: "Form steps",
+        fullTitle: "Nepali Form Steps",
         description:
           "A long form in steps, १, २, ३. Each step is checked before the next, and nothing is lost.",
         sample: "१ २ ३",
@@ -330,6 +364,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       {
         href: "/docs/blocks/application-form",
         title: "Application form",
+        fullTitle: "Nepali Application Form",
         description:
           "A job application with names in both scripts, date of birth, phone, address and salary.",
         source: "src/registry/nepali/blocks/nepali-application-form.tsx",
@@ -345,6 +380,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       {
         href: "/docs/date-functions",
         title: "Date functions",
+        fullTitle: "Nepali Date Conversion Functions",
         description:
           "Convert, format and parse Bikram Sambat dates. Works without React.",
         source: "src/registry/nepali/lib/nepali-date.ts",
@@ -355,6 +391,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       {
         href: "/docs/text-functions",
         title: "Text functions",
+        fullTitle: "Preeti to Unicode and Text Functions",
         description:
           "Preeti to Unicode and back, Nepali slugs and Nepali digits. Small, and without React or other packages.",
         source: "src/registry/nepali/lib/nepali-preeti.ts",
@@ -370,6 +407,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       {
         href: "/docs/sources",
         title: "Sources",
+        fullTitle: "Sources of the Dates and Places",
         description:
           "Where the dates, places and tax rules come from, and how they were checked.",
         keywords: "srot स्रोत reference law rules data official license credits",
@@ -406,9 +444,46 @@ export const START_HERE = [
   "name-input",
 ].map((slug) => DOCS_PAGES.find((page) => page.scene === slug)!)
 
+/** Where a page is on the site, from the docs down to its group. */
+export function docsTrail(href: string): { title: string; href: string }[] {
+  if (href === "/docs") return []
+  const group = DOCS.find(({ pages }) => pages.some((page) => page.href === href))
+  const docs = { title: "Docs", href: "/docs" }
+  // Only these groups have a place in the list of all components.
+  if (!group?.pages.some((page) => page.scene)) return [docs]
+  return [
+    docs,
+    { title: group.title, href: `/docs/components#${slugify(group.title)}` },
+  ]
+}
+
+/** The picture that is shown with a shared link. Drawn in `app/og`. */
+export const shareImage = (href: string) => `/og${href}.png`
+
 export function docsMetadata(href: string): Metadata {
-  const { title, description } = DOCS_PAGES.find((page) => page.href === href)!
-  return { title, description }
+  const page = DOCS_PAGES.find((page) => page.href === href)!
+  const { description } = page
+  const heading = page.fullTitle ?? page.title
+  const isComponent = href.startsWith("/docs/components/")
+  const title = isComponent ? `${heading} for React` : heading
+  const images = [
+    { url: shareImage(href), width: 1200, height: 630, alt: heading },
+  ]
+  return {
+    title,
+    description,
+    // These take the place of the ones in the layout as a whole.
+    openGraph: {
+      type: "article",
+      locale: "en_US",
+      url: href,
+      siteName: SITE_NAME,
+      title,
+      description,
+      images,
+    },
+    twitter: { card: "summary_large_image", title, description, images },
+  }
 }
 
 /** "Date of birth" to "date-of-birth". */

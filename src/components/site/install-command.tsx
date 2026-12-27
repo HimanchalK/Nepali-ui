@@ -1,16 +1,15 @@
 "use client"
 
-import * as React from "react"
-
 import { CopyButton } from "@/components/site/copy-button"
-import { addCommand, RUNNERS } from "@/lib/site"
-
-type Manager = keyof typeof RUNNERS
-const MANAGERS = Object.keys(RUNNERS) as Manager[]
+import {
+  PACKAGE_MANAGERS as MANAGERS,
+  usePackageManager,
+} from "@/components/site/use-package-manager"
+import { addCommand } from "@/lib/site"
 
 /** The install command of a registry item, for each package manager. */
 export function InstallCommand({ item }: { item: string }) {
-  const [manager, setManager] = React.useState<Manager>("npm")
+  const [manager, setManager] = usePackageManager()
   const command = addCommand(item, manager)
 
   return (
