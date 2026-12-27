@@ -119,6 +119,34 @@ export const SOURCES: SourceGroup[] = [
     ],
   },
   {
+    title: "Times",
+    summary: "The parts of the day in the Unicode standard for languages, with one word changed.",
+    checked: "2026-12-28",
+    usedBy: ["/docs/components/time-input"],
+    sources: [
+      {
+        title: "Hours of each part of the day (dayPeriods.xml)",
+        by: "Unicode CLDR",
+        href: "https://github.com/unicode-org/cldr/blob/main/common/supplemental/dayPeriods.xml",
+        use: "Where each part of the day begins and ends in Nepali: at 4, 12, 16, 19 and 22 o’clock.",
+      },
+      {
+        title: "Nepali words (ne.xml)",
+        by: "Unicode CLDR",
+        href: "https://github.com/unicode-org/cldr/blob/main/common/main/ne.xml",
+        use: "The words बिहान, साँझ, बेलुकी and रात. For the afternoon it has अपरान्ह.",
+      },
+      {
+        title: "Nepali Wikipedia",
+        by: "Wikipedia",
+        href: "https://ne.wikipedia.org",
+        use: "Its search finds दिउँसो on 146 pages and अपरान्ह on 14. Its articles also have बिहान ३ बजे, बेलुका ६ बजे and राति ८ बजे, so the field reads those words for more hours than the standard gives them.",
+        compared: true,
+      },
+    ],
+    note: "The afternoon is shown as दिउँसो, which is more common. अपरान्ह is nearly the word for PM in the same standard, अपराह्न, so it is read as PM.",
+  },
+  {
     title: "Tithi",
     summary: "The rules of the Surya Siddhanta. All 730 days of 2082 and 2083 match the official Panchangam.",
     checked: "2026-12-27",

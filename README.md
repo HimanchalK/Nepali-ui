@@ -33,6 +33,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-name-input` | `NepaliNameInput`, a name in English and Nepali: type one and the other is written |
 | `nepali-date-filter` | `NepaliDateFilter`, a bar with today, this month, this fiscal year or dates of your own |
 | `nepali-wheel-picker` | `NepaliWheelPicker`, year, month and day on wheels, for a date of birth on a phone |
+| `nepali-time-input` | `NepaliTimeInput`, a time typed or chosen from a list. १९:०० is बेलुकी ७:००, and it asks when ७:०० has no word |
 | `nepali-search` | `NepaliSearch`, a dropdown where typing "shrestha" finds श्रेष्ठ in your own list |
 | `nepali-code-input` | `NepaliCodeInput`, a code from a text message in either kind of digits, with "send again" |
 | `nepali-citizenship-input` | `NepaliCitizenshipInput`, the number, district, date and type of a citizenship certificate |

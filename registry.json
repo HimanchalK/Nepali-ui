@@ -728,6 +728,38 @@
       ]
     },
     {
+      "name": "nepali-time-input",
+      "type": "registry:ui",
+      "title": "Nepali Time Input",
+      "description": "Time of the day, typed or chosen from a list, with Nepali words for the part of the day or AM and PM.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/ui/nepali-time-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-time.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "nepali-receipt",
       "type": "registry:ui",
       "title": "Nepali Receipt",
