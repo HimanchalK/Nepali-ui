@@ -458,6 +458,65 @@ export const SOURCES: SourceGroup[] = [
     note: "Mobile numbers are only checked for how they begin and how long they are, because operators keep getting new prefixes.",
   },
   {
+    title: "Citizenship certificates",
+    summary: "The Citizenship Act and Rules of 2063, and the districts of Schedule 4 of the Constitution.",
+    checked: "2026-12-28",
+    usedBy: ["/docs/components/citizenship-input"],
+    parts: [
+      {
+        title: "Districts of today",
+        text: "The 77 of the address picker, with the names of the Constitution to find them by.",
+      },
+      {
+        title: "Former districts",
+        text: "Nawalparasi and Rukum, each in two parts since the Constitution of 2015, and Tibrikot, which was a district until 1975. The other 73 on the list of the 1971 census are still districts.",
+      },
+    ],
+    sources: [
+      {
+        title: "Nepal Citizenship Rules, 2063",
+        by: "Ministry of Home Affairs",
+        href: "https://daobanke.moha.gov.np/upload/423b75b4fd65c86138bbeb700c27f502/files/nepal_citizenship_rules_2063_2006.pdf",
+        use: "The certificates themselves (Schedules 2 and 8), with the number, the date and the type, and a certificate of its own for naturalization by marriage.",
+        official: true,
+      },
+      {
+        title: "Nepal Citizenship Act, 2063, as amended in 2082",
+        by: "Ministry of Home Affairs",
+        href: "https://daonawalparasiwest.moha.gov.np/upload/ae46aadf6d62d202d6e69722dd0f2de5/files/नेपाल_नागरिकता_ऐन_२०६३_२०८२_समेत.pdf",
+        use: "The words for each type, in Nepali: descent (section 3), naturalized (section 5) and non-resident (section 7क).",
+        official: true,
+      },
+      {
+        title: "Application for non-resident citizenship, Schedule 8ग",
+        by: "Ministry of Home Affairs",
+        href: "https://daobara.moha.gov.np/assets/57/%E0%A4%85%E0%A4%A8%E0%A5%81%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80_%E0%A5%AE%E0%A4%97.pdf/file",
+        use: "It asks for the same four things: type, number, district and date of issue. The Nepali labels are from here.",
+        official: true,
+      },
+      {
+        title: "Constitution of Nepal, Schedule 4",
+        by: "English translation, through ecoi.net",
+        href: "https://www.ecoi.net/en/file/local/2122159/constitution_of_nepal.pdf",
+        use: "The 77 districts, with the two parts of Nawalparasi and of Rukum.",
+      },
+      {
+        title: "Nepal census of 1971",
+        by: "Wikipedia",
+        href: "https://en.wikipedia.org/wiki/1971_Nepal_census",
+        use: "The 75 districts before 1975, among them Tibrikot, compared with those of today.",
+      },
+      {
+        title: "Development in Karnali and the Food Crisis",
+        by: "Martin Chautari",
+        href: "https://www.martinchautari.org.np/storage/files/food-crisis-in-karnali-chapter-1.pdf",
+        use: "That Tibrikot was one of the districts of Karnali Zone from 1962.",
+        compared: true,
+      },
+    ],
+    note: "No official format of the certificate number was found, so the field takes a number as it is written and does not say whether it is right.",
+  },
+  {
     title: "Preeti",
     summary: "The keys of the font, from two open packages and checked against the font.",
     checked: "2026-12-26",

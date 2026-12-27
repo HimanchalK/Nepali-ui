@@ -246,6 +246,16 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         sample: "४ ८ २ १",
         keywords: "otp sms code कोड verify login",
       }),
+      component({
+        slug: "citizenship-input",
+        isNew: true,
+        title: "Citizenship input",
+        fullTitle: "Nepali Citizenship Certificate Input",
+        description:
+          "The number, district, date and type of a citizenship certificate, with the districts that only older ones name.",
+        sample: "नागरिकता",
+        keywords: "nagarikta नागरिकता praman patra प्रमाणपत्र jilla जिल्ला kyc id number certificate",
+      }),
     ],
   },
   {
