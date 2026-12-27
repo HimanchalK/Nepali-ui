@@ -20,6 +20,7 @@ export const SAMPLES = {
   Name: "नाम",
   Address: "ठेगाना",
   Phone: "फोन",
+  "Postal code": "हुलाक कोड",
   Parent: "अभिभावक",
   "Parent’s name": "अभिभावकको नाम",
   "Fee (Rs.)": "शुल्क (रु.)",

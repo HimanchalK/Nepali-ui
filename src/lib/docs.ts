@@ -172,6 +172,14 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         keywords: "thegana ठेगाना jilla जिल्ला palika पालिका wada वडा pradesh प्रदेश",
       }),
       component({
+        slug: "postal-code-input",
+        title: "Postal code input",
+        description:
+          "The new postal code of any address, filled in from the municipality. Or type a code to find the place.",
+        sample: "३०६०८",
+        keywords: "hulak हुलाक कोड zip pin postcode post office 44600",
+      }),
+      component({
         slug: "map-picker",
         title: "Map picker",
         description:

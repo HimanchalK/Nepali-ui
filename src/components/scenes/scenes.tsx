@@ -20,6 +20,7 @@ import {
   toDevanagariDigits,
 } from "@/registry/nepali/lib/nepali-date"
 import { formatPhone } from "@/registry/nepali/lib/nepali-phone"
+import { getPostalCode } from "@/registry/nepali/lib/nepali-postal"
 import { formatRelativeTime } from "@/registry/nepali/lib/nepali-relative-time"
 import { searchNepali } from "@/registry/nepali/lib/nepali-search"
 import { suggestWords, toNepaliText } from "@/registry/nepali/lib/nepali-text"
@@ -347,6 +348,52 @@ function AddressScene({ step }: SceneProps) {
           {formatShortAddress(HOME, "ne")}
         </p>
       </Appear>
+    </Hang>
+  )
+}
+
+const CAPITAL = { province: 3, district: 27, municipality: 307, ward: 16 }
+const POSTAL_CODE = getPostalCode(CAPITAL, { ward: true })!
+/** Where each part of the code begins, and what it stands for. */
+const POSTAL_PARTS = [
+  [POSTAL_CODE.slice(0, 1), PROVINCES.find(({ id }) => id === CAPITAL.province)!.name.en, "Province"],
+  [POSTAL_CODE.slice(1, 3), DISTRICTS.find(({ id }) => id === CAPITAL.district)!.name.en, "District"],
+  [POSTAL_CODE.slice(3, 5), "Metropolitan", "Municipality"],
+  [POSTAL_CODE.slice(5), String(CAPITAL.ward), "Ward"],
+]
+
+function PostalScene({ step }: SceneProps) {
+  return (
+    <Hang>
+      <div
+        className={cn(
+          PAPER,
+          "flex h-[4.8em] w-[19em] items-center justify-center gap-[0.25em] pt-[0.4em] text-[1em]"
+        )}
+      >
+        {POSTAL_PARTS.map(([digits], i) => (
+          <span
+            key={i}
+            className={cn(
+              "text-[2.7em] leading-none font-semibold tabular-nums transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none",
+              i < step ? "opacity-100" : "translate-y-[-0.4em] opacity-0",
+              i === 3 && "text-muted-foreground"
+            )}
+          >
+            {digits}
+          </span>
+        ))}
+      </div>
+      <div className="mt-[1.1em] flex gap-[0.5em]">
+        {POSTAL_PARTS.map(([, name, level], i) => (
+          <Appear key={level} when={i < step} className="w-[4.7em] text-center">
+            <p className="text-[0.75em] leading-tight opacity-80">{level}</p>
+            <p className="text-[0.8em] leading-tight font-semibold whitespace-nowrap">
+              {name}
+            </p>
+          </Appear>
+        ))}
+      </div>
     </Hang>
   )
 }
@@ -1043,6 +1090,7 @@ export const SCENES = {
   "text-input": scene(TextScene, PHRASE.length + 1, 150),
   "date-picker": scene(DatePickerScene, 10, 260),
   "address-picker": scene(AddressScene, 6, 550),
+  "postal-code-input": scene(PostalScene, 6, 650),
   "amount-input": scene(AmountScene, RUPEES.length + 1, 420),
   "fiscal-year-picker": scene(FiscalScene, 14, 150),
   "date-input": scene(DateInputScene, TYPED_DATE.length + 2, 260),

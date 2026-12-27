@@ -110,7 +110,9 @@ Compared again on 2026-12-27 with `bikram-sambat`, `@sbmdkl/nepali-date-converte
 ## Address data (2026-12-24)
 
 - From `sagautam5/local-states-nepal` (MIT). Compared with `nepali-geo-pro-max` and Wikipedia: all 753 local levels match, and the total of 6,743 wards is the official one.
-- Two ward counts are disputed: Janakpurdham (25, `nepali-geo-pro-max` has 24) and Ilam (12, Wikipedia has 10).
+- Two ward counts were disputed: Janakpurdham (25, `nepali-geo-pro-max` has 24) and Ilam (12, Wikipedia has 10). The General Post Office list of 2025 has ours, and the same count for all 753.
+- Postal codes (2026-12-27): `nepali-postal-data.ts` is made from that list, read from the Internet Archive, because gpo.gov.np did not answer. 707 names matched as they are, the rest by spelling within their district. Mahakali in Kanchanpur is चाँदनी-दोधारा there. The old codes are recognised by district number (01 to 75), not by a list. 67 numbers are in both systems, and the new meaning wins.
+- `NepaliPostalCodeInput` is an add-on: the address picker does not know of it. They share a `NepaliAddress`.
 - About 100 English and Nepali spellings were corrected, mostly after Wikipedia. Not checked against a government list.
 - Mergers of local levels were being discussed in 2026. Add new ids; never reuse old ones.
 
@@ -188,5 +190,5 @@ From the owner's list. None is decided or designed.
 - [ ] BS 1991 is only backed by two npm datasets. Check it against a published calendar if one turns up.
 - [ ] BS 1989: `bikram-sambat` and `@sbmdkl/nepali-date-converter` disagree with our table. Check it too.
 - [ ] BS 2084 onwards is not official yet (2084 expected around late January 2027). Check the table when it is published; it also sets the end of fiscal year 2083/84.
-- [ ] Check address spellings against a government list.
+- [ ] Check address spellings against a government list. The General Post Office list (`.claude/research/postal/`, 2026-12-27) has every place, but is itself carelessly spelled.
 - [ ] Have a Nepali speaker read the number words in `nepali-amount.ts`. Two npm packages agree on every number, but spell some differently.
