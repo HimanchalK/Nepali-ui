@@ -342,7 +342,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         href: "/docs/text-functions",
         title: "Text functions",
         description:
-          "Preeti to Unicode, Nepali slugs and Nepali digits. Small, and without React or other packages.",
+          "Preeti to Unicode and back, Nepali slugs and Nepali digits. Small, and without React or other packages.",
         source: "src/registry/nepali/lib/nepali-preeti.ts",
         scene: "text-functions",
         sample: "प्रीति",

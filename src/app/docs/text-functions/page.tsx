@@ -1,4 +1,4 @@
-import { PreetiDemo, SlugDemo, DigitsDemo } from "@/components/docs/demos/text-functions"
+import { PreetiDemo, UnicodeDemo, SlugDemo, DigitsDemo } from "@/components/docs/demos/text-functions"
 import { DocsPage, Example, Text } from "@/components/docs/page"
 import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
@@ -21,6 +21,20 @@ preetiToUnicode("g]kfn ;/sf/") // "नेपाल सरकार"`}>
 </Example>
 <InstallCommand item="nepali-preeti" />
 <Text>For old documents and databases typed in the Preeti font. The text must be in Preeti as a whole: nothing marks where English starts, so an English word in between becomes nonsense. Read the result before you save it over the original.</Text>
+            </>
+          ),
+        },
+        {
+          title: "Unicode to Preeti",
+          content: (
+            <>
+<Example code={`import { unicodeToPreeti } from "@/lib/nepali-preeti"
+
+unicodeToPreeti("नेपाल सरकार") // "g]kfn ;/sf/"`}>
+<UnicodeDemo />
+</Example>
+<InstallCommand item="nepali-preeti" />
+<Text>For printers and offices that still ask for Preeti. Paste the result and set it in the Preeti font, which must be installed. Numbers become Nepali ones, as the font has no others. English words stay as they are, so set those in another font. A few symbols, such as @ and &amp;, are not in Preeti.</Text>
             </>
           ),
         },

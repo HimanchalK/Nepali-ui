@@ -10,7 +10,10 @@ import {
   fromDevanagariDigits,
   toDevanagariDigits,
 } from "@/registry/nepali/lib/nepali-date"
-import { preetiToUnicode } from "@/registry/nepali/lib/nepali-preeti"
+import {
+  preetiToUnicode,
+  unicodeToPreeti,
+} from "@/registry/nepali/lib/nepali-preeti"
 import { nepaliSlug } from "@/registry/nepali/lib/nepali-slug"
 
 export function PreetiDemo() {
@@ -38,6 +41,34 @@ export function PreetiDemo() {
           className="block min-h-16 rounded-md border bg-card px-3 py-2 text-lg leading-relaxed break-words whitespace-pre-wrap"
         >
           {preetiToUnicode(text)}
+        </output>
+      </div>
+    </FieldGroup>
+  )
+}
+
+export function UnicodeDemo() {
+  const { t } = useLanguage()
+  const [text, setText] = React.useState("नेपाल सरकार\nशिक्षा मन्त्रालय")
+  return (
+    <FieldGroup className="max-w-lg">
+      <Field>
+        <FieldLabel htmlFor="unicode">{t("Text in Unicode", "युनिकोडमा लेखिएको")}</FieldLabel>
+        <Textarea
+          id="unicode"
+          lang="ne"
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+          spellCheck={false}
+        />
+      </Field>
+      <div>
+        <p className="mb-2 font-medium">{t("Preeti", "प्रीति")}</p>
+        <output
+          htmlFor="unicode"
+          className="block min-h-16 rounded-md border bg-card px-3 py-2 font-mono leading-relaxed break-words whitespace-pre-wrap"
+        >
+          {unicodeToPreeti(text)}
         </output>
       </div>
     </FieldGroup>

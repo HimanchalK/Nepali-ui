@@ -1271,8 +1271,8 @@
     {
       "name": "nepali-preeti",
       "type": "registry:lib",
-      "title": "Preeti to Unicode",
-      "description": "Turn text typed in the Preeti font into Unicode.",
+      "title": "Preeti and Unicode",
+      "description": "Turn text typed in the Preeti font into Unicode, and Unicode into Preeti.",
       "files": [
         {
           "path": "src/registry/nepali/lib/nepali-preeti.ts",

@@ -363,7 +363,7 @@ export const SOURCES: SourceGroup[] = [
   },
   {
     title: "Preeti",
-    summary: "The keys of the font, from two open packages.",
+    summary: "The keys of the font, from two open packages and checked against the font.",
     checked: "2026-12-26",
     usedBy: ["/docs/text-functions"],
     sources: [

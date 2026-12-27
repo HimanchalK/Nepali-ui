@@ -1,5 +1,5 @@
 // The keys of the Preeti font. Checked against preeti2unicode and
-// nepali-keyboard-layouts (both MIT).
+// nepali-keyboard-layouts (both MIT), and against the font.
 
 const VIRAMA = "्"
 
@@ -23,7 +23,7 @@ const KEYS: Record<string, string> = {
   "Å": "हृ", "Æ": "”", "Ë": "ङ्ग", "Ì": "न्न", "Í": "ङ्क", "Î": "ङ्ख", "Ö": "=",
   "Ø": "्य", "Ù": ";", "Ú": "’", "Û": "!", "Ü": "%", "Ý": "ट्ठ", "ß": "द्म", "å": "द्व",
   "æ": "“", "ç": "ॐ", "÷": "/", "ˆ": "फ्", "˜": "ऽ", "‘": "ॅ", "„": "ध्र", "•": "ड्ड",
-  "…": "‘", "‰": "झ्", "‹": "ङ्घ", "›": "द्र",
+  "…": "‘", "‰": "झ्", "‹": "ङ्घ", "›": "द्र", "–": "-", "Þ": "़",
 }
 
 /** Letters that are drawn as another letter and the hook of "m". */
@@ -37,8 +37,8 @@ const SHORT_I = "\ue001"
 const HOOK = "\ue002"
 
 const LETTER = "[क-ह]़?"
-/** Letters joined to one: स्त्र. */
-const CLUSTER = `(?:${LETTER}${VIRAMA})*${LETTER}`
+/** Letters joined to one: स्त्र. May hold a joiner, as गर्‍यो does. */
+const CLUSTER = `(?:${LETTER}${VIRAMA}[\\u200c\\u200d]?)*${LETTER}`
 const SIGN = "[ा-ौ]"
 
 const HOOK_BEFORE = new RegExp(
@@ -89,6 +89,8 @@ export function preetiToUnicode(text: string): string {
       .replace(/([ा-ौँंः])\1+/g, "$1")
       .replace(/ेा|ाे/g, "ो")
       .replace(/ैा|ाै/g, "ौ")
+      .replace(/ाॅ|ॅा/g, "ॉ")
+      .replace(/अॉ/g, "ऑ")
       .replace(/अो/g, "ओ")
       .replace(/अौ/g, "औ")
       .replace(/अा/g, "आ")
@@ -97,4 +99,126 @@ export function preetiToUnicode(text: string): string {
       .replace(/(^|[^\u0900-\u097f])ः/g, "$1:")
       .normalize("NFC")
   )
+}
+
+/** The keys of each letter, for the other way around. */
+const TYPED = new Map<string, string>([
+  // Where two keys draw the same, the first is the one that people type.
+  ...Object.entries(KEYS)
+    .map(([key, letter]): [string, string] => [letter, key])
+    .reverse(),
+  ["आ", "cf"], ["ई", "O{"], ["ऊ", "pm"], ["ऐ", "P]"], ["ऑ", "cf‘"],
+  ["ओ", "cf]"], ["औ", "cf}"], ["ि", "l"], ["ो", "f]"], ["ौ", "f}"],
+  ["ॉ", "f‘"], ["क्र", "qm"], ["क्त", "Qm"], ["क्ष", "If"], ["ण", "0f"],
+  ["ष", "if"], ["फ", "km"], ["झ", "em"], ["झ्", "‰"], ["॥", ".."],
+  [":", "M"], ["–", "—"], ["…", "==="], ["\u200c", ""], ["\u200d", ""],
+])
+
+/** Letters that have a key together, the longest first. */
+const JOINED = [...TYPED.keys()]
+  .filter((letters) => /^[क-ह]्./.test(letters))
+  .sort((a, b) => b.length - a.length)
+
+/** Joined letters that stay so before another: द्ध्य, but half a त twice in त्त्य. */
+const STAYS_JOINED = /^(?:[टठडढद]|क्ष|ज्ञ|र्\u200d)|र$/
+
+/** Keys of letters without a bar at the end, that others are joined to. */
+const ROUND = /[5-9ª§¶Ý•°24ß¢›]Þ?$/
+
+/** The keys of letters joined to one. */
+function typeCluster(cluster: string) {
+  let keys = ""
+  for (let i = 0; i < cluster.length; ) {
+    const rest = cluster.slice(i)
+    const joined = JOINED.find(
+      (letters) =>
+        rest.startsWith(letters) &&
+        (rest[letters.length] !== VIRAMA || STAYS_JOINED.test(letters))
+    )
+    if (joined) {
+      keys += TYPED.get(joined)
+      i += joined.length
+    } else if (rest.startsWith("्र")) {
+      // Before the hook of फ: "k|m".
+      if (keys.endsWith("m")) keys = `${keys.slice(0, -1)}|m`
+      else keys += /[5-9§¶Ý•°]Þ?$/.test(keys) ? "«" : "|"
+      i += 2
+    } else if (rest.startsWith("्य") && ROUND.test(keys)) {
+      keys += "Ø"
+      i += 2
+    } else {
+      // Half a letter, unless र is drawn on it or its virama is to be seen.
+      const half = /^[क-ह]्(?![र\u200c])/.exec(rest)?.[0]
+      const letter = half && TYPED.has(half) ? half : rest[0]
+      keys += TYPED.get(letter) ?? letter
+      i += letter.length
+    }
+  }
+  return keys
+}
+
+const SYLLABLE = new RegExp(
+  `(र${VIRAMA}(?=[क-ह]))?(${CLUSTER})(${SIGN}*)`,
+  "g"
+)
+
+function typeSyllable(cluster: string, signs: string, hasReph: boolean) {
+  let keys = typeCluster(cluster)
+  let after = signs.replaceAll("ि", "")
+  const isShortI = after !== signs
+
+  // रु, रू and हृ have a key of their own.
+  const own = TYPED.get(cluster.slice(-1) + after[0])
+  if (own && /[/x]$/.test(keys)) {
+    keys = keys.slice(0, -1) + own
+    after = after.slice(1)
+  }
+  // Below the letter, and so before its hook: "k'm" is फु.
+  if (keys.endsWith("m") && /^[ुूृ]/.test(after)) {
+    keys = `${keys.slice(0, -1)}${TYPED.get(after[0])}m`
+    after = after.slice(1)
+  }
+  return (
+    (isShortI ? "l" : "") +
+    keys +
+    [...after].map((sign) => TYPED.get(sign) ?? sign).join("") +
+    (hasReph ? "{" : "")
+  )
+}
+
+/** Straight quotes become curly and numbers Nepali, as Preeti has no others. */
+function prepare(text: string) {
+  return text
+    .replace(/(^|[\s([{“‘])"/g, "$1“")
+    .replace(/(^|[\s([{“‘])'/g, "$1‘")
+    .replaceAll('"', "”")
+    .replaceAll("'", "’")
+    .replace(/[0-9]/g, (digit) => "०१२३४५६७८९"[Number(digit)])
+}
+
+/**
+ * Turns Unicode into the keys of the Preeti font: नेपाल is "g]kfn". Show the
+ * result in that font. English words are left as they are, for another font.
+ */
+export function unicodeToPreeti(text: string): string {
+  return text
+    .split(/([!-~]*[A-Za-z][!-~]*)/)
+    .map((part, i) => {
+      if (i % 2) return part
+      const nepali = prepare(part).replace(/[\u0900-\u097f]+/g, (letters) =>
+        letters.normalize("NFD")
+      )
+      let keys = ""
+      let end = 0
+      const typeOthers = (others: string) =>
+        [...others].map((other) => TYPED.get(other) ?? other).join("")
+      for (const match of nepali.matchAll(SYLLABLE)) {
+        const [all, reph, cluster, signs] = match
+        keys += typeOthers(nepali.slice(end, match.index))
+        keys += typeSyllable(cluster, signs, Boolean(reph))
+        end = match.index + all.length
+      }
+      return keys + typeOthers(nepali.slice(end))
+    })
+    .join("")
 }

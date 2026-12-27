@@ -1,6 +1,6 @@
 import { DISTRICTS, MUNICIPALITIES, PROVINCES } from "@/registry/nepali/lib/nepali-address"
 import { fromDevanagariDigits, parseNepaliNumber, toDevanagariDigits } from "@/registry/nepali/lib/nepali-digits"
-import { preetiToUnicode } from "@/registry/nepali/lib/nepali-preeti"
+import { preetiToUnicode, unicodeToPreeti } from "@/registry/nepali/lib/nepali-preeti"
 import { nepaliSlug, toRomanNepali } from "@/registry/nepali/lib/nepali-slug"
 import { WORDS } from "@/registry/nepali/lib/nepali-words"
 
@@ -61,6 +61,20 @@ describe("preetiToUnicode", () => {
       expect(preetiToUnicode(text)).not.toMatch(/[\ue000-\ue002]/)
     }
     expect(preetiToUnicode("")).toBe("")
+  })
+})
+
+describe("unicodeToPreeti", () => {
+  it.each([
+    ["नेपाल सरकार", "g]kfn ;/sf/"], ["शिक्षा मन्त्रालय", "lzIff dGqfno"], ["विद्यालय", "ljBfno"], ["प्रधानमन्त्री", "k|wfgdGqL"], ["कार्यक्रम", "sfo{qmd"],
+    ["आर्थिक वर्ष २०८३/८४", "cfly{s jif{ @)*#÷*$"], ["फोन", "kmf]g"], ["फुटबल", "k'm6an"], ["फ्रि", "lk|m"], ["झण्डा", "em08f"], ["ऊर्जा", "pmhf{"], ["ईश्वर", "O{Zj/"], ["औषधि", "cf}iflw"],
+    ["रु. ३.५०", "?= #=%)"], ["रूप", "¿k"], ["हृदय", "Åbo"], ["छन्", "5g\\"], ["राष्ट्रिय", "/fli6«o"], ["गर्‍यो", "u¥of]"], ["नाट्य", "gf6Ø"], ["सङ्क्षेप", ";ª\\If]k"], ["सङ्ग्रह", ";ª\\u|x"], ["शास्त्र", "zf:q"], ["पढ़", "k9Þ"],
+    ["(क) कति?", "-s_ slt<"], ["\"नेपाल\"", "æg]kfnÆ"], ["वडा 12-13", "j8f !@–!#"], ["मेरो email: a.b@c.com हो।", "d]/f] email: a.b@c.com xf]."], ["", ""],
+  ])("%s is %s", (unicode, preeti) => expect(unicodeToPreeti(unicode)).toBe(preeti))
+
+  it("is read back as it was, for every word and place", () => {
+    const words = [...WORDS.trim().split(/\s+/).map((entry) => entry.split(":")[0]), ...[...PROVINCES, ...DISTRICTS, ...MUNICIPALITIES].map(({ name }) => name.ne), "गर्‍यो", "डॉक्टर", "ऑफिस", "मिति : २०८३-०९-११", "क्यापाँ, फाँट; “हो!” ‘छ’ ५% ऽ ॐ", "उत्त्रास", "त्त्यो द्ध्यो द्र्यो", "गर्‍यि", "बड़ा"]
+    expect(words.map((word) => [word.normalize("NFC"), unicodeToPreeti(word), preetiToUnicode(unicodeToPreeti(word))]).filter(([word, , back]) => back !== word)).toEqual([])
   })
 })
 

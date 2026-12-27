@@ -1,6 +1,6 @@
 # Nepali UI
 
-Components for Nepal, for [shadcn/ui](https://ui.shadcn.com): Bikram Sambat (BS) date pickers and an event calendar, a Nepali text input for any keyboard, address and map pickers, rupee and phone inputs, tables that sort क to ज्ञ, receipts and tax invoices, and functions such as Preeti to Unicode.
+Components for Nepal, for [shadcn/ui](https://ui.shadcn.com): Bikram Sambat (BS) date pickers and an event calendar, a Nepali text input for any keyboard, address and map pickers, rupee and phone inputs, tables that sort क to ज्ञ, receipts and tax invoices, and functions such as Preeti to Unicode and back.
 
 Try every field at [nepali-ui.vercel.app](https://nepali-ui.vercel.app). Switch between ENG and NP at the top to see the components, and their code, in either language.
 
@@ -51,7 +51,7 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-calendar` | `NepaliCalendar` only |
 | `nepali-date` | Conversion, formatting and parsing only, no React |
 | `nepali-digits` | "२०८३" to "2083" and back, and `parseNepaliNumber` |
-| `nepali-preeti` | `preetiToUnicode`: "g]kfn" to नेपाल |
+| `nepali-preeti` | `preetiToUnicode`: "g]kfn" to नेपाल, and `unicodeToPreeti` for the way back |
 | `nepali-slug` | `nepaliSlug`: "मेरो नाम" to "mero-naam" |
 
 Adding several? Set up the short name `@nepali` once:
