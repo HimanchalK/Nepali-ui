@@ -1,7 +1,6 @@
 import { CodeBlock } from "@/components/docs/code-block"
 import { PhotoInputDemo, SignatureDemo } from "@/components/docs/demos/photo-input"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/photo-input")
@@ -10,6 +9,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/photo-input"
+      install="nepali-photo-input"
       sections={[
         {
           title: "Preview",
@@ -34,10 +34,6 @@ const [photo, setPhoto] = React.useState<File>()
 <Text>Drag the photo, or use the buttons and the arrow keys. Two fingers zoom on a phone. The person here is drawn. Choose a photo of your own to try it: it stays in your browser.</Text>
             </>
           ),
-        },
-        {
-          title: "Install",
-          content: <InstallCommand item="nepali-photo-input" />,
         },
         {
           title: "Which size to ask for",

@@ -3,7 +3,6 @@ import Link from "next/link"
 import { CodeBlock } from "@/components/docs/code-block"
 import { CitizenshipDemo } from "@/components/docs/demos/citizenship-input"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 import { CITIZENSHIP_TYPES } from "@/registry/nepali/lib/nepali-citizenship"
 
@@ -13,6 +12,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/citizenship-input"
+      install="nepali-citizenship-input"
       sections={[
         {
           title: "Preview",
@@ -33,14 +33,6 @@ const [certificate, setCertificate] = React.useState<NepaliCitizenship>({})
 </Example>
 <Text>Try an invented number, such as <code>१२-३४-५६-७८९०१</code>, and look for “Nawalparasi” in the districts. Nothing you type here is stored or sent.</Text>
 <Text>These are personal data, so ask for them only when you need them.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-citizenship-input" />
             </>
           ),
         },

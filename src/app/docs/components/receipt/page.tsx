@@ -4,7 +4,6 @@ import {
   VatIncludedDemo,
 } from "@/components/docs/demos/receipt"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/receipt")
@@ -13,6 +12,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/receipt"
+      install="nepali-receipt"
       sections={[
         {
           title: "Preview",
@@ -48,14 +48,6 @@ export default function Page() {
 <Text>Give it what was sold, and it adds up the bill in whole paisa, so the lines always come to the total. Rice has no VAT in Nepal, so it is marked <code>exempt</code>: the discount is shared out, and only the rest is taxed.</Text>
 <Text>The paper is white in a dark theme too, as it will be when it is printed. It has no state, so it works in a server component.</Text>
 <Text>Give <code>received</code> what was paid. More than the total, and the bill shows the change. Less, and it shows what is left to pay.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-receipt" />
             </>
           ),
         },

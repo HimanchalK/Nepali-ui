@@ -2,7 +2,6 @@ import Link from "next/link"
 
 import { CalendarDemo } from "@/components/docs/demos/calendar"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/calendar")
@@ -11,6 +10,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/calendar"
+      install="nepali-calendar"
       sections={[
         {
           title: "Preview",
@@ -28,14 +28,6 @@ const [date, setDate] = React.useState<Date>()
 />`}>
 <CalendarDemo />
 </Example>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-calendar" />
             </>
           ),
         },

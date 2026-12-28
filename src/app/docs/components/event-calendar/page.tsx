@@ -2,7 +2,6 @@ import Link from "next/link"
 
 import { EventCalendarDemo } from "@/components/docs/demos/event-calendar"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/event-calendar")
@@ -11,6 +10,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/event-calendar"
+      install="nepali-event-calendar"
       sections={[
         {
           title: "Preview",
@@ -29,14 +29,6 @@ const events: NepaliEvent[] = [
 <EventCalendarDemo />
 </Example>
 <Text>Press a day to see only what is on it, and again for the whole month. On a phone, the bars become dots and the names are in the list.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-event-calendar" />
             </>
           ),
         },

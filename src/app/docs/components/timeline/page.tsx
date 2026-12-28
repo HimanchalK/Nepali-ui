@@ -1,6 +1,5 @@
 import { TimelineDemo, TimelineGroupDemo } from "@/components/docs/demos/timeline"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/timeline")
@@ -9,6 +8,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/timeline"
+      install="nepali-timeline"
       sections={[
         {
           title: "Preview",
@@ -29,14 +29,6 @@ export default function Page() {
 <TimelineDemo />
 </Example>
 <Text>It has no state, so it works in a server component.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-timeline" />
             </>
           ),
         },

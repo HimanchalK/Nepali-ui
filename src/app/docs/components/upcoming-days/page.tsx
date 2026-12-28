@@ -3,7 +3,6 @@ import Link from "next/link"
 import { UpcomingDaysDemo } from "@/components/docs/demos/day-info"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/upcoming-days")
@@ -12,6 +11,10 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/upcoming-days"
+      install="nepali-upcoming-days"
+      installNote={
+<Text>The list has no days of its own. Give it <Link href="/docs/components/holidays">holidays</Link>, <Link href="/docs/components/festivals">festivals</Link>, your own events, or all of them. They are the same events as those of the <Link href="/docs/components/event-calendar">event calendar</Link>.</Text>
+      }
       sections={[
         {
           title: "Preview",
@@ -42,15 +45,6 @@ const events = [
 <NepaliUpcomingDays events={events} note={holidayStatus(2083)} />`}>
 <UpcomingDaysDemo />
 </Example>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-upcoming-days" />
-<Text>The list has no days of its own. Give it <Link href="/docs/components/holidays">holidays</Link>, <Link href="/docs/components/festivals">festivals</Link>, your own events, or all of them. They are the same events as those of the <Link href="/docs/components/event-calendar">event calendar</Link>.</Text>
             </>
           ),
         },

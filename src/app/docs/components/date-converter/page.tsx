@@ -1,7 +1,6 @@
 import { ConverterDemo } from "@/components/docs/demos/date-converter"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 import { convertBSToAD, getDaysInBSMonth } from "@/registry/nepali/lib/nepali-date"
 import { format } from "date-fns"
@@ -24,6 +23,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/date-converter"
+      install="nepali-date-converter"
       sections={[
         {
           title: "Preview",
@@ -41,14 +41,6 @@ const [date, setDate] = React.useState<Date>()
 />`}>
 <ConverterDemo />
 </Example>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-date-converter" />
             </>
           ),
         },

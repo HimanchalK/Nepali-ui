@@ -1,7 +1,6 @@
 import { DateOfBirthDemo, DatePickerDemo, LimitsDemo, NepaliDemo, RangeDemo, ShortcutsDemo, TimeDemo } from "@/components/docs/demos/date-picker"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/date-picker")
@@ -10,6 +9,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/date-picker"
+      install="nepali-date-picker"
       sections={[
         {
           title: "Preview",
@@ -22,14 +22,6 @@ const [date, setDate] = React.useState<Date>()
 <NepaliDatePicker value={date} onValueChange={setDate} />`}>
 <DatePickerDemo />
 </Example>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-date-picker" />
             </>
           ),
         },

@@ -1,6 +1,5 @@
 import { StepFormDemo, StepsDemo } from "@/components/docs/demos/form-steps"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/form-steps")
@@ -9,6 +8,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/form-steps"
+      install="nepali-form-steps"
       sections={[
         {
           title: "Preview",
@@ -31,14 +31,6 @@ export default function Page() {
 <StepFormDemo />
 </Example>
 <Text>“Next” checks the fields of the step with the browser’s own rules, such as <code>required</code>. All steps stay in one form, so going back loses nothing, and the data is sent once, at the end. A server action in <code>action</code> works too.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-form-steps" />
             </>
           ),
         },

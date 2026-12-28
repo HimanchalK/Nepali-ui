@@ -5,6 +5,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { TableOfContents } from "@/components/docs/table-of-contents"
 import { DocsData } from "@/components/site/structured-data"
 import { ExampleTabs } from "@/components/docs/example-tabs"
+import { InstallCommand } from "@/components/site/install-command"
 import { SceneOnce } from "@/components/scenes/scene-card"
 import { StillScene } from "@/components/scenes/scenes"
 import { DOCS_PAGES, docsTrail, slugify, titleCase, type DocsEntry } from "@/lib/docs"
@@ -20,11 +21,30 @@ export interface DocsSection {
 /** A page of the docs. Its title and description come from `lib/docs`. */
 export function DocsPage({
   href,
-  sections,
+  install,
+  installNote,
+  sections: [first, ...rest],
 }: {
   href: string
+  /** The registry item. Adds "Install" as the second section. */
+  install?: string
+  /** What to say under its command. */
+  installNote?: React.ReactNode
   sections: DocsSection[]
 }) {
+  const sections = [first]
+  if (install) {
+    sections.push({
+      title: "Install",
+      content: (
+        <>
+          <InstallCommand item={install} />
+          {installNote}
+        </>
+      ),
+    })
+  }
+  sections.push(...rest)
   const index = DOCS_PAGES.findIndex((page) => page.href === href)
   const page = DOCS_PAGES[index]
   const { title, fullTitle = title, description, source, scene } = page

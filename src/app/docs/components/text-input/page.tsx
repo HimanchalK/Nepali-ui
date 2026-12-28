@@ -1,7 +1,6 @@
 import { TextAreaDemo, TextDemo } from "@/components/docs/demos/text-input"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/text-input")
@@ -24,6 +23,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/text-input"
+      install="nepali-text-input"
       sections={[
         {
           title: "Preview",
@@ -39,10 +39,6 @@ const [name, setName] = React.useState("")
 <Text>Type the way you would in a chat. Space takes the first spelling, and the ↑ and ↓ keys choose another. Nothing is sent anywhere: the words and rules are part of the component.</Text>
             </>
           ),
-        },
-        {
-          title: "Install",
-          content: <InstallCommand item="nepali-text-input" />,
         },
         {
           title: "Keys",

@@ -1,6 +1,5 @@
 import { DateFilterDemo } from "@/components/docs/demos/date-filter"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/date-filter")
@@ -9,6 +8,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/date-filter"
+      install="nepali-date-filter"
       sections={[
         {
           title: "Preview",
@@ -28,14 +28,6 @@ const [range, setRange] = React.useState<DateRange>()
 <DateFilterDemo />
 </Example>
 <Text>The field at the end always shows the dates, so “this fiscal year” is never a riddle. Open it to choose others. Months and fiscal years are whole ones of the BS calendar.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-date-filter" />
             </>
           ),
         },

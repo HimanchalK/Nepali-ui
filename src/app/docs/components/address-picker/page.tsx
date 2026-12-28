@@ -1,7 +1,6 @@
 import { AddressDemo, AddressSearchDemo, DistrictDemo } from "@/components/docs/demos/address-picker"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/address-picker")
@@ -25,6 +24,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/address-picker"
+      install="nepali-address-picker"
       sections={[
         {
           title: "Preview",
@@ -38,14 +38,6 @@ const [address, setAddress] = React.useState<NepaliAddress>({})
 <AddressDemo />
 </Example>
 <Text>The value holds ids, which stay the same in both languages and are safe to store.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-address-picker" />
             </>
           ),
         },

@@ -1,7 +1,6 @@
 import { NationalIdDemo } from "@/components/docs/demos/national-id-input"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 import Link from "next/link"
 
@@ -20,6 +19,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/national-id-input"
+      install="nepali-national-id-input"
       sections={[
         {
           title: "Preview",
@@ -34,14 +34,6 @@ const [nin, setNin] = React.useState<string>()
 <NationalIdDemo />
 </Example>
 <Text>Type or paste the number in English or Nepali digits, with or without dashes. The value is always the 10 digits, like <code>1234567890</code>.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-national-id-input" />
             </>
           ),
         },

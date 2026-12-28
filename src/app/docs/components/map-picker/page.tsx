@@ -1,6 +1,5 @@
 import { MapDemo, ProvinceMapDemo } from "@/components/docs/demos/map-picker"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/map-picker")
@@ -9,6 +8,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/map-picker"
+      install="nepali-map-picker"
       sections={[
         {
           title: "Preview",
@@ -26,10 +26,6 @@ const [address, setAddress] = React.useState<NepaliAddress>({})
 <Text>Choose a province and the map moves in to its districts, which leaves room for a thumb. The value is the one of the <a href="/docs/components/address-picker">address picker</a>, so the two can work together, as here.</Text>
             </>
           ),
-        },
-        {
-          title: "Install",
-          content: <InstallCommand item="nepali-map-picker" />,
         },
         {
           title: "Keys",

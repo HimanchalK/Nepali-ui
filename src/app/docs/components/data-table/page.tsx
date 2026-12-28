@@ -1,6 +1,5 @@
 import { TableDemo } from "@/components/docs/demos/data-table"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/data-table")
@@ -9,6 +8,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/data-table"
+      install="nepali-data-table"
       sections={[
         {
           title: "Preview",
@@ -35,14 +35,6 @@ const columns: NepaliColumn<Student>[] = [
 <TableDemo />
 </Example>
 <Text>Search for “gyanu”, “chaitra” or “12500”. Press a heading to sort by it, again to turn the order around, and once more for the order the rows came in.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-data-table" />
             </>
           ),
         },

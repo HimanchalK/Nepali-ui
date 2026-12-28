@@ -1,7 +1,6 @@
 import { DisplayDemo } from "@/components/docs/display-demo"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/display")
@@ -10,6 +9,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/display"
+      install="nepali-display"
       sections={[
         {
           title: "Preview",
@@ -34,10 +34,6 @@ import { NepaliRelativeTime } from "@/components/ui/nepali-relative-time"
 <Text>Hold the pointer over a date to see it in AD, over a relative time to see its date, and over the total to see all of its digits.</Text>
             </>
           ),
-        },
-        {
-          title: "Install",
-          content: <InstallCommand item="nepali-display" />,
         },
         {
           title: "Dates",

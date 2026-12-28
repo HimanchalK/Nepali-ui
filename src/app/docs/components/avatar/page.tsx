@@ -1,7 +1,6 @@
 import { AvatarDemo, AvatarStackDemo } from "@/components/docs/demos/avatar"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/avatar")
@@ -10,6 +9,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/avatar"
+      install="nepali-avatar"
       sections={[
         {
           title: "Preview",
@@ -24,10 +24,6 @@ export default function Page() {
 <Text>The usual <code>name[0]</code> takes one character, and श्रे is four of them. It turns श्रेष्ठ into श and क्षेत्री into क. This one keeps the whole syllable.</Text>
             </>
           ),
-        },
-        {
-          title: "Install",
-          content: <InstallCommand item="nepali-avatar" />,
         },
         {
           title: "Examples",

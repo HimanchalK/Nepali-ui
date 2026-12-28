@@ -1,7 +1,6 @@
 import { FiscalYearDemo, FiscalYearOnlyDemo } from "@/components/docs/demos/fiscal-year-picker"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/fiscal-year-picker")
@@ -26,6 +25,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/fiscal-year-picker"
+      install="nepali-fiscal-year-picker"
       sections={[
         {
           title: "Preview",
@@ -39,14 +39,6 @@ const [period, setPeriod] = React.useState<FiscalPeriod>()
 <FiscalYearDemo />
 </Example>
 <Text>The value is <code>{"{ from, to }"}</code>, the first and last day, so it also works with the range picker.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-fiscal-year-picker" />
             </>
           ),
         },

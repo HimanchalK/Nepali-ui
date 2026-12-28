@@ -5,7 +5,6 @@ import {
 } from "@/components/docs/demos/exchange-rates"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/exchange-rates")
@@ -14,6 +13,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/exchange-rates"
+      install="nepali-exchange-rates"
       sections={[
         {
           title: "Preview",
@@ -25,14 +25,6 @@ export default function Page() {
 <ConverterDemo />
 </Example>
 <Text>Type either amount, and the other follows. The rates on this page were saved on 28 December 2026. Your browser then asks Nepal Rastra Bank for those of today. If that fails, the saved ones stay, with their own date.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-exchange-rates" />
             </>
           ),
         },

@@ -8,7 +8,6 @@ import {
   SpansDemo,
 } from "@/components/docs/demos/opening-hours"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/opening-hours")
@@ -17,6 +16,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/opening-hours"
+      install="nepali-opening-hours"
       sections={[
         {
           title: "Preview",
@@ -39,14 +39,6 @@ const hours = {
 <OpeningHoursDemo />
 </Example>
 <Text>Each row is for the next such day, counted from today. The line on top changes by itself when the hour comes.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-opening-hours" />
             </>
           ),
         },

@@ -1,7 +1,6 @@
 import { FatherNameDemo, NameDemo } from "@/components/docs/demos/name-input"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/name-input")
@@ -10,6 +9,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/name-input"
+      install="nepali-name-input"
       sections={[
         {
           title: "Preview",
@@ -25,10 +25,6 @@ const [name, setName] = React.useState<NepaliName>({ en: "", ne: "" })
 <Text>Citizenship certificates and national IDs carry a name in both scripts. Here people type it once and check the other.</Text>
             </>
           ),
-        },
-        {
-          title: "Install",
-          content: <InstallCommand item="nepali-name-input" />,
         },
         {
           title: "How it works",

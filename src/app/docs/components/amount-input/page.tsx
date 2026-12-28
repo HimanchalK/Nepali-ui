@@ -1,7 +1,6 @@
 import { AmountDemo, NepaliAmountDemo } from "@/components/docs/demos/amount-input"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/amount-input")
@@ -19,6 +18,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/amount-input"
+      install="nepali-amount-input"
       sections={[
         {
           title: "Preview",
@@ -32,14 +32,6 @@ const [amount, setAmount] = React.useState<number | undefined>(1250000)
 <AmountDemo />
 </Example>
 <Text>The value is an ordinary number, in rupees.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-amount-input" />
             </>
           ),
         },

@@ -1,7 +1,6 @@
 import { PhoneDemo } from "@/components/docs/demos/phone-input"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/phone-input")
@@ -19,6 +18,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/phone-input"
+      install="nepali-phone-input"
       sections={[
         {
           title: "Preview",
@@ -32,14 +32,6 @@ const [phone, setPhone] = React.useState<string>()
 <PhoneDemo />
 </Example>
 <Text>Works with or without <code>+977</code>, and tidies the number when the field loses focus. The value is always like <code>+9779841234567</code>.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-phone-input" />
             </>
           ),
         },

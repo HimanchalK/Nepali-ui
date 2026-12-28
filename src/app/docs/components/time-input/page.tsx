@@ -3,7 +3,6 @@ import Link from "next/link"
 import { CodeBlock } from "@/components/docs/code-block"
 import { Clock24Demo, OfficeHoursDemo, TimeDemo } from "@/components/docs/demos/time-input"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 import { DAY_PARTS } from "@/registry/nepali/lib/nepali-time"
 
@@ -25,6 +24,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/time-input"
+      install="nepali-time-input"
       sections={[
         {
           title: "Preview",
@@ -43,14 +43,6 @@ const [time, setTime] = React.useState<string>() // "19:30"
 <TimeDemo />
 </Example>
 <Text>Type a time or choose one from the list. It reads “7 pm”, “19:30”, “10.30 am”, “साँझ ६ बजे” and “बेलुका ७:३०”, in both languages.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-time-input" />
             </>
           ),
         },

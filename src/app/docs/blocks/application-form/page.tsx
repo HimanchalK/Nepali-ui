@@ -1,6 +1,5 @@
 import { DocsPage, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 import { ApplicationFormDemo } from "@/components/docs/application-form-demo"
 
@@ -25,6 +24,13 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/blocks/application-form"
+      install="nepali-application-form"
+      installNote={
+        <>
+<Text>This adds the form and every field in it. Remove what you don&apos;t need: it is your file now.</Text>
+<Text>The Nepali name follows the English one, and the permanent address follows the lists above it. Both can be edited, and what you correct is kept.</Text>
+        </>
+      }
       sections={[
         {
           title: "Preview",
@@ -32,16 +38,6 @@ export default function Page() {
             <div className="rounded-lg border bg-card p-5 sm:p-8">
               <ApplicationFormDemo />
             </div>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-application-form" />
-<Text>This adds the form and every field in it. Remove what you don&apos;t need: it is your file now.</Text>
-<Text>The Nepali name follows the English one, and the permanent address follows the lists above it. Both can be edited, and what you correct is kept.</Text>
-            </>
           ),
         },
         {

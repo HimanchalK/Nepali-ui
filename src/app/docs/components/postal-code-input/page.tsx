@@ -4,7 +4,6 @@ import {
   PostalCodeOnlyDemo,
 } from "@/components/docs/demos/postal-code-input"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/postal-code-input")
@@ -13,6 +12,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/postal-code-input"
+      install="nepali-postal-code-input"
       sections={[
         {
           title: "Preview",
@@ -28,14 +28,6 @@ const [address, setAddress] = React.useState<NepaliAddress>({})
 <PostalCodeDemo />
 </Example>
 <Text>Choose a municipality and its code is there, ready to copy. Or type a code, and the province, district and municipality fill themselves in. The two fields only share their value, so the address picker works the same without this one.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-postal-code-input" />
             </>
           ),
         },

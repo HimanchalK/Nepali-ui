@@ -1,6 +1,5 @@
 import { WheelDemo, WheelPopoverDemo } from "@/components/docs/demos/wheel-picker"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/wheel-picker")
@@ -9,6 +8,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/wheel-picker"
+      install="nepali-wheel-picker"
       sections={[
         {
           title: "Preview",
@@ -26,14 +26,6 @@ import { parseBSDate } from "@/lib/nepali-date"
 <WheelDemo />
 </Example>
 <Text>Swipe or scroll a wheel, or press a row. There is no date until a wheel is turned, so nobody sends a birthday they didn’t choose. For a date near today, the <a href="/docs/components/date-picker">date picker</a> is quicker.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-wheel-picker" />
             </>
           ),
         },

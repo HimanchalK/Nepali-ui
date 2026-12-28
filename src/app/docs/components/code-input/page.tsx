@@ -1,6 +1,5 @@
 import { CodeDemo } from "@/components/docs/demos/code-input"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/code-input")
@@ -9,6 +8,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/code-input"
+      install="nepali-code-input"
       sections={[
         {
           title: "Preview",
@@ -27,14 +27,6 @@ export default function Page() {
 <CodeDemo />
 </Example>
 <Text>Type <code>123456</code> or <code>१२३४५६</code>, or paste a whole message with the code in it. You always get English digits. Phones offer the code from the message by themselves.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-code-input" />
             </>
           ),
         },

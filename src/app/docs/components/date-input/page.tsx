@@ -1,6 +1,5 @@
 import { InputDemo } from "@/components/docs/demos/date-input"
 import { DocsPage, Example, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 import Link from "next/link"
 
@@ -10,6 +9,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/date-input"
+      install="nepali-date-input"
       sections={[
         {
           title: "Preview",
@@ -24,14 +24,6 @@ export default function Page() {
 </Field>`}>
 <InputDemo />
 </Example>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-date-input" />
             </>
           ),
         },

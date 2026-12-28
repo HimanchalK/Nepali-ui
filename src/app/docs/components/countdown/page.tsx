@@ -1,6 +1,5 @@
 import { CountdownDemo, CountdownBoxesDemo } from "@/components/docs/demos/countdown"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/countdown")
@@ -9,6 +8,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/countdown"
+      install="nepali-countdown"
       sections={[
         {
           title: "Preview",
@@ -20,14 +20,6 @@ export default function Page() {
 <CountdownDemo />
 </Example>
 <Text>A day is counted from midnight to midnight, so everybody reads the same number all day. Until the page has loaded, it shows the BS date.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-countdown" />
             </>
           ),
         },

@@ -2,7 +2,6 @@ import Link from "next/link"
 
 import { DayInfoDemo, PatroDemo } from "@/components/docs/demos/day-info"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/tithi")
@@ -11,6 +10,10 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/tithi"
+      install="nepali-tithi"
+      installNote={
+<Text>It works without tables of days, for any year. Add <code>nepali-calendar</code> or <code>nepali-event-calendar</code> if you don’t have one yet.</Text>
+      }
       sections={[
         {
           title: "Preview",
@@ -32,15 +35,6 @@ const [date, setDate] = React.useState<Date>()
 <DayInfoDemo show="tithi" />
 </Example>
 <Text>Choose a day for its full name and when it ends. The date pickers take <code>dayInfo</code> too.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-tithi" />
-<Text>It works without tables of days, for any year. Add <code>nepali-calendar</code> or <code>nepali-event-calendar</code> if you don’t have one yet.</Text>
             </>
           ),
         },

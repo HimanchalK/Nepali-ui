@@ -1,7 +1,6 @@
 import { ProductSearchDemo, SearchDemo } from "@/components/docs/demos/search"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/search")
@@ -18,6 +17,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/search"
+      install="nepali-search"
       sections={[
         {
           title: "Preview",
@@ -39,10 +39,6 @@ const [student, setStudent] = React.useState<string>()
 <Text>Your list can be in Nepali, English or both, and so can the search. The search runs in the browser: nothing is sent anywhere.</Text>
             </>
           ),
-        },
-        {
-          title: "Install",
-          content: <InstallCommand item="nepali-search" />,
         },
         {
           title: "What it finds",

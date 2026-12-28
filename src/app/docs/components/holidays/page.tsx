@@ -3,7 +3,6 @@ import Link from "next/link"
 import { DayInfoDemo } from "@/components/docs/demos/day-info"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components/holidays")
@@ -12,6 +11,10 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/holidays"
+      install="nepali-holidays"
+      installNote={
+<Text>It has the holidays of 2083, checked on 27 December 2026. Those of 2084 are not published yet: the calendar says so, and <code>getHolidays(2084).isPublished</code> is false. Add the item again to get a newer list.</Text>
+      }
       sections={[
         {
           title: "Preview",
@@ -35,15 +38,6 @@ const [date, setDate] = React.useState<Date>()
 />`}>
 <DayInfoDemo show="holidays" />
 </Example>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-holidays" />
-<Text>It has the holidays of 2083, checked on 27 December 2026. Those of 2084 are not published yet: the calendar says so, and <code>getHolidays(2084).isPublished</code> is false. Add the item again to get a newer list.</Text>
             </>
           ),
         },

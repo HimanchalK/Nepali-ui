@@ -1,7 +1,6 @@
 import { CodeBlock } from "@/components/docs/code-block"
 import { LandAreaDemo } from "@/components/docs/demos/land-area"
 import { DocsPage, Example, PropsTable, Text } from "@/components/docs/page"
-import { InstallCommand } from "@/components/site/install-command"
 import { docsMetadata } from "@/lib/docs"
 import { formatSquareFeet, formatSquareMetres, joinLandArea } from "@/registry/nepali/lib/nepali-land-area"
 import Link from "next/link"
@@ -22,6 +21,7 @@ export default function Page() {
   return (
     <DocsPage
       href="/docs/components/land-area"
+      install="nepali-land-area"
       sections={[
         {
           title: "Preview",
@@ -40,14 +40,6 @@ const [area, setArea] = React.useState<number>() // in square feet
 <LandAreaDemo />
 </Example>
 <Text>Type 20 aana and leave the field: it becomes 1 ropani and 4 aana. The smallest unit takes two decimals, the others whole numbers.</Text>
-            </>
-          ),
-        },
-        {
-          title: "Install",
-          content: (
-            <>
-<InstallCommand item="nepali-land-area" />
             </>
           ),
         },
