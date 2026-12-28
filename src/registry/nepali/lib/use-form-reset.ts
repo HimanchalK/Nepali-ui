@@ -11,7 +11,8 @@ export function useFormReset(
   onReset: () => void
 ) {
   const latest = React.useRef(onReset)
-  React.useEffect(() => {
+  // A form action resets the form as it renders, before any `useEffect` runs.
+  React.useLayoutEffect(() => {
     latest.current = onReset
   })
   React.useEffect(() => {

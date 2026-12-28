@@ -1,4 +1,4 @@
-import { useRef } from "react"
+import { useActionState, useRef } from "react"
 import { act, fireEvent, render, screen } from "@testing-library/react"
 
 import { searchAddress } from "@/registry/nepali/lib/nepali-address-search"
@@ -236,4 +236,31 @@ it("reads the chosen date after the label", () => {
   const date = convertBSToAD({ year: 2081, month: 0, day: 1 })!
   render(<><label htmlFor="d">Joined on</label><NepaliDatePicker id="d" value={date} /></>)
   expect(screen.getByRole("button", { name: "Joined on" })).toHaveAccessibleDescription("Baishakh 1st, 2081")
+})
+
+it("shows the default that a form action returns, and not the one before it", async () => {
+  function Form() {
+    const [state, action] = useActionState(
+      async (_: unknown, form: FormData) => ({ phone: String(form.get("phone")) }),
+      null
+    )
+    return (
+      <form action={action}>
+        <NepaliPhoneInput name="phone" defaultValue={state?.phone} />
+      </form>
+    )
+  }
+  const { container } = render(<Form />)
+  const input = screen.getByRole<HTMLInputElement>("textbox")
+  fireEvent.change(input, { target: { value: "9841234567" } })
+  // `act` would run the effects sooner than a browser does.
+  const environment = globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+  environment.IS_REACT_ACT_ENVIRONMENT = false
+  try {
+    container.querySelector("form")!.requestSubmit()
+    await new Promise((done) => setTimeout(done, 100))
+  } finally {
+    environment.IS_REACT_ACT_ENVIRONMENT = true
+  }
+  expect(input).toHaveValue("984-1234567")
 })
