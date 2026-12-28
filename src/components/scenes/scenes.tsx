@@ -933,6 +933,43 @@ function ReceiptScene({ step }: SceneProps) {
   )
 }
 
+const SOLD: [name: string, quantity: string, amount: number][] = [
+  ["चामल", "२", 3700],
+  ["चिनी", "१.५", 142.5],
+  ["साबुन", "४", 260],
+]
+
+/** Items are written one by one, and the total under them follows. */
+function BillScene({ step }: SceneProps) {
+  const total = SOLD.slice(0, step).reduce((sum, [, , amount]) => sum + amount, 0)
+  return (
+    <Hang>
+      <div lang="ne" className={cn(PAPER, "w-[17em] px-[1em] py-[0.8em]")}>
+        <div className="space-y-[0.4em]">
+          {SOLD.map(([name, quantity, amount], i) => (
+            <div
+              key={name}
+              className="grid h-[1.9em] grid-cols-[1fr_2.4em_4em] items-center gap-[0.4em] rounded-[0.35em] border border-input px-[0.6em] leading-none"
+            >
+              {step > i && (
+                <>
+                  <span className="font-medium">{name}</span>
+                  <span className="text-muted-foreground">{quantity}</span>
+                  <span className="text-right tabular-nums">{formatAmount(amount, "ne")}</span>
+                </>
+              )}
+            </div>
+          ))}
+        </div>
+        <p className="mt-[0.6em] flex justify-between text-[1.2em] leading-none font-semibold tabular-nums">
+          <span>जम्मा</span>
+          <span>{formatAmount(total, "ne")}</span>
+        </p>
+      </div>
+    </Hang>
+  )
+}
+
 /** Fixed, of 28 December 2026. */
 const EXCHANGED: [amount: number, rate: ExchangeRate][] = [
   [500, { code: "INR", name: "Indian Rupee", unit: 100, buy: 160, sell: 160.15 }],
@@ -1658,6 +1695,7 @@ export const SCENES = {
   "wheel-picker": scene(WheelScene, 6, 1100),
   "time-input": scene(TimeScene, HOURS_OF_A_DAY.length, 1200),
   receipt: scene(ReceiptScene, 7, 420),
+  "bill-maker": scene(BillScene, 4, 900),
   "exchange-rates": scene(ExchangeScene, EXCHANGED.length, 1300),
   "event-calendar": scene(EventsScene, 7, 550),
   tithi: scene(TithiScene, 15, 180),

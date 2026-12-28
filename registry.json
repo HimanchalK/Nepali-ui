@@ -870,6 +870,52 @@
       ]
     },
     {
+      "name": "nepali-bill-maker",
+      "type": "registry:ui",
+      "title": "Nepali Bill Maker",
+      "description": "Form for writing a bill, with items, a discount, VAT, the total in words and the buyer’s PAN. Its value goes into Nepali Receipt.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "native-select",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/ui/nepali-bill-maker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-amount-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-bill.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-receipt.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-amount.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "nepali-exchange-rates",
       "type": "registry:ui",
       "title": "Nepali Exchange Rates",
