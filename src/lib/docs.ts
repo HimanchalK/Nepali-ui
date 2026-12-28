@@ -292,6 +292,17 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         keywords: "otp sms code कोड verify login",
       }),
       component({
+        slug: "sms-input",
+        isNew: true,
+        title: "SMS input",
+        fullTitle: "Nepali SMS Input",
+        searchTitle: "SMS Length Counter for English and Nepali",
+        description:
+          "A text message with the number of parts it is sent as, the room that is left and the characters that raise the count.",
+        sample: "१६० / ७०",
+        keywords: "sms सन्देश sandesh message text length counter unicode gsm parts segments sparrow",
+      }),
+      component({
         slug: "citizenship-input",
         isNew: true,
         title: "Citizenship input",

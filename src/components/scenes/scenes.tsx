@@ -62,6 +62,7 @@ import {
 import { getTithi, tithiName } from "@/registry/nepali/lib/nepali-tithi"
 import { sortNepali } from "@/registry/nepali/lib/nepali-sort"
 import { preetiToUnicode } from "@/registry/nepali/lib/nepali-preeti"
+import { countSms, toPlainSms } from "@/registry/nepali/lib/nepali-sms"
 
 /*
  * Short films of the fields, drawn with the functions of the library itself.
@@ -1322,6 +1323,52 @@ function CodeScene({ step }: SceneProps) {
   )
 }
 
+const OFFER = "“Dashain sale”: 20% off all shoes until Saturday. Visit us at New Road."
+
+/** The curly quotes are found, then replaced, and one part is enough. */
+function SmsScene({ step }: SceneProps) {
+  const isPlain = step >= 2
+  const { parts, left } = countSms(isPlain ? toPlainSms(OFFER) : OFFER)
+  return (
+    <Hang>
+      <div className={cn(PAPER, "w-[18em] px-[1.2em] pt-[1.2em] pb-[0.9em]")}>
+        <p className="text-[1.25em] leading-snug">
+          {[...OFFER].map((char, i) =>
+            /[“”]/.test(char) ? (
+              <span
+                key={i}
+                className={cn(
+                  "rounded-[0.2em] px-[0.1em] font-bold transition-colors duration-300 motion-reduce:transition-none",
+                  step === 1 && "bg-brand/25"
+                )}
+              >
+                {isPlain ? '"' : char}
+              </span>
+            ) : (
+              char
+            )
+          )}
+        </p>
+        <p
+          lang="ne"
+          className="mt-[0.9em] flex items-baseline justify-between border-t pt-[0.7em] leading-none tabular-nums"
+        >
+          {/* A new element for each number, so that it slides in. */}
+          <span
+            key={parts}
+            className="text-[1.5em] font-bold transition-[translate,opacity] duration-300 ease-out motion-reduce:transition-none starting:-translate-y-[0.25em] starting:opacity-0"
+          >
+            {toDevanagariDigits(parts)} भाग
+          </span>
+          <span className="text-muted-foreground">
+            {toDevanagariDigits(left)} अक्षर बाँकी
+          </span>
+        </p>
+      </div>
+    </Hang>
+  )
+}
+
 /** Not a real number: it only counts up. */
 const CERTIFICATE = [
   ["नागरिकता नम्बर", toDevanagariDigits("12-34-56-78901")],
@@ -1577,6 +1624,7 @@ export const SCENES = {
   "date-filter": scene(FilterScene, 5, 1200),
   "form-steps": scene(StepsScene, 6, 850),
   "code-input": scene(CodeScene, 7, 380),
+  "sms-input": scene(SmsScene, 3, 1400),
   "citizenship-input": scene(CitizenshipScene, 6, 650),
   countdown: scene(CountdownScene, 6, 1000),
   "text-functions": scene(PreetiScene, 8, 900),
