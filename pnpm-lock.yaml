@@ -188,9 +188,6 @@ importers:
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
-      clsx:
-        specifier: ^2.1.1
-        version: 2.1.1
       cn:
         specifier: ^0.5.2
         version: 0.5.2
@@ -221,9 +218,6 @@ importers:
       shiki:
         specifier: ^4.8.2
         version: 4.8.2
-      tailwind-merge:
-        specifier: ^3.4.0
-        version: 3.7.1
     devDependencies:
       '@tailwindcss/postcss':
         specifier: ^4
@@ -4723,9 +4717,6 @@ packages:
     engines: {node: '>=10.0.0'}
     os: [darwin, linux, win32, freebsd, openbsd, netbsd, sunos, android]
     hasBin: true
-
-  tailwind-merge@3.7.1:
-    resolution: {integrity: sha512-v7y4BV4FUlO8exj/4M5UXKeoowDiuugVUg3tkMNIyOUCOHy5xp8+5aWQeXCtZ2491sUV1YPsVeM9EveZ6/xuZQ==}
 
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
@@ -10114,8 +10105,6 @@ snapshots:
   symbol-tree@3.2.4: {}
 
   systeminformation@5.33.38: {}
-
-  tailwind-merge@3.7.1: {}
 
   tailwindcss@4.3.5: {}
 
