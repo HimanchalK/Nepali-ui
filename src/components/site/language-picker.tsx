@@ -10,10 +10,10 @@ export function LanguagePicker() {
   const { locale } = useLanguage()
   return (
     <fieldset
-      title="Language of the components"
+      title="Language of the examples. The site itself is in English."
       className="mx-0.5 sm:mx-1.5 text-[0.8125rem] font-medium"
     >
-      <legend className="sr-only">Language of the components</legend>
+      <legend className="sr-only">Language of the examples</legend>
       <div className="relative flex h-11 items-center before:absolute before:inset-x-0 before:inset-y-1.5 before:rounded-lg before:bg-card/60 after:absolute after:inset-y-2 after:left-0.5 after:w-9 sm:after:w-10 after:rounded-md after:bg-primary after:transition-[translate] after:duration-200 after:ease-out motion-reduce:after:transition-none in-data-[language=ne]:after:translate-x-full">
         {(
           [

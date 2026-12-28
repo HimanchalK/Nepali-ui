@@ -86,7 +86,7 @@ holidayInfo({ audience: "all" })`} />
           title: "Functions",
           content: (
             <>
-<PropsTable label="Functions" rows={[
+<PropsTable label="Holiday functions" rows={[
             ["holidayInfo", "(options?) => dayInfo", "For the calendars and pickers."],
             ["holidayEvents", "(years, options?) => events", <>For the <Link href="/docs/components/event-calendar">event calendar</Link> and <Link href="/docs/components/upcoming-days">upcoming days</Link>. Takes <code>locale</code> too.</>],
             ["getHolidays", "(year, options?) => HolidayList", "The list itself, with isPublished, checked, holidays, and undated for those without a day."],

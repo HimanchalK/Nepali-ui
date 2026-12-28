@@ -205,7 +205,7 @@ export function Example({
   code: string
   /** The code in English, where more changes than `codeIn` knows of. */
   en?: string
-  /** The example is about one language, and keeps it. */
+  /** The example is about Nepali, and stays in it. */
   fixed?: boolean
   children: React.ReactNode
 }) {
@@ -217,6 +217,7 @@ export function Example({
   )
   return (
     <ExampleTabs
+      fixed={fixed}
       code={
         english === nepali ? (
           block(code)

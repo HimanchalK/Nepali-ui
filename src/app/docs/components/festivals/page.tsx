@@ -66,7 +66,7 @@ const dayInfo = joinDays(holidayInfo(), festivalInfo, tithiInfo)
           title: "Functions",
           content: (
             <>
-<PropsTable label="Functions" rows={[
+<PropsTable label="Festival functions" rows={[
             ["festivalInfo", "dayInfo", "Pass it to the calendars and pickers as it is."],
             ["festivalEvents", "(years, options?) => events", <>For the <Link href="/docs/components/event-calendar">event calendar</Link> and <Link href="/docs/components/upcoming-days">upcoming days</Link>. With <code>besides: holidays</code> it leaves out what those name already.</>],
             ["getFestivals", "(year) => { isPublished, festivals }", "The list itself, with a Date, the names, and the holiday a festival falls in."],

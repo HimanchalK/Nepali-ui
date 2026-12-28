@@ -3,6 +3,8 @@
 import * as React from "react"
 import { Tabs } from "radix-ui"
 
+import { useLanguage } from "@/lib/language"
+
 const TAB =
   "h-11 w-22 cursor-pointer text-[0.9375rem] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=active]:font-medium data-[state=active]:text-foreground"
 
@@ -19,11 +21,15 @@ const focusByMouse = (event: React.MouseEvent<HTMLElement>) =>
  */
 export function ExampleTabs({
   code,
+  fixed,
   children,
 }: {
   code: React.ReactNode
+  /** It stays in Nepali, whatever is chosen at the top of the site. */
+  fixed: boolean
   children: React.ReactNode
 }) {
+  const { locale } = useLanguage()
   return (
     <Tabs.Root
       defaultValue="preview"
@@ -40,6 +46,8 @@ export function ExampleTabs({
       <Tabs.Content
         value="preview"
         forceMount
+        // The page is in English, and the example may not be.
+        lang={fixed ? "ne" : locale}
         tabIndex={-1}
         className="squared flex min-h-52 rounded-b-[inherit] items-center justify-center p-5 outline-none data-[state=inactive]:hidden sm:p-10 [&_[data-slot=input-group]]:bg-card dark:[&_[data-slot=input]]:bg-card [&_[data-slot=input]]:bg-card [&_[data-slot=native-select]]:bg-card"
       >

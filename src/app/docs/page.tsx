@@ -6,6 +6,7 @@ import { SceneCard } from "@/components/scenes/scene-card"
 import { StillScene } from "@/components/scenes/scenes"
 import { ThemeCode, ThemeSwatches } from "@/components/site/theme-picker"
 import { DOCS_PAGES, docsMetadata } from "@/lib/docs"
+import { GITHUB_URL } from "@/lib/site"
 import Link from "next/link"
 
 export const metadata = docsMetadata("/docs")
@@ -18,12 +19,23 @@ export default function Page() {
       href="/docs"
       sections={[
         {
+          title: "Who can use it",
+          content: (
+            <>
+<Text>Developers who build React apps for people in Nepal: school and job applications, shops, offices, clinics. The fields take what those forms ask for, such as dates in Bikram Sambat, names in Nepali, addresses down to the ward, and rupees with lakh and crore.</Text>
+<Text>They are made for <a href="https://ui.shadcn.com">shadcn/ui</a>, a tool that copies components into your project instead of adding a package. You need React and Tailwind CSS.</Text>
+<Text>Not a developer? You can <Link href="/docs/components/date-converter">convert a date</Link> or <Link href="/docs/text-functions">turn Preeti into Unicode</Link> right here.</Text>
+            </>
+          ),
+        },
+        {
           title: "Install",
           content: (
             <>
 <Text>No shadcn/ui yet? Run <code>npx shadcn@latest init</code> first. Then add a field:</Text>
 <InstallCommand item="nepali-date-picker" />
 <Text>This copies the source into your project, so you can change any of it. It also adds the shadcn components it uses, and one colour, <code>--saturday</code>. If the CLI offers to overwrite a component you have changed, answer no.</Text>
+<Text>What you copied does not change by itself. The <a href={`${GITHUB_URL}/blob/main/CHANGELOG.md`}>changelog</a> says what is new and what was fixed. To get a fix, add the item again.</Text>
             </>
           ),
         },
@@ -67,7 +79,7 @@ export function Example() {
           content: (
             <>
 <Text>Every field has a <code>locale</code> prop. <code>{'"en"'}</code> is the default. <code>{'"ne"'}</code> gives Nepali words and digits. The value your code gets is the same in both.</Text>
-<Text>To see the examples and their code in Nepali, choose NP at the top of the page.</Text>
+<Text>ENG and NP at the top of the page change the examples and their code. The site itself stays in English.</Text>
 <CodeBlock code={`<NepaliDatePicker locale="ne" />`} />
             </>
           ),
