@@ -371,6 +371,16 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         keywords: "paisa पैसा bill बिल rasid रसिद invoice tax kar कर bijak बीजक vat pan print",
       }),
       component({
+        slug: "bill-maker",
+        isNew: true,
+        title: "Bill maker",
+        fullTitle: "Nepali Bill and Invoice Form",
+        description:
+          "A form for writing a bill, with a discount, VAT, the total in words and the buyer’s PAN. Its value goes into the receipt.",
+        sample: "बिल",
+        keywords: "bill बिल banaune बनाउने invoice form bijak बीजक bikri बिक्री chhut छुट discount vat pan प्यान pos shop pasal पसल",
+      }),
+      component({
         slug: "exchange-rates",
         isNew: true,
         title: "Exchange rates",

@@ -45,6 +45,7 @@ npx shadcn@latest add @nepali/nepali-date-picker
 | `nepali-land-area` | `NepaliLandAreaInput`, land in ropani, aana, paisa and daam or in bigha, kattha and dhur, with square feet and square metres |
 | `nepali-data-table` | `NepaliDataTable`, a table that sorts क to ज्ञ, finds names in either script and shows BS dates |
 | `nepali-receipt` | `NepaliReceipt`, a paper bill or tax invoice with a BS date, VAT and the amount in words, and `printReceipt` |
+| `nepali-bill-maker` | `NepaliBillMaker`, a form for writing a bill, with a discount, VAT and the buyer’s PAN. Its value goes into `NepaliReceipt` |
 | `nepali-exchange-rates` | `NepaliExchangeRates` and `NepaliCurrencyConverter`, with the day’s rates of Nepal Rastra Bank, and `fetchExchangeRates` |
 | `nepali-event-calendar` | `NepaliEventCalendar`, a BS month with your own events and holidays on it |
 | `nepali-tithi` | `getTithi` and `tithiInfo`: the tithi of any day, on its own or in the calendars |

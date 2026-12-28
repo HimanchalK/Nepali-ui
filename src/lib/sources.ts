@@ -410,14 +410,14 @@ export const SOURCES: SourceGroup[] = [
   {
     title: "Bills and tax",
     summary: "The VAT Act and Rules, as published by the Inland Revenue Department.",
-    checked: "2026-12-27",
-    usedBy: ["/docs/components/receipt"],
+    checked: "2026-12-28",
+    usedBy: ["/docs/components/receipt", "/docs/components/bill-maker"],
     sources: [
       {
         title: "VAT Rules, 2053",
         by: "Inland Revenue Department",
         href: "https://ird.gov.np/content/13412/value-added-tax-rules--2053--with-twenty-seventh/",
-        use: "With all 27 amendments. What a कर बीजक has to show (अनुसूची ५), HS codes (rule 17), and how to find the VAT in a price that has it: rate ÷ (100 + rate) (rule 18).",
+        use: "With all 27 amendments. What a कर बीजक has to show (अनुसूची ५), HS codes (rule 17), and how to find the VAT in a price that has it: rate ÷ (100 + rate) (rule 18). The form for shops (अनुसूची ५ख) asks for the buyer’s number only if there is one.",
         official: true,
       },
       {
@@ -425,6 +425,13 @@ export const SOURCES: SourceGroup[] = [
         by: "Inland Revenue Department",
         href: "https://ird.gov.np/content/13407/value-added-tax-act--2052--as-amended/",
         use: "The rate of 13% (section 7), and goods without VAT, such as rice and fresh vegetables (अनुसूची १).",
+        official: true,
+      },
+      {
+        title: "Tax policy, administration, service and incentives in Nepal",
+        by: "Inland Revenue Department, slides of 15 May 2025",
+        href: "https://www.britacom.org/zt/ThemeDay/NinthEVENT/SEMINAR/202507/P020250728523772975464.pdf",
+        use: "A PAN has 9 digits. No rule for checking them was found, so only the digits are counted.",
         official: true,
       },
     ],
