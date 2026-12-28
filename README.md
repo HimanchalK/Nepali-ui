@@ -251,7 +251,7 @@ parseBSDate("2081-01-15")                       // Date for 27 April 2024
 
 More components will be added. Finance tools for Nepal are planned next.
 
-Each new item is added to the same registry, so you install it with the same command. What you have already copied into your project does not change until you add it again.
+Each new item is added to the same registry, so you install it with the same command. What you have already copied into your project does not change until you add it again. The [changelog](CHANGELOG.md) says what is new and what was fixed.
 
 Missing something, or found a mistake? [Open an issue](https://github.com/HimanchalK/Nepali-ui/issues).
 

@@ -1,0 +1,38 @@
+# Changelog
+
+You copy these components into your project, so a fix reaches you only when you add the item again:
+
+```bash
+npx shadcn@latest add @nepali/nepali-date-picker
+```
+
+The CLI asks before it overwrites a file. If you have changed yours, commit it first and compare the two.
+
+## After 0.1.0, up to 28 December 2026
+
+### Fixed
+
+- **Fields in a form with an `action`** now show the `defaultValue` that the action returns. Before, they showed the one before it, and looked empty after the first submit. Add these again if you use them in such a form: `nepali-date-picker`, `nepali-date-input`, `nepali-fiscal-year-picker`, `nepali-address-picker`, `nepali-postal-code-input`, `nepali-amount-input`, `nepali-phone-input`, `nepali-text-input`, `nepali-name-input`, `nepali-search`, `nepali-map-picker`, `nepali-wheel-picker`, `nepali-date-filter`, `nepali-code-input`, `nepali-application-form`.
+- **`nepali-date-input`** forgets text that was no date once it is given a new date.
+- **`nepali-date`** no longer reads the AD years 0 to 99 as 1900 to 1999. They are outside the supported years, so the result is `null`.
+
+### New
+
+- `nepali-date-converter`: BS and AD side by side
+- `nepali-time-input`: a time with Nepali words for the part of the day
+- `nepali-opening-hours`: opening hours, and whether it is open now in Nepal
+- `nepali-leave-request`: leave in BS that counts the working days
+- `nepali-national-id-input` and `nepali-citizenship-input`
+- `nepali-photo-input`: a photo within the pixels and KB a form asks for
+- `nepali-land-area`: ropani and bigha, with square feet and square metres
+- `nepali-exchange-rates`: rates of Nepal Rastra Bank and a converter
+- `nepali-bill-maker`: a form for a bill, which feeds the receipt
+- `nepali-data-map`: provinces or districts shaded by a number
+- `nepali-preeti-input`: offers to turn pasted Preeti text into Unicode
+- `nepali-sms-input`: counts the parts of a text message
+- `isCalculatedBSYear` in `nepali-date`: whether a year is worked out ahead, because its calendar is not published yet
+- Install commands use the short name `@nepali`
+
+## 0.1.0, 27 December 2026
+
+The first release, with 33 components and functions. See the [release notes](https://github.com/HimanchalK/Nepali-ui/releases/tag/v0.1.0).
