@@ -56,6 +56,18 @@ parseBSDate("2081-01-32") // null, Baishakh 2081 has 31 days`} />
             </>
           ),
         },
+        {
+          title: "Years not published yet",
+          content: (
+            <>
+<Text>The official calendar comes out year by year. From 2084 BS the dates are worked out ahead, and a month may still move by a day. Use this to say so beside a date that matters, such as the end of a loan. See <Link href="/docs/sources#dates">the sources</Link>.</Text>
+<CodeBlock code={`import { isCalculatedBSYear } from "@/lib/nepali-date"
+
+isCalculatedBSYear(2083) // false
+isCalculatedBSYear(2084) // true`} />
+            </>
+          ),
+        },
       ]}
     />
   )

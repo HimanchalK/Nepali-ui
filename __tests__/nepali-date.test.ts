@@ -5,6 +5,7 @@ import {
   convertBSToAD,
   formatBSDate,
   getDaysInBSMonth,
+  isCalculatedBSYear,
   parseBSDate,
   toDevanagariDigits,
 } from "@/registry/nepali/lib/nepali-date"
@@ -25,6 +26,10 @@ describe("data", () => {
     // 2096 really is published with 364 days (checked against Hamro Patro).
     expect(odd).toEqual([2096])
   })
+})
+
+it("knows which years are worked out ahead", () => {
+  expect([BS_MIN_YEAR, 2083, 2084, BS_MAX_YEAR].map(isCalculatedBSYear)).toEqual([false, false, true, true])
 })
 
 describe("Nepal Gazette", () => {

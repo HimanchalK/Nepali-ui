@@ -3,6 +3,7 @@ import { format as formatGregorian } from "date-fns"
 import {
   BS_MIN_YEAR,
   BS_MONTH_DAYS,
+  LAST_PUBLISHED_BS_YEAR,
 } from "@/registry/nepali/lib/nepali-date-data"
 import {
   fromDevanagariDigits,
@@ -19,8 +20,19 @@ export interface BSDate {
 
 export type NepaliLocale = "en" | "ne"
 
-export { BS_MIN_YEAR, fromDevanagariDigits, toDevanagariDigits }
+export {
+  BS_MIN_YEAR,
+  LAST_PUBLISHED_BS_YEAR,
+  fromDevanagariDigits,
+  toDevanagariDigits,
+}
 export const BS_MAX_YEAR = BS_MIN_YEAR + BS_MONTH_DAYS.length - 1
+
+/**
+ * Whether the dates of a supported year are worked out ahead, because its
+ * calendar is not published yet. A month may still move by a day.
+ */
+export const isCalculatedBSYear = (year: number) => year > LAST_PUBLISHED_BS_YEAR
 
 // ---------------------------------------------------------------------------
 // Conversion

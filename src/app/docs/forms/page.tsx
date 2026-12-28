@@ -39,6 +39,59 @@ const api = `import { format } from "date-fns"
 format(date, "yyyy-MM-dd")       // "2024-04-13", AD
 formatBSDate(date, "yyyy-MM-dd") // "2081-01-01", BS`
 
+const action = `// app/actions.ts
+"use server"
+
+import { z } from "zod"
+import { parsePhone } from "@/lib/nepali-phone"
+
+const schema = z.object({
+  phone: z.string().transform((text, ctx) => {
+    const phone = parsePhone(text)
+    if (phone) return phone
+    ctx.addIssue({ code: "custom", message: "Enter a valid mobile number." })
+    return z.NEVER
+  }),
+  joinedOn: z.iso.date("Pick the day you joined."), // "2024-04-13", AD
+})
+
+export async function save(previous: unknown, form: FormData) {
+  const result = schema.safeParse({
+    phone: form.get("phone") ?? "",
+    joinedOn: form.get("joinedOn"),
+  })
+  if (!result.success) return { error: result.error.issues[0].message }
+
+  const { phone, joinedOn } = result.data // phone is "+9779841234567"
+  // Save them here.
+  return { error: null }
+}`
+
+const actionForm = `"use client"
+
+import { startTransition, useActionState } from "react"
+import { save } from "./actions"
+
+export function JoinForm() {
+  const [state, action, pending] = useActionState(save, null)
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+        const form = new FormData(event.currentTarget)
+        startTransition(() => action(form))
+      }}
+    >
+      <Label htmlFor="phone">Mobile number</Label>
+      <NepaliPhoneInput id="phone" name="phone" required />
+      <Label htmlFor="joinedOn">Joined on</Label>
+      <NepaliDatePicker id="joinedOn" name="joinedOn" required />
+      {state?.error && <p role="alert">{state.error}</p>}
+      <button disabled={pending}>Send</button>
+    </form>
+  )
+}`
+
 export default function Page() {
   return (
     <DocsPage
@@ -78,6 +131,18 @@ export default function Page() {
             <>
 <Text>A picked date is midnight in the user&apos;s time zone. <code>toISOString()</code> converts to UTC, which in Nepal gives the previous day. Send the calendar day instead.</Text>
 <CodeBlock code={api} />
+            </>
+          ),
+        },
+        {
+          title: "Checking values on the server",
+          content: (
+            <>
+<Text>The checks in the browser can be skipped, so check again before you save. The functions of the fields work on a server too. This server action uses Zod 4, which you install yourself.</Text>
+<CodeBlock code={action} />
+<Text>Save what <code>parsePhone</code> returns and not the text you were sent, so that every number is stored the same way.</Text>
+<CodeBlock code={actionForm} />
+<Text>With <code>{"<form action={action}>"}</code>, React empties the form after the action, also when there is an error. Sent from <code>onSubmit</code>, everything stays as it was entered.</Text>
             </>
           ),
         },

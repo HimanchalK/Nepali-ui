@@ -2,6 +2,12 @@
 export const BS_MIN_YEAR = 1975
 
 /**
+ * Last year compared with its published calendar. The years after it are worked
+ * out ahead. Raise it once the row of the next year below has been compared.
+ */
+export const LAST_PUBLISHED_BS_YEAR = 2083
+
+/**
  * Days in each month (Baishakh to Chaitra) of every supported BS year.
  * BS month lengths follow no formula; they are published, so this is a table.
  */

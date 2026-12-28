@@ -241,7 +241,7 @@ parseBSDate("2081-01-15")                       // Date for 27 April 2024
 ```
 
 - Months count from 0, like `Date.getMonth()`.
-- 1975 to 2100 BS is supported. Conversions return `null` outside it. Future years are projections until the official calendar is published.
+- 1975 to 2100 BS is supported. Conversions return `null` outside it. Years from 2084 are projections until the official calendar is published, and `isCalculatedBSYear(year)` is true for them.
 - A picked date is local midnight. Send `format(date, "yyyy-MM-dd")` to a server, not `toISOString()`, which gives the previous day in Nepal.
 - `NepaliDateInput` adds the dashes while you type: `20810115` becomes `2081-01-15`.
 - `NepaliDateInput` marks text that is not a valid, enabled date as invalid when it loses focus, and its value becomes `undefined`.

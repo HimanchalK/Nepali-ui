@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { DocsPage, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { docsMetadata } from "@/lib/docs"
@@ -44,7 +46,7 @@ export default function Page() {
           title: "Use",
           content: (
             <>
-<Text>It is a plain form, so it works with a server action or your own <code>onSubmit</code>. The browser checks the required fields. Check the values again on the server.</Text>
+<Text>It is a plain form, so it works with a server action or your own <code>onSubmit</code>. The browser checks the required fields. <Link href="/docs/forms#checking-values-on-the-server">Check the values again on the server</Link>.</Text>
 <CodeBlock code={usage} />
             </>
           ),
