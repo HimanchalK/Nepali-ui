@@ -17,10 +17,11 @@ describe("looksLikePreeti", () => {
     "k|wfgdGqL",
     "sf7df8f}+",
     "hfgsf/L",
-    // From a World Bank report, a school book and a paper of a city.
-    ";f/;+If]k M cfly{s jif{ @)!$–@)!*",
-    "lbOPsf 6'Ssfx¿sf] k|of]u u/L Pp6f cg'R5]b tof/ kfg'{xf];\\ M",
-    "jfs\\ :jtGqtf OToflb ;DaGwL clwsf/ M k|rlnt g]kfn sfg'gsf] cwLgdf",
+    // Lines as documents have them: a year, a virama that was typed, and
+    // letters of the old keys that are not on the keyboard, such as ¿ and –.
+    "k|:tfljt ah]6 M cfly{s jif{ @)*#–@)*$",
+    "xfd|f ljBfyL{x¿sf] glthf clxn] x]g'{xf];\\ M",
+    ";+;b\\ ejg glhs}sf] gofF k':tsfno M ;do / lgod",
   ])("knows %s", (text) => expect(looksLikePreeti(text)).toBe(true))
 
   it.each([
