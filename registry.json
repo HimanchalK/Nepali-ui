@@ -570,6 +570,37 @@
       ]
     },
     {
+      "name": "nepali-preeti-input",
+      "type": "registry:ui",
+      "title": "Nepali Preeti Input",
+      "description": "A text area that offers to turn pasted Preeti text into Unicode, with a preview and undo.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/ui/nepali-preeti-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-preeti-detect.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-preeti.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "nepali-search",
       "type": "registry:ui",
       "title": "Nepali Search",

@@ -17,6 +17,7 @@ export const SAMPLES = {
   Product: "सामान",
   "Father’s name in English": "बुबाको नाम (अङ्ग्रेजीमा)",
   "Father’s name in Nepali": "बुबाको नाम (नेपालीमा)",
+  "Notice": "सूचना",
   Name: "नाम",
   Address: "ठेगाना",
   Phone: "फोन",

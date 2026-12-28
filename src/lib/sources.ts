@@ -569,9 +569,9 @@ export const SOURCES: SourceGroup[] = [
   },
   {
     title: "Preeti",
-    summary: "The keys of the font, from two open packages and checked against the font.",
-    checked: "2026-12-26",
-    usedBy: ["/docs/text-functions"],
+    summary: "The keys of the font, from two open packages and checked against the font. Recognising it was tried on real documents.",
+    checked: "2026-12-28",
+    usedBy: ["/docs/text-functions", "/docs/components/preeti-input"],
     sources: [
       {
         title: "preeti2unicode",
@@ -584,6 +584,27 @@ export const SOURCES: SourceGroup[] = [
         by: "npm package, MIT",
         href: "https://www.npmjs.com/package/nepali-keyboard-layouts",
         use: "The same keys, from a second author.",
+      },
+      {
+        title: "World Bank documents on Nepal, as text",
+        by: "Copy on GitHub by paulmromer",
+        href: "https://github.com/paulmromer/wbdocs/tree/master/txt",
+        use: "Two reports typed in Preeti, 888660 and 902700, to see whether pasted text is recognised.",
+        compared: true,
+      },
+      {
+        title: "Documents of cities in the Kathmandu Valley, as text",
+        by: "Copy on GitHub by Pankaj809",
+        href: "https://github.com/Pankaj809/scrapktm/tree/main/extraction_output/text",
+        use: "Seven documents typed in Preeti, for the same test.",
+        compared: true,
+      },
+      {
+        title: "A school book in Nepali, as text",
+        by: "Copy on GitHub by ownerforai-byte",
+        href: "https://github.com/ownerforai-byte/educational-platform-global/tree/main/tmp-nepali",
+        use: "Its text in Preeti, for the same test.",
+        compared: true,
       },
     ],
   },

@@ -244,6 +244,19 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         keywords: "lekhnu लेख्नु typing keyboard romanized unicode textarea",
       }),
       component({
+        slug: "preeti-input",
+        isNew: true,
+        title: "Preeti input",
+        fullTitle: "Preeti to Unicode Input",
+        searchTitle: "Preeti Input that Turns Pasted Text into Unicode",
+        description:
+          "A text area for text in the old Preeti font. It offers to turn what is pasted into Unicode, and shows the result first.",
+        source: "src/registry/nepali/ui/nepali-preeti-input.tsx",
+        sample: "g]kfn",
+        keywords:
+          "preeti प्रीति font फन्ट unicode युनिकोड convert converter paste textarea",
+      }),
+      component({
         slug: "phone-input",
         title: "Phone input",
         fullTitle: "Nepal Phone Number Input",
