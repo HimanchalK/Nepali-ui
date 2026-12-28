@@ -15,7 +15,7 @@ Everything is distributed as a shadcn registry, works in English and Nepali, use
 ## Install
 
 ```bash
-npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
+npx shadcn@latest add @nepali/nepali-date-picker
 ```
 
 | Item | What you get |
@@ -61,13 +61,6 @@ npx shadcn@latest add HimanchalK/Nepali-ui/nepali-date-picker
 | `nepali-digits` | "२०८३" to "2083" and back, and `parseNepaliNumber` |
 | `nepali-preeti` | `preetiToUnicode`: "g]kfn" to नेपाल, and `unicodeToPreeti` for the way back |
 | `nepali-slug` | `nepaliSlug`: "मेरो नाम" to "mero-naam" |
-
-Adding several? Set up the short name `@nepali` once:
-
-```bash
-npx shadcn@latest registry add "@nepali=https://nepali-ui.vercel.app/r/{name}.json"
-npx shadcn@latest add @nepali/nepali-date-picker
-```
 
 Works with the Radix and Base UI versions of shadcn/ui.
 

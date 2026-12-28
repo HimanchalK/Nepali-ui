@@ -21,11 +21,11 @@ export const RUNNERS = {
   bun: "bunx --bun",
 }
 
-/** Adds the short name `@nepali` to a project, for the hosted registry files. */
-export const NAMESPACE_COMMAND = `npx shadcn@latest registry add "@nepali=${SITE_URL}/r/{name}.json"`
+/** Our name in the shadcn directory, which points to the files under /r. */
+export const NAMESPACE = "@nepali"
 
-/** Install command for a registry item, resolved by the CLI from GitHub. */
+/** Install command for a registry item, resolved by the CLI through the shadcn directory. */
 export const addCommand = (
   item: string,
   manager: keyof typeof RUNNERS = "npm"
-) => `${RUNNERS[manager]} shadcn@latest add ${GITHUB_REPO}/${item}`
+) => `${RUNNERS[manager]} shadcn@latest add ${NAMESPACE}/${item}`

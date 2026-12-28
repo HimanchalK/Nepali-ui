@@ -5,7 +5,6 @@ import { InstallCommand } from "@/components/site/install-command"
 import { SceneCard } from "@/components/scenes/scene-card"
 import { StillScene } from "@/components/scenes/scenes"
 import { ThemeCode, ThemeSwatches } from "@/components/site/theme-picker"
-import { NAMESPACE_COMMAND } from "@/lib/site"
 import { DOCS_PAGES, docsMetadata } from "@/lib/docs"
 import Link from "next/link"
 
@@ -81,16 +80,6 @@ export function Example() {
 <Text>Try one here. It changes this whole site, and the code below is ready for your <code>globals.css</code>.</Text>
 <ThemeSwatches name="docs-theme" />
 <ThemeCode />
-            </>
-          ),
-        },
-        {
-          title: "Short name",
-          content: (
-            <>
-<Text>Adding several? Set up the short name <code>@nepali</code> once:</Text>
-<CodeBlock lang="bash" code={`${NAMESPACE_COMMAND}
-npx shadcn@latest add @nepali/nepali-date-picker`} />
             </>
           ),
         },
