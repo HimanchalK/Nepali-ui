@@ -59,6 +59,7 @@ import {
   getOpeningState,
   type WeekHours,
 } from "@/registry/nepali/lib/nepali-opening-hours"
+import { countLeaveDays } from "@/registry/nepali/lib/nepali-leave"
 import { getTithi, tithiName } from "@/registry/nepali/lib/nepali-tithi"
 import { sortNepali } from "@/registry/nepali/lib/nepali-sort"
 import { preetiToUnicode } from "@/registry/nepali/lib/nepali-preeti"
@@ -1336,6 +1337,49 @@ function FilterScene({ step }: SceneProps) {
   )
 }
 
+const LEAVE = Array.from({ length: 9 }, (_, i) => convertBSToAD({ year: 2083, month: 8, day: i + 8 })!)
+
+/** The leave gets longer day by day, but a holiday or a Saturday adds nothing. */
+function LeaveScene({ step }: SceneProps) {
+  const at = Math.min(step, LEAVE.length - 1)
+  const count = countLeaveDays(
+    { from: LEAVE[0], to: LEAVE[at] },
+    { weeklyOff: [6], holidays: true }
+  )
+  if (count.status !== "counted") return null
+  const off = new Map(count.leftOut.map((day) => [day.date.getTime(), day]))
+  const today = off.get(LEAVE[at].getTime())
+  return (
+    <Hang>
+      <div lang="ne" className={cn(PAPER, "w-[19em] px-[1.2em] pt-[1.1em] pb-[1em]")}>
+        <div className="flex justify-between">
+          {LEAVE.map((date, i) => (
+            <span
+              key={i}
+              className={cn(
+                "flex size-[1.65em] items-center justify-center rounded-[0.4em] pt-[0.15em] leading-none font-semibold tabular-nums transition-colors duration-300 motion-reduce:transition-none",
+                i > at
+                  ? "text-muted-foreground"
+                  : off.has(date.getTime())
+                    ? "bg-muted text-saturday"
+                    : "bg-stage text-stage-ink"
+              )}
+            >
+              {formatBSDate(date, "d", "ne")}
+            </span>
+          ))}
+        </div>
+        <p className="mt-[0.5em] text-[2.1em] leading-[1.2] font-semibold tabular-nums">
+          {toDevanagariDigits(count.days)} कार्यदिन
+        </p>
+        <p className="mt-[0.5em] h-[1.2em] truncate leading-[1.2] text-muted-foreground">
+          {today && (today.holidays[0]?.name.ne ?? formatBSDate(today.date, "EEEE", "ne"))}
+        </p>
+      </div>
+    </Hang>
+  )
+}
+
 const STEP_NAMES = ["विद्यार्थी", "अभिभावक", "ठेगाना", "कागजात"]
 
 function StepsScene({ step }: SceneProps) {
@@ -1706,6 +1750,7 @@ export const SCENES = {
   timeline: scene(TimelineScene, 6, 800),
   "activity-graph": scene(ActivityScene, 17, 160),
   "date-filter": scene(FilterScene, 5, 1200),
+  "leave-request": scene(LeaveScene, LEAVE.length, 800),
   "form-steps": scene(StepsScene, 6, 850),
   "code-input": scene(CodeScene, 7, 380),
   "sms-input": scene(SmsScene, 3, 1400),

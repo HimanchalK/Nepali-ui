@@ -33,6 +33,7 @@ npx shadcn@latest add @nepali/nepali-date-picker
 | `nepali-name-input` | `NepaliNameInput`, a name in English and Nepali: type one and the other is written |
 | `nepali-preeti-input` | `NepaliPreetiInput`, a text area that offers to turn pasted Preeti text into Unicode, with a preview and undo |
 | `nepali-date-filter` | `NepaliDateFilter`, a bar with today, this month, this fiscal year or dates of your own |
+| `nepali-leave-request` | `NepaliLeaveRequest` and `countLeaveDays`: the working days that a leave takes, and which days are left out and why |
 | `nepali-wheel-picker` | `NepaliWheelPicker`, year, month and day on wheels, for a date of birth on a phone |
 | `nepali-time-input` | `NepaliTimeInput`, a time typed or chosen from a list. १९:०० is बेलुकी ७:००, and it asks when ७:०० has no word |
 | `nepali-search` | `NepaliSearch`, a dropdown where typing "shrestha" finds श्रेष्ठ in your own list |

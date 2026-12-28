@@ -103,6 +103,18 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         keywords: "miti मिति mahina महिना report",
       }),
       component({
+        slug: "leave-request",
+        isNew: true,
+        title: "Leave request",
+        fullTitle: "Nepali Leave Request",
+        searchTitle: "Leave Request in BS with Working Days",
+        description:
+          "Choose the first and last day of leave, and see how many working days it takes and which days are left out.",
+        sample: "५ कार्यदिन",
+        keywords:
+          "bida बिदा nibedan निवेदन karyadin कार्यदिन karyalaya कार्यालय leave application working days holiday hajiri हाजिरी hr office",
+      }),
+      component({
         slug: "wheel-picker",
         title: "Wheel picker",
         fullTitle: "Nepali Date Wheel Picker",

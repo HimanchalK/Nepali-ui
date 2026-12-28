@@ -237,6 +237,22 @@ export const SOURCES: SourceGroup[] = [
     note: "2084 is not published yet. The government can add a holiday the evening before, and provinces have up to six of their own, which are not included. One report counts four days added during the year; we found two for everyone.",
   },
   {
+    title: "Leave",
+    summary: "The Labour Act 2074, on who sets the days off. The holidays are those above.",
+    checked: "2026-12-28",
+    usedBy: ["/docs/components/leave-request"],
+    sources: [
+      {
+        title: "Labour Act, 2017 (2074), chapter 9",
+        by: "Nepal Law Commission, in the library of the FAO",
+        href: "https://faolex.fao.org/docs/pdf/NEP225978.pdf",
+        official: true,
+        use: "Section 41: the public holidays of a workplace are set by the authority that regulates it, if there is one, or else by the employer.",
+      },
+    ],
+    note: "Read in an English translation. The chapter does not say whether holidays and weekly days off inside a leave count as leave, so the component has no default for it.",
+  },
+  {
     title: "Festivals",
     summary: "The days printed in the official Panchangam of 2083.",
     checked: "2026-12-27",
