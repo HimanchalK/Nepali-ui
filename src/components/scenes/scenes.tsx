@@ -534,6 +534,51 @@ function NameScene({ step }: SceneProps) {
   )
 }
 
+const PASTED = "g]kfn ;/sf/"
+
+/** Old text is pasted, the Unicode is offered below it, and takes its place. */
+function PreetiInputScene({ step }: SceneProps) {
+  const isOffered = step === 2 || step === 3
+  const isTurned = step > 3
+  return (
+    <Hang>
+      <div className="flex w-[17em] flex-col gap-[0.9em]">
+        <div className={cn(PAPER, "flex h-[4.6em] items-center px-[1.2em]")}>
+          <p
+            key={String(isTurned)}
+            lang={isTurned ? "ne" : undefined}
+            className={cn(
+              "leading-none whitespace-pre transition-opacity duration-300 ease-out motion-reduce:transition-none starting:opacity-0",
+              isTurned ? "text-[2em] font-bold" : "font-mono text-[1.6em]"
+            )}
+          >
+            {isTurned ? preetiToUnicode(PASTED) : step > 0 && PASTED}
+            <Caret />
+          </p>
+        </div>
+        <div
+          className={cn(
+            "flex items-center justify-between rounded-[0.6em] bg-card px-[1.2em] py-[0.9em] text-card-foreground transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none",
+            !isOffered && "-translate-y-[0.4em] opacity-0"
+          )}
+        >
+          <p lang="ne" className="text-[1.4em] leading-none font-medium">
+            {preetiToUnicode(PASTED)}
+          </p>
+          <p
+            className={cn(
+              "rounded-[0.4em] bg-primary px-[0.7em] py-[0.5em] leading-none font-medium text-primary-foreground transition-[scale] duration-150 ease-out motion-reduce:transition-none",
+              step === 3 && "scale-95"
+            )}
+          >
+            Unicode
+          </p>
+        </div>
+      </div>
+    </Hang>
+  )
+}
+
 const LOOKED_FOR = "shrestha"
 const NAMES = ["सीता श्रेष्ठ", "राम थापा", "अनिता श्रेष्ठ", "दीपक राई"]
 
@@ -1555,6 +1600,7 @@ export const SCENES = {
   "phone-input": scene(PhoneScene, NUMBER.length + 2, 200),
   "national-id-input": scene(NationalIdScene, NIN.length + 2, 200),
   "name-input": scene(NameScene, FULL_NAME.length + 1, 200),
+  "preeti-input": scene(PreetiInputScene, 7, 750),
   search: scene(SearchScene, LOOKED_FOR.length + 1, 240),
   display: scene(DisplayScene, SHOWN.length + 1, 600),
   avatar: scene(AvatarScene, FACES.length * 2, 800),

@@ -31,6 +31,7 @@ npx shadcn@latest add @nepali/nepali-date-picker
 | `nepali-national-id-input` | `NepaliNationalIdInput`, the 10 digits of a National Identity Number, and functions to read, format and mask it |
 | `nepali-text-input` | `NepaliTextInput`, which turns romanized Nepali into Devanagari as you type |
 | `nepali-name-input` | `NepaliNameInput`, a name in English and Nepali: type one and the other is written |
+| `nepali-preeti-input` | `NepaliPreetiInput`, a text area that offers to turn pasted Preeti text into Unicode, with a preview and undo |
 | `nepali-date-filter` | `NepaliDateFilter`, a bar with today, this month, this fiscal year or dates of your own |
 | `nepali-wheel-picker` | `NepaliWheelPicker`, year, month and day on wheels, for a date of birth on a phone |
 | `nepali-time-input` | `NepaliTimeInput`, a time typed or chosen from a list. १९:०० is बेलुकी ७:००, and it asks when ७:०० has no word |
