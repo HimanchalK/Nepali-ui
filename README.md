@@ -37,6 +37,7 @@ npx shadcn@latest add @nepali/nepali-date-picker
 | `nepali-time-input` | `NepaliTimeInput`, a time typed or chosen from a list. १९:०० is बेलुकी ७:००, and it asks when ७:०० has no word |
 | `nepali-search` | `NepaliSearch`, a dropdown where typing "shrestha" finds श्रेष्ठ in your own list |
 | `nepali-code-input` | `NepaliCodeInput`, a code from a text message in either kind of digits, with "send again" |
+| `nepali-sms-input` | `NepaliSmsInput`, a text message with the number of parts it is sent as, and `countSms` for the server |
 | `nepali-citizenship-input` | `NepaliCitizenshipInput`, the number, district, date and type of a citizenship certificate |
 | `nepali-form-steps` | `NepaliStepForm` and `NepaliSteps`, a long form in steps, १, २, ३ |
 | `nepali-display` | `NepaliDate`, `NepaliRelativeTime` ("३ दिन अघि") and `NepaliAmount` for tables and text |

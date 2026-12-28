@@ -1576,6 +1576,37 @@
       ]
     },
     {
+      "name": "nepali-sms-input",
+      "type": "registry:ui",
+      "title": "Nepali SMS Input",
+      "description": "Text area for a text message that counts its parts in English and Nepali, and replaces the characters from Word that add to them.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/ui/nepali-sms-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-sms.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "nepali-citizenship-input",
       "type": "registry:ui",
       "title": "Nepali Citizenship Input",

@@ -509,6 +509,43 @@ export const SOURCES: SourceGroup[] = [
     note: "Mobile numbers are only checked for how they begin and how long they are, because operators keep getting new prefixes.",
   },
   {
+    title: "Text messages",
+    summary: "The standards of 3GPP for the alphabet and the length of text messages, compared with Sparrow SMS.",
+    checked: "2026-12-28",
+    usedBy: ["/docs/components/sms-input"],
+    sources: [
+      {
+        title: "TS 23.038, Alphabets and language-specific information",
+        by: "3GPP, published by ETSI",
+        href: "https://www.etsi.org/deliver/etsi_ts/123000_123099/123038/19.00.00_60/ts_123038v190000p.pdf",
+        use: "The plain alphabet, and the characters that are sent as two.",
+        official: true,
+      },
+      {
+        title: "TS 23.040, Technical realization of the Short Message Service",
+        by: "3GPP, published by ETSI",
+        href: "https://www.etsi.org/deliver/etsi_ts/123000_123099/123040/19.00.00_60/ts_123040v190000p.pdf",
+        use: "153 or 67 characters in each part of a longer message, and that a character sent as two is not split.",
+        official: true,
+      },
+      {
+        title: "SMS Length Calculator",
+        by: "Sparrow SMS",
+        href: "https://sparrowsms.com/sms-length-calculator/",
+        use: "The same limits, and the same count for a line break and an emoji. It counts é, £ and € as Unicode, and [ ] once.",
+        compared: true,
+      },
+      {
+        title: "FAQs",
+        by: "Sparrow SMS",
+        href: "https://sparrowsms.com/faqs/",
+        use: "The limits for up to six parts, and that text pasted from Word can raise the count.",
+        compared: true,
+      },
+    ],
+    note: "The standard says nothing about cutting an emoji in half. We keep it whole, so a part may end one character early.",
+  },
+  {
     title: "Citizenship certificates",
     summary: "The Citizenship Act and Rules of 2063, and the districts of Schedule 4 of the Constitution.",
     checked: "2026-12-28",

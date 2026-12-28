@@ -8,6 +8,7 @@ export const SAMPLES = {
   "Mobile number": "मोबाइल नम्बर",
   "Full name in Nepali": "पूरा नाम नेपालीमा",
   Message: "सन्देश",
+  "Text message": "एसएमएस",
   "Date of birth": "जन्म मिति",
   "Select date": "मिति छान्नुहोस्",
   "Joining date": "भर्ना मिति",
