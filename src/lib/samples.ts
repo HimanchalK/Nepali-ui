@@ -23,6 +23,10 @@ export const SAMPLES = {
   Address: "ठेगाना",
   Phone: "फोन",
   "Postal code": "हुलाक कोड",
+  "People aged 5 and over who can read and write, 2078 BS":
+    "पढ्न र लेख्न जान्ने ५ वर्ष र सोभन्दा माथिका मानिस, २०७८",
+  "Population in 2078 BS": "जनसंख्या, २०७८",
+  "Orders this week (made up)": "यो हप्ताका अर्डर (काल्पनिक)",
   Parent: "अभिभावक",
   "Parent’s name": "अभिभावकको नाम",
   "Fee (Rs.)": "शुल्क (रु.)",

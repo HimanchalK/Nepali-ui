@@ -371,6 +371,18 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         keywords: "naksa नक्सा thegana ठेगाना jilla जिल्ला pradesh प्रदेश",
       }),
       component({
+        slug: "data-map",
+        isNew: true,
+        title: "Data map",
+        fullTitle: "Nepal Data Map",
+        searchTitle: "Nepal Map of Districts by Value",
+        description:
+          "Provinces or districts shaded by your own numbers, with a legend and the values as a table.",
+        sample: "७७ जिल्ला",
+        keywords:
+          "naksa नक्सा tathyanka तथ्याङ्क jilla जिल्ला pradesh प्रदेश choropleth heatmap chart dashboard report statistics census janaganana जनगणना",
+      }),
+      component({
         slug: "land-area",
         isNew: true,
         title: "Land area input",

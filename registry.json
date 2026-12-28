@@ -721,6 +721,41 @@
       ]
     },
     {
+      "name": "nepali-data-map",
+      "type": "registry:ui",
+      "title": "Nepali Data Map",
+      "description": "Provinces or districts of Nepal shaded by a number, with a legend and a table.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/ui/nepali-data-map.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-data-map.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-map-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-address.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-address-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-amount.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "nepali-land-area",
       "type": "registry:ui",
       "title": "Nepali Land Area Input",

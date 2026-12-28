@@ -45,6 +45,7 @@ npx shadcn@latest add @nepali/nepali-date-picker
 | `nepali-avatar` | `NepaliAvatar`, a photo or initials. श्रेष्ठ is श्रे, not श |
 | `nepali-photo-input` | `NepaliPhotoInput`, a photo for an application form, cropped and saved as a JPEG within the pixels and KB you set |
 | `nepali-map-picker` | `NepaliMapPicker`, a province or district chosen on a map of Nepal |
+| `nepali-data-map` | `NepaliDataMap`, provinces or districts shaded by your numbers, with a legend and a table |
 | `nepali-land-area` | `NepaliLandAreaInput`, land in ropani, aana, paisa and daam or in bigha, kattha and dhur, with square feet and square metres |
 | `nepali-data-table` | `NepaliDataTable`, a table that sorts क to ज्ञ, finds names in either script and shows BS dates |
 | `nepali-receipt` | `NepaliReceipt`, a paper bill or tax invoice with a BS date, VAT and the amount in words, and `printReceipt` |

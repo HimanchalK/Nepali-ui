@@ -754,6 +754,47 @@ function MapScene({ step }: SceneProps) {
   )
 }
 
+/** Made up, one of four shades for each province. */
+const SHADED = [2, 1, 3, 2, 0, 1, 0]
+const SHADE_FILLS = ["fill-primary/40", "fill-primary/60", "fill-primary/80", "fill-primary"]
+
+/** The shades come in one after another, with the legend. */
+function DataMapScene({ step }: SceneProps) {
+  return (
+    <Hang className="justify-center">
+      <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} className="mt-[-0.6em] w-[16em]">
+        {PROVINCE_SHAPES.map(([province, , , , path], i) => (
+          <path
+            key={province}
+            d={path}
+            strokeWidth={8}
+            className={cn(
+              "stroke-stage transition-[fill] duration-500 motion-reduce:transition-none",
+              step > SHADED[i] ? SHADE_FILLS[SHADED[i]] : "fill-current/15"
+            )}
+          />
+        ))}
+      </svg>
+      <div lang="ne" className="absolute bottom-[1em] left-[1.6em] flex items-center gap-[0.3em] text-[0.95em] leading-none font-medium">
+        <span className="mr-[0.2em]">कम</span>
+        {SHADE_FILLS.map((fill, shade) => (
+          <svg key={fill} viewBox="0 0 10 10" className="size-[1.1em] rounded-[0.2em]">
+            <rect
+              width="10"
+              height="10"
+              className={cn(
+                "transition-[fill] duration-500 motion-reduce:transition-none",
+                step > shade ? fill : "fill-current/15"
+              )}
+            />
+          </svg>
+        ))}
+        <span className="ml-[0.2em]">धेरै</span>
+      </div>
+    </Hang>
+  )
+}
+
 const PLOT = { ropani: 2, aana: 12, paisa: 1, daam: 3 }
 
 /** Aana are added one by one, until 16 of them are another ropani. */
@@ -1734,6 +1775,7 @@ export const SCENES = {
   avatar: scene(AvatarScene, FACES.length * 2, 800),
   "photo-input": scene(PhotoScene, 4, 950),
   "map-picker": scene(MapScene, JOURNEY.length, 650),
+  "data-map": scene(DataMapScene, 5, 600),
   "land-area": scene(LandScene, 6, 750),
   "data-table": scene(TableScene, 4, 900),
   "wheel-picker": scene(WheelScene, 6, 1100),

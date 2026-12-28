@@ -288,7 +288,7 @@ export const SOURCES: SourceGroup[] = [
     title: "Places",
     summary: "All 753 local levels and 6,743 wards, compared with the Survey Department and the General Post Office.",
     checked: "2026-12-27",
-    usedBy: ["/docs/components/address-picker", "/docs/components/map-picker"],
+    usedBy: ["/docs/components/address-picker", "/docs/components/map-picker", "/docs/components/data-map"],
     sources: [
       {
         title: "local-states-nepal",
@@ -324,6 +324,13 @@ export const SOURCES: SourceGroup[] = [
         by: "Aashish Manandhar, MIT",
         href: "https://github.com/Acesmndr/nepal-geojson",
         use: "The outlines of the map, simplified.",
+      },
+      {
+        title: "National Population and Housing Census 2078, datasets",
+        by: "National Statistics Office",
+        href: "https://censusresults.nsonepal.gov.np/downloads/census-dataset",
+        use: "Population by province and literacy by district, in the examples of the data map. The names of all 77 districts are matched, in its spelling too.",
+        official: true,
       },
     ],
     note: "Places are often spelled in more than one way. Mahakali in Kanchanpur is also called Dodhara Chandani.",
