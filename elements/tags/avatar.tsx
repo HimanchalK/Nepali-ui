@@ -1,7 +1,8 @@
 import { NepaliAvatar } from "@/registry/nepali/ui/nepali-avatar"
 
-import { shown, webLink } from "../data"
-import { define } from "../field"
+import { webLink } from "../data"
+import { shown } from "../shown"
+import { define } from "../base"
 
 define(
   "nui-avatar",

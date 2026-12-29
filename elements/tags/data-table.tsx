@@ -1,8 +1,9 @@
 import { formatBSDate } from "@/registry/nepali/lib/nepali-date"
 import { NepaliDataTable, type NepaliColumn } from "@/registry/nepali/ui/nepali-data-table"
 
-import { isObject, list, shown, text } from "../data"
-import { define } from "../field"
+import { isObject, list, text } from "../data"
+import { shown } from "../shown"
+import { define } from "../base"
 
 type Row = Record<string, unknown>
 

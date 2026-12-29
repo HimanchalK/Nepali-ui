@@ -4,7 +4,7 @@ import { render, type ComponentChild } from "preact"
 
 import type { NepaliLocale } from "@/registry/nepali/lib/nepali-date"
 
-import { BaseElement, localeOf, shadow, upgrade } from "./field"
+import { BaseElement, localeOf, upgrade } from "./base"
 
 export const isObject = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === "object"
@@ -48,20 +48,21 @@ export interface Given {
   data: Record<string, unknown>
 }
 
-interface Shown {
+export interface Shown {
   /** Attributes with JSON, which are also properties: `special-days`, `specialDays`. */
   data?: string[]
   /** Attributes of plain text. `value` is a property too. */
   attributes?: string[]
-  /** Written in the page itself, in its font, with no shadow root. */
-  inPage?: boolean
   view(given: Given): ComponentChild
 }
 
 const propertyOf = (name: string) => name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase())
 
-/** The class of a tag that shows something. It is no form field. */
-export function shown({ data = [], attributes = [], inPage = false, view }: Shown) {
+/**
+ * The class of a tag that writes in the page itself, in its font. With `attach`,
+ * it draws in the shadow root that gives: see `shown`.
+ */
+export function written({ data = [], attributes = [], view }: Shown, attach?: (host: HTMLElement) => ShadowRoot) {
   class Shows extends BaseElement {
     static observedAttributes = [...data, ...attributes, "locale"]
     private root: HTMLElement | ShadowRoot = this
@@ -71,8 +72,8 @@ export function shown({ data = [], attributes = [], inPage = false, view }: Show
 
     constructor() {
       super()
-      if (inPage) return
-      this.root = shadow(this)
+      if (!attach) return
+      this.root = attach(this)
       // A field inside is not a field of the page's form. (`change` stays inside by itself.)
       this.root.addEventListener("input", (event) => event.stopPropagation())
     }
@@ -114,7 +115,7 @@ export function shown({ data = [], attributes = [], inPage = false, view }: Show
 
     private draw() {
       // What a server or a framework put there first gives way.
-      if (inPage && !this.drawn) this.replaceChildren()
+      if (!attach && !this.drawn) this.replaceChildren()
       this.drawn = true
       try {
         const given: Given = {

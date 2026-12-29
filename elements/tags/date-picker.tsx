@@ -2,9 +2,12 @@ import { toDateText } from "@/registry/nepali/lib/nepali-date"
 import { NepaliDatePicker } from "@/registry/nepali/ui/nepali-date-picker"
 
 import { dayOf } from "../day"
-import { define, Field } from "../field"
+import { define } from "../base"
+import { Field } from "../field"
 
 class DatePicker extends Field {
+  protected messages: [string, string] = ["Please pick a date.", "मिति छान्नुहोस्"]
+
   protected read(text: string) {
     return toDateText(dayOf(text)) ?? text
   }
@@ -12,21 +15,12 @@ class DatePicker extends Field {
   protected view(value: string, label?: string) {
     return (
       <NepaliDatePicker
+        {...this.common}
         value={dayOf(value)}
-        locale={this.locale}
-        required={this.required}
-        disabled={this.isDisabled}
         aria-label={label}
-        aria-invalid={this.getAttribute("aria-invalid") === "true"}
         onValueChange={(_, text) => this.picked(text ?? "")}
       />
     )
-  }
-
-  protected problem(value: string) {
-    if (!this.required || value) return undefined
-    const message = this.locale === "ne" ? "मिति छान्नुहोस्" : "Please pick a date."
-    return { flags: { valueMissing: true }, message }
   }
 }
 

@@ -2,8 +2,9 @@ import { printReceipt } from "@/registry/nepali/lib/nepali-receipt-print"
 import type { ReceiptDiscount } from "@/registry/nepali/lib/nepali-receipt"
 import { NepaliReceipt, type ReceiptParty } from "@/registry/nepali/ui/nepali-receipt"
 
-import { date, isObject, list, number, shown, text } from "../data"
-import { define } from "../field"
+import { date, isObject, list, number, text } from "../data"
+import { shown } from "../shown"
+import { define } from "../base"
 
 const party = (value: Record<string, unknown>): ReceiptParty => ({
   name: text(value.name) ?? "",

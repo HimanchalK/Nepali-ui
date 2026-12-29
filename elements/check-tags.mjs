@@ -1,69 +1,5 @@
-// The tags in a real browser, with no server: pages are answered by Playwright.
-// BROWSER=firefox or webkit for the others, CHROME=/path for a Chromium of your own.
-import { fileURLToPath } from "node:url"
-import * as playwright from "playwright-core"
-
-const engine = process.env.BROWSER ?? "chromium"
-const browser = await playwright[engine].launch({
-  executablePath: engine === "chromium" ? process.env.CHROME || undefined : undefined,
-})
-const BASE = "http://nui.test"
-let failed = 0
-let passed = 0
-const check = (name, ok, detail = "") => {
-  if (ok) passed++
-  else failed++
-  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${ok ? "" : `  ${detail}`}`)
-}
-const same = (name, got, want) =>
-  check(name, JSON.stringify(got) === JSON.stringify(want), `got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`)
-
-async function open(body, { script = true, timezoneId = "Asia/Kathmandu" } = {}) {
-  const context = await browser.newContext({ timezoneId, viewport: { width: 900, height: 900 } })
-  const page = await context.newPage()
-  const errors = []
-  page.on("pageerror", (error) => errors.push(error.message))
-  page.on("console", (message) => message.type() === "error" && errors.push(message.text()))
-  await context.route(`${BASE}/**`, (route) => {
-    const path = new URL(route.request().url()).pathname
-    if (path.startsWith("/nui/"))
-      return route.fulfill({ contentType: "text/javascript", path: fileURLToPath(new URL(`../build/elements/${path.slice(5)}`, import.meta.url)) })
-    return route.fulfill({
-      contentType: "text/html; charset=utf-8",
-      body: `<!doctype html><html lang="en"><head><meta charset="utf-8">${script ? '<script type="module" src="/nui/index.js"></script>' : ""}</head><body>${body}</body></html>`,
-    })
-  })
-  await page.goto(BASE + "/")
-  // Every event that reaches the document, in order.
-  await page.evaluate(() => {
-    window.log = []
-    for (const type of ["input", "change"])
-      document.addEventListener(type, (e) => window.log.push(`${type}:${e.target.id}:${e.target.value}`))
-  })
-  return { page, context, errors }
-}
-
-const ev = (page, fn, arg) => page.evaluate(fn, arg)
-const takeLog = (page) => ev(page, () => window.log.splice(0))
-const sent = (page, name) => ev(page, (name) => new FormData(document.querySelector("form")).get(name), name)
-const prop = (page, id, name = "value") => ev(page, ([id, name]) => document.getElementById(id)[name], [id, name])
-const set = (page, id, name, value) => ev(page, ([id, name, value]) => (document.getElementById(id)[name] = value), [id, name, value])
-const attr = (page, id, name, value) =>
-  ev(page, ([id, name, value]) => {
-    const el = document.getElementById(id)
-    if (value === null) el.removeAttribute(name)
-    else el.setAttribute(name, value)
-  }, [id, name, value])
-// Through the page: Firefox's validation popup stays over the button and takes the click.
-const reset = (page) => ev(page, () => document.querySelector("[type=reset]").click())
-const valid = (page, id) => ev(page, (id) => document.getElementById(id).checkValidity(), id)
-const settle = (page) => page.waitForTimeout(150)
-
-async function pick(page, id, bsDay) {
-  await page.locator(`#${id} button`).first().click()
-  await page.locator(`#${id} [data-day="${bsDay}"] button`).click()
-  await settle(page)
-}
+// The first tags: pickers, amount, phone, address, calendar and date.
+import { attr, check, engine, ev, finish, FORM, open, pick, prop, reset, same, sent, set, settle, submitted, takeLog, valid } from "./check-page.mjs"
 
 console.log(`\n== date picker (${engine})`)
 {
@@ -275,15 +211,6 @@ console.log("\n== date as text")
   same("no errors", errors, [])
   await context.close()
 }
-
-/** A form that says what it sends, and stays on the page. */
-const FORM = (inner) => `<form id="form">${inner}<button id="send">Send</button><button type="reset">Reset</button></form>
-  <script>document.addEventListener("submit", (e) => { e.preventDefault(); window.submitted = Object.fromEntries(new FormData(e.target)) })</script>`
-const submitted = (page) => ev(page, () => {
-  const data = window.submitted ?? null
-  window.submitted = null
-  return data
-})
 
 console.log("\n== amount")
 {
@@ -510,6 +437,4 @@ console.log("\n== every field")
   await context.close()
 }
 
-await browser.close()
-console.log(failed ? `\n${failed} FAILED, ${passed} passed` : `\nAll ${passed} passed`)
-process.exit(failed ? 1 : 0)
+await finish()

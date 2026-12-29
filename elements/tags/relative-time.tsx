@@ -1,13 +1,12 @@
 import { NepaliRelativeTime } from "@/registry/nepali/ui/nepali-relative-time"
 
-import { shown } from "../data"
-import { define } from "../field"
+import { written } from "../data"
+import { define } from "../base"
 
 define(
   "nui-relative-time",
-  shown({
+  written({
     attributes: ["value"],
-    inPage: true,
     view: ({ get, locale }) => (
       <NepaliRelativeTime value={get("value")} locale={locale} lang={locale} fallback={get("value")} />
     ),

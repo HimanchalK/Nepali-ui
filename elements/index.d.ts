@@ -18,6 +18,25 @@ declare global {
     "nui-amount-input": NuiField
     "nui-phone-input": NuiField
     "nui-address-picker": NuiField
+    "nui-date-input": NuiField
+    "nui-time-input": NuiField
+    "nui-date-range-picker": NuiField
+    "nui-date-filter": NuiField
+    "nui-text-input": NuiField
+    "nui-preeti-input": NuiField
+    "nui-sms-input": NuiField
+    "nui-national-id-input": NuiField
+    "nui-postal-code-input": NuiField
+    "nui-name-input": NuiField
+    "nui-fiscal-year-picker": NuiField
+    "nui-land-area-input": NuiField
+    "nui-wheel-picker": NuiField
+    "nui-code-input": NuiField
+    "nui-citizenship-input": NuiField
+    "nui-bill-maker": NuiField
+    "nui-map-picker": NuiField
+    "nui-search": NuiField & { options: unknown }
+    "nui-photo-input": NuiField & { readonly file: File | null; readonly files: File[] }
     "nui-date": HTMLElement & { value: string }
     "nui-event-calendar": HTMLElement & { events: unknown }
     "nui-upcoming-days": HTMLElement & { events: unknown }

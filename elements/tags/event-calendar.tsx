@@ -1,8 +1,8 @@
 import { NepaliEventCalendar } from "@/registry/nepali/ui/nepali-event-calendar"
 
-import { shown } from "../data"
+import { shown } from "../shown"
 import { cleanEvents } from "../events"
-import { define } from "../field"
+import { define } from "../base"
 
 define(
   "nui-event-calendar",

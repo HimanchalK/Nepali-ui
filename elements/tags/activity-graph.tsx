@@ -1,7 +1,8 @@
 import { NepaliActivityGraph } from "@/registry/nepali/ui/nepali-activity-graph"
 
-import { date, list, number, shown, text } from "../data"
-import { define } from "../field"
+import { date, list, number, text } from "../data"
+import { shown } from "../shown"
+import { define } from "../base"
 
 const color = (value: unknown) => (typeof value === "string" ? value : undefined)
 

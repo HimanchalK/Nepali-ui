@@ -1,7 +1,8 @@
 import { NepaliDataMap } from "@/registry/nepali/ui/nepali-data-map"
 
-import { isObject, number, shown } from "../data"
-import { define } from "../field"
+import { isObject, number } from "../data"
+import { shown } from "../shown"
+import { define } from "../base"
 
 function valuesOf(data: unknown) {
   if (data == null) return {}

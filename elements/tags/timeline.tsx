@@ -1,7 +1,8 @@
 import { NepaliTimeline } from "@/registry/nepali/ui/nepali-timeline"
 
-import { date, list, shown, text } from "../data"
-import { define } from "../field"
+import { date, list, text } from "../data"
+import { shown } from "../shown"
+import { define } from "../base"
 
 const clean = (data: unknown) =>
   list(data, "items").map((item, i) => ({

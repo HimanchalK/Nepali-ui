@@ -1,0 +1,24 @@
+// Several values as one JSON text, with the component's own keys.
+
+/** The object in the text, {} for none, or null if it is neither. */
+export function readObject(text: string): Record<string, unknown> | null {
+  try {
+    const data = JSON.parse(text || "{}")
+    // What PHP writes for nothing: "null" or "[]".
+    if (data === null || (Array.isArray(data) && !data.length)) return {}
+    return typeof data === "object" && !Array.isArray(data) ? data : null
+  } catch {
+    return null
+  }
+}
+
+/** "" for an object with nothing in it. */
+export function toJSON(data: object | undefined) {
+  const text = JSON.stringify(data ?? {}, (_, value) => (value === "" ? undefined : value))
+  return text === "{}" ? "" : text
+}
+
+/** One line in the console for text that is kept, but can't be shown. */
+export function bad(tag: Element, what = "value") {
+  console.error(`${tag.localName}: bad \`${what}\`.`)
+}

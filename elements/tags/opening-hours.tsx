@@ -6,8 +6,9 @@ import {
 } from "@/registry/nepali/lib/nepali-opening-hours"
 import { NepaliOpeningHours } from "@/registry/nepali/ui/nepali-opening-hours"
 
-import { isObject, list, shown, text } from "../data"
-import { define } from "../field"
+import { isObject, list, text } from "../data"
+import { shown } from "../shown"
+import { define } from "../base"
 
 const span = (value: Record<string, unknown>) => ({ from: text(value.from) ?? "", to: text(value.to) ?? "" })
 

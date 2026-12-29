@@ -1,8 +1,9 @@
 import type { ExchangeRates } from "@/registry/nepali/lib/nepali-exchange-rates"
 import { NepaliExchangeRates } from "@/registry/nepali/ui/nepali-exchange-rates"
 
-import { isObject, list, number, shown, text } from "../data"
-import { define } from "../field"
+import { isObject, list, number, text } from "../data"
+import { shown } from "../shown"
+import { define } from "../base"
 
 /** What `fetchExchangeRates` gives: `{ date, rates }`. */
 function clean(data: unknown): ExchangeRates | null {

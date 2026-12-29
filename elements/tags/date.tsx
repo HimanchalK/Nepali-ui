@@ -1,7 +1,7 @@
 import { formatBSDate } from "@/registry/nepali/lib/nepali-date"
 
 import { dayOf } from "../day"
-import { BaseElement, define, localeOf, upgrade } from "../field"
+import { BaseElement, define, localeOf, upgrade } from "../base"
 
 /** A saved AD date, written in BS as text, in the page's own font. */
 class DateText extends BaseElement {
