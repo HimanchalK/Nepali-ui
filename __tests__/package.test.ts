@@ -42,13 +42,13 @@ describe("toAD", () => {
 })
 
 it("goes there and back for every day it supports", () => {
-  let days = 0
-  for (const day = new Date(1918, 3, 13); day <= new Date(2044, 3, 12); day.setDate(day.getDate() + 1)) {
-    const ad = pkg.toDateText(day)!
+  const days = (Date.UTC(2044, 3, 12) - Date.UTC(1918, 3, 13)) / 864e5 + 1
+  expect(days).toBe(46022)
+  // Not by stepping one Date along: Nepal's midnight of 1 January 1986 doesn't exist.
+  for (let i = 0; i < days; i++) {
+    const ad = pkg.toDateText(new Date(1918, 3, 13 + i))!
     if (toAD(toBS(ad)!) !== ad) throw new Error(ad)
-    days++
   }
-  expect(days).toBe(46021)
 })
 
 it("depends on the version of date-fns that the library uses", () => {
