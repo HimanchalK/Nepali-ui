@@ -522,6 +522,39 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         sample: "आवेदन",
         keywords: "faram फारम aabedan आवेदन jagir जागिर job block",
       },
+      {
+        href: "/docs/blocks/phone-sign-in",
+        title: "Phone sign in",
+        fullTitle: "Nepali Phone Sign In",
+        description:
+          "A mobile number, then the code sent to it, with “send again” and clear errors.",
+        source: "src/registry/nepali/blocks/nepali-phone-sign-in.tsx",
+        isNew: true,
+        sample: "साइन इन",
+        keywords: "login otp लगइन mobile मोबाइल code कोड block",
+      },
+      {
+        href: "/docs/blocks/delivery-form",
+        title: "Delivery form",
+        fullTitle: "Nepali Delivery Form",
+        description:
+          "Who gets a parcel and where: name, phone, address down to the ward, and a landmark.",
+        source: "src/registry/nepali/blocks/nepali-delivery-form.tsx",
+        isNew: true,
+        sample: "डेलिभरी",
+        keywords: "checkout ठेगाना thegana address shop pasal पसल block",
+      },
+      {
+        href: "/docs/blocks/billing",
+        title: "Billing",
+        fullTitle: "Nepali Billing Form with Print",
+        description:
+          "Write a bill, save it, print it with its number, and start the next.",
+        source: "src/registry/nepali/blocks/nepali-billing.tsx",
+        isNew: true,
+        sample: "बिल",
+        keywords: "bill invoice बीजक pasal पसल print vat block",
+      },
     ],
   },
   {

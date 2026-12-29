@@ -2151,6 +2151,212 @@
           "saturday": "oklch(0.74 0.15 18)"
         }
       }
+    },
+    {
+      "name": "nepali-phone-sign-in",
+      "type": "registry:block",
+      "title": "Nepali Phone Sign In",
+      "description": "Sign in with a mobile number and a code from a text message.",
+      "docs": "How to use it: https://nepali-ui.vercel.app/docs/blocks/phone-sign-in",
+      "dependencies": [
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/blocks/nepali-phone-sign-in.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-phone.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-code-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-phone-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "nepali-delivery-form",
+      "type": "registry:block",
+      "title": "Nepali Delivery Form",
+      "description": "Where to bring a parcel: name, phone, address down to the ward, and a landmark.",
+      "docs": "How to use it: https://nepali-ui.vercel.app/docs/blocks/delivery-form",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
+        "input-group",
+        "native-select"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/blocks/nepali-delivery-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-address-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-address.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-address-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/open-on-click.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-address-search.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-address-search.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-phone-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-phone.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-text-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-layout.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-text.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "nepali-billing",
+      "type": "registry:block",
+      "title": "Nepali Billing",
+      "description": "Write a bill, save it, print it with its number, and start the next.",
+      "docs": "How to use it: https://nepali-ui.vercel.app/docs/blocks/billing",
+      "dependencies": [
+        "cn",
+        "date-fns",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "input-group",
+        "native-select"
+      ],
+      "files": [
+        {
+          "path": "src/registry/nepali/blocks/nepali-billing.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-bill.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-amount.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-receipt.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-date-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-digits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-receipt-print.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-relative-time.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-now.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-bill-maker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-amount-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-receipt.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/ui/nepali-display.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
