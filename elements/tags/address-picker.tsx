@@ -1,32 +1,7 @@
-import type { NepaliAddress } from "@/registry/nepali/lib/nepali-address"
 import { NepaliAddressPicker } from "@/registry/nepali/ui/nepali-address-picker"
 
+import { addressText, readAddress } from "../address"
 import { define, Field } from "../field"
-
-const PARTS = ["province", "district", "municipality", "ward"] as const
-
-/** The ids in the JSON of an address, or null if the text is none. */
-function readAddress(text: string): NepaliAddress | null {
-  try {
-    const data = JSON.parse(text || "{}")
-    // What PHP writes for no address: "null" or "[]".
-    if (data === null || (Array.isArray(data) && !data.length)) return {}
-    if (typeof data !== "object" || Array.isArray(data)) return null
-    const address: NepaliAddress = {}
-    for (const part of PARTS) {
-      // Ids may come back from a form as text.
-      const id = Number(data[part])
-      if (Number.isInteger(id) && id > 0) address[part] = id
-    }
-    return address
-  } catch {
-    return null
-  }
-}
-
-/** "" for an address with nothing chosen. */
-const addressText = (address: NepaliAddress) =>
-  Object.keys(address).length ? JSON.stringify(address) : ""
 
 class AddressPicker extends Field {
   protected read(text: string) {
