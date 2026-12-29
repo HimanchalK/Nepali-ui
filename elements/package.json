@@ -1,0 +1,15 @@
+{
+  "name": "nui-elements-experiment",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.7",
+    "playwright-core": "^1.66.1",
+    "postcss": "^8.5.35",
+    "preact": "^11.3.0"
+  }
+}
