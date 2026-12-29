@@ -45,6 +45,7 @@ A `Date` in JSON turns into UTC, so a day picked in Nepal could be saved as the 
 - `nepali-preeti-input`: offers to turn pasted Preeti text into Unicode
 - `nepali-sms-input`: counts the parts of a text message
 - `isCalculatedBSYear` in `nepali-date`: whether a year is worked out ahead, because its calendar is not published yet
+- Blocks: `nepali-phone-sign-in`, `nepali-delivery-form` and `nepali-billing`, each a whole form with everything wired together
 - Install commands use the short name `@nepali`
 
 ## 0.1.0, 27 December 2026

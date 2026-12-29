@@ -61,6 +61,9 @@ npx shadcn@latest add @nepali/nepali-date-picker
 | `nepali-activity-graph` | `NepaliActivityGraph`, a square for each day by BS month, for attendance or habits |
 | `nepali-countdown` | `NepaliCountdown`, "SEE सुरु हुन १२ दिन बाँकी" |
 | `nepali-application-form` | A whole application form that uses the fields above |
+| `nepali-phone-sign-in` | `NepaliPhoneSignIn`, a mobile number, then the code sent to it |
+| `nepali-delivery-form` | `NepaliDeliveryForm`, who gets a parcel and where, down to the ward and a landmark |
+| `nepali-billing` | `NepaliBilling`: write a bill, save it, print it with its number, start the next |
 | `nepali-calendar` | `NepaliCalendar` only |
 | `nepali-date` | Conversion, formatting and parsing only, no React |
 | `nepali-digits` | "२०८३" to "2083" and back, and `parseNepaliNumber` |
