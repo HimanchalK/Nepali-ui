@@ -3,6 +3,8 @@ import { render } from "preact"
 import { readDate } from "@/registry/nepali/lib/nepali-relative-time"
 import { convertADToBS, formatBSDate, toDateText } from "@/registry/nepali/lib/nepali-date"
 import type { NepaliEvent } from "@/registry/nepali/lib/nepali-events"
+import { parseAmount } from "@/registry/nepali/lib/nepali-amount"
+import { NepaliAmountInput } from "@/registry/nepali/ui/nepali-amount-input"
 import { NepaliDatePicker } from "@/registry/nepali/ui/nepali-date-picker"
 import { NepaliEventCalendar } from "@/registry/nepali/ui/nepali-event-calendar"
 
@@ -37,6 +39,42 @@ class DatePicker extends Field {
   protected problem(value: string) {
     if (!this.required || value) return undefined
     const message = this.locale === "ne" ? "मिति छान्नुहोस्" : "Please pick a date."
+    return { flags: { valueMissing: true }, message }
+  }
+}
+
+class AmountInput extends Field {
+  protected typed = true
+
+  protected read(text: string) {
+    return String(parseAmount(text) ?? text)
+  }
+
+  protected view(value: string) {
+    return (
+      <NepaliAmountInput
+        value={parseAmount(value)}
+        locale={this.locale}
+        required={this.required}
+        disabled={this.isDisabled}
+        aria-invalid={this.getAttribute("aria-invalid") === "true"}
+        onValueChange={(amount) => this.picked(String(amount ?? ""))}
+      />
+    )
+  }
+
+  protected onTyping() {
+    // A given text that was no amount gives way to what is typed over it.
+    if (this.value && parseAmount(this.value) === null) this.picked("")
+  }
+
+  protected unread() {
+    return Boolean(this.root.querySelector("input")?.value)
+  }
+
+  protected problem(value: string) {
+    if (!this.required || value) return undefined
+    const message = this.locale === "ne" ? "रकम लेख्नुहोस्" : "Please enter an amount."
     return { flags: { valueMissing: true }, message }
   }
 }
@@ -165,5 +203,6 @@ function define(name: string, tag: CustomElementConstructor) {
 }
 
 define("nui-date-picker", DatePicker)
+define("nui-amount-input", AmountInput)
 define("nui-event-calendar", EventCalendar)
 define("nui-date", DateText)
