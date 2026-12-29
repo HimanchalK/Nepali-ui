@@ -16,7 +16,7 @@ toAD("2083-01-01")              // "2026-04-14"
 
 Text goes in and text comes out, so no time zone can move a day. What is no date gives `null`. Dates from 1975 to 2100 BS are supported; `isCalculatedBSYear(year)` is true for years whose official calendar is not published yet.
 
-`toBS` also takes a `Date`, or text with a time from a database. A moment with a zone, such as `2026-04-13T18:15:00Z`, is read on Nepal's clock.
+`toBS` also takes text with a time from a database. A moment with a zone, such as `2026-04-13T18:15:00Z` or `2026-04-13 18:15:00+00`, is read on Nepal's clock. A `Date` is read on the clock of the machine: on a server outside Nepal, give it `date.toISOString()` if it holds a moment.
 
 ## Also in the box
 

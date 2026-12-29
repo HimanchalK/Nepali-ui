@@ -19,14 +19,14 @@ const TEXT = {
     save: "Save bill",
     print: "Print",
     next: "New bill",
-    unready: "Give every item a name and a rate first.",
+    unready: "Every item needs a name and a rate. Check the discount and the PAN too.",
     failed: "The bill was not saved. Check your connection and try again.",
   },
   ne: {
     save: "बिल सुरक्षित गर्नुहोस्",
     print: "प्रिन्ट गर्नुहोस्",
     next: "नयाँ बिल",
-    unready: "पहिले सबै सामानको नाम र दर लेख्नुहोस्।",
+    unready: "हरेक सामानको नाम र दर चाहिन्छ। छुट र प्यान पनि जाँच्नुहोस्।",
     failed: "बिल सुरक्षित भएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।",
   },
 }
@@ -71,28 +71,34 @@ export function NepaliBilling({
   const [saved, setSaved] = React.useState<{ number: string | number; date: string }>()
   const [error, setError] = React.useState<string>()
   const [isBusy, setBusy] = React.useState(false)
-  /** Made on saving, as Next.js takes no random value while it renders. */
-  const key = React.useRef<string>(undefined)
+  /**
+   * The same for every try of one bill, also after midnight. Made on saving, as
+   * Next.js takes no random value while it renders.
+   */
+  const attempt = React.useRef<{ key: string; date: string }>(undefined)
   const rootRef = React.useRef<HTMLDivElement>(null)
   const receiptRef = React.useRef<HTMLElement>(null)
   const date = saved?.date ?? today
 
   function change(bill: NepaliBill) {
     setBill(bill)
-    key.current = undefined
+    attempt.current = undefined
     setError(undefined)
   }
 
   async function save() {
-    if (isBusy || !date) return
+    if (isBusy || !today) return
     if (!isBillReady(bill, { vatPercent, ratesIncludeVat })) {
       return setError(text.unready)
     }
-    key.current ??= Date.now().toString(36) + Math.random().toString(36).slice(2)
+    const { key, date } = (attempt.current ??= {
+      key: Date.now().toString(36) + Math.random().toString(36).slice(2),
+      date: today,
+    })
     setBusy(true)
     setError(undefined)
     try {
-      setSaved({ number: await saveBill(bill, date, key.current), date })
+      setSaved({ number: await saveBill(bill, date, key), date })
     } catch {
       setError(text.failed)
     }

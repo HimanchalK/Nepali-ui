@@ -15,12 +15,16 @@ describe("toBS", () => {
   it("reads a moment on Nepal's clock, so a day that JSON moved comes back", () => {
     expect(toBS("2026-04-13T18:15:00.000Z")).toBe("2083-01-01")
     expect(toBS("2026-04-13T18:14:59Z")).toBe("2082-12-30")
+    // As PostgreSQL and others write it.
+    for (const zone of ["+00", "+0000", "+00:00", "Z", " UTC"]) expect(toBS(`2026-04-13 18:15:00${zone}`)).toBe("2083-01-01")
+    expect(toBS("2026-04-13 18:15:00.123456+00")).toBe("2083-01-01")
+    expect(toBS("2026-04-13 13:15:00-05")).toBe("2083-01-01")
   })
   it("writes any format, in both languages", () => {
     expect(toBS("2026-04-14", "PPP")).toBe("Baishakh 1st, 2083")
     expect(toBS("2026-04-14", "PPP", "ne")).toBe("२०८३ वैशाख १")
   })
-  it.each(["", "hello 1", "1", "2026", "2026-02-30", "2026-13-01", "2026-00-10", "14-04-2026", "2026-04-145", "0000-00-00", "1918-04-12", "2044-04-13", "2083-01-01"])("gives null for %j", (text) => {
+  it.each(["", "hello 1", "1", "2026", "2026-02-30", "2026-02-30 10:00:00", "2026-02-30T10:00:00Z", "2026-13-01", "2026-00-10", "14-04-2026", "2026-04-145", "0000-00-00", "1918-04-12", "2044-04-13", "2083-01-01"])("gives null for %j", (text) => {
     expect(toBS(text)).toBeNull()
   })
   it("gives null for what untyped code passes", () => {

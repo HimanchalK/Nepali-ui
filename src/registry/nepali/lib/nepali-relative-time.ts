@@ -32,20 +32,20 @@ export function readDate(
 ): ReadDate | null {
   if (value == null || value === "") return null
   if (typeof value === "string") {
-    const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim())
+    const day = /^(\d{4})-(\d{2})-(\d{2})(?!\d)(.*)$/.exec(value.trim())
     if (day) {
-      const [year, month, date] = day.slice(1).map(Number)
+      const [year, month, date] = day.slice(1, 4).map(Number)
       const local = new Date(year, month - 1, date)
       // Not the 30th of February.
       if (local.getMonth() !== month - 1) return null
-      return { moment: local, local, isDay: true }
+      if (!day[4]) return { moment: local, local, isDay: true }
     }
   }
   const moment = new Date(value)
   if (Number.isNaN(moment.getTime())) return null
   const hasZone =
     typeof value === "number" ||
-    (typeof value === "string" && /(Z|[+-]\d{2}:?\d{2})$/i.test(value.trim()))
+    (typeof value === "string" && /:\d{2}.*(Z|UTC|GMT|[+-]\d{2}(:?\d{2})?)$/i.test(value.trim()))
   const zone = timeZone ?? (hasZone ? NEPAL_TIME_ZONE : undefined)
   return {
     moment,

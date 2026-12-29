@@ -15,6 +15,7 @@ The CLI asks before it overwrites a file. If you have changed yours, commit it f
 - **Fields in a form with an `action`** now show the `defaultValue` that the action returns. Before, they showed the one before it, and looked empty after the first submit. Add these again if you use them in such a form: `nepali-date-picker`, `nepali-date-input`, `nepali-fiscal-year-picker`, `nepali-address-picker`, `nepali-postal-code-input`, `nepali-amount-input`, `nepali-phone-input`, `nepali-text-input`, `nepali-name-input`, `nepali-search`, `nepali-map-picker`, `nepali-wheel-picker`, `nepali-date-filter`, `nepali-code-input`, `nepali-application-form`.
 - **`nepali-date-input`** forgets text that was no date once it is given a new date.
 - **`nepali-date`** no longer reads the AD years 0 to 99 as 1900 to 1999. They are outside the supported years, so the result is `null`.
+- **`nepali-relative-time`** reads a time that ends in `+00` or `UTC`, as PostgreSQL writes it, on Nepal's clock. On a server in another zone it was a day behind before 5:45. The 30th of February with a time is no date any more.
 
 ### Dates as text
 
@@ -28,6 +29,8 @@ A `Date` in JSON turns into UTC, so a day picked in Nepal could be saved as the 
 - `nepali-citizenship-input`: `issuedOn` as the second argument.
 - `nepali-date-filter`, `nepali-leave-request`: the third argument.
 - `toDateText` and `toRangeText` in `nepali-date` do the same for any `Date`.
+- A handler of your own with a second parameter gets the text there. Wrap it: `onValueChange={(date) => save(date)}`.
+- Let the CLI overwrite `nepali-date` when it asks: the components need its new functions.
 - Tests of your own that check the exact arguments of these callbacks need the new one.
 
 ### New

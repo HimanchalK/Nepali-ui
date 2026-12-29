@@ -14,10 +14,11 @@ import { isBillReady, type NepaliBill } from "@/lib/nepali-bill"
 import { getReceiptTotals } from "@/lib/nepali-receipt"
 
 export async function saveBill(bill: NepaliBill, date: string, key: string) {
+  // Check who is signed in, and that the date is today or yesterday in Nepal.
   if (!isBillReady(bill, { vatPercent: 13 })) throw new Error("Bad bill")
   const { total } = getReceiptTotals(bill.items, { discount: bill.discount, vatPercent: 13 })
   // Save the bill, its total, its date ("2026-12-29" in AD) and its key.
-  // If a bill with this key is there already, give its number again.
+  // If this seller already has a bill with this key, give its number again.
   return billNumber
 }
 

@@ -55,7 +55,8 @@ export function NepaliPhoneSignIn({
   const text = TEXT[locale]
   const [phone, setPhone] = React.useState<string>()
   const [code, setCode] = React.useState("")
-  const [isSent, setSent] = React.useState(false)
+  /** The number that has the code, whatever is typed after. */
+  const [sentTo, setSentTo] = React.useState<string>()
   const [error, setError] = React.useState<string>()
   const [isBusy, setBusy] = React.useState(false)
   /** Known at once, unlike state: the last digit and Enter can come together. */
@@ -79,22 +80,22 @@ export function NepaliPhoneSignIn({
   }
 
   /** The other field takes the focus, as the one that had it is gone. */
-  function show(isCode: boolean) {
-    setSent(isCode)
+  function show(sentTo?: string) {
+    setSentTo(sentTo)
     setCode("")
     requestAnimationFrame(() => formRef.current?.querySelector("input")?.focus())
   }
 
   async function check(code: string) {
-    if (!phone) return
-    if (await run(() => checkCode(phone, code))) onSignedIn?.()
+    if (!sentTo) return
+    if (await run(() => checkCode(sentTo, code))) onSignedIn?.()
     else setCode("")
   }
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
-    if (isSent) return check(code)
-    if (phone && (await run(() => sendCode(phone)))) show(true)
+    if (sentTo) return check(code)
+    if (phone && (await run(() => sendCode(phone)))) show(phone)
   }
 
   const invalid = {
@@ -104,17 +105,17 @@ export function NepaliPhoneSignIn({
   return (
     <form ref={formRef} lang={locale} onSubmit={submit} className={className}>
       <FieldGroup>
-        {isSent ? (
+        {sentTo ? (
           <Field>
             <FieldLabel htmlFor={`${id}-code`}>{text.code}</FieldLabel>
             <p className="text-sm text-muted-foreground">
-              {text.sentTo} {formatPhone(phone, { locale })}{" "}
+              {text.sentTo} {formatPhone(sentTo, { locale })}{" "}
               <button
                 type="button"
                 className="rounded-sm underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={() => {
                   setError(undefined)
-                  show(false)
+                  show()
                 }}
               >
                 {text.change}
@@ -128,7 +129,7 @@ export function NepaliPhoneSignIn({
               onComplete={check}
               onResend={async () => {
                 // Refused: the field then lets one try again at once.
-                if (!(await run(() => sendCode(phone!)))) throw new Error()
+                if (!(await run(() => sendCode(sentTo)))) throw new Error()
               }}
               required
               {...invalid}
@@ -153,7 +154,7 @@ export function NepaliPhoneSignIn({
           </p>
         )}
         <Button type="submit" aria-disabled={isBusy}>
-          {isSent ? text.signIn : text.send}
+          {sentTo ? text.signIn : text.send}
         </Button>
       </FieldGroup>
     </form>

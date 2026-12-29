@@ -47,6 +47,17 @@ describe("NepaliPhoneSignIn", () => {
     expect(phone()).toHaveAccessibleDescription("Too many codes today.")
     expect(phone()).toHaveValue("९८४१२३४५६७")
   })
+  it("keeps to the number that has the code, if another is typed meanwhile", async () => {
+    let sent = () => {}
+    const { checkCode } = setUp({ sendCode: () => new Promise<void>((done) => (sent = done)) })
+    type(phone(), "9841111111")
+    fireEvent.click(button("Send code"))
+    type(phone(), "98422")
+    await act(async () => sent())
+    expect(screen.getByText(/984-1111111/)).toBeInTheDocument()
+    await act(async () => type(code(), "123456"))
+    expect(checkCode).toHaveBeenCalledWith("+9779841111111", "123456")
+  })
   it("empties a wrong code, and takes the next", async () => {
     const checkCode = jest.fn().mockResolvedValueOnce("Wrong code.").mockResolvedValue(undefined)
     const { onSignedIn } = setUp({ checkCode })
@@ -161,6 +172,17 @@ describe("NepaliBilling", () => {
     write()
     await press("Save bill")
     expect(keys()[2]).not.toBe(keys()[0])
+  })
+  it("keeps the day of the first try, if the second is after midnight", async () => {
+    jest.setSystemTime(new Date("2026-12-29T18:10:00Z")) // 23:55
+    const saveBill = jest.fn().mockRejectedValueOnce(new Error("reply lost")).mockResolvedValue(7)
+    render(<NepaliBilling seller={seller} saveBill={saveBill} />)
+    write()
+    await press("Save bill")
+    await act(async () => void jest.advanceTimersByTime(10 * 60_000))
+    await press("Save bill")
+    expect(saveBill.mock.calls.map(([, date]) => date)).toEqual(["2026-12-29", "2026-12-29"])
+    expect(screen.getByRole("article")).toHaveTextContent("29 Dec 2026")
   })
   it("saves once for two quick clicks", async () => {
     const saveBill = jest.fn(() => new Promise<number>(() => {}))
