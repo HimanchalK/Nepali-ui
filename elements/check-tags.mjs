@@ -1,0 +1,202 @@
+// The tags in a real browser, with no server: pages are answered by Playwright.
+// BROWSER=firefox or webkit for the others, CHROME=/path for a Chromium of your own.
+import { readFile } from "node:fs/promises"
+import * as playwright from "playwright-core"
+
+const engine = process.env.BROWSER ?? "chromium"
+const browser = await playwright[engine].launch({
+  executablePath: engine === "chromium" ? process.env.CHROME || undefined : undefined,
+})
+const bundle = await readFile(new URL("../build/nui.js", import.meta.url))
+const BASE = "http://nui.test"
+let failed = 0
+let passed = 0
+const check = (name, ok, detail = "") => {
+  if (ok) passed++
+  else failed++
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${ok ? "" : `  ${detail}`}`)
+}
+const same = (name, got, want) =>
+  check(name, JSON.stringify(got) === JSON.stringify(want), `got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`)
+
+async function open(body, { script = true, timezoneId = "Asia/Kathmandu" } = {}) {
+  const context = await browser.newContext({ timezoneId, viewport: { width: 900, height: 900 } })
+  const page = await context.newPage()
+  const errors = []
+  page.on("pageerror", (error) => errors.push(error.message))
+  page.on("console", (message) => message.type() === "error" && errors.push(message.text()))
+  await context.route(`${BASE}/**`, (route) => {
+    const path = new URL(route.request().url()).pathname
+    if (path === "/nui.js") return route.fulfill({ contentType: "text/javascript", body: bundle })
+    return route.fulfill({
+      contentType: "text/html; charset=utf-8",
+      body: `<!doctype html><html lang="en"><head><meta charset="utf-8">${script ? '<script src="/nui.js" defer></script>' : ""}</head><body>${body}</body></html>`,
+    })
+  })
+  await page.goto(BASE + "/")
+  // Every event that reaches the document, in order.
+  await page.evaluate(() => {
+    window.log = []
+    for (const type of ["input", "change"])
+      document.addEventListener(type, (e) => window.log.push(`${type}:${e.target.id}:${e.target.value}`))
+  })
+  return { page, context, errors }
+}
+
+const ev = (page, fn, arg) => page.evaluate(fn, arg)
+const takeLog = (page) => ev(page, () => window.log.splice(0))
+const sent = (page, name) => ev(page, (name) => new FormData(document.querySelector("form")).get(name), name)
+const prop = (page, id, name = "value") => ev(page, ([id, name]) => document.getElementById(id)[name], [id, name])
+const set = (page, id, name, value) => ev(page, ([id, name, value]) => (document.getElementById(id)[name] = value), [id, name, value])
+const attr = (page, id, name, value) =>
+  ev(page, ([id, name, value]) => {
+    const el = document.getElementById(id)
+    if (value === null) el.removeAttribute(name)
+    else el.setAttribute(name, value)
+  }, [id, name, value])
+const valid = (page, id) => ev(page, (id) => document.getElementById(id).checkValidity(), id)
+const settle = (page) => page.waitForTimeout(150)
+
+async function pick(page, id, bsDay) {
+  await page.locator(`#${id} button`).first().click()
+  await page.locator(`#${id} [data-day="${bsDay}"] button`).click()
+  await settle(page)
+}
+
+console.log(`\n== date picker (${engine})`)
+{
+  const { page, context, errors } = await open(`<form>
+    <label for="a">Start</label> <nui-date-picker id="a" name="a" value="2026-04-14"></nui-date-picker>
+    <label for="b">End</label> <nui-date-picker id="b" name="b"></nui-date-picker>
+    <button type="reset">Reset</button></form>`)
+  const text = (id) => page.locator(`#${id} button`).first().textContent()
+
+  same("value is the attribute", [await prop(page, "a"), await prop(page, "b")], ["2026-04-14", ""])
+  await set(page, "a", "value", "2026-04-20")
+  await settle(page)
+  same("a script sets the value", [await prop(page, "a"), await sent(page, "a")], ["2026-04-20", "2026-04-20"])
+  check("and the button shows it", /Baishakh 7/.test(await text("a")), await text("a"))
+  same("a script fires no events", await takeLog(page), [])
+  await attr(page, "a", "value", "2026-04-15")
+  same("after that the attribute is only the default", await prop(page, "a"), "2026-04-20")
+  await ev(page, () => document.querySelector("form").reset())
+  same("reset returns to the attribute", [await prop(page, "a"), await sent(page, "a")], ["2026-04-15", "2026-04-15"])
+  await attr(page, "a", "value", "2026-04-14")
+  same("and the attribute counts again", await prop(page, "a"), "2026-04-14")
+  same("reset fires no events", await takeLog(page), [])
+
+  await pick(page, "a", "2083-01-10")
+  same("the user's choice gives one input, then one change", await takeLog(page), ["input:a:2026-04-23", "change:a:2026-04-23"])
+  await pick(page, "a", "2083-01-10")
+  same("the same day again gives none", await takeLog(page), [])
+  await attr(page, "a", "value", "2026-04-15")
+  same("the attribute does not undo the user's choice", await prop(page, "a"), "2026-04-23")
+
+  // Two pickers
+  await page.locator("#a button").first().click()
+  await page.locator("#b button").first().click()
+  await settle(page)
+  same("opening one closes the other", [await page.locator("#a [role=dialog]").count(), await page.locator("#b [role=dialog]").count()], [0, 1])
+  await page.keyboard.press("Escape")
+  await set(page, "b", "value", "2026-04-14")
+  await pick(page, "b", "2083-01-02")
+  same("each keeps its own value", [await sent(page, "a"), await sent(page, "b")], ["2026-04-23", "2026-04-15"])
+  await takeLog(page)
+
+  // Clearing by the user
+  await page.locator("#b button").first().click()
+  await page.getByRole("button", { name: "Clear" }).click()
+  await settle(page)
+  same("Clear gives the events with an empty value", await takeLog(page), ["input:b:", "change:b:"])
+
+  // Attributes changed later
+  await attr(page, "b", "required", "")
+  same("required, added later", [await valid(page, "b"), await prop(page, "b", "validationMessage")], [false, "Please pick a date."])
+  await attr(page, "b", "locale", "ne")
+  await settle(page)
+  check("locale, added later", /मिति छान्नुहोस्/.test(await text("b")), await text("b"))
+  same("the message follows the language", await prop(page, "b", "validationMessage"), "मिति छान्नुहोस्")
+  await attr(page, "a", "locale", "ne")
+  await settle(page)
+  check("a date shows in Nepali", /वैशाख १०/.test(await text("a")), await text("a"))
+  await attr(page, "b", "required", null)
+  same("required, removed", await valid(page, "b"), true)
+  await set(page, "b", "required", true)
+  same("required as a property", [await valid(page, "b"), await ev(page, () => document.getElementById("b").hasAttribute("required"))], [false, true])
+  await set(page, "b", "required", false)
+  await attr(page, "a", "aria-invalid", "true")
+  await settle(page)
+  same("aria-invalid, added later", await page.locator("#a button").first().getAttribute("aria-invalid"), "true")
+  await attr(page, "a", "disabled", "")
+  await settle(page)
+  same("disabled, added later", [await page.locator("#a button").first().isDisabled(), await sent(page, "a")], [true, null])
+  await set(page, "a", "disabled", false)
+  await settle(page)
+  same("disabled, set back as a property", [await page.locator("#a button").first().isDisabled(), await sent(page, "a")], [false, "2026-04-23"])
+
+  // Odd values
+  await set(page, "a", "value", null)
+  same("null empties it", await prop(page, "a"), "")
+  await set(page, "a", "value", "2026-04-13T18:15:00.000000Z")
+  same("a Laravel timestamp is the day in Nepal", await prop(page, "a"), "2026-04-14")
+  await set(page, "a", "value", "2026-02-30")
+  same("text that is no date is kept", [await prop(page, "a"), await sent(page, "a")], ["2026-02-30", "2026-02-30"])
+
+  // Labels, moving, removing
+  same("the label names the button", await page.locator("#a button").first().getAttribute("aria-label"), "Start")
+  await ev(page, () => document.body.insertAdjacentHTML("beforeend", '<form id="f2"><nui-date-picker id="late" name="late"></nui-date-picker><label for="late">Late</label></form>'))
+  await settle(page)
+  same("a label that comes after", await page.locator("#late button").first().getAttribute("aria-label"), "Late")
+  await set(page, "a", "value", "2026-04-20")
+  await ev(page, () => document.body.append(document.getElementById("a")))
+  await settle(page)
+  same("moved out of the form, it keeps the value", [await prop(page, "a"), await sent(page, "a")], ["2026-04-20", null])
+  check("and still shows it", /वैशाख ७/.test(await text("a")), await text("a"))
+  await ev(page, () => document.querySelector("form").prepend(document.getElementById("a")))
+  same("moved back, it is sent again", await sent(page, "a"), "2026-04-20")
+  await ev(page, () => {
+    window.gone = document.getElementById("b")
+    window.gone.remove()
+  })
+  await settle(page)
+  same("a removed tag is unmounted", await ev(page, () => window.gone.shadowRoot.childElementCount), 0)
+
+  // Made by a script, set before it is in the page
+  await ev(page, () => {
+    const el = document.createElement("nui-date-picker")
+    el.id = "c"
+    el.name = "c"
+    el.value = "2026-04-21"
+    el.required = true
+    document.querySelector("form").append(el)
+  })
+  await settle(page)
+  same("set before it is in the page", [await sent(page, "c"), /Baishakh 8/.test(await text("c"))], ["2026-04-21", true])
+  same("no errors", errors, [])
+  await context.close()
+}
+
+console.log("\n== properties set before the script loads")
+{
+  const { page, context, errors } = await open(
+    `<form><nui-date-picker id="a" value="2026-04-14"></nui-date-picker><button type="reset">Reset</button></form>`,
+    { script: false }
+  )
+  await ev(page, () => {
+    Object.assign(document.getElementById("a"), { name: "a", value: "2026-04-20", required: true, locale: "ne" })
+  })
+  await page.addScriptTag({ url: "/nui.js" })
+  await settle(page)
+  same("they take effect", [await prop(page, "a"), await sent(page, "a"), await prop(page, "a", "required")], ["2026-04-20", "2026-04-20", true])
+  check("and show", /वैशाख ७/.test(await page.locator("#a button").first().textContent()))
+  await set(page, "a", "value", "2026-04-21")
+  same("the property works afterwards", await sent(page, "a"), "2026-04-21")
+  await ev(page, () => document.querySelector("form").reset())
+  same("reset returns to the attribute, not the property", await prop(page, "a"), "2026-04-14")
+  same("no errors", errors, [])
+  await context.close()
+}
+
+await browser.close()
+console.log(failed ? `\n${failed} FAILED, ${passed} passed` : `\nAll ${passed} passed`)
+process.exit(failed ? 1 : 0)

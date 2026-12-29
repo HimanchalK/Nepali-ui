@@ -1,95 +1,43 @@
 import { render } from "preact"
 
-import { convertADToBS } from "@/registry/nepali/lib/nepali-date"
 import { readDate } from "@/registry/nepali/lib/nepali-relative-time"
+import { convertADToBS, toDateText } from "@/registry/nepali/lib/nepali-date"
 import type { NepaliEvent } from "@/registry/nepali/lib/nepali-events"
 import { NepaliDatePicker } from "@/registry/nepali/ui/nepali-date-picker"
 import { NepaliEventCalendar } from "@/registry/nepali/ui/nepali-event-calendar"
-import { toFormValue } from "@/registry/nepali/ui/nepali-picker-parts"
 
-declare const __CSS__: string
+import { Field, shadow } from "./field"
 
-const sheet = new CSSStyleSheet()
-sheet.replaceSync(__CSS__)
-
-function shadow(host: HTMLElement, options?: Partial<ShadowRootInit>) {
-  const root = host.attachShadow({ mode: "open", ...options })
-  root.adoptedStyleSheets = [sheet]
-  return root
+/** "2026-12-29" for a date or a moment in text, or undefined. */
+function dayOf(text: string) {
+  const date = readDate(text)?.local
+  // A year the calendar doesn't have counts as unreadable.
+  return date && convertADToBS(date) ? date : undefined
 }
 
-/** A form field. The browser sends its value under `name`, as for an input. */
-class DatePicker extends HTMLElement {
-  static formAssociated = true
-  private internals = this.attachInternals()
-  private root = shadow(this, { delegatesFocus: true })
-  private date?: Date
-  private disabled = false
-  private version = 0
-
-  connectedCallback() {
-    // Moved in the page: keep what was picked.
-    if (this.version) this.draw()
-    else this.formResetCallback()
+class DatePicker extends Field {
+  protected read(text: string) {
+    return toDateText(dayOf(text)) ?? text
   }
 
-  disconnectedCallback() {
-    render(null, this.root)
-  }
-
-  formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled
-    this.draw()
-  }
-
-  formResetCallback() {
-    const given = this.getAttribute("value") ?? ""
-    const date = readDate(given)?.local
-    // A year the calendar doesn't have counts as unreadable.
-    this.date = date && convertADToBS(date) ? date : undefined
-    this.version++
-    this.draw()
-    // Text that is no date is sent as it came, so that the server rejects it.
-    this.submit(this.date ? toFormValue(this.date) : given)
-  }
-
-  private submit(value: string) {
-    this.internals.setFormValue(value)
-    const button = this.root.querySelector("button")
-    this.internals.setValidity(
-      { valueMissing: this.hasAttribute("required") && !value },
-      "Please pick a date.",
-      button ?? undefined
-    )
-  }
-
-  private draw() {
-    const texts = (nodes: Iterable<Node | null>) =>
-      Array.from(nodes, (node) => node?.textContent?.trim())
-    const described = this.getAttribute("aria-describedby")?.split(/\s+/) ?? []
-    const label = [
-      ...texts(this.internals.labels),
-      ...texts(described.map((id) => document.getElementById(id))),
-    ]
-      .filter(Boolean)
-      .join(", ")
-
-    render(
+  protected view(value: string, label?: string) {
+    return (
       <NepaliDatePicker
-        // A new key after a reset starts the picker over.
-        key={this.version}
-        defaultValue={this.date}
-        required={this.hasAttribute("required")}
-        disabled={this.disabled}
-        aria-label={label || this.getAttribute("aria-label") || undefined}
+        value={dayOf(value)}
+        locale={this.locale}
+        required={this.required}
+        disabled={this.isDisabled}
+        aria-label={label}
         aria-invalid={this.getAttribute("aria-invalid") === "true"}
-        onValueChange={(date) => {
-          this.date = date
-          this.submit(toFormValue(date))
-        }}
-      />,
-      this.root
+        onValueChange={(_, text) => this.picked(text ?? "")}
+      />
     )
+  }
+
+  protected problem(value: string) {
+    if (!this.required || value) return undefined
+    const message = this.locale === "ne" ? "मिति छान्नुहोस्" : "Please pick a date."
+    return { flags: { valueMissing: true }, message }
   }
 }
 
@@ -144,7 +92,9 @@ class EventCalendar extends HTMLElement {
 }
 
 // The script may be on a page twice.
-if (!customElements.get("nui-date-picker")) {
-  customElements.define("nui-date-picker", DatePicker)
-  customElements.define("nui-event-calendar", EventCalendar)
+function define(name: string, tag: CustomElementConstructor) {
+  if (!customElements.get(name)) customElements.define(name, tag)
 }
+
+define("nui-date-picker", DatePicker)
+define("nui-event-calendar", EventCalendar)
