@@ -21,7 +21,7 @@ describe("NepaliDateConverter", () => {
     expect(ad()).toHaveValue("2026-04-14")
     expect(result()).toHaveTextContent("1 Baishakh 2083")
     expect(result()).toHaveTextContent("14 April 2026, Tuesday")
-    expect(onValueChange).toHaveBeenLastCalledWith(new Date(2026, 3, 14))
+    expect(onValueChange).toHaveBeenLastCalledWith(new Date(2026, 3, 14), "2026-04-14")
     type(ad(), "2026-12-27")
     expect(bs()).toHaveValue("2083-09-12")
   })

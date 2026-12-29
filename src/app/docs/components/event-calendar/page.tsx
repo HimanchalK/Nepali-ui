@@ -66,8 +66,8 @@ const events: NepaliEvent[] = [
 <PropsTable label="NepaliEventCalendar props" rows={[
             ["events", "NepaliEvent[]", "Your events, in any order. Keep the array the same between renders."],
             ["defaultMonth", "Date", "A day in the month to open on. This month by default."],
-            ["onMonthChange", "(month: Date) => void", "Called with the first day of a month, to load its events."],
-            ["onSelectDate", "(date?: Date) => void", "Called when a day is chosen, and with undefined when it is let go."],
+            ["onMonthChange", "(month: Date, text: string) => void", "Called with the first day of a month, also as AD text, \"2026-05-15\", to load its events."],
+            ["onSelectDate", "(date?: Date, text?: string) => void", "Called when a day is chosen, with the date and its AD text, and with undefined when it is let go."],
             ["renderEvent", "(event) => ReactNode", "Draws an event in the list yourself, with buttons for example."],
             ["dayInfo", "(date, locale) => NepaliDayInfo", "Writes a tithi beside each date, and its details when a day is chosen."],
             ["showGregorian", "boolean", "The AD dates in small print. Shown by default."],

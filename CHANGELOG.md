@@ -16,6 +16,20 @@ The CLI asks before it overwrites a file. If you have changed yours, commit it f
 - **`nepali-date-input`** forgets text that was no date once it is given a new date.
 - **`nepali-date`** no longer reads the AD years 0 to 99 as 1900 to 1999. They are outside the supported years, so the result is `null`.
 
+### Dates as text
+
+A `Date` in JSON turns into UTC, so a day picked in Nepal could be saved as the day before. Every callback that gives a `Date` now also gives the AD day as text. Your code keeps working; save the text:
+
+```tsx
+<NepaliDatePicker onValueChange={(date, text) => save(text)} /> // "2026-12-29"
+```
+
+- `nepali-date-picker`, `nepali-date-input`, `nepali-date-converter`, `nepali-wheel-picker`, `nepali-fiscal-year-picker`, `nepali-event-calendar`, `nepali-activity-graph`: the second argument. Ranges give `{ from, to }`.
+- `nepali-citizenship-input`: `issuedOn` as the second argument.
+- `nepali-date-filter`, `nepali-leave-request`: the third argument.
+- `toDateText` and `toRangeText` in `nepali-date` do the same for any `Date`.
+- Tests of your own that check the exact arguments of these callbacks need the new one.
+
 ### New
 
 - `nepali-date-converter`: BS and AD side by side

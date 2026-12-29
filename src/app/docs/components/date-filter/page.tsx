@@ -55,7 +55,7 @@ const [range, setRange] = React.useState<DateRange>()
 <PropsTable label="NepaliDateFilter props" rows={[
             ["presets", "RangePreset[]", <><code>today</code>, <code>yesterday</code>, <code>last-7-days</code>, <code>last-30-days</code>, <code>this-month</code>, <code>last-month</code>, <code>this-fiscal-year</code> and <code>last-fiscal-year</code>, in your order.</>],
             ["value, defaultValue", "{ from, to }", "The first and last day. Undefined is all."],
-            ["onValueChange", "(range?, preset?) => void", "Also gives the preset, if one was pressed."],
+            ["onValueChange", "(range?, preset?, text?) => void", "Also gives the preset, if one was pressed, and the AD dates as text, { from, to }, to send to a server."],
             ["name", "string", <>Sends the AD dates <code>name-from</code> and <code>name-to</code> in a form.</>],
             ["required", "boolean", "Removes “All”."],
             ["locale", '"en" | "ne"', "Language of the bar. Defaults to English."],

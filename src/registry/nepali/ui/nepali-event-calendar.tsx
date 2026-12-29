@@ -13,6 +13,7 @@ import {
   convertBSToAD,
   formatBSDate,
   getDaysInBSMonth,
+  toDateText,
   toDayNumber,
   toDevanagariDigits,
   type NepaliDayInfoOf,
@@ -33,10 +34,13 @@ export interface NepaliEventCalendarProps<
   events: readonly Event[]
   /** A day in the month to open on. The current month by default. */
   defaultMonth?: Date
-  /** Called with the first day of the month that is turned to. */
-  onMonthChange?: (month: Date) => void
+  /**
+   * Called with the first day of the month that is turned to, and the same day
+   * as text, "2024-04-13", to send to a server.
+   */
+  onMonthChange?: (month: Date, text: string) => void
   /** Called when a day is chosen, and with undefined when it is let go. */
-  onSelectDate?: (date: Date | undefined) => void
+  onSelectDate?: (date: Date | undefined, text?: string) => void
   /** Draws an event in the list, in place of its title and description. */
   renderEvent?: (event: Event) => React.ReactNode
   /** Show the AD dates in small print. */
@@ -172,13 +176,13 @@ export function NepaliEventCalendar<Event extends NepaliEvent>({
     setSelected(undefined)
     setFocused(undefined)
     if (selected) onSelectDate?.(undefined)
-    onMonthChange?.(firstDay(to))
+    onMonthChange?.(firstDay(to), toDateText(firstDay(to))!)
   }
 
   function select(date: Date) {
     const isSame = selected && toDayNumber(selected) === toDayNumber(date)
     setSelected(isSame ? undefined : date)
-    onSelectDate?.(isSame ? undefined : date)
+    onSelectDate?.(isSame ? undefined : date, isSame ? undefined : toDateText(date))
   }
 
   function handleKeyDown(event: React.KeyboardEvent, date: Date) {

@@ -7,6 +7,10 @@ import { dateMatchModifiers, type DateRange } from "react-day-picker"
 
 import { buttonVariants } from "@/components/ui/button"
 import {
+  toRangeText,
+  type DateRangeText,
+} from "@/registry/nepali/lib/nepali-date"
+import {
   RANGE_PRESETS,
   getPresetRange,
   trimRange,
@@ -25,8 +29,15 @@ export type NepaliDateFilterProps = Omit<
 > & {
   /** The buttons, in order. */
   presets?: readonly RangePreset[]
-  /** Also gives the preset, to save "this month" and not its dates. */
-  onValueChange?: (range: DateRange | undefined, preset?: RangePreset) => void
+  /**
+   * Also gives the preset, to save "this month" and not its dates, and the AD
+   * dates as text, to send to a server.
+   */
+  onValueChange?: (
+    range: DateRange | undefined,
+    preset?: RangePreset,
+    text?: DateRangeText
+  ) => void
 }
 
 const DEFAULT_PRESETS: RangePreset[] = [
@@ -56,7 +67,7 @@ export function NepaliDateFilter(props: NepaliDateFilterProps) {
     "value" in props,
     value,
     defaultValue,
-    (next) => onValueChange?.(next, chosenPreset.current),
+    (next) => onValueChange?.(next, chosenPreset.current, toRangeText(next)),
     ref
   )
   const clock = useToday(timeZone)

@@ -135,7 +135,7 @@ describe("NepaliLeaveRequest", () => {
     fireEvent.click(screen.getByLabelText("First and last day"))
     expect(screen.getByRole("button", { name: /10 Poush|Poush 10.*Christmas/ })).toBeInTheDocument()
     fireEvent.click(screen.getByRole("button", { name: /Poush 12/ }))
-    expect(onValueChange).toHaveBeenLastCalledWith(range("2083-09-08", "2083-09-12"), expect.objectContaining({ status: "counted", days: 2 }))
+    expect(onValueChange).toHaveBeenLastCalledWith(range("2083-09-08", "2083-09-12"), expect.objectContaining({ status: "counted", days: 2 }), { from: "2026-12-23", to: "2026-12-27" })
     expect(screen.getByText("2 working days")).toBeInTheDocument()
   })
 

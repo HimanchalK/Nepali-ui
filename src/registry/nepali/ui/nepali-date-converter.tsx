@@ -16,6 +16,7 @@ import {
   getDaysInBSMonth,
   inTimeZone,
   parseBSDate,
+  toDateText,
   toDevanagariDigits,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-date"
@@ -25,8 +26,11 @@ import { toFormValue } from "@/registry/nepali/ui/nepali-picker-parts"
 export interface NepaliDateConverterProps {
   value?: Date | null
   defaultValue?: Date
-  /** Called with undefined while there is no date that can be converted. */
-  onValueChange?: (date: Date | undefined) => void
+  /**
+   * Called with undefined while there is no date that can be converted. Also
+   * gives the AD date as text, "2024-04-27". Save or send the text.
+   */
+  onValueChange?: (date: Date | undefined, text?: string) => void
   /** The clock that says what today is, such as "Asia/Kathmandu". */
   timeZone?: string
   locale?: NepaliLocale
@@ -127,7 +131,7 @@ export function NepaliDateConverter(props: NepaliDateConverterProps) {
 
   function setDate(next: Date | undefined) {
     setInternal(next)
-    onValueChange?.(next)
+    onValueChange?.(next, toDateText(next))
   }
 
   function handleAD(typed: string) {

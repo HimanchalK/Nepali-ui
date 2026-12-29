@@ -110,8 +110,8 @@ const end = convertBSToAD({ year: 2083, month: 11, day: 30 })!
             ],
             [
               "onValueChange",
-              "(value | undefined) => void",
-              "Called on every change, and with undefined when cleared.",
+              "(value?, text?) => void",
+              "Called on every change, and with undefined when cleared. The text is the AD date, \"2024-04-27\", or { from, to }. Save the text.",
             ],
             [
               "locale",

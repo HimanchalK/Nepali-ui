@@ -76,7 +76,7 @@ describe("NepaliCitizenshipInput", () => {
       district: "27",
       issuedOn: convertBSToAD({ year: 2060, month: 0, day: 15 }),
       type: "descent",
-    })
+    }, "2003-04-28")
     expect(within(group).queryByRole("alert")).toBeNull()
     fireEvent.change(type(), { target: { value: "" } })
     enter(number(), "")
@@ -99,12 +99,12 @@ describe("NepaliCitizenshipInput", () => {
       expect(options[0]).toHaveTextContent("NawalparasiFormer district, now East and West")
     }
     pick("rukum", /Former/)
-    expect(onValueChange).toHaveBeenLastCalledWith({ district: "former-rukum" })
+    expect(onValueChange).toHaveBeenLastCalledWith({ district: "former-rukum" }, undefined)
     expect(district()).toHaveValue("Rukum")
     rerender(<NepaliCitizenshipInput onValueChange={onValueChange} locale="ne" />)
     expect(district()).toHaveValue("रुकुम")
     pick("tibrikot", /तिब्रिकोट/)
-    expect(onValueChange).toHaveBeenLastCalledWith({ district: "former-tibrikot" })
+    expect(onValueChange).toHaveBeenLastCalledWith({ district: "former-tibrikot" }, undefined)
     pick("तिब्रीकोट", /तिब्रिकोट/)
   })
 
@@ -146,7 +146,7 @@ describe("NepaliCitizenshipInput", () => {
       enter(date(), formatBSDate(new Date(2026, 11, 29), "yyyy-MM-dd"))
       expect(date()).toHaveAccessibleDescription(/future/)
       enter(date(), formatBSDate(new Date(2026, 11, 28), "yyyy-MM-dd"))
-      expect(onValueChange).toHaveBeenLastCalledWith({ issuedOn: new Date(2026, 11, 28) })
+      expect(onValueChange).toHaveBeenLastCalledWith({ issuedOn: new Date(2026, 11, 28) }, "2026-12-28")
     } finally {
       jest.useRealTimers()
     }

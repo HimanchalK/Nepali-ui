@@ -149,7 +149,7 @@ if (count.status === "counted") // count.days, which can be 0`} />
             ["policy", "LeavePolicy", "Required. weeklyOff is a list of weekdays, 0 for Sunday. holidays is true, false, or options with audience, changes and years."],
             ["value", "DateRange | null", "The first and the last day, if you control it."],
             ["defaultValue", "DateRange", "The days at the start."],
-            ["onValueChange", "(range, count) => void", "Called with the days and what countLeaveDays says about them."],
+            ["onValueChange", "(range, count, text?) => void", "Called with the days, what countLeaveDays says about them, and the AD dates as text, { from, to }."],
             ["name", "string", "Sends name-from and name-to as AD dates, and name-reason."],
             ["required", "boolean", "Stops a form from submitting without days."],
             ["reason", "boolean | TextareaProps", "Adds a field for the reason. At most 500 characters, unless you set maxLength."],

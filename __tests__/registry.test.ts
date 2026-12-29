@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { DOCS_PAGES } from "@/lib/docs"
 
 const { items } = JSON.parse(readFileSync("registry.json", "utf8")) as {
-  items: { name: string; dependencies?: string[]; registryDependencies?: string[]; files: { path: string }[]; cssVars?: object }[]
+  items: { name: string; docs: string; dependencies?: string[]; registryDependencies?: string[]; files: { path: string }[]; cssVars?: object }[]
 }
 /** Comes with React, or with the button of shadcn/ui. */
 const PROVIDED = ["react", "react-dom"]
@@ -13,6 +13,11 @@ describe.each(items.map((item) => [item.name, item] as const))("%s", (_, item) =
   const paths = item.files.map(({ path }) => path)
   const sources = paths.map((path) => (existsSync(path) ? readFileSync(path, "utf8") : ""))
   const imports = [...new Set(sources.flatMap((source) => [...source.matchAll(/^(?:import .*|\} )from "([^"]+)"/gm)].map((match) => match[1])))]
+
+  it("says on installing where its page is", () => {
+    const page = /https:\/\/nepali-ui\.vercel\.app(\S+)/.exec(item.docs)![1]
+    expect(DOCS_PAGES.map(({ href }) => href)).toContain(page)
+  })
 
   it("lists files that exist, once each", () => {
     expect(sources).not.toContain("")

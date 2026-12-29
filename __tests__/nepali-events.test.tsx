@@ -94,7 +94,7 @@ describe("NepaliEventCalendar", () => {
     fireEvent.click(day(/Poush 10th/))
     expect(screen.getByText("No events.")).toBeInTheDocument()
     fireEvent.click(screen.getByRole("button", { name: "Whole month" }))
-    expect(select).toHaveBeenLastCalledWith(undefined)
+    expect(select).toHaveBeenLastCalledWith(undefined, undefined)
     expect(items()).toHaveLength(3)
   })
   it("turns months, and comes back to today", () => {

@@ -2,11 +2,11 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { format } from "date-fns"
 
 import { buttonVariants } from "@/components/ui/button"
 import {
   formatBSDate,
+  toDateText,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-date"
 import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
@@ -61,8 +61,7 @@ export const POPOVER_CLASS =
   "max-h-[var(--radix-popover-content-available-height,var(--available-height,none))] w-auto overflow-y-auto p-0"
 
 /** What a form submits: the AD date, as a native date input would. */
-export const toFormValue = (date?: Date) =>
-  date ? format(date, "yyyy-MM-dd") : ""
+export const toFormValue = (date?: Date) => toDateText(date) ?? ""
 
 /**
  * Carries a picker's value in a form. It is a real input, only out of sight,

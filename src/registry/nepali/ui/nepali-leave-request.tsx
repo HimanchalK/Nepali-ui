@@ -10,6 +10,7 @@ import {
   formatBSDate,
   toDayNumber,
   toDevanagariDigits,
+  type DateRangeText,
   type NepaliDayInfoOf,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-date"
@@ -34,8 +35,15 @@ export interface NepaliLeaveRequestProps
   policy: LeavePolicy
   value?: DateRange | null
   defaultValue?: DateRange
-  /** Called with the days, and how many of them are leave. */
-  onValueChange?: (range: DateRange | undefined, count: LeaveCount) => void
+  /**
+   * Called with the days, how many of them are leave, and the AD dates as text,
+   * to send to a server.
+   */
+  onValueChange?: (
+    range: DateRange | undefined,
+    count: LeaveCount,
+    text?: DateRangeText
+  ) => void
   /**
    * Name in a form, which receives `name-from` and `name-to` as AD dates, and
    * `name-reason`.
@@ -156,9 +164,9 @@ export function NepaliLeaveRequest(props: NepaliLeaveRequestProps) {
           name={name}
           required={required}
           value={range}
-          onValueChange={(next) => {
+          onValueChange={(next, text) => {
             setInternal(next)
-            onValueChange?.(next, countLeaveDays(next ?? {}, policy))
+            onValueChange?.(next, countLeaveDays(next ?? {}, policy), text)
           }}
           dayInfo={policy.holidays ? holidaysOfPolicy(policy.holidays) : undefined}
           locale={locale}

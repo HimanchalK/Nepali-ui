@@ -12,7 +12,13 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { formatBSDate, inTimeZone } from "@/registry/nepali/lib/nepali-date"
+import {
+  formatBSDate,
+  inTimeZone,
+  toDateText,
+  toRangeText,
+  type DateRangeText,
+} from "@/registry/nepali/lib/nepali-date"
 import {
   RANGE_PRESETS,
   getPresetRange,
@@ -33,7 +39,7 @@ import {
 } from "@/registry/nepali/ui/nepali-picker-parts"
 
 /** Any calendar prop (disabled, captionLayout, startMonth...) can be passed. */
-type PickerProps<T> = Omit<
+type PickerProps<T, Text> = Omit<
   NepaliCalendarProps,
   "mode" | "selected" | "onSelect" | "required" | "className" | "id"
 > & {
@@ -49,7 +55,8 @@ type PickerProps<T> = Omit<
   /** Controls the picker. Pass undefined for "no date". */
   value?: T | null
   defaultValue?: T
-  onValueChange?: (value: T | undefined) => void
+  /** Also gives the AD date as text, "2024-04-27". Save or send the text. */
+  onValueChange?: (value: T | undefined, text?: Text) => void
   placeholder?: string
   /** date-fns format tokens, shown in BS. */
   dateFormat?: string
@@ -61,7 +68,7 @@ type PickerProps<T> = Omit<
   "aria-invalid"?: boolean
 }
 
-export type NepaliDatePickerProps = PickerProps<Date>
+export type NepaliDatePickerProps = PickerProps<Date, string>
 
 /** A range of your own, worked out when the calendar opens. */
 export interface RangeShortcut {
@@ -69,7 +76,7 @@ export interface RangeShortcut {
   range: (today: Date) => NepaliDateRange | null
 }
 
-export type NepaliDateRangePickerProps = PickerProps<DateRange> & {
+export type NepaliDateRangePickerProps = PickerProps<DateRange, DateRangeText> & {
   /**
    * Ranges to choose with one click. `true` offers this month, the last 30 days
    * and this fiscal year. Or list presets, and ranges of your own.
@@ -102,7 +109,7 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
     "value" in props,
     value,
     defaultValue,
-    onValueChange,
+    (next) => onValueChange?.(next, toDateText(next)),
     triggerRef
   )
 
@@ -277,7 +284,7 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
     "value" in props,
     value,
     defaultValue,
-    onValueChange,
+    (next) => onValueChange?.(next, toRangeText(next)),
     triggerRef
   )
 

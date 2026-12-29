@@ -78,7 +78,7 @@ formatBSDate(new Date(2026, 3, 14), "PPP", "ne") // "२०८३ वैशा�
 <PropsTable label="NepaliDateConverter props" rows={[
             ["value", "Date", "Controls the converter. Pass undefined for no date."],
             ["defaultValue", "Date", "The date it starts with when not controlled. Without one it starts empty."],
-            ["onValueChange", "(date: Date | undefined) => void", "Called on every change, and with undefined while there is no date it can convert."],
+            ["onValueChange", "(date?: Date, text?: string) => void", "Called on every change with the date and its AD text, \"2026-04-14\", and with undefined while there is no date it can convert."],
             ["timeZone", "string", 'The clock of the “Today” button, such as "Asia/Kathmandu". Without it, that of the visitor.'],
             ["locale", '"en" | "ne"', "Language and digits. Defaults to English."],
             ["className", "string", "Classes for the whole converter."],

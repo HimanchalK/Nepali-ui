@@ -18,6 +18,7 @@ import {
 } from "@/registry/nepali/lib/nepali-citizenship"
 import {
   parseBSDate,
+  toDateText,
   toDevanagariDigits,
 } from "@/registry/nepali/lib/nepali-date"
 import { openOnClick } from "@/registry/nepali/lib/open-on-click"
@@ -34,8 +35,11 @@ export interface NepaliCitizenshipInputProps {
   /** Controls the fields. Pass `{}` or undefined for "nothing filled in". */
   value?: NepaliCitizenship | null
   defaultValue?: NepaliCitizenship
-  /** Called on every change, so the value is incomplete at first. */
-  onValueChange?: (value: NepaliCitizenship) => void
+  /**
+   * Called on every change, so the value is incomplete at first. Also gives
+   * `issuedOn` as text, "2003-04-28". Save or send the text.
+   */
+  onValueChange?: (value: NepaliCitizenship, issuedOn?: string) => void
   /**
    * Name in a form, which receives `name-number`, `name-district`,
    * `name-issued-on` (in AD, as yyyy-MM-dd) and `name-type`.
@@ -154,7 +158,7 @@ export function NepaliCitizenshipInput(props: NepaliCitizenshipInputProps) {
       if (!next[key]) delete next[key]
     }
     setInternal(next)
-    onValueChange?.(next)
+    onValueChange?.(next, toDateText(next.issuedOn))
   }
 
   /** Runs after the date field has made up its own mind about the text. */

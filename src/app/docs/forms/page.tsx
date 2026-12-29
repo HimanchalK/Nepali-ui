@@ -34,10 +34,13 @@ const defaults = `<NepaliPhoneInput
   onValueChange={(phone) => field.onChange(phone ?? null)}
 />`
 
-const api = `import { format } from "date-fns"
+const api = `import { parseISO } from "date-fns"
+import { toDateText } from "@/lib/nepali-date"
 
-format(date, "yyyy-MM-dd")       // "2024-04-13", AD
-formatBSDate(date, "yyyy-MM-dd") // "2081-01-01", BS`
+<NepaliDatePicker onValueChange={(date, text) => save(text)} />
+
+toDateText(date)       // "2024-04-13", AD, from any Date
+parseISO("2024-04-13") // back to a Date, on the right day`
 
 const action = `// app/actions.ts
 "use server"
@@ -129,7 +132,7 @@ export default function Page() {
           title: "Sending dates to a server",
           content: (
             <>
-<Text>A picked date is midnight in the user&apos;s time zone. <code>toISOString()</code> converts to UTC, which in Nepal gives the previous day. Send the calendar day instead.</Text>
+<Text>A picked date is midnight in the user&apos;s time zone. <code>toISOString()</code> converts to UTC, which in Nepal gives the previous day, and so does JSON. Send the text that <code>onValueChange</code> also gives. A form with <code>name</code> sends it by itself. Read it back with <code>parseISO</code>: <code>new Date(&quot;2024-04-13&quot;)</code> is the day before in America.</Text>
 <CodeBlock code={api} />
             </>
           ),

@@ -20,6 +20,7 @@ import {
   formatBSDate,
   fromDevanagariDigits,
   parseBSDate,
+  toDateText,
   toDevanagariDigits,
 } from "@/registry/nepali/lib/nepali-date"
 import { nepaliDateLib } from "@/registry/nepali/lib/nepali-date-lib"
@@ -115,7 +116,7 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
 
   function setDate(next: Date | undefined) {
     setInternal(next)
-    onValueChange?.(next)
+    onValueChange?.(next, toDateText(next))
   }
 
   /** The date in the text, if it is one that can be picked. */

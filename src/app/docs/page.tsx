@@ -32,7 +32,7 @@ export default function Page() {
           title: "Install",
           content: (
             <>
-<Text>No shadcn/ui yet? Run <code>npx shadcn@latest init</code> first. Then add a field:</Text>
+<Text>No shadcn/ui yet? Run <code>npx shadcn@latest init</code> first. A new Vite project needs Tailwind CSS and the <code>@/</code> import path before that: follow the <a href="https://ui.shadcn.com/docs/installation/vite">Vite guide of shadcn/ui</a>. Then add a field:</Text>
 <InstallCommand item="nepali-date-picker" />
 <Text>This copies the source into your project, so you can change any of it. It also adds the shadcn components it uses, and one colour, <code>--saturday</code>. If the CLI offers to overwrite a component you have changed, answer no.</Text>
 <Text>What you copied does not change by itself. The <a href={`${GITHUB_URL}/blob/main/CHANGELOG.md`}>changelog</a> says what is new and what was fixed. To get a fix, add the item again.</Text>
@@ -49,12 +49,12 @@ import * as React from "react"
 import { NepaliDatePicker } from "@/components/ui/nepali-date-picker"
 
 export function Example() {
-  const [date, setDate] = React.useState<Date>()
-  return <NepaliDatePicker value={date} onValueChange={setDate} />
+  const [day, setDay] = React.useState<string>() // "2026-12-29", in AD
+  return <NepaliDatePicker onValueChange={(date, text) => setDay(text)} />
 }`}>
 <DatePickerDemo />
 </Example>
-<Text>The value is an ordinary <code>Date</code> at midnight, local time. Forms, validation and your API don&apos;t need to know about Bikram Sambat (BS). Dates from 1975 to 2100 BS (April 1918 to April 2044) are supported.</Text>
+<Text>You get the day twice: as an ordinary <code>Date</code> at local midnight, and as text. Save or send the text. In JSON a <code>Date</code> turns into UTC, which in Nepal is the day before. Your forms, validation and API don&apos;t need to know about Bikram Sambat (BS). Dates from 1975 to 2100 BS (April 1918 to April 2044) are supported.</Text>
             </>
           ),
         },

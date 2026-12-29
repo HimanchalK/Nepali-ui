@@ -16,7 +16,11 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import type { NepaliLocale } from "@/registry/nepali/lib/nepali-date"
+import {
+  toRangeText,
+  type DateRangeText,
+  type NepaliLocale,
+} from "@/registry/nepali/lib/nepali-date"
 import {
   FIRST_FISCAL_YEAR,
   LAST_FISCAL_YEAR,
@@ -47,7 +51,8 @@ export interface NepaliFiscalYearPickerProps {
   /** Controls the picker. Pass undefined for "no period". */
   value?: FiscalPeriod | null
   defaultValue?: FiscalPeriod
-  onValueChange?: (value: FiscalPeriod | undefined) => void
+  /** Also gives the AD dates as text, "2024-04-27". Save or send the text. */
+  onValueChange?: (value: FiscalPeriod | undefined, text?: DateRangeText) => void
   /** Smallest period on offer: "year" lists only fiscal years. */
   smallest?: FiscalUnit
   /** Disables the picker, or the periods the function returns true for. */
@@ -84,7 +89,7 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
     "value" in props,
     value,
     defaultValue,
-    onValueChange,
+    (next) => onValueChange?.(next, toRangeText(next)),
     triggerRef
   )
 

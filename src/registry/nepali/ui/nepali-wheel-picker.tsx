@@ -14,6 +14,7 @@ import {
   formatBSDate,
   fromDevanagariDigits,
   getDaysInBSMonth,
+  toDateText,
   toDevanagariDigits,
   type BSDate,
   type NepaliLocale,
@@ -29,7 +30,8 @@ export interface NepaliWheelPickerProps {
   /** Controls the picker. Pass undefined for "no date". */
   value?: Date | null
   defaultValue?: Date
-  onValueChange?: (value: Date | undefined) => void
+  /** Also gives the AD date as text, "2024-04-27". Save or send the text. */
+  onValueChange?: (value: Date | undefined, text?: string) => void
   /** First and last date on offer. The wheels turn back to them. */
   min?: Date
   max?: Date
@@ -110,7 +112,7 @@ export function NepaliWheelPicker(props: NepaliWheelPickerProps) {
 
   function setDate(next: Date | undefined) {
     setInternal(next)
-    onValueChange?.(next)
+    onValueChange?.(next, toDateText(next))
   }
 
   function turn(part: Partial<BSDate>) {
@@ -217,7 +219,7 @@ export function NepaliWheelPicker(props: NepaliWheelPickerProps) {
         autoComplete="off"
         className="sr-only bottom-0 left-0"
         name={name}
-        value={date ? format(date, "yyyy-MM-dd") : ""}
+        value={toDateText(date) ?? ""}
         onChange={() => {}}
         onFocus={() =>
           groupRef.current

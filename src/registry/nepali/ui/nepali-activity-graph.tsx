@@ -9,6 +9,7 @@ import {
   convertBSToAD,
   formatBSDate,
   getDaysInBSMonth,
+  toDateText,
   toDayNumber,
   toDevanagariDigits,
   type NepaliLocale,
@@ -42,7 +43,7 @@ export interface NepaliActivityGraphProps {
   formatCount?: (count: number) => string
   /** What the shades or colours mean. By default "Less" to "More". */
   legend?: readonly { color: string; label: string }[]
-  onSelectDate?: (date: Date) => void
+  onSelectDate?: (date: Date, text: string) => void
   timeZone?: string
   locale?: NepaliLocale
   className?: string
@@ -236,7 +237,7 @@ export function NepaliActivityGraph({
                         onMouseEnter={() => setActive(day)}
                         onClick={() => {
                           setActive(day)
-                          onSelectDate?.(dateOf(day))
+                          onSelectDate?.(dateOf(day), toDateText(dateOf(day))!)
                         }}
                         onKeyDown={(event) => handleKeyDown(event, day)}
                         style={{

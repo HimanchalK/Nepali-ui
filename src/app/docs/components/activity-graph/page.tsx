@@ -71,7 +71,7 @@ const ABSENT = { color: "oklch(0.62 0.21 25)", label: "Absent" }
             ["max", "number", "The count of the darkest shade. The highest one there is by default."],
             ["formatCount", "(count) => string", "Says a count in words, such as “3 hours”."],
             ["legend", "{ color, label }[]", "What your colours mean, in place of “Less” to “More”."],
-            ["onSelectDate", "(date: Date) => void", "Called when a day is pressed."],
+            ["onSelectDate", "(date: Date, text: string) => void", "Called when a day is pressed, with the date and its AD text."],
             ["timeZone", "string", 'Whose day it is, such as "Asia/Kathmandu".'],
             ["locale", '"en" | "ne"', "Language of the graph. Defaults to English."],
           ]}

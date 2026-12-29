@@ -25,7 +25,7 @@ describe("NepaliDateFilter", () => {
     fireEvent.click(button("This fiscal year"))
     expect([day(change.mock.lastCall[0].from), day(change.mock.lastCall[0].to)]).toEqual(["2083-04-01", "2084-03-32"])
     fireEvent.click(button("All"))
-    expect(change).toHaveBeenLastCalledWith(undefined, undefined)
+    expect(change).toHaveBeenLastCalledWith(undefined, undefined, undefined)
   })
   it("sends two dates in a form, and resets", () => {
     const { container } = render(<form><NepaliDateFilter name="on" locale="ne" /></form>)

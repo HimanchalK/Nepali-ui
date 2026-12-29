@@ -74,9 +74,9 @@ Works with the Radix and Base UI versions of shadcn/ui.
 ```tsx
 import { NepaliDatePicker } from "@/components/ui/nepali-date-picker"
 
-const [date, setDate] = React.useState<Date>()
+const [day, setDay] = React.useState<string>() // "2026-12-29", in AD
 
-<NepaliDatePicker value={date} onValueChange={setDate} />
+<NepaliDatePicker onValueChange={(date, text) => setDay(text)} />
 <NepaliDatePicker locale="ne" captionLayout="dropdown" />
 <NepaliDatePicker disabled={(date) => date > new Date()} />
 <NepaliDateRangePicker shortcuts /> // this month, last 30 days, this fiscal year
@@ -242,7 +242,7 @@ parseBSDate("2081-01-15")                       // Date for 27 April 2024
 
 - Months count from 0, like `Date.getMonth()`.
 - 1975 to 2100 BS is supported. Conversions return `null` outside it. Years from 2084 are projections until the official calendar is published, and `isCalculatedBSYear(year)` is true for them.
-- A picked date is local midnight. Send `format(date, "yyyy-MM-dd")` to a server, not `toISOString()`, which gives the previous day in Nepal.
+- A picked date is local midnight. Save the text that `onValueChange(date, text)` also gives, such as `"2024-04-27"`, or `toDateText(date)`. `toISOString()` and JSON give the previous day in Nepal.
 - `NepaliDateInput` adds the dashes while you type: `20810115` becomes `2081-01-15`.
 - `NepaliDateInput` marks text that is not a valid, enabled date as invalid when it loses focus, and its value becomes `undefined`.
 - On a prerendered page without `cacheComponents`, an inline `NepaliCalendar` highlights the day of the build until it hydrates. Load it on the client only, or pass `today`. With `cacheComponents`, it appears once the page has loaded.
