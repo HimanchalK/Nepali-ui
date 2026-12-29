@@ -461,6 +461,10 @@ console.log("\n== address")
   await set(page, "a", "value", "")
   await settle(page)
   same("empty", await sent(page, "a"), "")
+  for (const none of ["null", "[]", "{}"]) {
+    await set(page, "a", "value", none)
+    same(`"${none}" is no address`, await sent(page, "a"), "")
+  }
   await attr(page, "a", "locale", "ne")
   await settle(page)
   check("Nepali", /प्रदेश/.test(await page.locator("#a label").first().textContent()))

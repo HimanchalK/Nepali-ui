@@ -125,7 +125,9 @@ const PARTS = ["province", "district", "municipality", "ward"] as const
 function readAddress(text: string): NepaliAddress | null {
   try {
     const data = JSON.parse(text || "{}")
-    if (data === null || typeof data !== "object" || Array.isArray(data)) return null
+    // What PHP writes for no address: "null" or "[]".
+    if (data === null || (Array.isArray(data) && !data.length)) return {}
+    if (typeof data !== "object" || Array.isArray(data)) return null
     const address: NepaliAddress = {}
     for (const part of PARTS) {
       // Ids may come back from a form as text.
