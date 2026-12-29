@@ -40,18 +40,53 @@ They act as inputs do:
   but is **kept and sent**, so that saving a form does not wipe stored data. Validate on the
   server.
 
-Two more tags:
+## Tags that only show something
 
-```html
-<nui-date value="{{ $invoice->date }}" locale="ne" format="PPP"></nui-date>
-<nui-event-calendar events='@json($events)' locale="en"></nui-event-calendar>
+No form fields. Data is JSON in an attribute, or a property of the same name in camel case
+(`special-days`, `element.specialDays`). Give a new value to change it; pushing into the old
+one is not seen. `locale="ne"` works on all. Wrong data shows nothing and logs one error;
+only `http` and `https` links and pictures are used. Numbers may be text, as a database
+sends a decimal.
+
+In the page's own font, as text:
+
+| Tag | Attributes |
+|---|---|
+| `nui-date` | `value` (AD), `format` |
+| `nui-amount` | `value` (`"1234567.5"`) |
+| `nui-relative-time` | `value` (`"2026-12-29"` or `"2026-12-29T10:00:00+05:45"`) |
+| `nui-countdown` | `until` (the same). Words only: `SEE in <nui-countdown until="2027-04-02">` |
+
+What can't be read shows as it came. The last two move with the time.
+
+Drawn in a shadow root, with their own look:
+
+| Tag | Data | Other attributes |
+|---|---|---|
+| `nui-event-calendar` | `events`: `[{id, title, from, to, description, color, holiday, href}]` | |
+| `nui-upcoming-days` | `events`, the same | |
+| `nui-receipt` | `bill`: the component's props, `{seller: {name, …}, date, items: [{name, rate, quantity, …}], vatPercent, …, layout}` | |
+| `nui-date-converter` | | |
+| `nui-timeline` | `items`: `[{id, title, date, description, status}]`, `status` `"done"`, `"current"` or `"upcoming"` | |
+| `nui-opening-hours` | `hours`: all seven days, `{"sunday": {"from": "10:00", "to": "17:00"}, "saturday": "closed", …}`; `seasons`, `special-days` as in the component | |
+| `nui-exchange-rates` | `rates`: `{date, rates: [{code, name, unit, buy, sell}]}`. It fetches nothing | |
+| `nui-activity-graph` | `days`: `[{date, count, color, label}]`; `legend`: `[{color, label}]` | `aria-label` |
+| `nui-data-table` | `columns`: `[{key, header, type, total, sortable, dateFormat}]`; `rows`: objects | `caption`, `search`, `page-size` |
+| `nui-data-map` | `values`: `{"Kathmandu": 89.5, …}` | `caption`, `level="province"` |
+| `nui-avatar` | | `name`, `src` |
+
+```blade
+<nui-receipt id="bill" bill='@json($bill)'></nui-receipt>
+<button onclick="document.getElementById('bill').print('80mm 200mm')">Print</button>
 ```
 
-- `nui-date` writes a saved AD date in BS, as text in the page's own font. What it can't
-  read it shows as it came.
-- Events: `id`, `title`, `from`, and optionally `to`, `description`, `color`, `holiday`,
-  `href` (only `http` and `https` links are kept). Also as a property, `element.events = [...]`.
-  Give a new array to change them; pushing into the old one is not seen.
+`print()` opens the print dialog for that bill alone; the paper size may be left out.
+The fields inside these tags are not fields of the page's form.
+
+Not offered: the components' functions (a table's `cell` and `value`, `formatValue`,
+`onSelectDate`), and the other options, such as the amount's `compact` and `paisa`, the
+countdown's boxes, `timeZone`, `holidays` and `grouped` hours, `months` of the graph.
+There is no tag for day notes or form steps, which need functions or children.
 
 ### Laravel
 
@@ -89,7 +124,7 @@ npm run typecheck
 npm run check           # here, while `php artisan serve` runs in the app
 ```
 
-`check-tags.mjs` needs no server. `BASE` sets the Laravel address, `BROWSER=firefox` another
+`check-tags.mjs` and `check-display.mjs` need no server. `BASE` sets the Laravel address, `BROWSER=firefox` another
 browser, `CHROME` a Chromium of your own.
 
 ## Tested
@@ -97,6 +132,7 @@ browser, `CHROME` a Chromium of your own.
 | What | Chromium | Firefox |
 |---|---|---|
 | `check-tags.mjs`: every tag, value, events, reset, validity, moving, two pickers, early properties | pass | pass |
+| `check-display.mjs`: the tags that only show something, printing, New York time | pass | pass |
 | `check.mjs`: Laravel pages, plain and with Bootstrap 5.3 | pass | pass |
 | A Vue 3 app built with Vite, the script before and after it | pass | pass |
 
@@ -108,13 +144,16 @@ One module for each tag, with what they share in files of their own. Gzipped, wi
 
 | Module | gzip |
 |---|---|
-| `date.js` | 22.4 KB |
-| `phone-input.js` | 35.8 KB |
-| `amount-input.js` | 36.8 KB |
-| `event-calendar.js` | 46.0 KB |
-| `address-picker.js` | 55.7 KB |
-| `date-picker.js` | 85.8 KB |
-| `index.js`, all of them | 116.8 KB |
+| `date.js` | 26.3 KB |
+| `avatar.js` | 35.6 KB |
+| `phone-input.js`, `amount-input.js`, `amount.js`, `timeline.js` | 39–41 KB |
+| `receipt.js`, `relative-time.js`, `countdown.js`, `upcoming-days.js`, `activity-graph.js` | 44–46 KB |
+| `opening-hours.js`, `event-calendar.js`, `exchange-rates.js`, `address-picker.js` | 49–60 KB |
+| `data-map.js`, `data-table.js` | 63, 70 KB |
+| `date-picker.js`, `date-converter.js` | 91, 95 KB |
+| `index.js`, all of them | 183 KB |
+
+The one stylesheet (10.5 KB of each) grows with every component, and every module has it.
 
 A new tag is a file in `tags/`. The build finds it.
 
