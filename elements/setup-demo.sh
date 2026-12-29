@@ -9,6 +9,6 @@ app=${1:-"$here/../../nepali-ui-laravel-demo"}
 (cd "$here" && npm ci && npm run build)
 [ -d "$app" ] || composer create-project laravel/laravel "$app"
 cp "$here/demo/web.php" "$app/routes/web.php"
-cp "$here/demo/form.blade.php" "$app/resources/views/form.blade.php"
+cp "$here/demo/form.blade.php" "$here/demo/fields.blade.php" "$app/resources/views/"
 cp "$here/../build/nui.js" "$app/public/nui.js"
 echo "Run: cd $app && php artisan serve    then open /  and  /?bootstrap"

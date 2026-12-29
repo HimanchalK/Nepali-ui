@@ -248,6 +248,49 @@ for (const [i, name] of ["picker", "calendar"].entries()) {
   check(`Bootstrap does not change the ${name}`, a.length === b.length && at === -1, `${a.length}/${b.length} ${diff}`)
 }
 
+// The other tags, on a Laravel page that edits a saved record.
+for (const query of ["", "?bootstrap"]) {
+  console.log(`\n== /fields${query}`)
+  const { page, context, errors } = await open(`/fields${query}`)
+  const sent = () => page.evaluate(() => Object.fromEntries(new FormData(document.querySelector("form"))))
+  const field = (name) => page.locator(`nui-${name}-input input:not([type=hidden])`)
+  const before = await sent()
+  check(
+    "saved values from a Carbon date, a decimal, a plain phone and an array are read",
+    before.date === "2026-04-14" && before.amount === "1234567.5" && before.phone === "+9779841234567" && before.address === '{"province":1,"district":4,"municipality":36,"ward":5}',
+    JSON.stringify(before)
+  )
+  const shown = await page.locator("main > p").first().textContent()
+  check("a saved date reads in BS, in both languages", shown.includes("Baishakh 1st, 2083") && shown.includes("२०८३ वैशाख १"), shown)
+  await field("amount").fill("2500")
+  await field("phone").fill("9801112222")
+  await page.locator("nui-address-picker select").nth(3).selectOption("7")
+  // The title is missing: everything must come back.
+  await field("phone").press("Enter")
+  await page.locator("#errors").waitFor()
+  const back = await sent()
+  check(
+    "old() values return after a validation error, Enter having sent the form",
+    back.amount === "2500" && back.phone === "+9779801112222" && JSON.parse(back.address).ward === 7,
+    JSON.stringify(back)
+  )
+  await page.fill("#title", "Visit")
+  await page.getByRole("button", { name: "Save" }).click()
+  const received = JSON.parse(await page.locator("#received").textContent())
+  check(
+    "PHP receives all of them",
+    received.date === "2026-04-14" && received.amount === "2500" && received.phone === "+9779801112222" && JSON.parse(received.address).ward === 7,
+    JSON.stringify(received)
+  )
+  await field("phone").fill("98011")
+  await page.getByRole("button", { name: "Save" }).click()
+  await page.waitForTimeout(300)
+  check("half a phone number is not sent", (await page.locator("#received").count()) === 1 && (await page.evaluate(() => !document.querySelector("form").checkValidity())))
+  await page.screenshot({ path: `../build/fields${query ? "-bootstrap" : ""}.png`, fullPage: true })
+  check("no errors in the page", errors.length === 0, errors.join(" | "))
+  await context.close()
+}
+
 await browser.close()
 console.log(failed ? `\n${failed} FAILED` : "\nAll passed")
 process.exit(failed ? 1 : 0)

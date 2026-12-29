@@ -1,10 +1,11 @@
 {
-  "name": "nui-elements-experiment",
+  "name": "nui-elements",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "check": "node check.mjs"
+    "check": "node check-tags.mjs && node check.mjs",
+    "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
     "esbuild": "^0.27.7",
