@@ -56,6 +56,8 @@ export abstract class Field extends HTMLElement {
     // The fields inside have events of their own. Only ours may get out.
     this.root.addEventListener("input", (event) => {
       event.stopPropagation()
+      // As on an input: once typed in, the `value` attribute no longer shows.
+      if (this.typed) this.dirty = true
       this.onTyping()
       this.validate()
     })
@@ -164,12 +166,11 @@ export abstract class Field extends HTMLElement {
 
   private put(text: string) {
     const next = text ? this.read(text) : ""
-    // Writing the same value again changes nothing, except that "" empties a
-    // field with half-typed text in it.
-    if (next === this.current) {
-      if (next || !this.text) return
-      this.version++
-    }
+    // Half-typed text, which is not in the value, gives way to what is written.
+    const halfTyped = !this.current && Boolean(this.text)
+    // Otherwise writing the same value again changes nothing.
+    if (next === this.current && (next || !halfTyped)) return
+    if (halfTyped) this.version++
     this.current = this.committed = next
     this.draw()
   }
