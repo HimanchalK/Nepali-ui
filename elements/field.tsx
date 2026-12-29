@@ -233,6 +233,7 @@ export abstract class Field extends HTMLElement {
     const problem = this.problem(this.current)
     // Where the browser puts its message, and the focus.
     const anchor =
+      // An empty list of an address picker first.
       this.root.querySelector<HTMLElement>("select:invalid:enabled") ??
       this.root.querySelector<HTMLElement>("select:enabled, input:not([type=hidden]):not(.sr-only), button")
     this.internals.setValidity(problem?.flags ?? {}, problem?.message, anchor ?? undefined)
