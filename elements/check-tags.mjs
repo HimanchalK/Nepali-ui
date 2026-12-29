@@ -458,6 +458,41 @@ console.log("\n== address")
   await context.close()
 }
 
+console.log("\n== every field")
+{
+  const tags = { d: "nui-date-picker", m: "nui-amount-input", p: "nui-phone-input", h: "nui-address-picker" }
+  const values = { d: "2026-04-14", m: "250", p: "+9779841234567", h: '{"province":3}' }
+  const { page, context, errors } = await open(
+    FORM(`<fieldset id="set">${Object.entries(tags).map(([id, tag]) => `<${tag} id="${id}" name="${id}"></${tag}>`).join("")}</fieldset>`),
+    { script: false }
+  )
+  await ev(page, (values) => {
+    for (const [id, value] of Object.entries(values)) Object.assign(document.getElementById(id), { value, required: true })
+  }, values)
+  await page.addScriptTag({ url: "/nui.js" })
+  await settle(page)
+  const all = () => ev(page, () => Object.fromEntries(new FormData(document.getElementById("form"))))
+  same("set before the script loads", await all(), values)
+  for (const id of Object.keys(tags)) {
+    await ev(page, (id) => document.getElementById(id).focus(), id)
+    check(`focus() reaches the ${tags[id]}`, await ev(page, (id) => Boolean(document.getElementById(id).shadowRoot.activeElement), id))
+  }
+  await ev(page, () => (document.getElementById("set").disabled = true))
+  await settle(page)
+  const off = await ev(page, () => ["d", "m", "p", "h"].map((id) => document.getElementById(id).shadowRoot.querySelector("button, input:not([type=hidden]), select").disabled))
+  same("a disabled fieldset disables all", [off, await all()], [[true, true, true, true], {}])
+  await ev(page, () => (document.getElementById("set").disabled = false))
+  await settle(page)
+  same("and enables them again", await all(), values)
+  await ev(page, () => document.getElementById("form").reset())
+  await settle(page)
+  same("reset empties what had no attribute", await all(), { d: "", m: "", p: "", h: "" })
+  same("then all are invalid", await ev(page, () => ["d", "m", "p", "h"].map((id) => document.getElementById(id).checkValidity())), [false, false, false, false])
+  await page.addScriptTag({ url: "/nui.js?again" })
+  same("no errors, script twice", errors, [])
+  await context.close()
+}
+
 await browser.close()
 console.log(failed ? `\n${failed} FAILED, ${passed} passed` : `\nAll ${passed} passed`)
 process.exit(failed ? 1 : 0)
