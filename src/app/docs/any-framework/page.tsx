@@ -3,6 +3,7 @@ import Link from "next/link"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage, PropsTable, Text } from "@/components/docs/page"
 import { docsMetadata } from "@/lib/docs"
+import { GITHUB_URL } from "@/lib/site"
 
 export const metadata = docsMetadata("/docs/any-framework")
 
@@ -77,15 +78,54 @@ export default function Page() {
               <CodeBlock lang="html" code={html} />
               <Text>The form sends the date as AD text, such as <code>2026-04-14</code>. A tag acts as an input does: <code>value</code>, <code>required</code>, <code>disabled</code>, labels, reset, and the <code>input</code> and <code>change</code> events. Add <code>{'locale="ne"'}</code> for Nepali.</Text>
               <Text>To load less, take one tag at a time, such as <code>elements/date-picker.js</code>. Tags on the same page share what they have in common.</Text>
+              <Text>These are fields. The second column is what the form sends:</Text>
               <PropsTable
-                label="The tags"
+                label="Fields"
                 rows={[
-                  ["nui-date-picker", '"2026-04-14"', "The AD day, shown and picked in BS."],
-                  ["nui-amount-input", '"1234567.5"', "Rupees, with lakh and crore commas while you type."],
-                  ["nui-phone-input", '"+9779841234567"', "A mobile number. Half a number can’t be sent."],
-                  ["nui-address-picker", '\'{"province":1, …}\'', "Province, district, municipality and ward, as one JSON text."],
-                  ["nui-date", '"2026-04-14"', "Not a field. Writes a saved AD date in BS."],
-                  ["nui-event-calendar", "events", "Not a field. A month with your events, given as JSON or as a property."],
+                  ["nui-date-picker", "2026-04-14", "The AD day, picked in BS."],
+                  ["nui-date-input", "2026-04-14", "The same, typed."],
+                  ["nui-wheel-picker", "2026-04-14", "The same on wheels, for a date of birth."],
+                  ["nui-date-range-picker", "{\"from\":\"2026-04-14\", \"to\":\"2026-04-20\"}", "From one day to another."],
+                  ["nui-date-filter", "{\"from\":\"2026-04-14\", \"to\":\"2026-05-14\"}", "This month, this fiscal year, or dates of your own."],
+                  ["nui-fiscal-year-picker", "{\"from\":\"2026-07-17\", \"to\":\"2027-07-16\"}", "A fiscal year, by its first and last day."],
+                  ["nui-time-input", "19:30", "A time, with Nepali words for the part of the day."],
+                  ["nui-amount-input", "1234567.5", "Rupees, with lakh and crore commas while you type."],
+                  ["nui-phone-input", "+9779841234567", "A mobile number. Half a number can’t be sent."],
+                  ["nui-address-picker", "{\"province\":1, \"district\":4, \"municipality\":36, \"ward\":5}", "Down to the ward."],
+                  ["nui-map-picker", "{\"province\":1, \"district\":4}", "A district, picked on the map."],
+                  ["nui-postal-code-input", "30608", "Five digits, or seven with the ward."],
+                  ["nui-text-input", "नेपाल", "Romanized typing becomes Nepali."],
+                  ["nui-preeti-input", "नेपाल", "Offers to turn pasted Preeti into Unicode."],
+                  ["nui-name-input", "{\"en\":\"Sita\", \"ne\":\"सीता\"}", "A name in both."],
+                  ["nui-national-id-input", "the 10 digits", "The National Identity Number."],
+                  ["nui-citizenship-input", "{\"number\":\"…\", \"district\":\"…\", \"issuedOn\":\"2020-01-15\", \"type\":\"…\"}", "The certificate."],
+                  ["nui-land-area-input", "5476", "Square feet, written in ropani or bigha."],
+                  ["nui-search", "the value of an option", "Finds श्रेष्ठ for “shrestha” in your options."],
+                  ["nui-code-input", "123456", "A code from a text message. length=\"4\" for a shorter one."],
+                  ["nui-sms-input", "text", "A text message, with its number of parts."],
+                  ["nui-photo-input", "a file", "Needs width and height in pixels. max-kb limits the size."],
+                  ["nui-bill-maker", "{\"items\":[…], \"discount\":…, \"customer\":…}", "A bill. vat-percent=\"13\" adds VAT."],
+                ]}
+              />
+              <Text>These show something. The second column is the attribute that takes the data. Lists and objects are JSON, or a property of the same name, with the keys of the React component. <a href={`${GITHUB_URL}/blob/main/elements/README.md`}>All of them, with examples</a>:</Text>
+              <PropsTable
+                label="Tags that show something"
+                rows={[
+                  ["nui-date", "value", "A saved AD date in BS."],
+                  ["nui-amount", "value", "Rs. 12,34,567.50"],
+                  ["nui-relative-time", "value", "“3 days ago”, kept up to date."],
+                  ["nui-countdown", "until", "The time left until a date."],
+                  ["nui-receipt", "bill", "A receipt or tax invoice. Its print() prints the bill alone."],
+                  ["nui-event-calendar", "events", "A month with your events."],
+                  ["nui-upcoming-days", "events", "The next of them, as a list."],
+                  ["nui-timeline", "items", "Steps with their dates."],
+                  ["nui-data-table", "columns, rows", "Sorts क to ज्ञ. Add search and page-size."],
+                  ["nui-data-map", "values", "Districts shaded by a number."],
+                  ["nui-activity-graph", "days", "A square for each day."],
+                  ["nui-opening-hours", "hours", "Opening hours, and whether it is open now."],
+                  ["nui-exchange-rates", "rates", "A table and a converter for rates you bring."],
+                  ["nui-date-converter", "–", "BS and AD side by side."],
+                  ["nui-avatar", "name, src", "A photo or initials."],
                 ]}
               />
               <Text>Text that can’t be read, such as a date outside the supported years, shows as empty but is sent back as it came. Saving a form then doesn’t wipe what was stored, so check the values on the server.</Text>

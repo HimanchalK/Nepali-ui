@@ -37,7 +37,7 @@ A bundler keeps only what you use: converting dates adds about 7 KB (gzipped), `
 
 ## Fields as HTML tags
 
-For Vue, Laravel, plain HTML and others. They act as inputs do: `value`, `required`, `change`, labels, sent with the form.
+Dates, rupees, phone numbers, addresses, names, receipts, tables and more, for Vue, Laravel, plain HTML and others. They act as inputs do: `value`, `required`, `change`, labels, sent with the form.
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/nepali-ui@0.2/elements/index.js"></script>
