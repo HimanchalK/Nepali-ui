@@ -17,7 +17,7 @@ async function open(query, timezoneId = "Asia/Kathmandu", block) {
   page.on("pageerror", (error) => errors.push(error.message))
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()))
   page.on("dialog", (dialog) => (errors.push("an alert opened"), dialog.dismiss()))
-  if (block) await page.route("**/nui.js", (route) => route.abort())
+  if (block) await page.route("**/nui/**", (route) => route.abort())
   await page.goto(BASE + query)
   return { page, context, errors }
 }
@@ -199,7 +199,7 @@ for (const query of ["/", "/?bootstrap"]) {
   check("a filtered Collection with an empty `to` is shown", (await page.locator("#filtered ul").textContent()).includes("Kept by filter"))
   check("`hidden` hides a tag", await page.locator("#gone").isHidden())
   check("inherited visibility hides a tag", await page.locator("#unseen button").isHidden())
-  await page.addScriptTag({ url: "/nui.js?again" })
+  await page.addScriptTag({ url: "/nui/index.js?again", type: "module" })
   check("no errors in the page", errors.length === 0, errors.join(" | "))
   await context.close()
 }

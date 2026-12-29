@@ -4,11 +4,17 @@ import { render, type ComponentChild } from "preact"
 
 declare const __CSS__: string
 
-const sheet = new CSSStyleSheet()
-sheet.replaceSync(__CSS__)
+/** Nuxt, SvelteKit and Next.js import the script on the server too, where it does nothing. */
+export const BaseElement = globalThis.HTMLElement ?? (class {} as typeof HTMLElement)
+
+let sheet: CSSStyleSheet | undefined
 
 export function shadow(host: HTMLElement, options?: Partial<ShadowRootInit>) {
   const root = host.attachShadow({ mode: "open", ...options })
+  if (!sheet) {
+    sheet = new CSSStyleSheet()
+    sheet.replaceSync(__CSS__)
+  }
   root.adoptedStyleSheets = [sheet]
   return root
 }
@@ -27,6 +33,12 @@ export function upgrade(host: HTMLElement, names: string[]) {
   }
 }
 
+/** The script may be on a page twice. */
+export function define(name: string, tag: CustomElementConstructor) {
+  if (!globalThis.customElements) return
+  if (!customElements.get(name)) customElements.define(name, tag)
+}
+
 export const localeOf = (host: HTMLElement): "en" | "ne" =>
   host.getAttribute("locale") === "ne" ? "ne" : "en"
 
@@ -36,7 +48,7 @@ export interface Problem {
 }
 
 /** A form field. The browser sends its value under `name`, as for an input. */
-export abstract class Field extends HTMLElement {
+export abstract class Field extends BaseElement {
   static formAssociated = true
   static observedAttributes = ["value", "required", "locale", "aria-label", "aria-describedby", "aria-invalid"]
 

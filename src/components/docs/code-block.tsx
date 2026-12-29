@@ -10,7 +10,7 @@ export async function CodeBlock({
   className,
 }: {
   code: string
-  lang?: "tsx" | "bash" | "css"
+  lang?: "tsx" | "bash" | "css" | "html" | "php"
   className?: string
 }) {
   const html = await codeToHtml(code, {

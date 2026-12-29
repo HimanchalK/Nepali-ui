@@ -8,7 +8,7 @@
     @if (request()->has('bootstrap'))
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
     @endif
-    <script src="/nui.js" defer></script>
+    <script type="module" src="/nui/index.js"></script>
 </head>
 <body>
     <nav class="navbar sticky-top bg-light"><span class="container">Demo</span></nav>

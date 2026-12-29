@@ -17,6 +17,10 @@ The CLI asks before it overwrites a file. If you have changed yours, commit it f
 - **`nepali-date`** no longer reads the AD years 0 to 99 as 1900 to 1999. They are outside the supported years, so the result is `null`.
 - **`nepali-relative-time`** reads a time that ends in `+00` or `UTC`, as PostgreSQL writes it, on Nepal's clock. On a server in another zone it was a day behind before 5:45. The 30th of February with a time is no date any more.
 
+### For any framework
+
+The npm package `nepali-ui` has the functions for any JavaScript project, and fields as HTML tags for Vue, Laravel and plain HTML: `<nui-date-picker name="date">`. See [Vue, Laravel and HTML](https://nepali-ui.vercel.app/docs/any-framework).
+
 ### Dates as text
 
 A `Date` in JSON turns into UTC, so a day picked in Nepal could be saved as the day before. Every callback that gives a `Date` now also gives the AD day as text. Your code keeps working; save the text:

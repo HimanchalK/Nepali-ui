@@ -58,6 +58,16 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         description: "Every field and block, and what each of them does.",
         keywords: "list overview",
       },
+      {
+        href: "/docs/any-framework",
+        title: "Vue, Laravel and HTML",
+        fullTitle: "Nepali Fields for Vue, Laravel and HTML",
+        searchTitle: "Nepali Date Picker for Vue, Laravel and HTML",
+        description:
+          "The same fields as HTML tags, and the functions as an npm package, for projects without React.",
+        isNew: true,
+        keywords: "npm package cdn script web component custom element blade php angular svelte javascript node",
+      },
     ],
   },
   {

@@ -1,6 +1,7 @@
-// Writes dist/nui.js: the two tags, with Preact and their CSS inside.
-import { readFile } from "node:fs/promises"
-import { brotliCompressSync, gzipSync } from "node:zlib"
+// Writes build/elements: a module for each tag in tags/, index.js with all of them,
+// and what they share (Preact, the CSS, the form field) in files of its own.
+import { readFile, readdir, realpath, rm } from "node:fs/promises"
+import { gzipSync } from "node:zlib"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
 import tailwind from "@tailwindcss/postcss"
@@ -8,15 +9,26 @@ import * as esbuild from "esbuild"
 import postcss from "postcss"
 
 const here = path.dirname(fileURLToPath(import.meta.url))
+const radix = await realpath(path.join(here, "../node_modules/radix-ui"))
+const out = path.join(here, "../build/elements")
 const theme = path.join(here, "../src/app/globals.css")
+
+const tags = (await readdir(path.join(here, "tags"))).map((file) => file.replace(".tsx", ""))
+await rm(out, { recursive: true, force: true })
 
 const bundle = (css, options) =>
   esbuild.build({
     absWorkingDir: here,
-    entryPoints: ["index.tsx"],
+    entryPoints: ["index", ...tags.map((tag) => `tags/${tag}`)].map((file) => ({
+      in: file === "index" ? "all-tags" : `${file}.tsx`,
+      out: path.basename(file),
+    })),
+    outdir: out,
     bundle: true,
+    splitting: true,
     minify: true,
-    format: "iife",
+    format: "esm",
+    chunkNames: "shared-[hash]",
     jsx: "automatic",
     tsconfig: "../tsconfig.json",
     alias: {
@@ -26,6 +38,33 @@ const bundle = (css, options) =>
     },
     define: { "process.env.NODE_ENV": '"production"', __CSS__: JSON.stringify(css) },
     plugins: [
+      {
+        name: "all-tags",
+        setup: ({ onResolve, onLoad }) => {
+          onResolve({ filter: /^all-tags$/ }, () => ({ path: "all-tags", namespace: "all-tags" }))
+          onLoad({ filter: /.*/, namespace: "all-tags" }, () => ({
+            contents: tags.map((tag) => `import "./tags/${tag}"`).join("\n"),
+            resolveDir: here,
+          }))
+        },
+      },
+      {
+        // Its index brings every part along, so a text field would load the popups too.
+        name: "radix-parts",
+        setup: ({ onLoad, onResolve, resolve }) => {
+          onLoad({ filter: /src\/components\/ui\/\w[\w-]*\.tsx$|elements\/popover\.tsx$/ }, async ({ path: file }) => ({
+            loader: "tsx",
+            contents: (await readFile(file, "utf8")).replace(
+              /import \{ (\w+)(?: as (\w+))? \} from "radix-ui"/g,
+              (_, part, name = part) =>
+                `import * as ${name} from "@radix-ui/react${part.replace(/[A-Z]/g, (letter) => "-" + letter.toLowerCase())}"`
+            ),
+          }))
+          onResolve({ filter: /^@radix-ui\/react-/ }, ({ path: name, kind, pluginData }) =>
+            pluginData === "found" ? undefined : resolve(name, { kind, resolveDir: radix, pluginData: "found" })
+          )
+        },
+      },
       {
         name: "shadow-popover",
         setup: ({ onResolve }) =>
@@ -39,9 +78,9 @@ const bundle = (css, options) =>
   })
 
 // Tailwind reads the classes of the files that end up in the bundle, and no others.
-const { metafile } = await bundle("", { metafile: true, write: false, outfile: "../build/nui.js" })
+const { metafile } = await bundle("", { metafile: true, write: false })
 const sources = Object.keys(metafile.inputs)
-  .filter((file) => !file.includes("node_modules"))
+  .filter((file) => !file.includes("node_modules") && !file.startsWith("all-tags"))
   .map((file) => `@source "${path.resolve(here, file)}";`)
 
 // The library's theme, up to where dark mode and the website's own styles begin.
@@ -76,9 +115,14 @@ const { code: css } = await esbuild.transform(
   { loader: "css", minify: true }
 )
 
-await bundle(css, { outfile: "../build/nui.js" })
+const { metafile: made } = await bundle(css, { metafile: true })
 
-const size = (text) =>
-  `${(text.length / 1024).toFixed(1)} KB, gzip ${(gzipSync(text).length / 1024).toFixed(1)} KB, brotli ${(brotliCompressSync(text).length / 1024).toFixed(1)} KB`
-console.log("build/nui.js (all)  ", size(await readFile(path.join(here, "../build/nui.js"))))
-console.log("  of which the CSS ", size(Buffer.from(css)))
+// What a page loads for each tag, gzipped: its file and those it imports.
+const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`
+const zipped = async (file) => gzipSync(await readFile(path.resolve(here, file))).length
+for (const [file, { imports }] of Object.entries(made.outputs)) {
+  if (path.basename(file).startsWith("shared-")) continue
+  const sizes = await Promise.all([file, ...imports.map((shared) => shared.path)].map(zipped))
+  console.log(path.basename(file).padEnd(20), kb(sizes.reduce((sum, size) => sum + size)))
+}
+console.log("CSS in them".padEnd(20), kb(gzipSync(css).length))

@@ -1,13 +1,12 @@
 // The tags in a real browser, with no server: pages are answered by Playwright.
 // BROWSER=firefox or webkit for the others, CHROME=/path for a Chromium of your own.
-import { readFile } from "node:fs/promises"
+import { fileURLToPath } from "node:url"
 import * as playwright from "playwright-core"
 
 const engine = process.env.BROWSER ?? "chromium"
 const browser = await playwright[engine].launch({
   executablePath: engine === "chromium" ? process.env.CHROME || undefined : undefined,
 })
-const bundle = await readFile(new URL("../build/nui.js", import.meta.url))
 const BASE = "http://nui.test"
 let failed = 0
 let passed = 0
@@ -27,10 +26,11 @@ async function open(body, { script = true, timezoneId = "Asia/Kathmandu" } = {})
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()))
   await context.route(`${BASE}/**`, (route) => {
     const path = new URL(route.request().url()).pathname
-    if (path === "/nui.js") return route.fulfill({ contentType: "text/javascript", body: bundle })
+    if (path.startsWith("/nui/"))
+      return route.fulfill({ contentType: "text/javascript", path: fileURLToPath(new URL(`../build/elements/${path.slice(5)}`, import.meta.url)) })
     return route.fulfill({
       contentType: "text/html; charset=utf-8",
-      body: `<!doctype html><html lang="en"><head><meta charset="utf-8">${script ? '<script src="/nui.js" defer></script>' : ""}</head><body>${body}</body></html>`,
+      body: `<!doctype html><html lang="en"><head><meta charset="utf-8">${script ? '<script type="module" src="/nui/index.js"></script>' : ""}</head><body>${body}</body></html>`,
     })
   })
   await page.goto(BASE + "/")
@@ -189,7 +189,7 @@ console.log("\n== properties set before the script loads")
     document.getElementById("t").value = "2026-04-14"
     Object.assign(document.getElementById("a"), { name: "a", value: "2026-04-20", required: true, locale: "ne" })
   })
-  await page.addScriptTag({ url: "/nui.js" })
+  await page.addScriptTag({ url: "/nui/index.js", type: "module" })
   await settle(page)
   same("also on the date text", await page.locator("#t").textContent(), "Baishakh 1st, 2083")
   same("they take effect", [await prop(page, "a"), await sent(page, "a"), await prop(page, "a", "required")], ["2026-04-20", "2026-04-20", true])
@@ -248,7 +248,7 @@ console.log("\n== event calendar")
     const today = new Date().toLocaleDateString("en-CA")
     document.getElementById("c").events = [{ title: "Set early", from: today, href: "javascript:1" }]
   })
-  await page.addScriptTag({ url: "/nui.js" })
+  await page.addScriptTag({ url: "/nui/index.js", type: "module" })
   await settle(page)
   check("events set before the script loads", (await page.locator("#c ul").textContent()).includes("Set early") && (await page.locator("#c a").count()) === 0)
   same("no errors", errors, [])
@@ -486,7 +486,7 @@ console.log("\n== every field")
   await ev(page, (values) => {
     for (const [id, value] of Object.entries(values)) Object.assign(document.getElementById(id), { value, required: true })
   }, values)
-  await page.addScriptTag({ url: "/nui.js" })
+  await page.addScriptTag({ url: "/nui/index.js", type: "module" })
   await settle(page)
   const all = () => ev(page, () => Object.fromEntries(new FormData(document.getElementById("form"))))
   same("set before the script loads", await all(), values)
@@ -505,7 +505,7 @@ console.log("\n== every field")
   await settle(page)
   same("reset empties what had no attribute", await all(), { d: "", m: "", p: "", h: "" })
   same("then all are invalid", await ev(page, () => ["d", "m", "p", "h"].map((id) => document.getElementById(id).checkValidity())), [false, false, false, false])
-  await page.addScriptTag({ url: "/nui.js?again" })
+  await page.addScriptTag({ url: "/nui/index.js?again", type: "module" })
   same("no errors, script twice", errors, [])
   await context.close()
 }

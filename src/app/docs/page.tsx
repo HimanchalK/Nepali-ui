@@ -23,7 +23,7 @@ export default function Page() {
           content: (
             <>
 <Text>Developers who build React apps for people in Nepal: school and job applications, shops, offices, clinics. The fields take what those forms ask for, such as dates in Bikram Sambat, names in Nepali, addresses down to the ward, and rupees with lakh and crore.</Text>
-<Text>They are made for <a href="https://ui.shadcn.com">shadcn/ui</a>, a tool that copies components into your project instead of adding a package. You need React and Tailwind CSS.</Text>
+<Text>They are made for <a href="https://ui.shadcn.com">shadcn/ui</a>, a tool that copies components into your project instead of adding a package. You need React and Tailwind CSS. For anything else there are <Link href="/docs/any-framework">HTML tags and an npm package</Link>.</Text>
 <Text>Not a developer? You can <Link href="/docs/components/date-converter">convert a date</Link> or <Link href="/docs/text-functions">turn Preeti into Unicode</Link> right here.</Text>
             </>
           ),

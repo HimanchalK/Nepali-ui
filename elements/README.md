@@ -1,7 +1,7 @@
 # Nepali UI as HTML tags
 
 Some of the library's components as tags, for Laravel Blade, Vue or a plain HTML page. One
-script, `nui.js`, with Preact and the CSS inside. The page needs no React and no Tailwind.
+module for each tag, with Preact and the CSS inside. The page needs no React and no Tailwind.
 Nothing is published yet.
 
 ## Use
@@ -9,7 +9,7 @@ Nothing is published yet.
 Load the script **before** your app, so that a framework sees the tags' properties.
 
 ```html
-<script src="/nui.js" defer></script>
+<script type="module" src="/nui/index.js"></script>
 
 <label for="date">Date</label>
 <nui-date-picker id="date" name="date" value="2026-04-14" required></nui-date-picker>
@@ -75,7 +75,7 @@ vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith("n
 <nui-event-calendar :events="events" />
 ```
 
-If `nui.js` may arrive after Vue has drawn the page, write `:events.prop`, and keep
+If the script may arrive after Vue has drawn the page, write `:events.prop`, and keep
 `|| null` on `disabled` and `required`: before the script, Vue writes `disabled="false"`,
 which in HTML means disabled.
 
@@ -83,7 +83,7 @@ which in HTML means disabled.
 
 ```sh
 pnpm install            # in the repository root
-npm ci && npm run build # here; writes ../build/nui.js
+npm ci && npm run build # here; writes ../build/elements
 npm run typecheck
 ./setup-demo.sh         # fresh Laravel app beside the repository; needs php, composer, pnpm
 npm run check           # here, while `php artisan serve` runs in the app
@@ -98,25 +98,25 @@ browser, `CHROME` a Chromium of your own.
 |---|---|---|
 | `check-tags.mjs`: every tag, value, events, reset, validity, moving, two pickers, early properties | pass | pass |
 | `check.mjs`: Laravel pages, plain and with Bootstrap 5.3 | pass | pass |
-| A Vue 3 app built with Vite, `nui.js` before and after it | pass | pass |
+| A Vue 3 app built with Vite, the script before and after it | pass | pass |
 
 In Firefox the Bootstrap comparison leaves out CSS variables, which it lists differently.
 
 ## Size
 
-`nui.js`: **358 KB, 112 KB gzipped, 96 KB brotli.**
+One module for each tag, with what they share in files of their own. Gzipped, with all it loads:
 
-| After adding | gzip |
+| Module | gzip |
 |---|---|
-| date picker and event calendar | 86.1 KB |
-| `nui-date` | 86.3 KB |
-| amount | 90.3 KB |
-| phone | 91.6 KB |
-| address | 112.0 KB |
+| `date.js` | 22.4 KB |
+| `phone-input.js` | 35.8 KB |
+| `amount-input.js` | 36.8 KB |
+| `event-calendar.js` | 46.0 KB |
+| `address-picker.js` | 55.7 KB |
+| `date-picker.js` | 85.8 KB |
+| `index.js`, all of them | 116.8 KB |
 
-This is over the 110 KB limit set for one file, by the address data. A possible split, not
-built: `nui.js` without the address picker (about 92 KB), and `nui-address.js` for the pages
-that have an address. Sharing Preact between the two would need ES modules.
+A new tag is a file in `tags/`. The build finds it.
 
 ## Not covered
 

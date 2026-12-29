@@ -1,6 +1,6 @@
 # nepali-ui
 
-Functions for Nepal in any JavaScript project: Bikram Sambat dates, rupees, phone numbers, addresses, Nepali text and Preeti. No framework needed.
+Functions and form fields for Nepal in any project: Bikram Sambat dates, rupees, phone numbers, addresses, Nepali text and Preeti. No framework needed.
 
 ```bash
 npm install nepali-ui
@@ -34,6 +34,18 @@ sortNepali(["ज्ञान", "कमल"])   // ["कमल", "ज्ञान
 And fiscal years, tithi, festivals, leave days, opening hours, land area, exchange rates, postal codes, citizenship and national ID numbers, search and SMS length. All of them are explained at [nepali-ui.vercel.app](https://nepali-ui.vercel.app/docs/text-functions). The documentation imports them from `@/lib/...`; here everything comes from `nepali-ui`.
 
 A bundler keeps only what you use: converting dates adds about 7 KB (gzipped), `convertADToBS` alone half a KB.
+
+## Fields as HTML tags
+
+For Vue, Laravel, plain HTML and others. They act as inputs do: `value`, `required`, `change`, labels, sent with the form.
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/nepali-ui@0.2/elements/index.js"></script>
+
+<nui-date-picker name="date" value="2026-04-14" required></nui-date-picker>
+```
+
+Or `import "nepali-ui/elements"`, or one tag, such as `import "nepali-ui/elements/date-picker"`. The tags, and how to use them in Laravel and Vue: [nepali-ui.vercel.app/docs/any-framework](https://nepali-ui.vercel.app/docs/any-framework).
 
 ## Good to know
 
