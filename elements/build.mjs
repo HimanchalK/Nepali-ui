@@ -98,7 +98,7 @@ ${sources.join("\n")}
     color: var(--foreground);
     font: 16px/1.5 system-ui, "Noto Sans Devanagari", sans-serif;
   }
-  :host(nui-date-picker) { display: inline-block; }
+  :host(nui-date-picker), :host(nui-avatar) { display: inline-block; }
   :host([hidden]) { display: none; }
   * { @apply border-border outline-ring/50; }
   [data-slot="popover-trigger"] { border-color: var(--input); }

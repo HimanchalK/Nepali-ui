@@ -20,5 +20,18 @@ declare global {
     "nui-address-picker": NuiField
     "nui-date": HTMLElement & { value: string }
     "nui-event-calendar": HTMLElement & { events: unknown }
+    "nui-upcoming-days": HTMLElement & { events: unknown }
+    "nui-amount": HTMLElement & { value: string }
+    "nui-relative-time": HTMLElement & { value: string }
+    "nui-countdown": HTMLElement
+    "nui-receipt": HTMLElement & { bill: unknown; print(paper?: string): void }
+    "nui-date-converter": HTMLElement
+    "nui-timeline": HTMLElement & { items: unknown }
+    "nui-opening-hours": HTMLElement & { hours: unknown; seasons: unknown; specialDays: unknown }
+    "nui-exchange-rates": HTMLElement & { rates: unknown }
+    "nui-activity-graph": HTMLElement & { days: unknown; legend: unknown }
+    "nui-data-table": HTMLElement & { columns: unknown; rows: unknown }
+    "nui-data-map": HTMLElement & { values: unknown }
+    "nui-avatar": HTMLElement
   }
 }
