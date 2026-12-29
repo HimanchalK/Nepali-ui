@@ -250,6 +250,27 @@ console.log("\n== event calendar")
   await context.close()
 }
 
+console.log("\n== date as text")
+{
+  const { page, context, errors } = await open(`<p style="font: italic 20px serif">Saved:
+    <nui-date id="a" value="2026-12-29"></nui-date> <nui-date id="b" value="2026-12-29" locale="ne" format="PPP"></nui-date>
+    <nui-date id="c" value="2026-12-29T18:30:00.000000Z" format="yyyy-MM-dd"></nui-date> <nui-date id="d" value="soon <b>"></nui-date>
+    <nui-date id="e" value="1900-01-01"></nui-date> <nui-date id="f" value="2026-12-29" format="nnn"></nui-date> <nui-date id="g"></nui-date></p>`)
+  const t = (id) => page.locator(`#${id}`).textContent()
+  same("in BS", await t("a"), "Poush 14th, 2083")
+  same("in Nepali", await t("b"), "२०८३ पौष १४")
+  same("a moment, on Nepal's day, with a format", await t("c"), "2083-09-15")
+  same("unreadable text stays, as text", [await t("d"), await page.locator("b").count()], ["soon <b>", 0])
+  same("a year the calendar lacks, a bad format, nothing", [await t("e"), await t("f"), await t("g")], ["1900-01-01", "2026-12-29", ""])
+  same("the page's font", await page.locator("#a span").evaluate((el) => [getComputedStyle(el).fontSize, getComputedStyle(el).fontStyle]), ["20px", "italic"])
+  same("Nepali is marked as Nepali", await page.locator("#b span").getAttribute("lang"), "ne")
+  await set(page, "a", "value", "2026-04-14")
+  await attr(page, "a", "locale", "ne")
+  same("changed later", await t("a"), "२०८३ वैशाख १")
+  same("no errors", errors, [])
+  await context.close()
+}
+
 await browser.close()
 console.log(failed ? `\n${failed} FAILED, ${passed} passed` : `\nAll ${passed} passed`)
 process.exit(failed ? 1 : 0)

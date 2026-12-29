@@ -115,7 +115,7 @@ export abstract class Field extends HTMLElement {
     this.draw()
   }
 
-  get value() {
+  get value(): string {
     return this.current
   }
   set value(value: unknown) {

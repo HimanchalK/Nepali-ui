@@ -1,7 +1,7 @@
 import { render } from "preact"
 
 import { readDate } from "@/registry/nepali/lib/nepali-relative-time"
-import { convertADToBS, toDateText } from "@/registry/nepali/lib/nepali-date"
+import { convertADToBS, formatBSDate, toDateText } from "@/registry/nepali/lib/nepali-date"
 import type { NepaliEvent } from "@/registry/nepali/lib/nepali-events"
 import { NepaliDatePicker } from "@/registry/nepali/ui/nepali-date-picker"
 import { NepaliEventCalendar } from "@/registry/nepali/ui/nepali-event-calendar"
@@ -120,6 +120,45 @@ class EventCalendar extends HTMLElement {
   }
 }
 
+/** A saved AD date, written in BS as text, in the page's own font. */
+class DateText extends HTMLElement {
+  static observedAttributes = ["value", "locale", "format"]
+
+  get value(): string {
+    return this.getAttribute("value") ?? ""
+  }
+  set value(value: unknown) {
+    this.setAttribute("value", value == null ? "" : String(value))
+  }
+
+  connectedCallback() {
+    upgrade(this, ["value"])
+    this.draw()
+  }
+
+  attributeChangedCallback() {
+    this.draw()
+  }
+
+  private draw() {
+    const given = this.value
+    let text = ""
+    try {
+      text = formatBSDate(dayOf(given), this.getAttribute("format") || "PPP", localeOf(this))
+    } catch {
+      // A format with a letter that means nothing.
+    }
+    if (!text) {
+      this.textContent = given
+      return
+    }
+    const span = document.createElement("span")
+    span.lang = localeOf(this)
+    span.textContent = text
+    this.replaceChildren(span)
+  }
+}
+
 // The script may be on a page twice.
 function define(name: string, tag: CustomElementConstructor) {
   if (!customElements.get(name)) customElements.define(name, tag)
@@ -127,3 +166,4 @@ function define(name: string, tag: CustomElementConstructor) {
 
 define("nui-date-picker", DatePicker)
 define("nui-event-calendar", EventCalendar)
+define("nui-date", DateText)
