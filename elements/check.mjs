@@ -1,8 +1,9 @@
-// Drives the demo in a real browser. Start it first: ./setup-demo.sh, then `php artisan serve` there.
-import { chromium } from "playwright-core"
+// Drives the Laravel demo in a real browser. Start it first: ./setup-demo.sh, then `php artisan serve` there.
+import * as playwright from "playwright-core"
 
 const BASE = process.env.BASE ?? "http://127.0.0.1:8000"
-const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined })
+const engine = process.env.BROWSER ?? "chromium"
+const browser = await playwright[engine].launch({ executablePath: engine === "chromium" ? process.env.CHROME || undefined : undefined })
 let failed = 0
 const check = (name, ok, detail = "") => {
   if (!ok) failed++
@@ -23,19 +24,27 @@ async function open(query, timezoneId = "Asia/Kathmandu", block) {
 
 /** Computed styles, leaving out sizes, which follow from how much is on the page. */
 const styles = (page, selector) =>
-  page.evaluate((selector) => {
+  page.evaluate(([selector, firefox]) => {
     const root = selector ? document.querySelector(selector).shadowRoot : document.body
     const all = [...root.querySelectorAll("*")].filter((el) => !el.closest("nui-date-picker, nui-event-calendar, script"))
     return (selector ? all : [document.documentElement, document.body, ...all]).map((el) => {
       const style = getComputedStyle(el)
       return el.tagName + [...style]
         // Bootstrap's own variables are inherited, and nothing of ours reads them.
-        .filter((p) => !p.startsWith("--bs-") && !/^(width|height|block-size|inline-size|perspective-origin|transform-origin)$/.test(p))
+        // Firefox lists inherited variables on some pages only, with the same values.
+        .filter((p) => !p.startsWith(firefox ? "--" : "--bs-") && !/^(width|height|block-size|inline-size|perspective-origin|transform-origin)$/.test(p))
         .map((p) => `${p}:${style.getPropertyValue(p)}`)
         .sort()
         .join(";")
     })
-  }, selector)
+  }, [selector, engine === "firefox"])
+
+/** The page is back with errors, and its tags are ready: Firefox shows it before they are. */
+async function refused(page) {
+  await page.locator("#errors").waitFor()
+  await page.waitForLoadState()
+  await page.waitForFunction(() => customElements.get("nui-date-picker"))
+}
 
 // A known date: 1 Baisakh 2083 is 14 April 2026, so 10 Baisakh is 23 April.
 async function pickBaisakh10(page) {
@@ -108,7 +117,7 @@ for (const query of ["/", "/?bootstrap"]) {
   const tomorrow = await day(1)
   check("arrows choose a day", (await value()) === tomorrow, `${await value()} != ${tomorrow}`)
   await page.getByRole("button", { name: "Send" }).click()
-  await page.locator("#errors").waitFor()
+  await refused(page)
   check("old value returns after a validation error", (await value()) === tomorrow, await value())
   check("invalid title does not mark the date", (await trigger.getAttribute("aria-invalid")) === "false")
   await page.fill("#title", "Visit")
@@ -174,7 +183,7 @@ for (const query of ["/", "/?bootstrap"]) {
     document.querySelector("#title").value = "Visit"
   })
   await page.getByRole("button", { name: "Send" }).click()
-  await page.locator("#errors").waitFor()
+  await refused(page)
   check("a refused date comes back and marks the picker", (await value()) === "not a date" && (await trigger.getAttribute("aria-invalid")) === "true", await value())
 
   // Markup the demo does not have.
@@ -267,7 +276,7 @@ for (const query of ["", "?bootstrap"]) {
   await page.locator("nui-address-picker select").nth(3).selectOption("7")
   // The title is missing: everything must come back.
   await field("phone").press("Enter")
-  await page.locator("#errors").waitFor()
+  await refused(page)
   const back = await sent()
   check(
     "old() values return after a validation error, Enter having sent the form",
