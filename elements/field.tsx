@@ -75,9 +75,9 @@ export abstract class Field extends HTMLElement {
   protected abstract problem(value: string): Problem | undefined
   /** Something was typed into a field inside. */
   protected onTyping() {}
-  /** Whether a field inside holds text that is not part of the value. */
-  protected unread() {
-    return false
+  /** The text in the field inside, of a tag that is typed into. */
+  protected get text() {
+    return (this.typed && this.root.querySelector<HTMLInputElement>("input:not([type=hidden])")?.value) || ""
   }
 
   connectedCallback() {
@@ -167,7 +167,7 @@ export abstract class Field extends HTMLElement {
     // Writing the same value again changes nothing, except that "" empties a
     // field with half-typed text in it.
     if (next === this.current) {
-      if (next || !this.unread()) return
+      if (next || !this.text) return
       this.version++
     }
     this.current = this.committed = next
