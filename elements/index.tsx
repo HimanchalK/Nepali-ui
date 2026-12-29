@@ -6,7 +6,7 @@ import type { NepaliEvent } from "@/registry/nepali/lib/nepali-events"
 import { NepaliDatePicker } from "@/registry/nepali/ui/nepali-date-picker"
 import { NepaliEventCalendar } from "@/registry/nepali/ui/nepali-event-calendar"
 
-import { Field, shadow } from "./field"
+import { Field, localeOf, shadow, upgrade } from "./field"
 
 /** "2026-12-29" for a date or a moment in text, or undefined. */
 function dayOf(text: string) {
@@ -52,42 +52,71 @@ function webLink(href: unknown) {
   }
 }
 
-/** Reads the `events` attribute, keeping only the fields the calendar knows. */
-function readEvents(json: string | null): NepaliEvent[] {
-  try {
-    const data: unknown = JSON.parse(json ?? "[]")
-    if (data === null || typeof data !== "object") throw new Error("not a list")
-    // A filtered Laravel Collection keeps its keys, and arrives as an object.
-    return Object.values(data)
-      .filter((event) => event !== null && typeof event === "object")
-      .map((event, i) => ({
-        id: String(event.id ?? `row-${i}`),
-        title: String(event.title ?? ""),
-        from: event.from,
-        to: event.to || undefined,
-        description: event.description ? String(event.description) : undefined,
-        color: typeof event.color === "string" ? event.color : undefined,
-        holiday: Boolean(event.holiday),
-        href: webLink(event.href),
-      }))
-  } catch (error) {
-    console.error("nui-event-calendar: bad `events` JSON.", error)
-    return []
-  }
+/** Keeps only the fields the calendar knows, and only web links. */
+function cleanEvents(data: unknown): NepaliEvent[] {
+  if (data === null || data === undefined) return []
+  if (typeof data !== "object") throw new Error("not a list")
+  // A filtered Laravel Collection keeps its keys, and arrives as an object.
+  return Object.values(data)
+    .filter((event) => event !== null && typeof event === "object")
+    .map((event, i) => ({
+      id: String(event.id ?? `row-${i}`),
+      title: String(event.title ?? ""),
+      from: event.from,
+      to: event.to || undefined,
+      description: event.description ? String(event.description) : undefined,
+      color: typeof event.color === "string" ? event.color : undefined,
+      holiday: Boolean(event.holiday),
+      href: webLink(event.href),
+    }))
 }
 
+/** The events come as the `events` property, or as JSON in the attribute. */
 class EventCalendar extends HTMLElement {
+  static observedAttributes = ["events", "locale"]
   private root = shadow(this)
+  private data: unknown = []
+
+  get events() {
+    return this.data
+  }
+  set events(events: unknown) {
+    this.data = events
+    this.draw()
+  }
 
   connectedCallback() {
-    render(
-      <NepaliEventCalendar events={readEvents(this.getAttribute("events"))} />,
-      this.root
-    )
+    upgrade(this, ["events"])
+    this.draw()
   }
 
   disconnectedCallback() {
-    render(null, this.root)
+    queueMicrotask(() => {
+      if (!this.isConnected) render(null, this.root)
+    })
+  }
+
+  attributeChangedCallback(name: string, _: string | null, value: string | null) {
+    if (name === "events") {
+      try {
+        this.data = JSON.parse(value ?? "[]")
+      } catch (error) {
+        this.data = []
+        console.error("nui-event-calendar: bad `events` JSON.", error)
+      }
+    }
+    this.draw()
+  }
+
+  private draw() {
+    if (!this.isConnected) return
+    let events: NepaliEvent[] = []
+    try {
+      events = cleanEvents(this.data)
+    } catch (error) {
+      console.error("nui-event-calendar: `events` is not a list.", error)
+    }
+    render(<NepaliEventCalendar events={events} locale={localeOf(this)} />, this.root)
   }
 }
 

@@ -197,6 +197,59 @@ console.log("\n== properties set before the script loads")
   await context.close()
 }
 
+console.log("\n== event calendar")
+{
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kathmandu" })
+  const data = (title, href) => [{ id: 1, title, from: today, href }]
+  const { page, context, errors } = await open(
+    `<nui-event-calendar id="c" events='${JSON.stringify(data("From JSON", "javascript:alert(1)"))}'></nui-event-calendar>`
+  )
+  const list = () => page.locator("#c ul").textContent()
+  const links = () => page.locator("#c a").count()
+  same("the JSON attribute, with a script link", [(await list()).includes("From JSON"), await links()], [true, 0])
+  await set(page, "c", "events", data("From a property", "javascript:alert(1)"))
+  await settle(page)
+  same("the property takes over, links filtered too", [(await list()).includes("From a property"), await links()], [true, 0])
+  await set(page, "c", "events", data("Safe link", "/more"))
+  await settle(page)
+  same("a safe link stays", await links(), 1)
+  await attr(page, "c", "events", JSON.stringify(data("JSON again")))
+  await settle(page)
+  check("a new attribute takes over", (await list()).includes("JSON again"))
+  const month = () => page.locator("#c").evaluate((el) => el.shadowRoot.textContent)
+  const heading = () => page.locator("#c [role=grid]").getAttribute("aria-labelledby").then((id) => page.locator(`#c [id="${id}"]`).textContent())
+  await page.locator("#c").getByRole("button", { name: "Next month" }).click()
+  const before = await heading()
+  await set(page, "c", "events", [])
+  await settle(page)
+  same("new events keep the month turned to", await heading(), before)
+  await attr(page, "c", "locale", "ne")
+  await settle(page)
+  check("locale, added later", /आज/.test(await month()))
+  await set(page, "c", "events", null)
+  await set(page, "c", "events", [null, 5])
+  same("null and junk rows are no error", errors, [])
+  await set(page, "c", "events", "text")
+  await settle(page)
+  check("text is reported, not thrown", errors.length === 1 && /not a list/.test(errors[0]), errors.join("|"))
+  errors.length = 0
+  await attr(page, "c", "events", "{bad")
+  check("bad JSON is reported", errors.length === 1 && /bad `events`/.test(errors[0]), errors.join("|"))
+  await context.close()
+}
+{
+  const { page, context, errors } = await open(`<nui-event-calendar id="c"></nui-event-calendar>`, { script: false })
+  await ev(page, () => {
+    const today = new Date().toLocaleDateString("en-CA")
+    document.getElementById("c").events = [{ title: "Set early", from: today, href: "javascript:1" }]
+  })
+  await page.addScriptTag({ url: "/nui.js" })
+  await settle(page)
+  check("events set before the script loads", (await page.locator("#c ul").textContent()).includes("Set early") && (await page.locator("#c a").count()) === 0)
+  same("no errors", errors, [])
+  await context.close()
+}
+
 await browser.close()
 console.log(failed ? `\n${failed} FAILED, ${passed} passed` : `\nAll ${passed} passed`)
 process.exit(failed ? 1 : 0)
