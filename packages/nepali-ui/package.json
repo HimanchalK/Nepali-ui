@@ -1,0 +1,24 @@
+{
+  "name": "nepali-ui",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Functions for Nepal: Bikram Sambat dates, rupees, phone numbers, addresses, Nepali text and Preeti. No framework needed.",
+  "keywords": ["nepali", "nepal", "bikram-sambat", "nepali-date", "nepali-date-converter", "bs-to-ad", "ad-to-bs", "devanagari", "preeti", "npr"],
+  "author": "Himanchal Khatiwada (https://himanchalk.com.np)",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/HimanchalK/Nepali-ui.git", "directory": "packages/nepali-ui" },
+  "homepage": "https://nepali-ui.vercel.app",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./cjs/index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./index.d.ts", "default": "./index.js" },
+      "require": { "types": "./cjs/index.d.ts", "default": "./cjs/index.js" }
+    },
+    "./package.json": "./package.json"
+  },
+  "dependencies": { "date-fns": "^4.4.0" }
+}

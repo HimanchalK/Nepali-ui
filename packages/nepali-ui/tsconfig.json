@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "incremental": false,
+    "declaration": true,
+    "target": "es2022",
+    "rootDir": "../..",
+    "paths": { "@/*": ["../../src/*"] },
+    "types": [],
+    "plugins": []
+  },
+  "include": [],
+  "files": ["src/index.ts"]
+}

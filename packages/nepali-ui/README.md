@@ -1,0 +1,45 @@
+# nepali-ui
+
+Functions for Nepal in any JavaScript project: Bikram Sambat dates, rupees, phone numbers, addresses, Nepali text and Preeti. No framework needed.
+
+```bash
+npm install nepali-ui
+```
+
+```js
+import { toAD, toBS } from "nepali-ui"
+
+toBS("2026-04-14")              // "2083-01-01"
+toBS("2026-04-14", "PPP", "ne") // "२०८३ वैशाख १"
+toAD("2083-01-01")              // "2026-04-14"
+```
+
+Text goes in and text comes out, so no time zone can move a day. What is no date gives `null`. Dates from 1975 to 2100 BS are supported; `isCalculatedBSYear(year)` is true for years whose official calendar is not published yet.
+
+`toBS` also takes a `Date`, or text with a time from a database. A moment with a zone, such as `2026-04-13T18:15:00Z`, is read on Nepal's clock.
+
+## Also in the box
+
+```js
+import { amountInWords, formatAmount, formatNepaliAddress, getHolidays, nepaliSlug, parsePhone, preetiToUnicode, sortNepali } from "nepali-ui"
+
+formatAmount(150000)          // "1,50,000"
+amountInWords(1500)           // "One thousand five hundred rupees only"
+parsePhone("९८४१२३४५६७")      // "+9779841234567"
+preetiToUnicode("g]kfn")      // "नेपाल"
+nepaliSlug("मेरो नाम")         // "mero-naam"
+sortNepali(["ज्ञान", "कमल"])   // ["कमल", "ज्ञान"]
+```
+
+And fiscal years, tithi, festivals, leave days, opening hours, land area, exchange rates, postal codes, citizenship and national ID numbers, search and SMS length. All of them are explained at [nepali-ui.vercel.app](https://nepali-ui.vercel.app/docs/text-functions). The documentation imports them from `@/lib/...`; here everything comes from `nepali-ui`.
+
+A bundler keeps only what you use: converting dates adds about 7 KB (gzipped), `convertADToBS` alone half a KB.
+
+## Good to know
+
+- Works in browsers, Node.js and on servers, with `import` and `require`. Types are included.
+- `convertADToBS` and `convertBSToAD` count months from 0, like `Date`. `toBS` and `toAD` don't: `"2083-01-01"` is 1 Baishakh.
+- Using React and shadcn/ui? The [components](https://nepali-ui.vercel.app/docs) bring these functions with them.
+- `@nepali-ui/core` is another project.
+
+MIT. Built by [Himanchal Khatiwada](https://himanchalk.com.np).
