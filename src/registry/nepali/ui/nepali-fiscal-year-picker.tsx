@@ -84,6 +84,7 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
     "aria-invalid": ariaInvalid,
   } = props
   const triggerRef = React.useRef<HTMLButtonElement>(null)
+  const valueId = React.useId()
   const [open, setOpen] = React.useState(false)
   const [period, setPeriod] = useValue(
     "value" in props,
@@ -99,6 +100,8 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
       <PopoverTrigger
         ref={triggerRef}
         id={id}
+        // A label hides the text of a button, so the chosen year is read after it.
+        aria-describedby={valueId}
         aria-invalid={ariaInvalid}
         disabled={disabled === true}
         data-empty={!period}
@@ -109,7 +112,7 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
         )}
       >
         <CalendarRangeIcon className="text-muted-foreground" />
-        <span className="truncate">
+        <span id={valueId} className="truncate">
           {period ? formatFiscalPeriod(period, locale) : placeholder}
         </span>
         <ChevronDownIcon className="ml-auto text-muted-foreground" />

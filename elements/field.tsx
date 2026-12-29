@@ -17,7 +17,7 @@ export interface Problem {
 /** A form field. The browser sends its value under `name`, as for an input. */
 export abstract class Field extends BaseElement {
   static formAssociated = true
-  static observedAttributes = ["value", "required", "locale", "aria-label", "aria-describedby", "aria-invalid"]
+  static observedAttributes = ["value", "required", "locale", "aria-label", "aria-labelledby", "aria-describedby", "aria-invalid"]
 
   /** Typed into: `change` comes when the field is left, not on each key. */
   protected typed = false
@@ -248,14 +248,13 @@ export abstract class Field extends BaseElement {
   protected draw() {
     this.internals.setFormValue(this.formValue())
     if (this.isConnected) {
-      const texts = (nodes: Iterable<Node | null>) => Array.from(nodes, (node) => node?.textContent?.trim())
-      const described = this.getAttribute("aria-describedby")?.split(/\s+/) ?? []
-      const label =
-        [...texts(this.internals.labels), ...texts(described.map((id) => document.getElementById(id)))]
-          .filter(Boolean)
-          .join(", ") ||
-        this.getAttribute("aria-label") ||
-        undefined
+      // Ids of the page mean nothing in a shadow root, so their text is taken.
+      const texts = (nodes: Iterable<Node | null>) =>
+        Array.from(nodes, (node) => node?.textContent?.trim()).filter(Boolean).join(", ")
+      const textOf = (name: string) =>
+        texts((this.getAttribute(name)?.split(/\s+/) ?? []).map((id) => document.getElementById(id)))
+      const name = textOf("aria-labelledby") || this.getAttribute("aria-label") || texts(this.internals.labels)
+      const label = [name, textOf("aria-describedby")].filter(Boolean).join(", ") || undefined
       render(<Keyed key={this.version}>{this.view(this.current, label)}</Keyed>, this.root)
       // For what has no prop for a label.
       const target = this.labels ?? (this.typed ? TEXT_FIELD : "")

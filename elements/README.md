@@ -63,6 +63,9 @@ They act as inputs do:
 - Half a phone number is invalid even when not required, and so is other text that the
   component says is wrong. A required address needs all four lists, a required range both
   days, a required name both spellings, a required certificate all four parts.
+- Given text that can be read is written the same way for all: `19:30:45` becomes `19:30`, a
+  landline gets its `+977`, and keys of your own in the JSON of an address, a name or a bill are
+  dropped, also if the user changes nothing. Keep such data in a field of its own.
 - Given text that can't be read (`"2026-02-30"`, a year the calendar lacks) shows as empty
   but is **kept and sent**, so that saving a form does not wipe stored data. Validate on the
   server.
@@ -225,6 +228,7 @@ A new tag is a file in `tags/`. The build finds it.
 - No `min`, `max`, `readonly`, dark theme, resend button on the code, leave request. Of the components' own options, the
   amount's `words` and `paisa`, the phone's `landline` and the address's `search` and
   `smallest` are not offered.
+- `cloneNode()` copies the `value` attribute, not a value that was picked.
 - The browser's Back button does not restore a value.
 - Sizes in `rem` follow the page's root font size.
 - The CSS needs Chrome 112, Firefox 113 or Safari 16.5 (from support tables).

@@ -19,6 +19,7 @@
       "require": { "types": "./cjs/index.d.ts", "default": "./cjs/index.js" }
     },
     "./elements": { "types": "./elements/index.d.ts", "default": "./elements/index.js" },
+    "./elements/*.js": { "types": "./elements/index.d.ts", "default": "./elements/*.js" },
     "./elements/*": { "types": "./elements/index.d.ts", "default": "./elements/*.js" },
     "./package.json": "./package.json"
   },

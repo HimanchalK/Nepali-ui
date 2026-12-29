@@ -128,7 +128,7 @@ export default function Page() {
                   ["nui-avatar", "name, src", "A photo or initials."],
                 ]}
               />
-              <Text>Text that can’t be read, such as a date outside the supported years, shows as empty but is sent back as it came. Saving a form then doesn’t wipe what was stored, so check the values on the server.</Text>
+              <Text>Text that can’t be read, such as a date outside the supported years, shows as empty but is sent back as it came. Saving a form then doesn’t wipe what was stored, so check the values on the server. Keys of your own in a JSON value are dropped.</Text>
             </>
           ),
         },
