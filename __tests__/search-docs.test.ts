@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs"
+
 import { DOCS, DOCS_PAGES } from "@/lib/docs"
 import { searchDocs } from "@/lib/search-docs"
 
@@ -15,6 +17,8 @@ test.each([
   ["otp", "Code Input"],
   ["preeti", "Text Functions"],
   ["install", "Get Started"],
+  ["vue", "Vue, Laravel and HTML"],
+  ["php", "Vue, Laravel and HTML"],
 ])("%s finds %s", (query, title) => {
   expect(find(query)).toContain(title)
 })
@@ -31,4 +35,13 @@ test("every page is found by its own title", () => {
 test("nonsense finds nothing, and no query finds everything", () => {
   expect(searchDocs("zzqx")).toEqual([])
   expect(searchDocs("")).toEqual(DOCS)
+})
+
+test("every tag that a page names exists, and only these pages have none", () => {
+  const tags = readdirSync("elements/tags").map((file) => `nui-${file.replace(".tsx", "")}`)
+  const pages = DOCS_PAGES.filter(({ href }) => href.startsWith("/docs/components/"))
+  for (const { tag } of pages) if (tag) expect(tags).toContain(tag)
+  expect(pages.filter(({ tag }) => !tag).map(({ scene }) => scene).sort()).toEqual([
+    "calendar", "festivals", "form-steps", "holidays", "leave-request", "tithi",
+  ])
 })

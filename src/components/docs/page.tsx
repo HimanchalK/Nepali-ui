@@ -32,6 +32,8 @@ export function DocsPage({
   installNote?: React.ReactNode
   sections: DocsSection[]
 }) {
+  const index = DOCS_PAGES.findIndex((page) => page.href === href)
+  const page = DOCS_PAGES[index]
   const sections = [first]
   if (install) {
     sections.push({
@@ -40,13 +42,17 @@ export function DocsPage({
         <>
           <InstallCommand item={install} />
           {installNote}
+          {page.tag && (
+            <Text>
+              No React or shadcn/ui? Use the HTML tag <code>{`<${page.tag}>`}</code>, in{" "}
+              <Link href="/docs/any-framework">Vue, Laravel, PHP and others</Link>.
+            </Text>
+          )}
         </>
       ),
     })
   }
   sections.push(...rest)
-  const index = DOCS_PAGES.findIndex((page) => page.href === href)
-  const page = DOCS_PAGES[index]
   const { title, fullTitle = title, description, source, scene } = page
   const trail = docsTrail(href)
   const reportUrl = `${GITHUB_URL}/issues/new?title=${encodeURIComponent(`${title}: `)}`

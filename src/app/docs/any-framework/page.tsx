@@ -43,6 +43,49 @@ import "nepali-ui/elements"`
 const vue = `<nui-date-picker v-model="date" name="date" />
 <nui-event-calendar :events="events" />`
 
+const react = `"use client"
+
+import * as React from "react"
+import "nepali-ui/elements/date-picker"
+
+export function Example() {
+  const [day, setDay] = React.useState("") // "2026-04-14", in AD
+  return (
+    <nui-date-picker
+      value={day}
+      onChange={(event) => setDay(event.currentTarget.value)}
+    />
+  )
+}`
+
+const reactTypes = `// nepali-ui.d.ts
+import type { DetailedHTMLProps, InputHTMLAttributes } from "react"
+
+declare module "react" {
+  namespace JSX {
+    interface IntrinsicElements {
+      "nui-date-picker": DetailedHTMLProps<InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>
+    }
+  }
+}`
+
+const php = `<?php
+$date = (string) filter_input(INPUT_POST, 'date');
+$day = DateTime::createFromFormat('!Y-m-d', $date);
+$valid = $day && $day->format('Y-m-d') === $date;
+?>
+<script type="module" src="https://cdn.jsdelivr.net/npm/nepali-ui@0.2/elements/index.js"></script>
+
+<form method="post">
+  <label for="date">Date</label>
+  <nui-date-picker id="date" name="date" value="<?= htmlspecialchars($date) ?>" required></nui-date-picker>
+  <button>Save</button>
+</form>
+
+<?php if ($valid): ?>
+  Saved: <nui-date value="<?= htmlspecialchars($date) ?>" locale="ne"></nui-date>
+<?php endif ?>`
+
 export default function Page() {
   return (
     <DocsPage
@@ -52,9 +95,10 @@ export default function Page() {
           title: "What do you use?",
           content: (
             <>
-              <ul className="list-disc space-y-2 pl-5">
+              <ul className="list-disc space-y-2 pl-5 [&_a]:rounded-sm [&_a]:underline [&_a]:decoration-foreground/40 [&_a]:underline-offset-4 [&_a]:outline-none [&_a]:hover:decoration-current [&_a]:focus-visible:ring-2 [&_a]:focus-visible:ring-ring">
                 <li>React with shadcn/ui: copy the <Link href="/docs/components">components</Link> into your project. You can change all of them.</li>
-                <li>Vue, Laravel, plain HTML or another framework: use the HTML tags below.</li>
+                <li>React without shadcn/ui: use the <a href="#react-without-shadcn-ui">HTML tags in React</a>.</li>
+                <li><a href="#vue">Vue</a>, <a href="#laravel">Laravel</a>, <a href="#plain-php">plain PHP</a>, <a href="#html">HTML</a> or another framework: use the HTML tags.</li>
                 <li>Only the functions, in the browser or on a Node.js server: install the package.</li>
               </ul>
               <CodeBlock lang="bash" code="npm install nepali-ui" />
@@ -140,6 +184,25 @@ export default function Page() {
               <CodeBlock lang="html" code={laravel} />
               <CodeBlock lang="php" code={rules} />
               <Text>Each event needs <code>title</code> and <code>from</code>, and can have <code>to</code>, <code>description</code>, <code>holiday</code> and <code>href</code>. Prepare the list in the controller, with only what may be seen on the page.</Text>
+            </>
+          ),
+        },
+        {
+          title: "Plain PHP",
+          content: (
+            <>
+              <CodeBlock lang="php" code={php} />
+              <Text>The date arrives as AD text, ready for a <code>DATE</code> column. The functions are JavaScript, so PHP itself can’t convert a date to BS, for an email or a PDF. On a page, <code>{"<nui-date>"}</code> shows it in BS.</Text>
+            </>
+          ),
+        },
+        {
+          title: "React without shadcn/ui",
+          content: (
+            <>
+              <CodeBlock code={react} />
+              <Text>This needs React 19. In TypeScript, name the tags you use:</Text>
+              <CodeBlock code={reactTypes} />
             </>
           ),
         },

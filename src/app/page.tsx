@@ -97,6 +97,16 @@ export default function HomePage() {
               </div>
               <div className="mt-7 max-w-[33rem]">
                 <InstallCommand item="nepali-date-picker" />
+                <p className="mt-3 text-muted-foreground">
+                  Vue, Laravel, PHP or plain HTML?{" "}
+                  <Link
+                    href="/docs/any-framework"
+                    className="rounded-sm text-foreground underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    Use the HTML tags
+                  </Link>
+                  .
+                </p>
               </div>
             </div>
             <SelfFillingForm />

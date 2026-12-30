@@ -199,6 +199,14 @@ describe("the list on the home page", () => {
     expect(start()).toBeNull()
   })
 
+  test("finds the page for other frameworks", () => {
+    render(<Finder />)
+    const link = () => screen.queryByRole("link", { name: /Vue, Laravel and HTML/ })
+    expect(link()).toBeNull()
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "vue" } })
+    expect(link()).toHaveAttribute("href", "/docs/any-framework")
+  })
+
   test("shows the date of today", () => {
     render(<Finder />)
     const today = formatBSDate(new Date(), "yyyy LLLL d", "ne")

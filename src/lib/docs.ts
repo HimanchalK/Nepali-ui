@@ -15,6 +15,8 @@ export interface DocsEntry {
   source?: string
   /** The film that shows it. */
   scene?: SceneName
+  /** The same as an HTML tag, for projects without React or shadcn/ui. */
+  tag?: string
   /** Came with the latest version. Take these out before the next one. */
   isNew?: boolean
   /** What it is about, in a word or two of Nepali. */
@@ -35,6 +37,7 @@ const component = ({
   href: `/docs/components/${slug}`,
   source: `src/registry/nepali/ui/nepali-${slug}.tsx`,
   scene: slug,
+  tag: `nui-${slug}`,
   ...entry,
 })
 
@@ -64,7 +67,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         fullTitle: "Nepali Fields for Vue, Laravel and HTML",
         searchTitle: "Nepali Date Picker for Vue, Laravel and HTML",
         description:
-          "The same fields as HTML tags, and the functions as an npm package, for projects without React.",
+          "The same fields as HTML tags, and the functions as an npm package, for projects without React or shadcn/ui.",
         isNew: true,
         keywords: "npm package cdn script web component custom element blade php angular svelte javascript node",
       },
@@ -114,6 +117,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "leave-request",
+        tag: undefined,
         isNew: true,
         title: "Leave request",
         fullTitle: "Nepali Leave Request",
@@ -147,6 +151,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "calendar",
+        tag: undefined,
         title: "Calendar",
         fullTitle: "Nepali Calendar",
         description:
@@ -189,6 +194,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
     pages: [
       component({
         slug: "tithi",
+        tag: undefined,
         isNew: true,
         title: "Tithi",
         fullTitle: "Nepali Tithi",
@@ -200,6 +206,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "holidays",
+        tag: undefined,
         isNew: true,
         title: "Holidays",
         fullTitle: "Public Holidays of Nepal",
@@ -211,6 +218,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "festivals",
+        tag: undefined,
         isNew: true,
         title: "Festivals",
         fullTitle: "Festivals of Nepal",
@@ -394,6 +402,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "land-area",
+        tag: "nui-land-area-input",
         isNew: true,
         title: "Land area input",
         fullTitle: "Nepali Land Area Input",
@@ -474,6 +483,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "display",
+        tag: "nui-date",
         title: "Display",
         fullTitle: "Nepali Date and Amount Display",
         description:
@@ -514,6 +524,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       },
       component({
         slug: "form-steps",
+        tag: undefined,
         title: "Form steps",
         fullTitle: "Nepali Form Steps",
         description:

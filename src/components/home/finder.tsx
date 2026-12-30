@@ -24,7 +24,7 @@ export function Finder() {
       searchDocs(asked)
         .map((group) => ({
           ...group,
-          pages: group.pages.filter((page) => page.sample),
+          pages: group.pages.filter((page) => asked || page.sample),
         }))
         .filter((group) => group.pages.length > 0),
     [asked]
