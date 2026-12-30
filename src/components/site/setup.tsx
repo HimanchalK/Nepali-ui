@@ -17,7 +17,7 @@ export function SetupSwitch() {
   return (
     <fieldset>
       <legend className="sr-only">How you use it</legend>
-      <div className="inline-flex max-w-full rounded-lg border bg-code p-1">
+      <div className="relative inline-flex rounded-lg border bg-code p-1 before:absolute before:inset-y-1 before:left-1 before:w-20 before:rounded-md before:bg-primary before:transition-[translate] before:duration-200 before:ease-out motion-reduce:before:transition-none in-data-[setup=tag]:before:translate-x-full">
         {(
           [
             ["react", "shadcn"],
@@ -27,10 +27,11 @@ export function SetupSwitch() {
           <label
             key={value}
             className={cn(
-              "flex min-h-9 cursor-pointer items-center rounded-md px-3 text-[0.9375rem] transition-colors has-focus-visible:ring-2 has-focus-visible:ring-ring",
+              "relative flex h-9 w-20 cursor-pointer items-center justify-center rounded-md text-[0.9375rem] transition-colors has-focus-visible:ring-2 has-focus-visible:ring-ring",
+              // The chosen one keeps its colour under the pointer.
               value === "react"
-                ? "bg-primary text-primary-foreground in-data-[setup=tag]:bg-transparent in-data-[setup=tag]:text-muted-foreground in-data-[setup=tag]:hover:text-foreground"
-                : "text-muted-foreground hover:text-foreground in-data-[setup=tag]:bg-primary in-data-[setup=tag]:text-primary-foreground"
+                ? "text-primary-foreground in-data-[setup=tag]:text-muted-foreground in-data-[setup=tag]:hover:text-foreground"
+                : "text-muted-foreground hover:text-foreground in-data-[setup=tag]:text-primary-foreground in-data-[setup=tag]:hover:text-primary-foreground"
             )}
           >
             <input
