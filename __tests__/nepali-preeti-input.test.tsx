@@ -172,6 +172,22 @@ describe("NepaliPreetiInput", () => {
     expect(field()).toHaveValue("gfd M (क).")
   })
 
+  it("converts everything when nothing is selected, but for lines of English", async () => {
+    render(<NepaliPreetiInput defaultValue={"g]kfn\nDear sir and madam"} />)
+    select(0)
+    await act(async () => fireEvent.click(button("Preeti to Unicode")))
+    expect(field()).toHaveValue("नेपाल\nDear sir and madam")
+    await act(async () => fireEvent.click(button("Undo")))
+    expect(field()).toHaveValue("g]kfn\nDear sir and madam")
+  })
+
+  it("converts letters alone when they are all there is", async () => {
+    render(<NepaliPreetiInput defaultValue="gfd" />)
+    select(0)
+    await act(async () => fireEvent.click(button("Preeti to Unicode")))
+    expect(field()).toHaveValue("नाम")
+  })
+
   it("leaves a piece that would not fit", () => {
     render(<NepaliPreetiInput maxLength={6} defaultValue="q/ qq" />)
     select(0, 5)

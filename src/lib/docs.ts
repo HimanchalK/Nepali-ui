@@ -74,7 +74,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         searchTitle: "Nepali Date Picker for Laravel",
         description:
           "Bikram Sambat dates, addresses and rupees as HTML tags in Blade, with old input and validation.",
-        keywords: "blade php html tag cdn npm web component",
+        keywords: "blade php html tag cdn npm mysql migration web component",
       },
       {
         href: "/docs/vue",
@@ -82,7 +82,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         fullTitle: "Nepali Fields for Vue",
         searchTitle: "Nepali Date Picker for Vue",
         description: "Bikram Sambat dates, addresses and rupees as HTML tags in Vue, with v-model.",
-        keywords: "vite html tag npm web component custom element",
+        keywords: "vite nuxt html tag npm web component custom element typescript",
       },
       {
         href: "/docs/html",
@@ -92,7 +92,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         description:
           "Bikram Sambat dates, addresses and rupees on any page, with one script and no build step.",
         keywords:
-          "cdn script web component custom element angular svelte javascript any framework tag",
+          "cdn script web component custom element angular svelte javascript jquery bootstrap mysql any framework tag",
       },
       {
         href: "/docs/react",
@@ -115,7 +115,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         href: "/docs/html-tags",
         title: "All HTML tags",
         description: "Every tag for Nepali dates, addresses, rupees and more, and what it sends or takes.",
-        keywords: "list reference attributes nui web component custom element",
+        keywords: "list reference attributes events min max dark nui web component custom element",
       },
     ],
   },
@@ -126,11 +126,12 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         slug: "date-picker",
         title: "Date picker",
         fullTitle: "Nepali Date Picker",
+        searchTitle: "Nepali Date Picker for React, Vue and Laravel",
         description:
           "Pick one Bikram Sambat date, or a range of them, from a calendar.",
         sample: "मिति",
         sampleToday: "yyyy LLLL d",
-        keywords: "miti मिति din दिन bida बिदा leave booking range",
+        keywords: "miti मिति din दिन bida बिदा leave booking range bs datepicker",
       }),
       component({
         slug: "date-input",
@@ -149,7 +150,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         description:
           "Convert between Bikram Sambat (BS), the calendar of Nepal, and AD. Type either date, and the other follows.",
         sample: "वि.सं. ⇄ ई.सं.",
-        keywords: "miti मिति rupantaran रूपान्तरण parivartan परिवर्तन convert bs to ad ad to bs english date",
+        keywords: "miti मिति rupantaran रूपान्तरण parivartan परिवर्तन convert bs to ad ad to bs english date date of birth dob janma जन्म",
       }),
       component({
         slug: "date-filter",
@@ -255,7 +256,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         description:
           "Public holidays from the Nepal Gazette, in red on the calendar, with who each one is for.",
         sample: "बिदा",
-        keywords: "bida बिदा chhutti छुट्टी sarbajanik सार्वजनिक public gazette",
+        keywords: "bida बिदा chhutti छुट्टी sarbajanik सार्वजनिक sarkari सरकारी government public gazette",
       }),
       component({
         slug: "festivals",
@@ -548,7 +549,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         fullTitle: "Nepali Dates in Forms",
         description:
           "Use the fields in a plain form or with React Hook Form, and send dates to a server safely.",
-        keywords: "faram फारम submit validation server",
+        keywords: "faram फारम submit validation server zod react hook form",
       },
       component({
         slug: "form-steps",
@@ -636,6 +637,15 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
   {
     title: "About",
     pages: [
+      {
+        href: "/docs/versions",
+        title: "Versions and support",
+        fullTitle: "Versions, Browsers and Support",
+        description:
+          "Which version this is, how updates reach you, and what it was tested with.",
+        keywords:
+          "version changelog update upgrade release browser safari chrome firefox accessibility keyboard screen reader bundle size license mit maintainer security",
+      },
       {
         href: "/docs/sources",
         title: "Sources",

@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { DocsPage, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { docsMetadata } from "@/lib/docs"
@@ -12,7 +14,13 @@ const plainForm = `<form action="/leave">
 
 // date=2024-04-27&leave-from=2024-04-28&leave-to=2024-04-30`
 
-const form = `<Controller
+const form = `import { toDateText } from "@/lib/nepali-date"
+
+const onSubmit = form.handleSubmit(({ joinedOn }) =>
+  save({ joinedOn: toDateText(joinedOn) }) // "2024-04-13", not the Date
+)
+
+<Controller
   name="joinedOn"
   control={form.control}
   render={({ field, fieldState }) => (
@@ -114,7 +122,7 @@ export default function Page() {
           title: "React Hook Form",
           content: (
             <>
-<Text>The value is a <code>Date</code>, so a schema like <code>z.date()</code> works as usual.</Text>
+<Text>The value is a <code>Date</code>, so a schema like <code>z.date()</code> works as usual. Turn it into text when you send it, or it becomes <Link href="#sending-dates-to-a-server">the day before</Link>.</Text>
 <CodeBlock code={form} />
             </>
           ),

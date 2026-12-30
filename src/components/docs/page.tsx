@@ -4,18 +4,19 @@ import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon } fro
 
 import { CodeBlock } from "@/components/docs/code-block"
 import { Fold, Folds } from "@/components/docs/fold"
+import { WithNepali } from "@/components/site/with-nepali"
 import { TagCode } from "@/components/docs/tag-code"
 import { TableOfContents } from "@/components/docs/table-of-contents"
 import { DocsData } from "@/components/site/structured-data"
 import { ExampleTabs } from "@/components/docs/example-tabs"
 import { InstallCommand } from "@/components/site/install-command"
-import { SetupSwitch, ShowReact } from "@/components/site/setup"
+import { SetupLink, SetupSwitch, ShowReact } from "@/components/site/setup"
 import { SceneOnce } from "@/components/scenes/scene-card"
 import { StillScene } from "@/components/scenes/scenes"
 import { DOCS_PAGES, docsTrail, slugify, titleCase, type DocsEntry } from "@/lib/docs"
 import { GITHUB_URL } from "@/lib/site"
 import { codeIn } from "@/lib/example-code"
-import { tagModule, tagsOf, type Tag } from "@/lib/tags"
+import { FIELD_TAGS, tagModule, tagsOf, type Tag } from "@/lib/tags"
 import { cn } from "@/lib/utils"
 
 export interface DocsSection {
@@ -25,6 +26,9 @@ export interface DocsSection {
 
 /** The sections of a component that everyone needs. The others are folded. */
 const OPEN = new Set(["Preview", "Install", "Use", "Examples", "Props", "Functions"])
+
+/** Tools that people also come to use, not only to install. On a phone they come first. */
+const TOOLS = new Set(["/docs/components/date-converter", "/docs/components/preeti-input"])
 
 /** A page of the docs. Its title and description come from `lib/docs`. */
 export function DocsPage({
@@ -53,6 +57,11 @@ export function DocsPage({
       <>
         <InstallCommand item={install} />
         {installNote}
+        {FIELD_TAGS.includes(tags[0]) && (
+          <Text>
+            Next, <Link href="/docs/forms">use it in a form</Link>.
+          </Text>
+        )}
       </>
     )
     sections.push({
@@ -132,8 +141,9 @@ export function DocsPage({
               {fullTitle}
             </h1>
             <p className="mt-3 max-w-prose text-lg leading-snug text-muted-foreground">
-              {description}
+              <WithNepali>{description}</WithNepali>
             </p>
+            {isItem && <WorksWith page={page} />}
             {source && (
               <a
                 href={`${GITHUB_URL}/blob/main/${source}`}
@@ -148,7 +158,7 @@ export function DocsPage({
             )}
           </div>
           {scene && (
-            <div className="w-full max-w-md">
+            <div className={cn("w-full max-w-md", TOOLS.has(href) && "max-md:hidden")}>
               <SceneOnce name={scene}>
                 <StillScene name={scene} className="rounded-xl" />
               </SceneOnce>
@@ -219,6 +229,35 @@ export function DocsPage({
   )
 }
 
+/** Says who a component is for, before anything else on its page. */
+function WorksWith({ page: { tag, source } }: { page: DocsEntry }) {
+  const link =
+    "rounded-sm text-foreground underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
+  return (
+    <p className="mt-3 max-w-prose leading-snug text-muted-foreground">
+      {tag ? (
+        <>
+          For React with shadcn/ui, and as an{" "}
+          <SetupLink setup="tag" href="#install" className={link}>
+            HTML tag
+          </SetupLink>{" "}
+          for Vue, Laravel and any other page.
+        </>
+      ) : source?.includes("/lib/") ? (
+        <>
+          For React with shadcn/ui. Its functions work anywhere,{" "}
+          <Link href="/docs/npm" className={link}>
+            from npm
+          </Link>
+          .
+        </>
+      ) : (
+        "Only for React with shadcn/ui."
+      )}
+    </p>
+  )
+}
+
 /** The first example is open. Each of the others is behind its heading. */
 function Examples({ children }: { children: React.ReactNode }) {
   const content = children as React.ReactElement<{ children: React.ReactNode }>
@@ -261,7 +300,11 @@ function TagInstall({ tags }: { tags: Tag[] }) {
       <InstallCommand />
       <CodeBlock code={tags.map(({ name }) => `import "${tagModule(name)}"`).join("\n")} />
       <CodeBlock lang="html" code={tags.map(({ example }) => example).join("\n")} />
+      {tags.some(({ name }) => /date-(range-)?picker|date-input|wheel/.test(name)) && (
+        <Text>The tag can’t limit which dates are picked. Check them on the server.</Text>
+      )}
       <Text>
+        No build step? One <Link href="/docs/html">script</Link> is enough.{" "}
         Step by step for <Link href="/docs/laravel">Laravel</Link>,{" "}
         <Link href="/docs/vue">Vue</Link>,{" "}
         <Link href="/docs/html">HTML and PHP</Link> or{" "}
@@ -303,7 +346,7 @@ function PagerLink({ page, next }: { page?: DocsEntry; next?: boolean }) {
 
 export function Text({ children }: { children: React.ReactNode }) {
   return (
-    <p className="max-w-prose leading-relaxed [&_a]:rounded-sm [&_a]:underline [&_a]:decoration-foreground/40 [&_a]:underline-offset-4 [&_a]:outline-none [&_a]:transition-colors [&_a]:hover:decoration-current [&_a]:focus-visible:ring-2 [&_a]:focus-visible:ring-ring [&_code]:rounded-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.8125rem]">
+    <p className="max-w-prose leading-relaxed [&_a]:rounded-sm [&_a]:underline [&_a]:decoration-foreground/40 [&_a]:underline-offset-4 [&_a]:outline-none [&_a]:transition-colors [&_a]:hover:decoration-current [&_a]:focus-visible:ring-2 [&_a]:focus-visible:ring-ring [&_code]:rounded-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.8125rem] [&_code]:wrap-anywhere">
       {children}
     </p>
   )

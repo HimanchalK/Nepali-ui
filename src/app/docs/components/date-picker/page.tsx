@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { DateOfBirthDemo, DatePickerDemo, LimitsDemo, NepaliDemo, RangeDemo, ShortcutsDemo, TimeDemo } from "@/components/docs/demos/date-picker"
 import { DocsPage, Example, Heading, PropsTable, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
@@ -22,6 +24,7 @@ const [date, setDate] = React.useState<Date>()
 <NepaliDatePicker value={date} onValueChange={setDate} />`}>
 <DatePickerDemo />
 </Example>
+<Text>Dates from 2084 BS are worked out ahead, and <Link href="/docs/sources#dates">may move by a day</Link> once the official calendar is out.</Text>
             </>
           ),
         },

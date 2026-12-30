@@ -8,6 +8,14 @@ npx shadcn@latest add @nepali/nepali-date-picker
 
 The CLI asks before it overwrites a file. If you have changed yours, commit it first and compare the two.
 
+## 0.2.1, 30 December 2026
+
+### Fixed
+
+- **`nepali-date-input`**, also in `nepali-date-converter`: a tap on a field with a date selects it, so typing gives a new date. Before, typing did nothing until the old date was deleted.
+- **`nepali-preeti-input`**: the button converts the whole text when nothing is selected, and leaves lines of English.
+- **Tags**: an address or range that was encoded as JSON twice, as Laravel’s array cast does with text, is read.
+
 ## 0.2.0, 30 December 2026
 
 ### Fixed

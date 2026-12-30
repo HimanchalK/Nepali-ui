@@ -142,3 +142,17 @@ describe("dates as text, beside the Date", () => {
     expect(last()).toEqual([NEW_YEAR, "2026-04-14"])
   })
 })
+
+test("the first press selects a date that is there, and the next one places the caret", () => {
+  render(<NepaliDateInput aria-label="Date" defaultValue={new Date(2026, 3, 14)} />)
+  const input = screen.getByLabelText<HTMLInputElement>("Date")
+  const press = () => {
+    fireEvent.mouseDown(input)
+    input.focus()
+    input.setSelectionRange(4, 4)
+    fireEvent.click(input)
+    return [input.selectionStart, input.selectionEnd]
+  }
+  expect(press()).toEqual([0, 10])
+  expect(press()).toEqual([4, 4])
+})

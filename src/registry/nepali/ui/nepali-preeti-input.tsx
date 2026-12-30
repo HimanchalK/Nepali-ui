@@ -184,14 +184,21 @@ export function NepaliPreetiInput(props: NepaliPreetiInputProps) {
 
   function convertSelection() {
     const field = fieldRef.current!
-    const { selectionStart: start, selectionEnd: end } = field
+    // Without a selection it is all of the text, as selecting is hard on a phone.
+    const isAll = !text.slice(field.selectionStart, field.selectionEnd).trim()
+    const [start, end] = isAll
+      ? [0, text.length]
+      : [field.selectionStart, field.selectionEnd]
     const selected = text.slice(start, end)
-    if (!selected.trim()) return setProblem("select")
-    if (/[\u0900-\u097f]/.test(selected)) return setProblem("unicode")
+    const isUnicode = /[\u0900-\u097f]/.test(selected)
+    if (!selected.trim() || (isAll && isUnicode)) return setProblem("select")
+    if (isUnicode) return setProblem("unicode")
     setProblem(null)
+    // Lines of English stay, unless there is nothing else.
+    const careful = convertPreeti(selected, { keepEnglish: isAll })
     swap({
       text: selected,
-      other: convertPreeti(selected),
+      other: careful === selected ? convertPreeti(selected) : careful,
       isConverted: false,
       start,
       fromEnd: text.length - end,

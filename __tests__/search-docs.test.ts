@@ -22,6 +22,12 @@ test.each([
   ["laravel", "Laravel"],
   ["php", "HTML and PHP"],
   ["npm", "npm Functions"],
+  ["nuxt", "Vue"],
+  ["date of birth", "Date Converter"],
+  ["nepali calendar", "Calendar"],
+  ["sarkari bida", "Holidays"],
+  ["bs date", "Date Picker"],
+  ["changelog", "Versions and Support"],
 ])("%s finds %s", (query, title) => {
   expect(find(query)).toContain(title)
 })
@@ -29,6 +35,21 @@ test.each([
 test("the title that is typed comes first", () => {
   expect(find("calendar")[0]).toBe("Calendar")
   expect(find("map")[0]).toBe("Map Picker")
+})
+
+test.each([
+  ["vue date picker", "Vue"],
+  ["date picker laravel", "Laravel"],
+  ["php address", "HTML and PHP"],
+])("%s finds the guide for %s first, and then the fields", (query, guide) => {
+  const [first, ...rest] = find(query)
+  expect(first).toBe(guide)
+  expect(rest).toContain(query.includes("address") ? "Address Picker" : "Date Picker")
+})
+
+test("react is no reason to find less", () => {
+  expect(find("react date picker")).toContain("Date Picker")
+  expect(searchDocs("vue zzqx")).toEqual([])
 })
 
 test("every page is found by its own title", () => {

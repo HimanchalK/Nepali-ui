@@ -29,7 +29,6 @@ export default function Page() {
           title: "Preview",
           content: (
             <>
-<Text>Use it here, or add it to your own React project. It knows every day from 1975 to 2100 BS, which is April 1918 to April 2044. The digits of a BS date are enough: <code>20830101</code> becomes <code>2083-01-01</code>.</Text>
 <Example code={`import { NepaliDateConverter } from "@/components/ui/nepali-date-converter"
 
 const [date, setDate] = React.useState<Date>()
@@ -41,6 +40,7 @@ const [date, setDate] = React.useState<Date>()
 />`}>
 <ConverterDemo />
 </Example>
+<Text>Use it here, or add it to your own project. It knows every day from 1975 to 2100 BS, which is April 1918 to April 2044. The digits of a BS date are enough: <code>20830101</code> becomes <code>2083-01-01</code>.</Text>
             </>
           ),
         },

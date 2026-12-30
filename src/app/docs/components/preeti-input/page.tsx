@@ -30,7 +30,7 @@ const [text, setText] = React.useState("")
 />`}>
 <PreetiInputDemo />
 </Example>
-<Text>Paste text that looks like Preeti, and the field shows how it reads in Unicode. Press Convert to change the pasted piece, or Undo to go back. For text that is already there, select it and press “Preeti to Unicode”.</Text>
+<Text>Paste text that looks like Preeti, and the field shows how it reads in Unicode. Press Convert to change the pasted piece, or Undo to go back. For text that is already there, press “Preeti to Unicode”. It converts what you select, or everything.</Text>
             </>
           ),
         },
@@ -50,7 +50,7 @@ const [text, setText] = React.useState("")
   ]}
 />
 <Text>Pasted text does not say which font it was in, so this is a guess. In 9,428 lines of real Preeti, from reports, city documents and a school book, it recognised 96%. Many of the others were English lines in the same documents. Of 3,594 lines of English documentation, it took one for Preeti, a line of code. The documents are under <Link href="/docs/sources#preeti">sources</Link>.</Text>
-<Text>In a pasted piece, web and email addresses stay as they are, and so do whole lines of English. A single English word within a line of Preeti becomes nonsense, which the preview shows. The button converts everything you select, apart from addresses.</Text>
+<Text>In a pasted piece, web and email addresses stay as they are, and so do whole lines of English. A single English word within a line of Preeti becomes nonsense, which the preview shows. The button converts everything you select, apart from addresses. With nothing selected it converts the whole text, and leaves lines of English.</Text>
 <Text>If a phone keyboard inserts copied text as if it were typed, there is no offer. The button does the same. Only Preeti was tried, not other old fonts.</Text>
             </>
           ),

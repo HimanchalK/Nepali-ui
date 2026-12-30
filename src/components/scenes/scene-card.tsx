@@ -4,6 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { RotateCcwIcon } from "lucide-react"
 
+import { WithNepali } from "@/components/site/with-nepali"
 import { NewTag } from "@/components/site/new-tag"
 import type { SceneName } from "@/components/scenes/scenes"
 import { useReducedMotion } from "@/components/scenes/use-step"
@@ -60,7 +61,7 @@ export function SceneCard({
           </span>
         )}
         <span className="mt-0.5 block leading-snug text-pretty text-muted-foreground">
-          {description}
+          <WithNepali>{description}</WithNepali>
         </span>
       </span>
     </Link>

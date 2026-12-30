@@ -31,8 +31,8 @@ export default function Page() {
             <>
 <Text>This is for React with <a href="https://ui.shadcn.com">shadcn/ui</a> and Tailwind CSS. No shadcn/ui yet? Run <code>npx shadcn@latest init</code> first. In a new Vite project, follow <a href="https://ui.shadcn.com/docs/installation/vite">its Vite guide</a>.</Text>
 <InstallCommand item="nepali-date-picker" />
-<Text>The source is now in your project, with the shadcn components it uses and one colour, <code>--saturday</code>. If the CLI offers to overwrite a component you have changed, answer no.</Text>
-<Text>Your copy doesn&apos;t change by itself. To get a fix, add the item again. The <a href={`${GITHUB_URL}/blob/main/CHANGELOG.md`}>changelog</a> says when.</Text>
+<Text>The source is now in your project, with the shadcn components it uses and one colour, <code>--saturday</code>. If the CLI offers to overwrite one of those that you have changed, such as your button, answer no.</Text>
+<Text>Your copy doesn&apos;t change by itself. To get a fix, commit your work, add the item again, let the CLI overwrite our files, and put your own changes back. The <a href={`${GITHUB_URL}/blob/main/CHANGELOG.md`}>changelog</a> says when.</Text>
             </>
           ),
         },
@@ -52,7 +52,7 @@ export function Example() {
 <DatePickerDemo />
 </Example>
 <Text>Save the text, not the <code>Date</code>: in JSON a <code>Date</code> turns into UTC, which in Nepal is the day before. More about this in <Link href="/docs/forms#sending-dates-to-a-server">forms</Link>.</Text>
-<Text>Dates from 1975 to 2100 BS (April 1918 to April 2044) are supported.</Text>
+<Text>Dates from 1975 to 2100 BS (April 1918 to April 2044) are supported. Those from 2084 are worked out ahead, and <Link href="/docs/sources#dates">may move by a day</Link> once the official calendar is out.</Text>
             </>
           ),
         },

@@ -38,6 +38,7 @@ const [date, setDate] = React.useState<Date>()
 />`}>
 <DayInfoDemo show="holidays" />
 </Example>
+<Text>For the next holidays from today, see <Link href="/docs/components/upcoming-days">upcoming days</Link>. The Sundays that government offices have off since April 2026 are not in the Gazette’s list, so they are not marked here.</Text>
             </>
           ),
         },

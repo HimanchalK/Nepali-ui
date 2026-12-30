@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { CopyButton } from "@/components/site/copy-button"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -34,7 +35,10 @@ export function PreetiDemo() {
         />
       </Field>
       <div>
-        <p className="mb-2 font-medium">{t("Unicode", "युनिकोड")}</p>
+        <div className="mb-1 flex items-center justify-between">
+          <p className="font-medium">{t("Unicode", "युनिकोड")}</p>
+          <CopyButton text={preetiToUnicode(text)} label="Copy the Unicode text" className="pointer-coarse:size-11" />
+        </div>
         <output
           htmlFor="preeti"
           lang="ne"
@@ -63,7 +67,10 @@ export function UnicodeDemo() {
         />
       </Field>
       <div>
-        <p className="mb-2 font-medium">{t("Preeti", "प्रीति")}</p>
+        <div className="mb-1 flex items-center justify-between">
+          <p className="font-medium">{t("Preeti", "प्रीति")}</p>
+          <CopyButton text={unicodeToPreeti(text)} label="Copy the Preeti text" className="pointer-coarse:size-11" />
+        </div>
         <output
           htmlFor="unicode"
           className="block min-h-16 rounded-md border bg-card px-3 py-2 font-mono leading-relaxed break-words whitespace-pre-wrap"

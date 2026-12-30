@@ -1,8 +1,7 @@
-import Link from "next/link"
-
 import { InstallCommand } from "@/components/site/install-command"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage, Text } from "@/components/docs/page"
+import { TagNotes } from "@/components/docs/tag-notes"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/laravel")
@@ -10,13 +9,34 @@ export const metadata = docsMetadata("/docs/laravel")
 const script = `<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/index.js"></script>`
 
 const fields = `<nui-date-picker name="date" value="{{ old('date', $booking->date) }}" required></nui-date-picker>
-<nui-address-picker name="address" value="{{ old('address', json_encode($user->address)) }}"></nui-address-picker>`
+<nui-address-picker name="address" value="{{ old('address', json_encode($booking->address)) }}" required></nui-address-picker>`
 
-const rules = `$request->validate([
+const model = `// The migration
+$table->date('date');
+$table->json('address');
+
+// The model
+protected $casts = ['address' => 'array'];`
+
+const rules = `$data = $request->validate([
     'date' => 'required|date_format:Y-m-d',
-    'amount' => 'nullable|numeric',
-    'address' => 'nullable|json',
-]);`
+    'address' => 'required|json',
+]);
+
+// From text to an array, or the cast would encode it twice.
+$data['address'] = json_decode($data['address'], true);
+
+Booking::create($data);`
+
+const showAddress = `<p data-address="{{ json_encode($booking->address) }}"></p>
+
+<script type="module">
+  import { formatNepaliAddress } from "https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/+esm"
+
+  for (const element of document.querySelectorAll("[data-address]"))
+    element.textContent = formatNepaliAddress(JSON.parse(element.dataset.address))
+  // Pokhara Metropolitan City-6, Kaski, Gandaki Province
+</script>`
 
 const show = `<nui-date value="{{ $booking->date }}" locale="ne"></nui-date>
 <nui-event-calendar events='@json($events)'></nui-event-calendar>`
@@ -47,11 +67,13 @@ export default function Page() {
           ),
         },
         {
-          title: "Validate",
+          title: "Save",
           content: (
             <>
-              <Text>Dates arrive as AD text, such as <code>2026-04-14</code>, ready for a <code>date</code> column.</Text>
+              <Text>A date arrives as AD text, <code>2026-04-14</code>. An address arrives as JSON with ids, <code>{'{"province":4,"district":38,"municipality":414,"ward":6}'}</code>.</Text>
+              <CodeBlock lang="php" code={model} />
               <CodeBlock lang="php" code={rules} />
+              <Text><code>json</code> doesn’t check the ids inside. With <code>required</code> on the tag, the browser asks for all four.</Text>
             </>
           ),
         },
@@ -60,10 +82,15 @@ export default function Page() {
           content: (
             <>
               <CodeBlock lang="html" code={show} />
+              <Text>An address as text, in English, or in Nepali with <code>{'formatNepaliAddress(address, "ne")'}</code>:</Text>
+              <CodeBlock lang="html" code={showAddress} />
               <Text>Each event needs <code>title</code> and <code>from</code>, and can have <code>to</code>, <code>description</code>, <code>holiday</code> and <code>href</code>. Put only what may be seen on the page in the list.</Text>
-              <Text>See <Link href="/docs/html-tags">all tags</Link>, or open a <Link href="/docs/components">component</Link> and choose “HTML”.</Text>
             </>
           ),
+        },
+        {
+          title: "Good to know",
+          content: <TagNotes />,
         },
       ]}
     />

@@ -99,6 +99,8 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
 
   // Stops a plain form from submitting the text, as with a native date input.
   const inputRef = React.useRef<HTMLInputElement>(null)
+  /** The press that brings the focus here, not a later one to place the caret. */
+  const isFirstPress = React.useRef(false)
   useFormReset(inputRef, () => {
     setInternal(defaultValue)
     setDraft(null)
@@ -191,6 +193,17 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
         onChange={(e) =>
           handleType(e.currentTarget, (e.nativeEvent as InputEvent).inputType)
         }
+        onMouseDown={({ currentTarget: input }) => {
+          const { activeElement } = input.getRootNode() as Document | ShadowRoot
+          isFirstPress.current = activeElement !== input
+        }}
+        // A whole date takes no more digits. Selected, it gives way to typing,
+        // as it does when the Tab key brings the focus.
+        onClick={({ currentTarget: input }) => {
+          if (isFirstPress.current && input.selectionStart === input.selectionEnd)
+            input.select()
+          isFirstPress.current = false
+        }}
         onBlur={finishTyping}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown") {

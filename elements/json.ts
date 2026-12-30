@@ -3,7 +3,9 @@
 /** The object in the text, {} for none, or null if it is neither. */
 export function readObject(text: string): Record<string, unknown> | null {
   try {
-    const data = JSON.parse(text || "{}")
+    let data = JSON.parse(text || "{}")
+    // Encoded twice, as Laravel does with text saved in an array cast.
+    if (typeof data === "string") data = JSON.parse(data || "{}")
     // What PHP writes for nothing: "null" or "[]".
     if (data === null || (Array.isArray(data) && !data.length)) return {}
     return typeof data === "object" && !Array.isArray(data) ? data : null

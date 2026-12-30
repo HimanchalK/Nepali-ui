@@ -3,6 +3,7 @@ import Link from "next/link"
 import { InstallCommand } from "@/components/site/install-command"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage, Text } from "@/components/docs/page"
+import { TagNotes } from "@/components/docs/tag-notes"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/react")
@@ -52,7 +53,6 @@ export default function Page() {
           content: (
             <>
               <CodeBlock code={react} />
-              <Text>See <Link href="/docs/html-tags">all tags</Link>, or open a <Link href="/docs/components">component</Link> and choose “HTML”.</Text>
             </>
           ),
         },
@@ -64,6 +64,10 @@ export default function Page() {
               <CodeBlock code={reactTypes} />
             </>
           ),
+        },
+        {
+          title: "Good to know",
+          content: <TagNotes />,
         },
       ]}
     />

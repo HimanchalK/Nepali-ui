@@ -7,6 +7,7 @@ import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
 import { InstallCommand } from "@/components/site/install-command"
 import { PageSample } from "@/components/site/sample"
+import { SetupLink } from "@/components/site/setup"
 import { SetupChoices } from "@/components/site/setup-choices"
 import { HomeData } from "@/components/site/structured-data"
 import { START_HERE } from "@/lib/docs"
@@ -47,6 +48,21 @@ export default function HomePage() {
               <p className="mt-4 max-w-[33rem] text-lg leading-normal text-muted-foreground sm:text-xl sm:leading-normal">
                 Bikram Sambat dates, Nepali typing, addresses down to the ward,
                 lakh and crore.
+              </p>
+              <p className="mt-3 text-lg text-muted-foreground">
+                Also for{" "}
+                <SetupLink setup="tag" href="/docs/laravel" className={`${textLink} text-foreground`}>
+                  Laravel
+                </SetupLink>
+                ,{" "}
+                <SetupLink setup="tag" href="/docs/vue" className={`${textLink} text-foreground`}>
+                  Vue
+                </SetupLink>{" "}
+                and{" "}
+                <SetupLink setup="tag" href="/docs/html" className={`${textLink} text-foreground`}>
+                  plain HTML
+                </SetupLink>
+                .
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
@@ -116,8 +132,9 @@ export default function HomePage() {
             </Link>
           </p>
           <p className="mt-10 max-w-prose text-muted-foreground">
-            BS dates from 1975 to 2100 and all 753 local levels were compared
-            with published sources.{" "}
+            BS dates up to 2083 and all 753 local levels were compared with
+            published sources. Later years are worked out ahead, until their
+            official calendar is out.{" "}
             <Link href="/docs/sources" className={`${textLink} text-foreground`}>
               See which ones
             </Link>

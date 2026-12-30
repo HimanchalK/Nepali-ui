@@ -5,6 +5,7 @@ import { DocsPage, Text } from "@/components/docs/page"
 import { DOCS_PAGES, docsMetadata, slugify, titleCase } from "@/lib/docs"
 import { GITHUB_URL } from "@/lib/site"
 import { SOURCES, type Source, type SourceGroup } from "@/lib/sources"
+import { WithNepali } from "@/components/site/with-nepali"
 import { cn } from "@/lib/utils"
 import { NepaliDate } from "@/registry/nepali/ui/nepali-display"
 
@@ -88,7 +89,7 @@ function Group({ checked, usedBy, parts, sources, note }: SourceGroup) {
           {parts.map(({ title, text }) => (
             <div key={title} className={row}>
               <dt className="font-medium">{title}</dt>
-              <dd className="text-muted-foreground max-sm:mt-0.5">{text}</dd>
+              <dd className="text-muted-foreground max-sm:mt-0.5"><WithNepali>{text}</WithNepali></dd>
             </div>
           ))}
         </dl>
@@ -103,7 +104,7 @@ function Group({ checked, usedBy, parts, sources, note }: SourceGroup) {
           sources={sources.filter(({ compared }) => compared)}
         />
       </div>
-      {note && <Text>{note}</Text>}
+      {note && <Text><WithNepali>{note}</WithNepali></Text>}
       <p className="flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem] leading-normal text-muted-foreground">
         <span>
           Used by{" "}
