@@ -48,6 +48,12 @@ export default function HomePage() {
                 What Do You Build With?
               </h2>
               <SetupChoices />
+              <p className="mt-2 text-muted-foreground">
+                Not a developer?{" "}
+                <Link href="/docs/components/date-converter" className={`${textLink} text-foreground`}>
+                  Convert a date
+                </Link>
+              </p>
               <p className="mt-2 flex max-w-[33rem] flex-wrap gap-x-6 text-muted-foreground">
                 <span>
                   On npm:{" "}
