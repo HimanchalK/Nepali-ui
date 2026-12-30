@@ -1,7 +1,6 @@
 {
   "name": "nepali-ui",
   "version": "0.2.0",
-  "private": true,
   "description": "Functions and form fields for Nepal: Bikram Sambat dates, rupees, phone numbers, addresses, Nepali text and Preeti. For any framework, or none.",
   "keywords": ["nepali", "nepal", "bikram-sambat", "nepali-date", "nepali-date-converter", "bs-to-ad", "ad-to-bs", "devanagari", "preeti", "npr", "web-components", "laravel", "vue"],
   "author": "Himanchal Khatiwada (https://himanchalk.com.np)",

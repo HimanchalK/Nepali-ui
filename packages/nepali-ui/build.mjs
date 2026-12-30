@@ -39,5 +39,5 @@ cpSync(path.join(root, "build/elements"), path.join(out, "elements"), { recursiv
 cpSync(path.join(root, "elements/index.d.ts"), path.join(out, "elements/index.d.ts"))
 
 writeFileSync(path.join(out, "cjs/package.json"), '{ "type": "commonjs" }\n')
-for (const file of ["package.json", "README.md"]) cpSync(path.join(here, file), path.join(out, file))
+for (const file of ["package.json", "README.md", "DATA-LICENSES.txt"]) cpSync(path.join(here, file), path.join(out, file))
 cpSync(path.join(root, "LICENSE"), path.join(out, "LICENSE"))

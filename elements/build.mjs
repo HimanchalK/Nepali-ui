@@ -1,6 +1,6 @@
 // Writes build/elements: a module for each tag in tags/, index.js with all of them,
 // and what they share (Preact, the CSS, the form field) in files of its own.
-import { readFile, readdir, realpath, rm } from "node:fs/promises"
+import { readFile, readdir, realpath, rm, writeFile } from "node:fs/promises"
 import { gzipSync } from "node:zlib"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
@@ -116,6 +116,22 @@ const { code: css } = await esbuild.transform(
 )
 
 const { metafile: made } = await bundle(css, { metafile: true })
+
+// The licenses of what is bundled ask for their text to come along.
+const packages = new Map()
+for (const file of [...Object.keys(made.inputs), "../node_modules/tailwindcss/package.json"]) {
+  const [, folder] = /^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//.exec(file) ?? []
+  if (!folder) continue
+  const dir = path.resolve(here, folder)
+  const { name, version, license } = JSON.parse(await readFile(path.join(dir, "package.json"), "utf8"))
+  if (packages.has(name)) continue
+  const text = (await readdir(dir)).find((entry) => /^licen[cs]e/i.test(entry))
+  packages.set(name, `${name} ${version} (${license})\n\n${text ? (await readFile(path.join(dir, text), "utf8")).trim() : "Its package has no license file."}`)
+}
+await writeFile(
+  path.join(out, "LICENSES.txt"),
+  `The HTML tags contain code of these packages.\n\n${[...packages.values()].sort().join(`\n\n${"-".repeat(72)}\n\n`)}\n`
+)
 
 // What a page loads for each tag, gzipped: its file and those it imports.
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`
