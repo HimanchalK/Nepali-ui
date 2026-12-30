@@ -3,83 +3,93 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { ChevronDownIcon } from "lucide-react"
 
+import { SetupMark } from "@/components/site/setup-mark"
 import { GUIDES, setSetup, SETUPS, showInAddress, useSetup, type Setup } from "@/lib/setup"
-import { cn } from "@/lib/utils"
 
-const ALL = Object.keys(SETUPS) as Setup[]
+const NAMES = ["react", "laravel", "vue", "html"] as const
 const isGuide = (path: string) => Object.values(GUIDES).includes(path)
 
-/** The one place to choose, on every page of the docs. */
-export function SetupSelect({ className }: { className?: string }) {
-  const setup = useSetup()
+/** Chooses, and on a guide opens the other one in its place. */
+function useChoose() {
   const path = usePathname()
   const router = useRouter()
-  return (
-    <label className={cn("block", className)}>
-      <span className="mb-1 block text-sm text-muted-foreground">You build with</span>
-      <span className="relative flex h-11 items-center justify-between rounded-lg border border-input bg-card px-3 font-medium text-foreground transition-colors hover:bg-accent has-focus-visible:ring-2 has-focus-visible:ring-ring">
-        {/* Written by the stylesheet, so it is right before any script runs. */}
-        <span aria-hidden className="truncate">
-          <span data-for="none">Choose…</span>
-          {ALL.map((name) => (
-            <span key={name} data-for={name}>
-              {SETUPS[name]}
-            </span>
-          ))}
-        </span>
-        <ChevronDownIcon aria-hidden className="size-4.5 shrink-0 text-muted-foreground" />
-        <select
-          value={setup ?? ""}
-          onChange={(event) => {
-            const next = event.target.value as Setup
-            setSetup(next)
-            // One guide takes the place of the other.
-            if (isGuide(path)) router.push(GUIDES[next])
-          }}
-          className="absolute inset-0 w-full cursor-pointer bg-popover text-base text-popover-foreground opacity-0"
-        >
-          <option value="" disabled>
-            Choose…
-          </option>
-          {ALL.map((name) => (
-            <option key={name} value={name}>
-              {SETUPS[name]}
-            </option>
-          ))}
-        </select>
-      </span>
+  return (setup: Setup) => {
+    setSetup(setup)
+    if (isGuide(path)) router.push(GUIDES[setup])
+  }
+}
+
+/** The names, of which one is chosen. The stylesheet marks it before any script runs. */
+function SetupRadios({ children }: { children: (name: (typeof NAMES)[number]) => React.ReactNode }) {
+  const setup = useSetup()
+  const choose = useChoose()
+  const group = React.useId()
+  return NAMES.map((name) => (
+    <label
+      key={name}
+      data-setup-tab={name}
+      className="relative flex cursor-pointer items-center justify-center text-muted-foreground transition-colors duration-150 before:absolute before:inset-x-0 before:bottom-0 before:h-0.5 hover:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-inset"
+    >
+      <input
+        type="radio"
+        name={group}
+        value={name}
+        checked={setup === name || (name === "react" && setup === "plain")}
+        onChange={() => choose(name)}
+        className="sr-only"
+      />
+      {children(name)}
     </label>
+  ))
+}
+
+const textButton =
+  "cursor-pointer rounded-sm text-foreground underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:py-1.5"
+
+/** The one place to choose, on every page of the docs. A small copy of the selector on the home page. */
+export function SetupPicker({ className }: { className?: string }) {
+  const choose = useChoose()
+  return (
+    <div className={className}>
+      <fieldset>
+        <legend className="mb-2 text-sm text-muted-foreground max-md:sr-only">You build with</legend>
+        <div className="grid grid-cols-4 gap-px overflow-hidden rounded-lg border bg-border *:bg-card *:hover:bg-accent *:max-md:h-11 *:md:py-2.5">
+          <SetupRadios>
+            {(name) => (
+              <span className="flex items-center gap-1.5 text-[0.8125rem] leading-none md:flex-col md:gap-2">
+                <SetupMark setup={name} className="size-4 fill-current md:size-5" />
+                {SETUPS[name]}
+              </span>
+            )}
+          </SetupRadios>
+        </div>
+      </fieldset>
+      {/* React has two ways, and the second is for few. */}
+      <p data-for="react" className="mt-2 text-sm text-muted-foreground max-md:hidden">
+        With shadcn/ui.{" "}
+        <button type="button" onClick={() => choose("plain")} className={textButton}>
+          I don’t use it
+        </button>
+      </p>
+      <p data-for="plain" className="mt-2 text-sm text-muted-foreground">
+        Without shadcn/ui.{" "}
+        <button type="button" onClick={() => choose("react")} className={textButton}>
+          I use it
+        </button>
+      </p>
+    </div>
   )
 }
 
-const TABS = ["react", "laravel", "vue", "html"] as const
-
 /** The same choice, above the code it changes. */
 export function SetupTabs() {
-  const setup = useSetup()
-  const name = React.useId()
   return (
-    <fieldset className="scroll-fade-x flex overflow-x-auto border-y px-2">
+    <fieldset className="scroll-fade-x flex overflow-x-auto border-y px-2 *:h-11 *:rounded-md *:px-3">
       <legend className="sr-only">You build with</legend>
-      {TABS.map((value) => (
-        <label
-          key={value}
-          data-setup-tab={value}
-          className="relative flex h-11 cursor-pointer items-center rounded-md px-3 before:absolute before:inset-x-0 before:bottom-0 before:h-0.5 text-[0.9375rem] text-muted-foreground transition-colors hover:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-inset"
-        >
-          <input
-            type="radio"
-            name={name}
-            value={value}
-            checked={setup === value || (value === "react" && setup === "plain")}
-            onChange={() => setSetup(value)}
-            className="sr-only"
-          />
-          <span className="leading-none">{SETUPS[value]}</span>
-        </label>
-      ))}
+      <SetupRadios>
+        {(name) => <span className="text-[0.9375rem] leading-none">{SETUPS[name]}</span>}
+      </SetupRadios>
     </fieldset>
   )
 }
@@ -117,7 +127,7 @@ export function ShowReact({ children }: { children: React.ReactNode }) {
     <button
       type="button"
       onClick={() => setSetup("react", { keep: false })}
-      className="cursor-pointer rounded-sm text-foreground underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
+      className={textButton}
     >
       {children}
     </button>

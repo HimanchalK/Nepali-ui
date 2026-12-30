@@ -5,7 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ChevronRightIcon } from "lucide-react"
 
-import { GuideLink, SetupInAddress, SetupSelect } from "@/components/site/setup"
+import { GuideLink, SetupInAddress, SetupPicker } from "@/components/site/setup"
 import { Sidebar, SidebarContent, useSidebar } from "@/components/ui/sidebar"
 import { DOCS, isReactOnly, MENU_END, MENU_TOP, type DocsEntry } from "@/lib/docs"
 
@@ -20,7 +20,7 @@ export function DocsSidebar() {
   return (
     <Sidebar className="top-(--header) h-[calc(100svh-var(--header))]!">
       <SetupInAddress />
-      <SetupSelect className="border-b px-4 pt-3 pb-4 max-md:hidden" />
+      <SetupPicker className="border-b px-4 pt-3 pb-4 max-md:hidden" />
       <SidebarContent className="scroll-fade-y py-3">
         <DocsNav />
       </SidebarContent>

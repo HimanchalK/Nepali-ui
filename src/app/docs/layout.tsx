@@ -1,6 +1,6 @@
 import { DocsSidebar } from "@/components/docs/docs-sidebar"
 import { Footer } from "@/components/site/footer"
-import { SetupSelect } from "@/components/site/setup"
+import { SetupPicker } from "@/components/site/setup"
 import { Header } from "@/components/site/header"
 import {
   SidebarInset,
@@ -19,7 +19,7 @@ export default function DocsLayout({
       <div className="flex flex-1">
         <DocsSidebar />
         <SidebarInset id="content" tabIndex={-1} className="min-w-0 outline-none">
-          <SetupSelect className="flex items-center gap-3 border-b bg-code px-4 py-2 *:first:mb-0 *:first:shrink-0 *:last:flex-1 md:hidden" />
+          <SetupPicker className="border-b bg-code px-4 py-2 md:hidden" />
           {children}
           <Footer className="mx-4 mt-auto sm:mx-8" />
         </SidebarInset>

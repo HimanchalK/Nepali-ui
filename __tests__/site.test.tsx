@@ -7,7 +7,7 @@ import { DocsSidebar } from "@/components/docs/docs-sidebar"
 import { ExampleTabs } from "@/components/docs/example-tabs"
 import { Fold } from "@/components/docs/fold"
 import { TagCode } from "@/components/docs/tag-code"
-import { SetupSelect, SetupTabs } from "@/components/site/setup"
+import { SetupPicker, SetupTabs } from "@/components/site/setup"
 import { SidebarProvider } from "@/components/ui/sidebar"
 import { setSetup } from "@/lib/setup"
 import { SETUP_KEY, SETUP_SCRIPT } from "@/lib/setup-script"
@@ -246,23 +246,33 @@ describe("the setup", () => {
   test("is the same everywhere, and kept for the next visit", async () => {
     render(
       <>
-        <SetupSelect />
+        <SetupPicker />
         <SetupTabs />
       </>
     )
-    const select = screen.getByRole("combobox", { name: /You build with/ })
-    expect(select).toHaveValue("")
-    for (const tab of screen.getAllByRole("radio")) expect(tab).not.toBeChecked()
+    const all = (name: string) => screen.getAllByRole("radio", { name })
+    for (const name of ["React", "Laravel", "Vue", "HTML"])
+      for (const radio of all(name)) expect(radio).not.toBeChecked()
+    await act(async () => {
+      fireEvent.click(all("Laravel")[1])
+    })
+    for (const radio of all("Laravel")) expect(radio).toBeChecked()
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "I don’t use it" }))
+    })
+    for (const radio of all("React")) expect(radio).toBeChecked()
+    start("/docs/components/receipt")
+    expect(chosen()).toBe("plain")
+  })
+
+  test("on a guide, opens the other guide in its place", async () => {
+    path = "/docs/vue"
+    render(<SetupPicker />)
     await act(async () => {
       fireEvent.click(screen.getByRole("radio", { name: "Laravel" }))
     })
-    expect(select).toHaveValue("laravel")
-    await act(async () => {
-      fireEvent.change(select, { target: { value: "plain" } })
-    })
-    expect(screen.getByRole("radio", { name: "React" })).toBeChecked()
-    start("/docs/components/receipt")
-    expect(chosen()).toBe("plain")
+    expect(push).toHaveBeenCalledWith("/docs/laravel")
+    path = "/"
   })
 
   const chosen = () => document.documentElement.dataset.setup

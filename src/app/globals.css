@@ -414,6 +414,9 @@ html[data-setup="html"] [data-setup-tab="html"] {
   &::before {
     background: var(--brand);
   }
+  & svg {
+    fill: var(--primary);
+  }
 }
 
 /* Both colours of each word of code, also in `lib/code-colours`. The theme decides which is used. */
