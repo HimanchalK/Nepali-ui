@@ -8,17 +8,12 @@ import { PageSample } from "@/components/site/sample"
 import { SetupChoices } from "@/components/site/setup-choices"
 import { HomeData } from "@/components/site/structured-data"
 import { START_HERE } from "@/lib/docs"
-import { packageCommand } from "@/lib/site"
+import { NAMESPACE, NPM_URL, PACKAGE } from "@/lib/site"
 
 const wrap = "mx-auto w-full max-w-6xl px-5 sm:px-8"
 
 const textLink =
   "rounded-sm underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
-
-const COMMANDS = [
-  ["React with shadcn/ui: the source, copied into your project", "npx shadcn add"],
-  ["Everyone else: one npm package", packageCommand()],
-]
 
 function SectionHeading({ id, title }: { id: string; title: string }) {
   return (
@@ -49,20 +44,24 @@ export default function HomePage() {
                 Bikram Sambat dates, Nepali typing, addresses down to the ward,
                 lakh and crore.
               </p>
-              <h2 id="setup" className="mt-6 mb-2.5 text-lg font-medium">
+              <h2 id="setup" className="mt-8 mb-3 text-lg font-medium">
                 What Do You Build With?
               </h2>
               <SetupChoices />
-              <dl className="mt-5 max-w-[33rem] divide-y rounded-lg border bg-code">
-                {COMMANDS.map(([who, command]) => (
-                  <div key={command} className="px-4 py-2.5">
-                    <dt className="text-[0.9375rem] text-muted-foreground">{who}</dt>
-                    <dd translate="no" className="font-mono text-[0.8125rem] leading-relaxed wrap-anywhere">
-                      {command}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <p className="mt-2 flex max-w-[33rem] flex-wrap gap-x-6 text-muted-foreground">
+                <span>
+                  On npm:{" "}
+                  <a href={NPM_URL} translate="no" className={`${textLink} font-mono text-[0.875rem] text-foreground`}>
+                    {PACKAGE}
+                  </a>
+                </span>
+                <span>
+                  On shadcn:{" "}
+                  <span translate="no" className="font-mono text-[0.875rem] text-foreground">
+                    {NAMESPACE}
+                  </span>
+                </span>
+              </p>
             </div>
             <SelfFillingForm />
           </div>
