@@ -17,7 +17,7 @@ describe("timeZone", () => {
   })
   it("starts on today in that zone", () => {
     render(<NepaliCalendar mode="single" timeZone="Pacific/Kiritimati" />)
-    expect(screen.getByRole("button", { name: /^Today/ })).toHaveAccessibleName(new RegExp(formatBSDate(inTimeZone(new Date(), "Pacific/Kiritimati"), "PPP")))
+    expect(screen.getByRole("button", { name: /^Today, / })).toHaveAccessibleName(new RegExp(formatBSDate(inTimeZone(new Date(), "Pacific/Kiritimati"), "PPP")))
   })
 })
 

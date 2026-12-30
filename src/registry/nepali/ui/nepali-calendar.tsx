@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { format } from "date-fns"
+import { format, startOfDay } from "date-fns"
 import { enUS } from "date-fns/locale"
 import {
   ChevronDownIcon,
@@ -11,12 +11,14 @@ import {
 } from "lucide-react"
 import {
   DayPicker,
+  dateMatchModifiers,
   useDayPicker,
   type CustomComponents,
   type DayPickerProps,
   type Labels,
 } from "react-day-picker"
 
+import { buttonVariants } from "@/components/ui/button"
 import {
   BS_MAX_YEAR,
   BS_MIN_YEAR,
@@ -44,6 +46,13 @@ export type NepaliCalendarProps = WithoutLocale<DayPickerProps> & {
    * calendar has none of its own. Needs a `mode`.
    */
   dayInfo?: NepaliDayInfoOf
+  /**
+   * A button below the days that goes to today. With `mode="single"` it also
+   * picks it. On by default.
+   */
+  showToday?: boolean
+  /** Stands beside that button. The pickers put "Clear" here. */
+  action?: React.ReactNode
 }
 
 const DayInfo = React.createContext<{
@@ -310,7 +319,59 @@ const Select: CustomComponents["Select"] = (props) => (
   <select {...props} {...openOnClick} />
 )
 
-const COMPONENTS = { Day, DayButton, MonthCaption, Chevron, Select }
+const Actions = React.createContext<{
+  today: Date | null
+  locale: NepaliLocale
+  action?: React.ReactNode
+}>({ today: null, locale: "en" })
+
+/** Goes to today. Where one day is picked, it picks it, if that is allowed. */
+function TodayButton({ today, locale }: { today: Date; locale: NepaliLocale }) {
+  const { dayPickerProps, goToMonth, isSelected, select } = useDayPicker<{
+    mode: "single"
+  }>()
+  const { mode, disabled, startMonth, endMonth, required } = dayPickerProps
+  const picks = mode === "single"
+  const cannot =
+    (startMonth && today < nepaliDateLib.startOfMonth!(startMonth)) ||
+    (endMonth && today > nepaliDateLib.endOfMonth!(endMonth)) ||
+    (picks && disabled && dateMatchModifiers(today, disabled))
+  return (
+    <button
+      type="button"
+      disabled={Boolean(cannot)}
+      onClick={(event) => {
+        goToMonth(today)
+        // Picking the chosen day again would clear it, unless one is required.
+        if (picks && (required || !isSelected?.(today)))
+          select?.(today, { today: true }, event)
+      }}
+      className={cn(buttonVariants({ variant: "ghost" }), "h-8 flex-1")}
+    >
+      {locale === "ne" ? "आज" : "Today"}
+    </button>
+  )
+}
+
+const Root: CustomComponents["Root"] = ({ rootRef, children, ...props }) => {
+  const { today, locale, action } = React.useContext(Actions)
+  return (
+    <div {...props} ref={rootRef}>
+      {children}
+      {(today || action) && (
+        <div
+          data-slot="calendar-actions"
+          className="mt-1.5 -mb-1.5 flex gap-1.5"
+        >
+          {today && <TodayButton today={today} locale={locale} />}
+          {action}
+        </div>
+      )}
+    </div>
+  )
+}
+
+const COMPONENTS = { Root, Day, DayButton, MonthCaption, Chevron, Select }
 
 /**
  * A Bikram Sambat calendar styled after the Nepali wall patro. Takes React
@@ -330,6 +391,8 @@ function Calendar({
   locale = "en",
   showGregorian = true,
   dayInfo,
+  showToday = true,
+  action,
   className,
   classNames,
   components,
@@ -343,6 +406,12 @@ function Calendar({
   // day, a local midnight, to the day it is in that zone.
   const [now] = React.useState(() => new Date())
   const today = timeZone ? inTimeZone(now, timeZone) : undefined
+  const actions = {
+    // Midnight, like every other day that is picked.
+    today: showToday ? startOfDay(props.today ?? today ?? now) : null,
+    locale,
+    action,
+  }
   // With a year dropdown, DayPicker picks its own default (the last 100 years).
   const hasYearDropdown =
     props.captionLayout === "dropdown" ||
@@ -351,34 +420,36 @@ function Calendar({
     !props.weekStartsOn && !props.ISOWeek && !props.broadcastCalendar
 
   const picker = (
-    <DayPicker
-      showOutsideDays
-      today={today}
-      startMonth={hasYearDropdown ? undefined : FIRST_MONTH}
-      endMonth={hasYearDropdown ? undefined : LAST_MONTH}
-      {...(props as DayPickerProps)}
-      data-slot="calendar"
-      data-gregorian={showGregorian}
-      className={cn(
-        "group/calendar w-fit p-3 [--cell-height:--spacing(11)] [--cell-size:--spacing(10)]",
-        dayInfo && "has-data-[slot=tithi]:[--cell-size:--spacing(11)]",
-        className
-      )}
-      classNames={{
-        ...CLASS_NAMES,
-        weekday: cn(
-          CLASS_NAMES.weekday,
-          weekEndsOnSaturday && "last:text-saturday"
-        ),
-        ...classNames,
-      }}
-      components={{ ...COMPONENTS, ...components }}
-      dateLib={nepaliDateLib}
-      locale={isNepali ? NE_LOCALE : enUS}
-      numerals={isNepali ? "deva" : "latn"}
-      labels={isNepali ? { ...NE_LABELS, ...labels } : labels}
-      formatters={formatters}
-    />
+    <Actions value={actions}>
+      <DayPicker
+        showOutsideDays
+        today={today}
+        startMonth={hasYearDropdown ? undefined : FIRST_MONTH}
+        endMonth={hasYearDropdown ? undefined : LAST_MONTH}
+        {...(props as DayPickerProps)}
+        data-slot="calendar"
+        data-gregorian={showGregorian}
+        className={cn(
+          "group/calendar w-fit p-3 [--cell-height:--spacing(11)] [--cell-size:--spacing(10)]",
+          dayInfo && "has-data-[slot=tithi]:[--cell-size:--spacing(11)]",
+          className
+        )}
+        classNames={{
+          ...CLASS_NAMES,
+          weekday: cn(
+            CLASS_NAMES.weekday,
+            weekEndsOnSaturday && "last:text-saturday"
+          ),
+          ...classNames,
+        }}
+        components={{ ...COMPONENTS, ...components }}
+        dateLib={nepaliDateLib}
+        locale={isNepali ? NE_LOCALE : enUS}
+        numerals={isNepali ? "deva" : "latn"}
+        labels={isNepali ? { ...NE_LABELS, ...labels } : labels}
+        formatters={formatters}
+      />
+    </Actions>
   )
   if (!dayInfo) return picker
   return <DayInfo value={{ of: dayInfo, locale }}>{picker}</DayInfo>

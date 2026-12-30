@@ -12,7 +12,7 @@ const NepaliCalendar = dynamic(
     import("@/registry/nepali/ui/nepali-calendar").then(
       (module) => module.NepaliCalendar
     ),
-  { ssr: false, loading: () => <div className="h-[370px]" /> }
+  { ssr: false, loading: () => <div className="h-[402px]" /> }
 )
 
 export function CalendarDemo() {

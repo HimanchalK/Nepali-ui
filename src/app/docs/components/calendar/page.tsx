@@ -35,7 +35,7 @@ const [date, setDate] = React.useState<Date>()
           title: "Props",
           content: (
             <>
-<Text>Takes the props of <a href="https://daypicker.dev">React DayPicker</a>, such as <code>mode</code>, <code>selected</code>, <code>onSelect</code> and <code>classNames</code>, and these three:</Text>
+<Text>Takes the props of <a href="https://daypicker.dev">React DayPicker</a>, such as <code>mode</code>, <code>selected</code>, <code>onSelect</code> and <code>classNames</code>, and these:</Text>
 <PropsTable label="NepaliCalendar props" rows={[
             [
               "locale",
@@ -46,6 +46,16 @@ const [date, setDate] = React.useState<Date>()
               "showGregorian",
               "boolean",
               "Shows AD dates in small print. Defaults to true. The pickers take it too.",
+            ],
+            [
+              "showToday",
+              "boolean",
+              <>The “Today” button below the days. With <code>{'mode="single"'}</code> it picks today, unless that day is disabled. In a range it only goes there. Defaults to true. The pickers take it too.</>,
+            ],
+            [
+              "action",
+              "ReactNode",
+              "Something of your own beside that button.",
             ],
             [
               "dayInfo",

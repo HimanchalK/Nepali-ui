@@ -23,6 +23,7 @@ export function FormCalendar({
     <NepaliCalendar
       mode="single"
       locale={locale}
+      showToday={false}
       selected={value === "today" ? today : value}
       onSelect={(_, day) => onValueChange(day)}
       className="w-full p-0 [--cell-height:--spacing(9)] [--cell-size:0px]"

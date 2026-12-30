@@ -10,6 +10,10 @@ The CLI asks before it overwrites a file. If you have changed yours, commit it f
 
 ## 0.2.1, 30 December 2026
 
+### New
+
+- **`nepali-calendar`**, and so every picker with a calendar: a “Today” (आज) button below the days. It picks today, or goes to it where a range is picked. `showToday={false}` hides it. Let the CLI overwrite `nepali-picker-parts` when it asks, as “Clear” now stands beside it.
+
 ### Fixed
 
 - **`nepali-date-input`**, also in `nepali-date-converter`: a tap on a field with a date selects it, so typing gives a new date. Before, typing did nothing until the old date was deleted.

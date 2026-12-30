@@ -23,7 +23,7 @@ export default function Page() {
                 headings={["You use", "To update", "Good to know"]}
                 rows={[
                   ["shadcn/ui", "add the item again", "Your copy never changes by itself. Commit first, then put your own changes back."],
-                  ["npm", "npm update @himanchal/nepali-ui", "Within 0.2 there are only fixes. Read the changelog before you go to 0.3."],
+                  ["npm", "npm update @himanchal/nepali-ui", "Within 0.2 there are fixes and small additions, and nothing you use is taken away. Read the changelog before you go to 0.3."],
                   ["The script", "nothing", "@0.2 in the address gets fixes by itself, within about a week. Write @0.2.1 to stay on one version."],
                 ]}
               />

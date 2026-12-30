@@ -154,6 +154,17 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
           autoFocus
           defaultMonth={date}
           {...calendarProps}
+          action={
+            date && !required && (
+              <ClearButton
+                locale={locale}
+                onClick={() => {
+                  setDate(undefined)
+                  setOpen(false)
+                }}
+              />
+            )
+          }
           locale={locale}
           mode="single"
           // Clicking the chosen day again keeps it.
@@ -164,15 +175,6 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
             setOpen(false)
           }}
         />
-        {date && !required && (
-          <ClearButton
-            locale={locale}
-            onClick={() => {
-              setDate(undefined)
-              setOpen(false)
-            }}
-          />
-        )}
       </PopoverContent>
     </Popover>
   )
@@ -350,6 +352,17 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
             autoFocus
             defaultMonth={range?.from}
             {...calendarProps}
+            action={
+              range?.from && !required && (
+                <ClearButton
+                  locale={locale}
+                  onClick={() => {
+                    setRange(undefined)
+                    setOpen(false)
+                  }}
+                />
+              )
+            }
             // Phones have room for one month; the arrows still reach the rest.
             numberOfMonths={isNarrow ? 1 : (calendarProps.numberOfMonths ?? 2)}
             locale={locale}
@@ -359,15 +372,6 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
             onSelect={setRange}
           />
         </div>
-        {range?.from && !required && (
-          <ClearButton
-            locale={locale}
-            onClick={() => {
-              setRange(undefined)
-              setOpen(false)
-            }}
-          />
-        )}
       </PopoverContent>
     </Popover>
   )

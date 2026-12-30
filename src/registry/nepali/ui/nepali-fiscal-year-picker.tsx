@@ -143,13 +143,15 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
           }}
         />
         {period && !required && (
-          <ClearButton
-            locale={locale}
-            onClick={() => {
-              setPeriod(undefined)
-              setOpen(false)
-            }}
-          />
+          <div className="flex border-t p-1.5">
+            <ClearButton
+              locale={locale}
+              onClick={() => {
+                setPeriod(undefined)
+                setOpen(false)
+              }}
+            />
+          </div>
         )}
       </PopoverContent>
     </Popover>

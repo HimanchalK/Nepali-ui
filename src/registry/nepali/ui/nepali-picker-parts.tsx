@@ -106,14 +106,12 @@ export function ClearButton({
   onClick: () => void
 }) {
   return (
-    <div className="border-t p-1.5">
-      <button
-        type="button"
-        onClick={onClick}
-        className={cn(buttonVariants({ variant: "ghost" }), "h-8 w-full")}
-      >
-        {locale === "ne" ? "हटाउनुहोस्" : "Clear"}
-      </button>
-    </div>
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(buttonVariants({ variant: "ghost" }), "h-8 flex-1")}
+    >
+      {locale === "ne" ? "हटाउनुहोस्" : "Clear"}
+    </button>
   )
 }

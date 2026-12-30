@@ -249,6 +249,18 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
               autoFocus
               defaultMonth={date}
               {...calendarProps}
+              action={
+                date && !required && (
+                  <ClearButton
+                    locale={locale}
+                    onClick={() => {
+                      setDraft(null)
+                      setDate(undefined)
+                      setOpen(false)
+                    }}
+                  />
+                )
+              }
               locale={locale}
               mode="single"
               required
@@ -259,16 +271,6 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
                 setOpen(false)
               }}
             />
-            {date && !required && (
-              <ClearButton
-                locale={locale}
-                onClick={() => {
-                  setDraft(null)
-                  setDate(undefined)
-                  setOpen(false)
-                }}
-              />
-            )}
           </PopoverContent>
         </Popover>
       </InputGroupAddon>
