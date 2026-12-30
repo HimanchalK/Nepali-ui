@@ -92,7 +92,7 @@ function DocsNavGroup({
           className="w-full cursor-pointer justify-between hover:bg-sidebar-accent"
         >
           <span>{group.title}</span>
-          {group === SETUPS && <NewTag className="mr-auto" />}
+          {group === SETUPS && <NewTag className="mr-auto ml-2" />}
           <ChevronRightIcon
             aria-hidden
             className={`text-muted-foreground transition-[rotate] duration-200 ease-out motion-reduce:transition-none ${open ? "rotate-90" : ""}`}
