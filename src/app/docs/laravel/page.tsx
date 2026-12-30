@@ -7,7 +7,7 @@ import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/laravel")
 
-const script = `<script type="module" src="https://cdn.jsdelivr.net/npm/nepali-ui@0.2/elements/index.js"></script>`
+const script = `<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/index.js"></script>`
 
 const fields = `<nui-date-picker name="date" value="{{ old('date', $booking->date) }}" required></nui-date-picker>
 <nui-address-picker name="address" value="{{ old('address', json_encode($user->address)) }}"></nui-address-picker>`
@@ -32,7 +32,7 @@ export default function Page() {
             <>
               <Text>Put this in the head of your layout:</Text>
               <CodeBlock lang="html" code={script} />
-              <Text>With Vite you can install the package instead, and write <code>{'import "nepali-ui/elements"'}</code> in <code>resources/js/app.js</code>.</Text>
+              <Text>With Vite you can install the package instead, and write <code>{'import "@himanchal/nepali-ui/elements"'}</code> in <code>resources/js/app.js</code>.</Text>
               <InstallCommand />
             </>
           ),

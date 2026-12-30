@@ -15,14 +15,14 @@ const CHOICES = [
     setup: "tag",
     href: "/docs/html",
     title: "Laravel, Vue, PHP or HTML",
-    command: "npm install nepali-ui",
+    command: "npm install @himanchal/nepali-ui",
     text: "The same fields as HTML tags. Updates come with the package.",
   },
   {
     setup: undefined,
     href: "/docs/npm",
     title: "Only the functions",
-    command: "npm install nepali-ui",
+    command: "npm install @himanchal/nepali-ui",
     text: "BS dates, rupees, phone numbers and Preeti, in the browser or on a server.",
   },
 ] as const

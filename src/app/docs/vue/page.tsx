@@ -11,7 +11,7 @@ const config = `// vite.config.js
 vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith("nui-") } } })`
 
 const main = `// main.js, before your app
-import "nepali-ui/elements"`
+import "@himanchal/nepali-ui/elements"`
 
 const vue = `<nui-date-picker v-model="date" name="date" />
 <nui-event-calendar :events="events" />`

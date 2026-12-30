@@ -2,7 +2,7 @@
 
 Some of the library's components as tags, for Laravel Blade, Vue or a plain HTML page. One
 module for each tag, with Preact and the CSS inside. The page needs no React and no Tailwind.
-They are in the npm package `nepali-ui`, under `nepali-ui/elements`.
+They are in the npm package `@himanchal/nepali-ui`, under `@himanchal/nepali-ui/elements`.
 
 ## Use
 

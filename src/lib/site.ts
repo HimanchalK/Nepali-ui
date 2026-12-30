@@ -31,7 +31,7 @@ export const addCommand = (
 ) => `${RUNNERS[manager]} shadcn@latest add ${NAMESPACE}/${item}`
 
 /** The npm package, with the functions and the HTML tags. */
-export const PACKAGE = "nepali-ui"
+export const PACKAGE = "@himanchal/nepali-ui"
 
 const ADDERS = {
   npm: "npm install",

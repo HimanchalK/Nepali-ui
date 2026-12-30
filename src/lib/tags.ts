@@ -94,4 +94,4 @@ export function tagsOf(name: string): Tag[] {
 
 /** The module of a tag in the package. */
 export const tagModule = (name: string) =>
-  `nepali-ui/elements/${name.replace("nui-", "")}`
+  `@himanchal/nepali-ui/elements/${name.replace("nui-", "")}`

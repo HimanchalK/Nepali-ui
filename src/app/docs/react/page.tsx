@@ -10,7 +10,7 @@ export const metadata = docsMetadata("/docs/react")
 const react = `"use client"
 
 import * as React from "react"
-import "nepali-ui/elements/date-picker"
+import "@himanchal/nepali-ui/elements/date-picker"
 
 export function Example() {
   const [day, setDay] = React.useState("") // "2026-04-14", in AD

@@ -7,7 +7,7 @@ import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/npm")
 
-const functions = `import { formatAmount, toAD, toBS } from "nepali-ui"
+const functions = `import { formatAmount, toAD, toBS } from "@himanchal/nepali-ui"
 
 toBS("2026-04-14")              // "2083-01-01"
 toBS("2026-04-14", "PPP", "ne") // "२०८३ वैशाख १"
@@ -34,7 +34,7 @@ export default function Page() {
             <>
               <CodeBlock code={functions} />
               <Text>Text goes in and text comes out, so no time zone can move a day. What is no date gives <code>null</code>.</Text>
-              <Text>All <Link href="/docs/date-functions">date functions</Link> and <Link href="/docs/text-functions">text functions</Link> are in the package. Where a page says <code>@/lib/…</code>, import from <code>nepali-ui</code>.</Text>
+              <Text>All <Link href="/docs/date-functions">date functions</Link> and <Link href="/docs/text-functions">text functions</Link> are in the package. Where a page says <code>@/lib/…</code>, import from <code>@himanchal/nepali-ui</code>.</Text>
             </>
           ),
         },

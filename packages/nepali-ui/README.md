@@ -1,13 +1,13 @@
-# nepali-ui
+# @himanchal/nepali-ui
 
 Functions and form fields for Nepal in any project: Bikram Sambat dates, rupees, phone numbers, addresses, Nepali text and Preeti. No framework needed.
 
 ```bash
-npm install nepali-ui
+npm install @himanchal/nepali-ui
 ```
 
 ```js
-import { toAD, toBS } from "nepali-ui"
+import { toAD, toBS } from "@himanchal/nepali-ui"
 
 toBS("2026-04-14")              // "2083-01-01"
 toBS("2026-04-14", "PPP", "ne") // "२०८३ वैशाख १"
@@ -21,7 +21,7 @@ Text goes in and text comes out, so no time zone can move a day. What is no date
 ## Also in the box
 
 ```js
-import { amountInWords, formatAmount, formatNepaliAddress, getHolidays, nepaliSlug, parsePhone, preetiToUnicode, sortNepali } from "nepali-ui"
+import { amountInWords, formatAmount, formatNepaliAddress, getHolidays, nepaliSlug, parsePhone, preetiToUnicode, sortNepali } from "@himanchal/nepali-ui"
 
 formatAmount(150000)          // "1,50,000"
 amountInWords(1500)           // "One thousand five hundred rupees only"
@@ -31,7 +31,7 @@ nepaliSlug("मेरो नाम")         // "mero-naam"
 sortNepali(["ज्ञान", "कमल"])   // ["कमल", "ज्ञान"]
 ```
 
-And fiscal years, tithi, festivals, leave days, opening hours, land area, exchange rates, postal codes, citizenship and national ID numbers, search and SMS length. All of them are explained at [nepali-ui.vercel.app](https://nepali-ui.vercel.app/docs/text-functions). The documentation imports them from `@/lib/...`; here everything comes from `nepali-ui`.
+And fiscal years, tithi, festivals, leave days, opening hours, land area, exchange rates, postal codes, citizenship and national ID numbers, search and SMS length. All of them are explained at [nepali-ui.vercel.app](https://nepali-ui.vercel.app/docs/text-functions). The documentation imports them from `@/lib/...`; here everything comes from `@himanchal/nepali-ui`.
 
 A bundler keeps only what you use: converting dates adds about 7 KB (gzipped), `convertADToBS` alone half a KB.
 
@@ -40,18 +40,18 @@ A bundler keeps only what you use: converting dates adds about 7 KB (gzipped), `
 Dates, rupees, phone numbers, addresses, names, receipts, tables and more, for Vue, Laravel, plain HTML and others. They act as inputs do: `value`, `required`, `change`, labels, sent with the form.
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/nepali-ui@0.2/elements/index.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/index.js"></script>
 
 <nui-date-picker name="date" value="2026-04-14" required></nui-date-picker>
 ```
 
-Or `import "nepali-ui/elements"`, or one tag, such as `import "nepali-ui/elements/date-picker"`. Step by step for [Laravel](https://nepali-ui.vercel.app/docs/laravel), [Vue](https://nepali-ui.vercel.app/docs/vue), [HTML and PHP](https://nepali-ui.vercel.app/docs/html) and [React without shadcn/ui](https://nepali-ui.vercel.app/docs/react), and [all tags](https://nepali-ui.vercel.app/docs/html-tags).
+Or `import "@himanchal/nepali-ui/elements"`, or one tag, such as `import "@himanchal/nepali-ui/elements/date-picker"`. Step by step for [Laravel](https://nepali-ui.vercel.app/docs/laravel), [Vue](https://nepali-ui.vercel.app/docs/vue), [HTML and PHP](https://nepali-ui.vercel.app/docs/html) and [React without shadcn/ui](https://nepali-ui.vercel.app/docs/react), and [all tags](https://nepali-ui.vercel.app/docs/html-tags).
 
 ## Good to know
 
 - Works in browsers, Node.js and on servers, with `import` and `require`. Types are included.
 - `convertADToBS` and `convertBSToAD` count months from 0, like `Date`. `toBS` and `toAD` don't: `"2083-01-01"` is 1 Baishakh.
 - Using React and shadcn/ui? The [components](https://nepali-ui.vercel.app/docs) bring these functions with them.
-- `@nepali-ui/core` is another project.
+- `nepaliui` and `@nepali-ui/core` are other projects.
 
 MIT. Built by [Himanchal Khatiwada](https://himanchalk.com.np).

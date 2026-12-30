@@ -1,5 +1,5 @@
 /** @jest-environment node */
-import { readFileSync } from "node:fs"
+import { readdirSync, readFileSync } from "node:fs"
 
 import * as pkg from "../packages/nepali-ui/src/index"
 import { toAD, toBS } from "../packages/nepali-ui/src/index"
@@ -65,4 +65,13 @@ it("has examples in its README", () => expect(examples.length).toBeGreaterThan(8
 it.each(examples.map(([, code, result]) => [code, result]))("README: %s gives %s", (code, result) => {
   const run = (text: string) => new Function(...Object.keys(pkg), `return ${text}`)(...Object.values(pkg))
   expect(run(code)).toEqual(run(result))
+})
+
+it("is called by its whole name wherever people copy it from", () => {
+  const files = readdirSync("src", { recursive: true, encoding: "utf8" })
+    .filter((file) => /\.tsx?$/.test(file))
+    .map((file) => `src/${file}`)
+  for (const file of [...files, "README.md", "CHANGELOG.md", "elements/README.md", "packages/nepali-ui/README.md"])
+    // npm refuses "nepali-ui" alone, as it is too close to a package of someone else.
+    expect([file, /(?:install |add |npm\/|from "|import "|package `)nepali-ui\b.*/.exec(readFileSync(file, "utf8"))?.[0]]).toEqual([file, undefined])
 })

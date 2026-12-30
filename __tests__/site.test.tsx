@@ -336,7 +336,7 @@ describe("the install command", () => {
     render(<InstallCommand item="nepali-date" />)
     expect(screen.getByText(/^pnpm dlx shadcn/)).toBeVisible()
     render(<InstallCommand />)
-    expect(screen.getByText("pnpm add nepali-ui")).toBeVisible()
+    expect(screen.getByText("pnpm add @himanchal/nepali-ui")).toBeVisible()
     localStorage.clear()
   })
 })

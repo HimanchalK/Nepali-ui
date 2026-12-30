@@ -6,7 +6,7 @@ import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/html")
 
-const html = `<script type="module" src="https://cdn.jsdelivr.net/npm/nepali-ui@0.2/elements/index.js"></script>
+const html = `<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/index.js"></script>
 
 <form method="post">
   <label for="date">Date</label>
@@ -19,7 +19,7 @@ $date = (string) filter_input(INPUT_POST, 'date');
 $day = DateTime::createFromFormat('!Y-m-d', $date);
 $valid = $day && $day->format('Y-m-d') === $date;
 ?>
-<script type="module" src="https://cdn.jsdelivr.net/npm/nepali-ui@0.2/elements/index.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/index.js"></script>
 
 <form method="post">
   <label for="date">Date</label>
