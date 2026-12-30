@@ -77,8 +77,15 @@ describe("search", () => {
 describe("the form on the home page", () => {
   /** Tells the form whether it can be seen. */
   let see: (isIntersecting: boolean) => void
-  // The form loads its calendar on demand, which fake timers do not wait for.
-  beforeAll(() => import("@/components/home/form-calendar"), 30000)
+  // The form loads its calendar and receipt on demand, which fake timers do not wait for.
+  beforeAll(
+    () =>
+      Promise.all([
+        import("@/components/home/form-calendar"),
+        import("@/components/home/form-receipt"),
+      ]),
+    30000
+  )
   beforeEach(() => {
     document.documentElement.dataset.language = "ne"
     jest.useFakeTimers()
@@ -101,6 +108,7 @@ describe("the form on the home page", () => {
     })
   const name = () => screen.getByLabelText("पूरा नाम") as HTMLInputElement
   const button = (label: string) => screen.queryByRole("button", { name: label })
+  const receipt = () => document.querySelector("[data-slot=nepali-receipt]")
   const show = async () => {
     render(<SelfFillingForm />)
     await wait(100) // the calendar is loaded on demand
@@ -124,8 +132,18 @@ describe("the form on the home page", () => {
     expect(screen.getByLabelText("ठाउँ खोज्नुहोस्")).toHaveValue("पोखरा-६")
     expect(screen.getByLabelText("हुलाक कोड")).toHaveValue("४०५०४")
     expect(screen.getByLabelText("बचत रकम")).toHaveValue("१,५०,०००")
-    expect(button("पठाइयो")).toBeVisible()
     expect(button("Play Again")).toBeVisible()
+    // What was entered comes back on paper, and the form is behind it.
+    expect(receipt()).toHaveTextContent("सीता श्रेष्ठ")
+    expect(receipt()).toHaveTextContent("पोखरा-६, कास्की")
+    expect(receipt()).toHaveTextContent("रु. १,५०,०००")
+    expect(receipt()).toHaveTextContent("एक लाख पचास हजार रुपैयाँ मात्र")
+    expect(name().closest("[inert]")).not.toBeNull()
+    fireEvent.click(button("Try It Yourself")!)
+    await wait(20)
+    expect(receipt()).toBeNull()
+    expect(name()).toHaveValue("Sita Shrestha")
+    expect(name()).toHaveFocus()
   }, 30000) // every key is typed, which a busy computer takes its time for
 
   test("is in English when that is chosen", async () => {
@@ -160,6 +178,17 @@ describe("the form on the home page", () => {
     expect(name()).toHaveValue("Ram")
   })
 
+  test("gives the form back when it is stopped while the receipt prints", async () => {
+    await show()
+    for (let i = 0; i < 200 && !receipt(); i++) await wait(100)
+    expect(receipt()).not.toBeNull()
+    fireEvent.click(button("Stop")!)
+    await wait(0)
+    expect(receipt()).toBeNull()
+    expect(name().closest("[inert]")).toBeNull()
+    expect(name()).toHaveValue("Sita Shrestha")
+  }, 30000)
+
   test("finds the place of a postal code, and says what is missing", async () => {
     delete document.documentElement.dataset.language
     render(<SelfFillingForm />)
@@ -178,7 +207,14 @@ describe("the form on the home page", () => {
     fireEvent.change(screen.getByLabelText("Savings"), { target: { value: "500" } })
     fireEvent.click(button("Send")!)
     expect(screen.getByRole("alert")).toBeEmptyDOMElement()
-    expect(button("Sent")).toBeVisible()
+    await wait(100) // the receipt is loaded on demand
+    expect(receipt()).toHaveTextContent("Kathmandu-3, Kathmandu")
+    expect(receipt()).toHaveTextContent("Five hundred rupees only")
+    expect(button("Back to the Form")).toHaveFocus()
+    // Another film starts from the form again.
+    fireEvent.click(button("Play Again")!)
+    await wait(1000)
+    expect(receipt()).toBeNull()
   })
 
   test("is left alone if it is used before it starts", async () => {

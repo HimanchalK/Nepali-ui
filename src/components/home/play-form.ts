@@ -11,7 +11,7 @@ const GLIDE_Y = "cubic-bezier(0.75, 0, 0.25, 1)"
 const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)"
 
 /** Milliseconds between keys. Nobody types to a beat. */
-const RHYTHM = [70, 105, 60, 85, 125, 65, 90, 75, 140, 60]
+const RHYTHM = [60, 90, 50, 70, 105, 55, 75, 65, 115, 50]
 
 /** What decides how wide a text is. */
 const FONT = [
@@ -211,14 +211,14 @@ export async function playForm(
 
   const name = await find<HTMLInputElement>("[data-part=name] input")
   await type(name, "Sita Shrestha")
-  await pause(450)
+  await pause(300)
   done(name)
 
   const day = await find("[data-part=date] [data-today] button")
   await goTo(day)
   await press()
   day.click()
-  await pause(650)
+  await pause(450)
 
   const search = await find<HTMLInputElement>("[data-part=address] input")
   await type(search, "pokhara 6")
@@ -245,16 +245,19 @@ export async function playForm(
         )
       )
   }
-  await pause(850)
+  await pause(700)
 
   const amount = await find<HTMLInputElement>("[data-part=amount] input")
   await type(amount, "150000")
-  await pause(500)
+  await pause(400)
   done(amount)
 
   const send = await find("button[type=submit]")
   await goTo(send, 0.6)
   await press(send)
   send.click()
-  await pause(700)
+  // Out of the way of the receipt, which takes this long to print.
+  await pause(250)
+  across.style.opacity = "0"
+  await pause(2400)
 }

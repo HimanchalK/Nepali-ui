@@ -9,6 +9,7 @@ import { playForm, tidy, type Stage } from "@/components/home/play-form"
 import { useReducedMotion } from "@/components/scenes/use-step"
 import { useLanguage } from "@/lib/language"
 import type { Sample } from "@/lib/samples"
+import { cn } from "@/lib/utils"
 import type { NepaliAddress } from "@/registry/nepali/lib/nepali-address"
 import { NepaliAddressPicker } from "@/registry/nepali/ui/nepali-address-picker"
 import { NepaliAddressSearch } from "@/registry/nepali/ui/nepali-address-search"
@@ -26,6 +27,12 @@ const FormCalendar = dynamic(
     ),
   // It starts on today, which is only known in the browser.
   { ssr: false, loading: () => <div className="h-[16.25rem]" /> }
+)
+
+const loadReceipt = () => import("@/components/home/form-receipt")
+const FormReceipt = dynamic(
+  () => loadReceipt().then((module) => module.FormReceipt),
+  { ssr: false }
 )
 
 interface Values {
@@ -78,13 +85,15 @@ function findMissing({ name, date, address, amount }: Values) {
 /**
  * A form of real fields that a pointer fills in once, when it comes into view.
  * It stops, filled in, as soon as someone uses it. With reduced motion it is
- * filled in from the start, and only plays when asked.
+ * filled in from the start, and only plays when asked. Sending it, by the film
+ * or by hand, prints a receipt in its place, with a way back.
  */
 export function SelfFillingForm() {
   const reduced = useReducedMotion()
   const { locale, say } = useLanguage()
   const [values, setValues] = React.useState(FILLED)
-  const [sent, setSent] = React.useState(false)
+  /** By whom it was sent. The receipt is there as long as it is. */
+  const [sent, setSent] = React.useState<"film" | "visitor" | false>(false)
   /** Whether it was sent too early. Says what is missing until it is not. */
   const [asked, setAsked] = React.useState(false)
   const missing = asked ? findMissing(values) : []
@@ -94,6 +103,8 @@ export function SelfFillingForm() {
   const running = React.useRef<AbortController | null>(null)
   /** Whoever is here before it starts does not want it to start. */
   const touched = React.useRef(false)
+
+  const back = React.useRef<HTMLButtonElement>(null)
 
   const root = React.useRef<HTMLDivElement>(null)
   const across = React.useRef<HTMLDivElement>(null)
@@ -119,6 +130,7 @@ export function SelfFillingForm() {
     const controller = new AbortController()
     running.current = controller
     setPlaying(true)
+    loadReceipt()
     try {
       await playForm(getStage(), {
         signal: controller.signal,
@@ -187,6 +199,23 @@ export function SelfFillingForm() {
 
   React.useEffect(() => () => running.current?.abort(), [])
 
+  // Whoever sent it by hand was on a button that is now gone.
+  React.useEffect(() => {
+    if (sent === "visitor") back.current?.focus({ preventScroll: true })
+  }, [sent])
+
+  /** From the receipt to the form, as it was sent. */
+  const goBack = () => {
+    stop()
+    setSent(false)
+    // The fields can be reached again once this is drawn.
+    requestAnimationFrame(() =>
+      root.current
+        ?.querySelector<HTMLElement>("[data-part=name] input")
+        ?.focus({ preventScroll: true })
+    )
+  }
+
   const set = (change: Partial<Values>) => {
     setSent(false)
     setValues((before) => ({ ...before, ...change }))
@@ -208,7 +237,7 @@ export function SelfFillingForm() {
           event.preventDefault()
           const [first] = findMissing(values)
           setAsked(!!first)
-          setSent(!first)
+          setSent(first ? false : running.current ? "film" : "visitor")
           if (first)
             root.current?.querySelector<HTMLElement>(first.field)?.focus()
         }}
@@ -232,131 +261,154 @@ export function SelfFillingForm() {
         </div>
         {/* While it plays the fields are inert, so nothing is read out and no
             keyboard opens. The first touch gives them back. */}
-        <div
-          onPointerDownCapture={() => {
-            interrupted.current = running.current !== null
-            stop()
-          }}
-          onClick={passOn}
-          onFocusCapture={() => {
-            touched.current = true
-          }}
-        >
-          <Part id="name" item="name-input" title="Name Input" inert={playing} narrow>
-            <NepaliNameInput
-              locale={locale}
-              labels={{ en: say("Full name"), ne: say("In Nepali") }}
-              autoComplete="off"
-              aria-invalid={isMissing("Full name", "In Nepali")}
-              value={values.name}
-              onValueChange={(name) => set({ name })}
-              className="min-[22rem]:grid-cols-2"
-            />
-          </Part>
-          <Part id="date" item="calendar" title="Calendar" inert={playing}>
-            <div role="group" aria-label={say("Joined on")}>
-              <p aria-hidden className="mb-1.5 text-sm font-medium">
-                {say("Joined on")}
-              </p>
-              <FormCalendar
-                value={values.date}
-                onValueChange={(date) => set({ date })}
-              />
-            </div>
-          </Part>
-          {/* The place by its name or by its code. Each fills in the other. */}
-          <div className="grid grid-cols-[1.2fr_1fr] gap-x-3 sm:grid-cols-2 sm:gap-x-4">
-            <Part
-              id="address"
-              item="address-picker"
-              title="Address Picker"
-              inert={playing}
-              narrow
-            >
-              <p aria-hidden className={label}>
-                {say("Address")}
-              </p>
-              <NepaliAddressSearch
+        <div className="relative">
+          <div
+            inert={!!sent}
+            data-sent={sent || undefined}
+            // It can be seen at once when it comes back, or it could not be focused.
+            className="transition-opacity duration-300 ease-out data-sent:invisible data-sent:transition-[opacity,visibility] data-sent:opacity-0 data-sent:delay-300 motion-reduce:transition-none"
+            onPointerDownCapture={() => {
+              interrupted.current = running.current !== null
+              stop()
+            }}
+            onClick={passOn}
+            onFocusCapture={() => {
+              touched.current = true
+              loadReceipt()
+            }}
+          >
+            <Part id="name" item="name-input" title="Name Input" inert={playing} narrow>
+              <NepaliNameInput
                 locale={locale}
-                value={values.address}
-                onSelect={(address) => set({ address })}
-                // On a phone the list is wider than the field.
-                className="max-sm:[&>.absolute]:right-auto max-sm:[&>.absolute]:w-72"
+                labels={{ en: say("Full name"), ne: say("In Nepali") }}
+                autoComplete="off"
+                aria-invalid={isMissing("Full name", "In Nepali")}
+                value={values.name}
+                onValueChange={(name) => set({ name })}
+                className="min-[22rem]:grid-cols-2"
               />
             </Part>
-            <Part
-              id="postal"
-              item="postal-code-input"
-              title="Postal Code Input"
-              inert={playing}
-              narrow
-            >
-              <label htmlFor="form-postal-code" className={label}>
-                {say("Postal code")}
-              </label>
-              <NepaliPostalCodeInput
-                id="form-postal-code"
+            <Part id="date" item="calendar" title="Calendar" inert={playing}>
+              <div role="group" aria-label={say("Joined on")}>
+                <p aria-hidden className="mb-1.5 text-sm font-medium">
+                  {say("Joined on")}
+                </p>
+                <FormCalendar
+                  value={values.date}
+                  onValueChange={(date) => set({ date })}
+                />
+              </div>
+            </Part>
+            {/* The place by its name or by its code. Each fills in the other. */}
+            <div className="grid grid-cols-[1.2fr_1fr] gap-x-3 sm:grid-cols-2 sm:gap-x-4">
+              <Part
+                id="address"
+                item="address-picker"
+                title="Address Picker"
+                inert={playing}
+                narrow
+              >
+                <p aria-hidden className={label}>
+                  {say("Address")}
+                </p>
+                <NepaliAddressSearch
+                  locale={locale}
+                  value={values.address}
+                  onSelect={(address) => set({ address })}
+                  // On a phone the list is wider than the field.
+                  className="max-sm:[&>.absolute]:right-auto max-sm:[&>.absolute]:w-72"
+                />
+              </Part>
+              <Part
+                id="postal"
+                item="postal-code-input"
+                title="Postal Code Input"
+                inert={playing}
+                narrow
+              >
+                <label htmlFor="form-postal-code" className={label}>
+                  {say("Postal code")}
+                </label>
+                <NepaliPostalCodeInput
+                  id="form-postal-code"
+                  locale={locale}
+                  value={values.address}
+                  onValueChange={(address) => set({ address })}
+                />
+              </Part>
+            </div>
+            <div data-part="places" inert={playing} className="pt-1 pb-1.5">
+              <NepaliAddressPicker
                 locale={locale}
+                aria-label={say("Address")}
+                aria-invalid={isMissing("Address")}
                 value={values.address}
                 onValueChange={(address) => set({ address })}
+                className="grid-cols-[1.2fr_1fr] gap-x-3 gap-y-2.5 sm:grid-cols-2 sm:gap-x-4"
               />
+            </div>
+            <Part
+              id="amount"
+              item="amount-input"
+              title="Amount Input"
+              inert={playing}
+            >
+              <label
+                htmlFor="form-amount"
+                className={label}
+              >
+                {say("Savings")}
+              </label>
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+                <NepaliAmountInput
+                  id="form-amount"
+                  locale={locale}
+                  words
+                  aria-invalid={isMissing("Savings")}
+                  value={values.amount}
+                  onValueChange={(amount) => set({ amount })}
+                />
+                  <button
+                    type="submit"
+                    className="press inline-flex h-9 min-w-26 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-primary px-4 font-medium text-primary-foreground outline-none hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                  >
+                    <span
+                      key={String(!!sent)}
+                      className="inline-flex items-center gap-1.5 transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none starting:translate-y-1 starting:opacity-0"
+                    >
+                      {sent && <CheckIcon aria-hidden className="size-4" />}
+                      <span className="leading-none">
+                        {say(sent ? "Sent" : "Send")}
+                      </span>
+                    </span>
+                  </button>
+              </div>
             </Part>
           </div>
-          <div data-part="places" inert={playing} className="pt-1 pb-1.5">
-            <NepaliAddressPicker
-              locale={locale}
-              aria-label={say("Address")}
-              aria-invalid={isMissing("Address")}
-              value={values.address}
-              onValueChange={(address) => set({ address })}
-              className="grid-cols-[1.2fr_1fr] gap-x-3 gap-y-2.5 sm:grid-cols-2 sm:gap-x-4"
-            />
-          </div>
-          <Part
-            id="amount"
-            item="amount-input"
-            title="Amount Input"
-            inert={playing}
-          >
-            <label
-              htmlFor="form-amount"
-              className={label}
-            >
-              {say("Savings")}
-            </label>
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
-              <NepaliAmountInput
-                id="form-amount"
-                locale={locale}
-                words
-                aria-invalid={isMissing("Savings")}
-                value={values.amount}
-                onValueChange={(amount) => set({ amount })}
-              />
-              <div className="flex flex-col items-center gap-1.5">
+          {sent && values.date && values.amount && (
+            <div className="absolute inset-0 flex flex-col items-center overflow-y-auto rounded-lg bg-tint py-3 transition-opacity sm:px-3 delay-300 duration-200 starting:opacity-0 motion-reduce:transition-none">
+              <DocsTag item="receipt" title="Receipt" className="shrink-0 self-end max-sm:mr-2" />
+              <div className="my-auto flex w-full flex-col items-center gap-3 pb-6">
+                <FormReceipt
+                  name={values.name}
+                  date={values.date}
+                  address={values.address}
+                  amount={values.amount}
+                />
                 <button
-                  type="submit"
-                  className="press inline-flex h-9 min-w-26 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-primary px-4 font-medium text-primary-foreground outline-none hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                  ref={back}
+                  type="button"
+                  lang="en"
+                  onClick={goBack}
+                  className="press inline-flex h-11 shrink-0 cursor-pointer items-center rounded-lg border bg-card px-4 font-medium outline-none hover:border-input hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <span
-                    key={String(sent)}
-                    className="inline-flex items-center gap-1.5 transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none starting:translate-y-1 starting:opacity-0"
-                  >
-                    {sent && <CheckIcon aria-hidden className="size-4" />}
-                    <span className="leading-none">
-                      {say(sent ? "Sent" : "Send")}
-                    </span>
+                  <span className="leading-none">
+                    {sent === "film" ? "Try It Yourself" : "Back to the Form"}
                   </span>
                 </button>
-                <p
-                  aria-hidden
-                  className="min-h-5 text-sm text-muted-foreground"
-                >
-                  {sent && say("Only a demo")}
-                </p>
               </div>
             </div>
-          </Part>
+          )}
         </div>
         <p role="alert" className="text-sm leading-snug text-destructive">
           {missing.length > 0 &&
@@ -439,19 +491,44 @@ function Part({
       <div data-part={id} inert={inert}>
         {children}
       </div>
-      <Link
-        href={`/docs/components/${item}`}
-        lang="en"
-        title={`${title} in the docs`}
-        className="group absolute top-0 right-0 inline-flex h-8 min-w-8 items-center justify-end outline-none"
-      >
-        <span className="inline-flex h-5.5 items-center gap-1 rounded-full border bg-muted/50 px-1.5 text-xs leading-none text-muted-foreground transition-colors group-hover:border-primary/50 group-hover:text-primary group-focus-visible:ring-2 group-focus-visible:ring-ring">
-          <CodeXmlIcon aria-hidden className="size-3.5" />
-          <span className={narrow ? "@max-[27rem]:sr-only" : undefined}>
-            {title}
-          </span>
-        </span>
-      </Link>
+      <DocsTag
+        item={item}
+        title={title}
+        narrow={narrow}
+        className="absolute top-0 right-0"
+      />
     </div>
+  )
+}
+
+/** Leads to the page of a component. */
+function DocsTag({
+  item,
+  title,
+  narrow,
+  className,
+}: {
+  item: string
+  title: string
+  narrow?: boolean
+  className?: string
+}) {
+  return (
+    <Link
+      href={`/docs/components/${item}`}
+      lang="en"
+      title={`${title} in the docs`}
+      className={cn(
+        "group inline-flex h-8 min-w-8 items-center justify-end outline-none",
+        className
+      )}
+    >
+      <span className="inline-flex h-5.5 items-center gap-1 rounded-full border bg-muted/50 px-1.5 text-xs leading-none text-muted-foreground transition-colors group-hover:border-primary/50 group-hover:text-primary group-focus-visible:ring-2 group-focus-visible:ring-ring">
+        <CodeXmlIcon aria-hidden className="size-3.5" />
+        <span className={narrow ? "@max-[27rem]:sr-only" : undefined}>
+          {title}
+        </span>
+      </span>
+    </Link>
   )
 }
