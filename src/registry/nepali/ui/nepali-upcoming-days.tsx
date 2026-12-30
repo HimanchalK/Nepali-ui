@@ -114,7 +114,8 @@ export function NepaliUpcomingDays({
   return (
     <section
       data-slot="nepali-upcoming-days"
-      lang={locale}
+      // Your own words may be in Nepali with English around them.
+      lang={locale === "ne" ? "ne" : undefined}
       aria-labelledby={heading ? id : undefined}
       aria-busy={now === null || undefined}
       className={cn("w-full", now === null && "min-h-72", className)}

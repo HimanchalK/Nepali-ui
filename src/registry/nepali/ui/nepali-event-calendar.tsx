@@ -225,7 +225,8 @@ export function NepaliEventCalendar<Event extends NepaliEvent>({
   return (
     <div
       data-slot="nepali-event-calendar"
-      lang={locale}
+      // Your own words may be in Nepali with English around them.
+      lang={locale === "ne" ? "ne" : undefined}
       className={cn("@container w-full", className)}
     >
       <div className="flex items-center gap-1.5 pb-3">

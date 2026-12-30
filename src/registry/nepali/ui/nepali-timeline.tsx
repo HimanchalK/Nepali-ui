@@ -67,7 +67,8 @@ export function NepaliTimeline({
   return (
     <ol
       data-slot="nepali-timeline"
-      lang={locale}
+      // Your own words may be in Nepali with English around them.
+      lang={locale === "ne" ? "ne" : undefined}
       className={cn("w-full", className)}
       {...props}
     >

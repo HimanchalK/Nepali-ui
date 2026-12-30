@@ -99,6 +99,14 @@ describe("an amount typed over another", () => {
     paste(box(), text)
     expect(sent(container)).toBe(value)
   })
+  it.each([
+    [12.5, 5, "500", "12.50"], [1234.5, 8, "67", "1234.50"], [12.5, 4, "99", "12.50"], [12.5, 0, "500", "50012.50"],
+  ])("does not round %s when something is pasted into it", (before, at, text, value) => {
+    const { container } = render(<NepaliAmountInput name="x" defaultValue={before} />)
+    box().setSelectionRange(at, at)
+    paste(box(), text)
+    expect(Number(sent(container))).toBe(Number(value))
+  })
   it("pastes 1,200.00 into a field without paisa, but not 1,200.50", () => {
     const { container } = render(<NepaliAmountInput name="x" paisa={false} />)
     paste(box(), "1,200.50")

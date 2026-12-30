@@ -103,7 +103,9 @@ export function NepaliAmountInput(props: NepaliAmountInputProps) {
       if (inputType === "deleteContentBackward") caret--
       typed = typed.slice(0, caret) + typed.slice(caret + 1)
     }
-    const digits = cleanAmount(isPaste(event) ? roundAmount(typed, paisa) : typed)
+    // Only if it is all that was pasted: 500 after 12.50 would become 12.51.
+    const isWhole = isPaste(event) && typed.trim() === event.data?.trim()
+    const digits = cleanAmount(isWhole ? roundAmount(typed, paisa) : typed)
 
     // Not an amount: put the old text back, and what was selected in it.
     if (digits === null || (!paisa && digits.includes("."))) {

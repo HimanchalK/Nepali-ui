@@ -53,7 +53,7 @@ export function DateOfBirthDemo() {
         locale={locale}
         className="w-full"
         disabled={(date) => date > new Date()}
-        endMonth={new Date()}
+        endMonth={new Date(2027, 11, 31)}
       />
     </Field>
   )

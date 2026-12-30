@@ -137,7 +137,7 @@ function searchText(type: string | undefined, value: unknown) {
   }
   // Also as it is shown, with the paisa: "1234.50".
   const number = isNumeric(type) ? sortValue(type, value) : null
-  return typeof number === "number"
+  return typeof number === "number" && !Number.isInteger(number)
     ? `${value} ${number.toFixed(2)}`
     : String(value)
 }
@@ -191,7 +191,9 @@ export function NepaliDataTable<Row>({
     const all = rows.map((row, at) => ({ row, id: getRowId(row, at) }))
     // An amount may be typed as it is shown, "1,23,456". Other text with commas,
     // such as "ward 1,2", is found too, after it.
-    const amount = query.replace(/([\d०-९]),(?=[\d०-९])/g, "$1")
+    const amount = query
+      .replace(/([\d०-९]),(?=[\d०-९])/g, "$1")
+      .replace(/([\d०-९])\.[0०]+(?![\d०-९])/g, "$1")
     const queries = amount === query ? [query] : [amount, query]
     const matches = query.trim()
       ? [...new Set(queries.flatMap((query) => searchIndex(index, query)))].map(
@@ -275,7 +277,8 @@ export function NepaliDataTable<Row>({
   return (
     <div
       data-slot="nepali-data-table"
-      lang={locale}
+      // Your own words may be in Nepali with English around them.
+      lang={locale === "ne" ? "ne" : undefined}
       className={cn("flex w-full min-w-0 flex-col gap-3", className)}
     >
       {search && (

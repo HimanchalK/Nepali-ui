@@ -176,46 +176,46 @@ One module for each tag, with what they share in files of their own. Gzipped, wi
 | Module | gzip |
 |---|---|
 | `date.js` | 9 KB |
-| `amount.js` | 28 KB |
+| `amount.js` | 29 KB |
 | `relative-time.js` | 32 KB |
 | `countdown.js` | 33 KB |
-| `avatar.js` | 36 KB |
-| `national-id-input.js` | 38 KB |
-| `timeline.js` | 42 KB |
-| `phone-input.js` | 42 KB |
-| `sms-input.js` | 43 KB |
+| `avatar.js` | 37 KB |
+| `national-id-input.js` | 39 KB |
+| `timeline.js` | 43 KB |
+| `phone-input.js` | 43 KB |
+| `sms-input.js` | 44 KB |
 | `amount-input.js` | 44 KB |
 | `preeti-input.js` | 45 KB |
-| `land-area-input.js` | 45 KB |
-| `receipt.js` | 45 KB |
+| `land-area-input.js` | 46 KB |
+| `receipt.js` | 46 KB |
 | `upcoming-days.js` | 47 KB |
 | `activity-graph.js` | 47 KB |
 | `time-input.js` | 47 KB |
-| `photo-input.js` | 48 KB |
-| `code-input.js` | 48 KB |
-| `wheel-picker.js` | 50 KB |
-| `opening-hours.js` | 51 KB |
-| `bill-maker.js` | 52 KB |
-| `event-calendar.js` | 53 KB |
-| `exchange-rates.js` | 58 KB |
-| `text-input.js` | 63 KB |
+| `photo-input.js` | 49 KB |
+| `code-input.js` | 49 KB |
+| `wheel-picker.js` | 51 KB |
+| `opening-hours.js` | 52 KB |
+| `bill-maker.js` | 53 KB |
+| `event-calendar.js` | 54 KB |
+| `exchange-rates.js` | 59 KB |
+| `text-input.js` | 64 KB |
 | `postal-code-input.js` | 63 KB |
-| `search.js` | 63 KB |
+| `search.js` | 64 KB |
 | `address-picker.js` | 64 KB |
 | `data-map.js` | 64 KB |
-| `name-input.js` | 65 KB |
-| `map-picker.js` | 68 KB |
-| `data-table.js` | 74 KB |
+| `name-input.js` | 66 KB |
+| `map-picker.js` | 69 KB |
+| `data-table.js` | 75 KB |
 | `fiscal-year-picker.js` | 80 KB |
-| `date-picker.js` | 97 KB |
-| `date-input.js` | 97 KB |
+| `date-picker.js` | 98 KB |
+| `date-input.js` | 101 KB |
 | `date-range-picker.js` | 98 KB |
-| `date-converter.js` | 98 KB |
+| `date-converter.js` | 102 KB |
 | `date-filter.js` | 99 KB |
-| `citizenship-input.js` | 136 KB |
-| `index.js`, all of them | 247 KB |
+| `citizenship-input.js` | 140 KB |
+| `index.js`, all of them | 250 KB |
 
-Each tag with a look of its own carries the CSS of all of them (12.6 KB), once for a page.
+Each tag with a look of its own carries the CSS of all of them (12.7 KB), once for a page.
 
 A new tag is a file in `tags/`. The build finds it.
 

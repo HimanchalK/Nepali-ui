@@ -56,19 +56,19 @@ const [range, setRange] = React.useState<DateRange>()
 
 <NepaliDateRangePicker shortcuts={["last-month", "last-fiscal-year", TERM]} />`} />
 <Heading>Date of birth</Heading>
-<Text>Use dropdowns to jump to a month and year.</Text>
+<Text>Use dropdowns to jump to a month and year. The list of years goes to 2100 BS, so end it with <code>endMonth</code>.</Text>
 <Example code={`<Field>
   <FieldLabel htmlFor="date-of-birth">Date of birth</FieldLabel>
   <NepaliDatePicker
     id="date-of-birth"
     captionLayout="dropdown"
     disabled={(date) => date > new Date()}
-    endMonth={new Date()}
+    endMonth={new Date(2027, 11, 31)}
   />
 </Field>`}>
 <DateOfBirthDemo />
 </Example>
-<Text>When the limit is today, give <code>disabled</code> a function, as here. The object <code>{"{ after: new Date() }"}</code> reads the clock while the page is prerendered, which stops <code>next build</code> when <code>cacheComponents</code> is on, as in new Next.js projects.</Text>
+<Text>When the limit is today, give <code>disabled</code> a function, as here, and <code>endMonth</code> a fixed date a little later. The object <code>{"{ after: new Date() }"}</code> or <code>{"endMonth={new Date()}"}</code> reads the clock while the page is prerendered, which stops <code>next build</code> when <code>cacheComponents</code> is on, as in new Next.js projects.</Text>
 <Heading>In Nepali</Heading>
 <Example fixed code={`<NepaliDatePicker locale="ne" captionLayout="dropdown" />`}>
 <NepaliDemo />
