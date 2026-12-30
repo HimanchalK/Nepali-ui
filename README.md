@@ -36,6 +36,12 @@ For a page without a build step, in Laravel, PHP or HTML:
 <nui-date-picker name="date" required></nui-date-picker>
 ```
 
+**Using it already?** 0.2.1 fixes many fields: dates typed with spaces, pasted amounts and codes, photos that were still opening, and more. The [changelog](CHANGELOG.md) names each one.
+
+- **shadcn/ui:** add the item again with the same command. It asks before it overwrites a file.
+- **npm:** `npm install @himanchal/nepali-ui@latest`
+- **The script:** `@0.2` in the address gets it by itself, within about a week.
+
 The names below are for `shadcn add`. The tags have [a list of their own](https://nepali-ui.vercel.app/docs/html-tags).
 
 | Item | What you get |
@@ -114,7 +120,7 @@ These go in a client component (`"use client"`).
 <NepaliDatePicker disabled={{ after: new Date() }} />        // may stop `next build`
 ```
 
-The object reads the clock while the page is prerendered. That stops the build in projects with `cacheComponents` on, the default for new Next.js apps. The function reads it in the browser. For a fixed date, the object is fine.
+The object reads the clock while the page is prerendered. That stops the build in projects with `cacheComponents` on, the default for new Next.js apps. The function reads it in the browser. For a fixed date, the object is fine. The list of years of `captionLayout="dropdown"` goes to 2100 BS. For a date of birth, end it with a fixed date, such as `endMonth={new Date(2027, 11, 31)}`.
 
 In a form, `name` sends the AD date as `2024-04-27`, and `required` works as on a native input. Range and fiscal year pickers send `name-from` and `name-to`.
 
