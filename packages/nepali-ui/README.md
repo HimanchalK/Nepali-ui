@@ -45,7 +45,7 @@ Dates, rupees, phone numbers, addresses, names, receipts, tables and more, for V
 <nui-date-picker name="date" value="2026-04-14" required></nui-date-picker>
 ```
 
-Or `import "nepali-ui/elements"`, or one tag, such as `import "nepali-ui/elements/date-picker"`. The tags, and how to use them in Laravel and Vue: [nepali-ui.vercel.app/docs/any-framework](https://nepali-ui.vercel.app/docs/any-framework).
+Or `import "nepali-ui/elements"`, or one tag, such as `import "nepali-ui/elements/date-picker"`. Step by step for [Laravel](https://nepali-ui.vercel.app/docs/laravel), [Vue](https://nepali-ui.vercel.app/docs/vue), [HTML and PHP](https://nepali-ui.vercel.app/docs/html) and [React without shadcn/ui](https://nepali-ui.vercel.app/docs/react), and [all tags](https://nepali-ui.vercel.app/docs/html-tags).
 
 ## Good to know
 

@@ -1,6 +1,7 @@
 import { DOCS } from "@/lib/docs"
 import {
   addCommand,
+  packageCommand,
   GITHUB_URL,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -21,9 +22,13 @@ export function GET() {
 
 > ${SITE_DESCRIPTION}
 
-Each item is copied into a project with the shadcn CLI:
+React with shadcn/ui: each item is copied into a project with the shadcn CLI:
 
     ${addCommand("nepali-date-picker")}
+
+Laravel, Vue, PHP, plain HTML, or React without shadcn/ui: the same fields are HTML tags such as \`<nui-date-picker name="date">\`, in the npm package, which also has all functions:
+
+    ${packageCommand()}
 
 Date components take and give an ordinary JavaScript Date at local midnight. Months of BS dates count from 0. Set \`locale="ne"\` for Nepali words and digits. The source and every item are on [GitHub](${GITHUB_URL}).
 

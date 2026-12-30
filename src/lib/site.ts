@@ -29,3 +29,16 @@ export const addCommand = (
   item: string,
   manager: keyof typeof RUNNERS = "npm"
 ) => `${RUNNERS[manager]} shadcn@latest add ${NAMESPACE}/${item}`
+
+/** The npm package, with the functions and the HTML tags. */
+export const PACKAGE = "nepali-ui"
+
+const ADDERS = {
+  npm: "npm install",
+  pnpm: "pnpm add",
+  yarn: "yarn add",
+  bun: "bun add",
+}
+
+export const packageCommand = (manager: keyof typeof ADDERS = "npm") =>
+  `${ADDERS[manager]} ${PACKAGE}`

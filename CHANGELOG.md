@@ -20,7 +20,7 @@ The CLI asks before it overwrites a file. If you have changed yours, commit it f
 
 ### For any framework
 
-The npm package `nepali-ui` has the functions for any JavaScript project, and fields as HTML tags for Vue, Laravel and plain HTML: `<nui-date-picker name="date">`. See [Vue, Laravel and HTML](https://nepali-ui.vercel.app/docs/any-framework).
+The npm package `nepali-ui` has the functions for any JavaScript project, and fields as HTML tags for Vue, Laravel and plain HTML: `<nui-date-picker name="date">`. See [Laravel](https://nepali-ui.vercel.app/docs/laravel), [Vue](https://nepali-ui.vercel.app/docs/vue), [HTML and PHP](https://nepali-ui.vercel.app/docs/html) or [the functions](https://nepali-ui.vercel.app/docs/npm).
 
 ### Dates as text
 

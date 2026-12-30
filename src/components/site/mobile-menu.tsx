@@ -36,6 +36,9 @@ export function MobileMenu() {
           <Link href="/docs" onClick={close} className={link}>
             Get Started
           </Link>
+          <Link href="/docs#choose-your-setup" onClick={close} className={link}>
+            Laravel, Vue, HTML and npm
+          </Link>
           <Link href="/docs/components" onClick={close} className={link}>
             All Components
           </Link>

@@ -1,11 +1,8 @@
 import { convertBSToAD, formatBSDate } from "@/registry/nepali/lib/nepali-date"
 import { formatAmount } from "@/registry/nepali/lib/nepali-amount"
-import { getInitials } from "@/registry/nepali/lib/nepali-initials"
 import { searchNepali } from "@/registry/nepali/lib/nepali-search"
-import { sortNepali } from "@/registry/nepali/lib/nepali-sort"
 
 const NAMES = ["राम थापा", "सीता श्रेष्ठ", "दीपक लिम्बू"]
-const WORDS = ["कमल", "क्षमा", "खेम"]
 const AMOUNT = 12345678
 
 const results = (names: string[]) =>
@@ -39,28 +36,12 @@ const ROWS = [
     why: "Matched by sound",
   },
   {
-    task: "Show the initial of श्रेष्ठ",
-    about: "In place of a missing photo",
-    without: "श्रेष्ठ"[0],
-    whyNot: "Part of the letter",
-    with: getInitials("श्रेष्ठ"),
-    why: "The letter as it is written",
-  },
-  {
     task: `Write ${AMOUNT} rupees`,
     about: "As on a bill in Nepal",
     without: AMOUNT.toLocaleString("en-US"),
     whyNot: "Grouped in thousands",
     with: formatAmount(AMOUNT, "ne"),
     why: "Grouped in lakh and crore",
-  },
-  {
-    task: `Sort ${WORDS.join(", ")}`,
-    about: "Schools teach क्ष after ह",
-    without: [...WORDS].sort().join(", "),
-    whyNot: "By character code",
-    with: sortNepali(WORDS).join(", "),
-    why: "In the order of the alphabet",
   },
 ]
 

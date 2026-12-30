@@ -51,25 +51,71 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         title: "Get started",
         fullTitle: "Get Started with Nepali UI",
         description:
-          "Add Nepali date, address, rupee and phone fields to any React project that uses shadcn/ui.",
+          "Nepali dates, addresses, rupees and phone numbers for your forms. Choose how you build, and add the first field.",
         keywords: "install setup npm shadcn suru सुरु",
       },
       {
         href: "/docs/components",
         title: "All components",
-        fullTitle: "All Nepali Components for React",
+        fullTitle: "All Nepali Components",
+        searchTitle: "All Nepali Components for React and HTML",
         description: "Every field and block, and what each of them does.",
         keywords: "list overview",
       },
+    ],
+  },
+  {
+    title: "Other setups",
+    pages: [
       {
-        href: "/docs/any-framework",
-        title: "Vue, Laravel and HTML",
-        fullTitle: "Nepali Fields for Vue, Laravel and HTML",
-        searchTitle: "Nepali Date Picker for Vue, Laravel and HTML",
+        href: "/docs/laravel",
+        title: "Laravel",
+        fullTitle: "Nepali Fields for Laravel",
+        searchTitle: "Nepali Date Picker for Laravel",
         description:
-          "The same fields as HTML tags, and the functions as an npm package, for projects without React or shadcn/ui.",
-        isNew: true,
-        keywords: "npm package cdn script web component custom element blade php angular svelte javascript node",
+          "Use the fields as HTML tags in Blade, with old input and validation.",
+        keywords: "blade php html tag cdn npm web component",
+      },
+      {
+        href: "/docs/vue",
+        title: "Vue",
+        fullTitle: "Nepali Fields for Vue",
+        searchTitle: "Nepali Date Picker for Vue",
+        description: "Use the fields as HTML tags in Vue, with v-model.",
+        keywords: "vite html tag npm web component custom element",
+      },
+      {
+        href: "/docs/html",
+        title: "HTML and PHP",
+        fullTitle: "Nepali Fields for HTML and PHP",
+        searchTitle: "Nepali Date Picker for HTML and PHP",
+        description:
+          "Use the fields as HTML tags on any page, with one script and no build step.",
+        keywords:
+          "cdn script web component custom element angular svelte javascript any framework tag",
+      },
+      {
+        href: "/docs/react",
+        title: "React without shadcn/ui",
+        fullTitle: "Nepali Fields for React without shadcn/ui",
+        description:
+          "Use the fields as HTML tags in React 19, with nothing else to set up.",
+        keywords: "npm html tag web component typescript mui bootstrap",
+      },
+      {
+        href: "/docs/npm",
+        title: "npm functions",
+        fullTitle: "Nepali Functions from npm",
+        searchTitle: "Nepali Date and Text Functions for npm",
+        description:
+          "Convert dates, write rupees and check phone numbers in any JavaScript project.",
+        keywords: "package node server javascript typescript install library convert",
+      },
+      {
+        href: "/docs/html-tags",
+        title: "All HTML tags",
+        description: "Every tag, and what it sends or takes.",
+        keywords: "list reference attributes nui web component custom element",
       },
     ],
   },
@@ -97,7 +143,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "date-converter",
-        isNew: true,
         title: "Date converter",
         fullTitle: "Nepali Date Converter",
         searchTitle: "Nepali Date Converter: BS to AD and AD to BS",
@@ -118,7 +163,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "leave-request",
         tag: undefined,
-        isNew: true,
         title: "Leave request",
         fullTitle: "Nepali Leave Request",
         searchTitle: "Leave Request in BS with Working Days",
@@ -139,7 +183,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "time-input",
-        isNew: true,
         title: "Time input",
         fullTitle: "Nepali Time Input",
         description:
@@ -195,7 +238,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "tithi",
         tag: undefined,
-        isNew: true,
         title: "Tithi",
         fullTitle: "Nepali Tithi",
         source: "src/registry/nepali/lib/nepali-tithi.ts",
@@ -207,7 +249,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "holidays",
         tag: undefined,
-        isNew: true,
         title: "Holidays",
         fullTitle: "Public Holidays of Nepal",
         source: "src/registry/nepali/lib/nepali-holidays.ts",
@@ -219,7 +260,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "festivals",
         tag: undefined,
-        isNew: true,
         title: "Festivals",
         fullTitle: "Festivals of Nepal",
         source: "src/registry/nepali/lib/nepali-festivals.ts",
@@ -230,7 +270,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "upcoming-days",
-        isNew: true,
         title: "Upcoming days",
         fullTitle: "Upcoming Days",
         description:
@@ -240,7 +279,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "opening-hours",
-        isNew: true,
         title: "Opening hours",
         fullTitle: "Opening Hours",
         searchTitle: "Opening Hours with Nepal Time and Holidays",
@@ -275,7 +313,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "preeti-input",
-        isNew: true,
         title: "Preeti input",
         fullTitle: "Preeti to Unicode Input",
         searchTitle: "Preeti Input that Turns Pasted Text into Unicode",
@@ -297,7 +334,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "national-id-input",
-        isNew: true,
         title: "National ID input",
         fullTitle: "Nepal National ID Number Input",
         description:
@@ -323,7 +359,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
           "A photo for an application form, moved and zoomed in a frame and saved within the pixels and KB you set.",
         sample: "५० KB",
         keywords: "photo फोटो passport size upload crop resize jpeg kb signature हस्ताक्षर",
-        isNew: true,
       }),
       component({
         slug: "code-input",
@@ -336,7 +371,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "sms-input",
-        isNew: true,
         title: "SMS input",
         fullTitle: "Nepali SMS Input",
         searchTitle: "SMS Length Counter for English and Nepali",
@@ -347,7 +381,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "citizenship-input",
-        isNew: true,
         title: "Citizenship input",
         fullTitle: "Nepali Citizenship Certificate Input",
         description:
@@ -371,7 +404,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "postal-code-input",
-        isNew: true,
         title: "Postal code input",
         fullTitle: "Nepal Postal Code Input",
         description:
@@ -390,7 +422,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "data-map",
-        isNew: true,
         title: "Data map",
         fullTitle: "Nepal Data Map",
         searchTitle: "Nepal Map of Districts by Value",
@@ -403,7 +434,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       component({
         slug: "land-area",
         tag: "nui-land-area-input",
-        isNew: true,
         title: "Land area input",
         fullTitle: "Nepali Land Area Input",
         searchTitle: "Ropani, Aana, Bigha and Kattha Input",
@@ -439,7 +469,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "bill-maker",
-        isNew: true,
         title: "Bill maker",
         fullTitle: "Nepali Bill and Invoice Form",
         description:
@@ -449,7 +478,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       }),
       component({
         slug: "exchange-rates",
-        isNew: true,
         title: "Exchange rates",
         fullTitle: "Nepali Exchange Rates and Converter",
         searchTitle: "Nepal Exchange Rates and Currency Converter",
@@ -622,12 +650,15 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
 
 const SMALL_WORDS = /^(a|an|and|as|at|but|by|for|from|in|of|on|or|the|to|with)$/
 
+/** Names that are never written with a capital letter. */
+const OWN_SPELLING = /^(npm|shadcn\/ui)$/
+
 /** "Date of birth" to "Date of Birth". */
 export const titleCase = (title: string) =>
   title
     .split(" ")
     .map((word, i) =>
-      i > 0 && SMALL_WORDS.test(word)
+      OWN_SPELLING.test(word) || (i > 0 && SMALL_WORDS.test(word))
         ? word
         : word.charAt(0).toUpperCase() + word.slice(1)
     )

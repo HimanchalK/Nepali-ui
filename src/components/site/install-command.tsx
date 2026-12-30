@@ -5,12 +5,15 @@ import {
   PACKAGE_MANAGERS as MANAGERS,
   usePackageManager,
 } from "@/components/site/use-package-manager"
-import { addCommand } from "@/lib/site"
+import { addCommand, packageCommand } from "@/lib/site"
 
-/** The install command of a registry item, for each package manager. */
-export function InstallCommand({ item }: { item: string }) {
+/**
+ * The install command of a registry item, for each package manager. Without an
+ * item, that of the npm package.
+ */
+export function InstallCommand({ item }: { item?: string }) {
   const [manager, setManager] = usePackageManager()
-  const command = addCommand(item, manager)
+  const command = item ? addCommand(item, manager) : packageCommand(manager)
 
   return (
     <div className="min-w-0 overflow-hidden rounded-lg border bg-code">

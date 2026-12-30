@@ -1,19 +1,18 @@
 import { SceneCard } from "@/components/scenes/scene-card"
 import { StillScene } from "@/components/scenes/scenes"
+import { PageSample } from "@/components/site/sample"
+import { SetupSwitch } from "@/components/site/setup"
 import { DocsData } from "@/components/site/structured-data"
-import { DOCS, DOCS_PAGES, docsMetadata, slugify, START_HERE } from "@/lib/docs"
+import { DOCS, DOCS_PAGES, docsMetadata, slugify } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components")
 
 const page = DOCS_PAGES.find(({ href }) => href === "/docs/components")!
 
-const GROUPS = [
-  { title: "Start Here", pages: START_HERE },
-  ...DOCS.map(({ title, pages }) => ({
-    title,
-    pages: pages.filter((page) => page.scene),
-  })).filter(({ pages }) => pages.length > 0),
-]
+const GROUPS = DOCS.map(({ title, pages }) => ({
+  title,
+  pages: pages.filter((page) => page.sample),
+})).filter(({ pages }) => pages.length > 0)
 
 export default function Page() {
   return (
@@ -25,6 +24,9 @@ export default function Page() {
       <p className="mt-3 max-w-prose text-lg leading-snug text-muted-foreground">
         {page.description}
       </p>
+      <div className="mt-5">
+        <SetupSwitch />
+      </div>
       {GROUPS.map((group) => (
         <section
           key={group.title}
@@ -37,18 +39,7 @@ export default function Page() {
           >
             {group.title}
           </h2>
-          {group.pages === START_HERE && (
-            <p className="mt-1 text-muted-foreground">
-              The four that most forms need.
-            </p>
-          )}
-          <ul
-            className={
-              group.pages === START_HERE
-                ? "mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-4"
-                : "mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
-            }
-          >
+          <ul className="mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {group.pages.map((page) => (
               <li key={page.href} className="grid">
                 <SceneCard
@@ -56,9 +47,20 @@ export default function Page() {
                   title={page.title}
                   isNew={page.isNew}
                   description={page.description}
-                  scene={page.scene!}
+                  scene={page.scene}
+                  reactOnly={!page.tag && group.title !== "Functions"}
                 >
-                  <StillScene name={page.scene!} />
+                  {page.scene ? (
+                    <StillScene name={page.scene} />
+                  ) : (
+                    <span
+                      aria-hidden
+                      lang="ne"
+                      className="sky flex aspect-[16/10] items-center justify-center text-5xl font-semibold text-primary"
+                    >
+                      <PageSample page={page} />
+                    </span>
+                  )}
                 </SceneCard>
               </li>
             ))}

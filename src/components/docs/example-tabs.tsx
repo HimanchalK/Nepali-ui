@@ -3,7 +3,9 @@
 import * as React from "react"
 import { Tabs } from "radix-ui"
 
+import { useTagCode } from "@/components/docs/tag-code"
 import { useLanguage } from "@/lib/language"
+import { useSetup } from "@/lib/setup"
 
 const TAB =
   "h-11 w-22 cursor-pointer text-[0.9375rem] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=active]:font-medium data-[state=active]:text-foreground"
@@ -30,6 +32,8 @@ export function ExampleTabs({
   children: React.ReactNode
 }) {
   const { locale } = useLanguage()
+  const tagCode = useTagCode()
+  const setup = useSetup()
   return (
     <Tabs.Root
       defaultValue="preview"
@@ -49,7 +53,7 @@ export function ExampleTabs({
         // The page is in English, and the example may not be.
         lang={fixed ? "ne" : locale}
         tabIndex={-1}
-        className="squared flex min-h-52 rounded-b-[inherit] items-center justify-center p-5 outline-none data-[state=inactive]:hidden sm:p-10 [&_[data-slot=input-group]]:bg-card dark:[&_[data-slot=input]]:bg-card [&_[data-slot=input]]:bg-card [&_[data-slot=native-select]]:bg-card"
+        className="squared flex min-h-36 rounded-b-[inherit] items-center justify-center p-5 outline-none data-[state=inactive]:hidden sm:p-8 [&_[data-slot=input-group]]:bg-card dark:[&_[data-slot=input]]:bg-card [&_[data-slot=input]]:bg-card [&_[data-slot=native-select]]:bg-card"
       >
         {children}
       </Tabs.Content>
@@ -57,7 +61,7 @@ export function ExampleTabs({
         value="code"
         className="overflow-hidden rounded-b-[inherit] outline-none transition-opacity duration-150 starting:opacity-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
-        {code}
+        {setup === "tag" && tagCode ? tagCode : code}
       </Tabs.Content>
     </Tabs.Root>
   )

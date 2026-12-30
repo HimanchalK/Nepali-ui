@@ -2,6 +2,7 @@ import { readdirSync } from "node:fs"
 
 import { DOCS, DOCS_PAGES } from "@/lib/docs"
 import { searchDocs } from "@/lib/search-docs"
+import { FIELD_TAGS, SHOWN_TAGS } from "@/lib/tags"
 
 const find = (query: string) =>
   searchDocs(query).flatMap(({ pages }) => pages.map(({ title }) => title))
@@ -17,8 +18,10 @@ test.each([
   ["otp", "Code Input"],
   ["preeti", "Text Functions"],
   ["install", "Get Started"],
-  ["vue", "Vue, Laravel and HTML"],
-  ["php", "Vue, Laravel and HTML"],
+  ["vue", "Vue"],
+  ["laravel", "Laravel"],
+  ["php", "HTML and PHP"],
+  ["npm", "npm Functions"],
 ])("%s finds %s", (query, title) => {
   expect(find(query)).toContain(title)
 })
@@ -39,6 +42,7 @@ test("nonsense finds nothing, and no query finds everything", () => {
 
 test("every tag that a page names exists, and only these pages have none", () => {
   const tags = readdirSync("elements/tags").map((file) => `nui-${file.replace(".tsx", "")}`)
+  expect([...FIELD_TAGS, ...SHOWN_TAGS].map(({ name }) => name).sort()).toEqual(tags.sort())
   const pages = DOCS_PAGES.filter(({ href }) => href.startsWith("/docs/components/"))
   for (const { tag } of pages) if (tag) expect(tags).toContain(tag)
   expect(pages.filter(({ tag }) => !tag).map(({ scene }) => scene).sort()).toEqual([
