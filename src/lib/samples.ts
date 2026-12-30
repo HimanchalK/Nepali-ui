@@ -125,6 +125,8 @@ export const SAMPLES = {
   Send: "पठाउनुहोस्",
   Sent: "पठाइयो",
   "Only a demo": "डेमो मात्र हो",
+  Receipt: "रसिद",
+  "Sample Savings Cooperative": "नमुना बचत सहकारी",
   "Still missing:": "अझै बाँकी:",
   Ward: "वडा",
   Photo: "फोटो",
