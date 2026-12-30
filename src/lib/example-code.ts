@@ -40,3 +40,9 @@ export function codeIn(code: string, language: Language) {
     (quoted, text) => (words.has(text) ? `"${words.get(text)}"` : quoted)
   )
 }
+
+/** What a file needs before it can use state, for the examples that do. */
+export function withReact(code: string) {
+  if (!/\bReact\.use/.test(code) || code.includes('from "react"')) return code
+  return `"use client"\n\nimport * as React from "react"\n${code}`
+}

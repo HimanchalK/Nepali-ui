@@ -33,7 +33,8 @@ const [date, setDate] = React.useState<Date>()
           content: (
             <>
 <Heading>Range</Heading>
-<Example code={`import { NepaliDateRangePicker } from "@/components/ui/nepali-date-picker"
+<Example code={`import type { DateRange } from "react-day-picker"
+import { NepaliDateRangePicker } from "@/components/ui/nepali-date-picker"
 
 const [range, setRange] = React.useState<DateRange>()
 

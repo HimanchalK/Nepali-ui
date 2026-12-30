@@ -2,6 +2,7 @@ import { codeToHtml } from "shiki"
 
 import { CopyButton } from "@/components/site/copy-button"
 import { shorter } from "@/lib/code-colours"
+import { withReact } from "@/lib/example-code"
 import { PACKAGE } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -33,8 +34,9 @@ export async function CodeBlock({
         </div>
       </>
     )
+  const whole = lang === "tsx" ? withReact(code) : code
   const html = shorter(
-    await codeToHtml(code, {
+    await codeToHtml(whole, {
       lang,
       themes: { light: "github-light-default", dark: "github-dark-default" },
       defaultColor: false,
@@ -53,7 +55,7 @@ export async function CodeBlock({
         // Shiki escapes the code.
         dangerouslySetInnerHTML={{ __html: html }}
       />
-      <CopyButton text={code} className="m-1.5 ml-0 shrink-0" />
+      <CopyButton text={whole} className="m-1.5 ml-0 shrink-0" />
     </div>
   )
 }

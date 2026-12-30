@@ -14,7 +14,8 @@ export default function Page() {
           title: "Preview",
           content: (
             <>
-<Example code={`import { NepaliDateFilter } from "@/components/ui/nepali-date-filter"
+<Example code={`import type { DateRange } from "react-day-picker"
+import { NepaliDateFilter } from "@/components/ui/nepali-date-filter"
 
 const [range, setRange] = React.useState<DateRange>()
 

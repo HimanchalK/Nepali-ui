@@ -16,6 +16,7 @@ export default function Page() {
             <>
 <Example code={`import { NepaliMapPicker } from "@/components/ui/nepali-map-picker"
 import { NepaliAddressPicker } from "@/components/ui/nepali-address-picker"
+import type { NepaliAddress } from "@/lib/nepali-address"
 
 const [address, setAddress] = React.useState<NepaliAddress>({})
 

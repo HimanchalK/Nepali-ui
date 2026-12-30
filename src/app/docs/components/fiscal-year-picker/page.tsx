@@ -32,6 +32,7 @@ export default function Page() {
           content: (
             <>
 <Example code={`import { NepaliFiscalYearPicker } from "@/components/ui/nepali-fiscal-year-picker"
+import type { FiscalPeriod } from "@/lib/nepali-fiscal-year"
 
 const [period, setPeriod] = React.useState<FiscalPeriod>()
 

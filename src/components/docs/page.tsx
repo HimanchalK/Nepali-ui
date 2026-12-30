@@ -62,6 +62,10 @@ export function DocsPage({
   const command = install && (
     <>
       <InstallCommand item={install} />
+      <Text>
+        It needs React with shadcn/ui and Tailwind CSS. New to them?{" "}
+        <Link href="/docs#install">Set them up first</Link>.
+      </Text>
       {installNote}
       {FIELD_TAGS.includes(tags[0]) && (
         <Text>
