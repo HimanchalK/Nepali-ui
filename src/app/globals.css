@@ -333,6 +333,13 @@ html:not([data-language="ne"]) [data-in="ne"] {
   display: none;
 }
 
+/* What is only for one way to use the library. A link that leads into the
+   other one still shows its part. */
+html[data-setup="tag"] [data-for="react"]:not(:has(:target)),
+html:not([data-setup="tag"]) [data-for="tag"] {
+  display: none;
+}
+
 /* Shiki writes both colours of each token; the theme decides which is used. */
 .shiki,
 .shiki span {

@@ -3,12 +3,22 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { SelfFillingForm } from "@/components/home/self-filling-form"
 import { Search } from "@/components/site/search"
 import { InstallCommand } from "@/components/site/install-command"
-import { Finder } from "@/components/home/finder"
-import { formatBSDate } from "@/registry/nepali/lib/nepali-date"
+import { DocsSidebar } from "@/components/docs/docs-sidebar"
+import { ExampleTabs } from "@/components/docs/example-tabs"
+import { Fold } from "@/components/docs/fold"
+import { TagCode } from "@/components/docs/tag-code"
+import { SetupSwitch } from "@/components/site/setup"
+import { SidebarProvider } from "@/components/ui/sidebar"
+import { setSetup } from "@/lib/setup"
+import { SETUP_SCRIPT } from "@/lib/setup-script"
 import { setLanguage } from "@/lib/language"
 
 const push = jest.fn()
-jest.mock("next/navigation", () => ({ useRouter: () => ({ push }) }))
+let path = "/"
+jest.mock("next/navigation", () => ({
+  useRouter: () => ({ push }),
+  usePathname: () => path,
+}))
 
 let reduced = false
 beforeAll(() => {
@@ -190,39 +200,89 @@ describe("the form on the home page", () => {
   })
 })
 
-describe("the list on the home page", () => {
-  test("starts with four components, until something is searched", () => {
-    render(<Finder />)
-    const start = () => screen.queryByRole("region", { name: "Start Here" })
-    expect(start()!.querySelectorAll("a")).toHaveLength(4)
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "miti" } })
-    expect(start()).toBeNull()
+describe("the setup", () => {
+  afterEach(() => {
+    cleanup()
+    localStorage.clear()
+    delete document.documentElement.dataset.setup
   })
 
-  test("finds the page for other frameworks", () => {
-    render(<Finder />)
-    const link = () => screen.queryByRole("link", { name: /Vue, Laravel and HTML/ })
-    expect(link()).toBeNull()
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "vue" } })
-    expect(link()).toHaveAttribute("href", "/docs/any-framework")
+  test("is the same in every switch, and kept for the next visit", async () => {
+    render(
+      <>
+        <SetupSwitch />
+        <SetupSwitch />
+      </>
+    )
+    const tags = () => screen.getAllByRole("radio", { name: "HTML" })
+    expect(tags()[1]).not.toBeChecked()
+    await act(async () => {
+      fireEvent.click(tags()[0])
+    })
+    for (const tag of tags()) expect(tag).toBeChecked()
+    cleanup()
+    delete document.documentElement.dataset.setup
+    new Function(SETUP_SCRIPT)()
+    expect(document.documentElement.dataset.setup).toBe("tag")
   })
 
-  test("shows the date of today", () => {
-    render(<Finder />)
-    const today = formatBSDate(new Date(), "yyyy LLLL d", "ne")
-    expect(screen.getAllByText(today).length).toBeGreaterThan(0)
+  test("decides which code an example shows", async () => {
+    render(
+      <TagCode code="the tag">
+        <ExampleTabs fixed={false} code="the component">
+          Live
+        </ExampleTabs>
+      </TagCode>
+    )
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Code" }))
+    expect(screen.getByText("the component")).toBeVisible()
+    await act(async () => setSetup("tag"))
+    expect(screen.getByText("the tag")).toBeVisible()
+    expect(screen.queryByText("the component")).toBeNull()
+  })
+})
+
+describe("a folded part of a page", () => {
+  afterEach(() => history.replaceState(null, "", "/"))
+  const isOpen = () => document.querySelector("details")!.open
+
+  test("opens when a link leads to it", () => {
+    render(<Fold id="keys" title="Keys">Arrows</Fold>)
+    expect(isOpen()).toBe(false)
+    history.replaceState(null, "", "#other")
+    fireEvent(window, new HashChangeEvent("hashchange"))
+    expect(isOpen()).toBe(false)
+    history.replaceState(null, "", "#keys")
+    fireEvent(window, new HashChangeEvent("hashchange"))
+    expect(isOpen()).toBe(true)
   })
 
-  test("opens the first page found with Enter", () => {
-    render(<Finder />)
-    const field = screen.getByRole("searchbox")
-    fireEvent.keyDown(field, { key: "Enter" })
-    expect(push).not.toHaveBeenCalled()
-    fireEvent.change(field, { target: { value: "ठेगाना" } })
-    fireEvent.keyDown(field, { key: "Enter", isComposing: true })
-    expect(push).not.toHaveBeenCalled()
-    fireEvent.keyDown(field, { key: "Enter" })
-    expect(push).toHaveBeenCalledWith("/docs/components/address-picker")
+  test("is open at once on a page that is opened there", () => {
+    history.replaceState(null, "", "#keys")
+    render(<Fold id="keys" title="Keys">Arrows</Fold>)
+    expect(isOpen()).toBe(true)
+  })
+})
+
+describe("the menu of the docs", () => {
+  test("only opens how to begin and the group of the page", () => {
+    path = "/docs/components/receipt"
+    render(
+      <SidebarProvider>
+        <DocsSidebar />
+      </SidebarProvider>
+    )
+    const open = () =>
+      screen
+        .getAllByRole("button", { expanded: true })
+        .map((button) => button.textContent)
+    expect(open()).toEqual(["Start Here", "Money"])
+    expect(screen.getAllByText("New")).toHaveLength(1)
+    expect(screen.getByRole("button", { name: /^Other Setups/ })).toHaveTextContent("New")
+    expect(screen.getByRole("link", { name: "Receipt" })).toHaveAttribute("aria-current", "page")
+    expect(screen.queryByRole("link", { name: "Date Picker" })).toBeNull()
+    fireEvent.click(screen.getByRole("button", { name: "Dates" }))
+    expect(screen.getByRole("link", { name: "Date Picker" })).toBeVisible()
   })
 })
 
@@ -239,6 +299,8 @@ describe("the install command", () => {
     unmount()
     render(<InstallCommand item="nepali-date" />)
     expect(screen.getByText(/^pnpm dlx shadcn/)).toBeVisible()
+    render(<InstallCommand />)
+    expect(screen.getByText("pnpm add nepali-ui")).toBeVisible()
     localStorage.clear()
   })
 })

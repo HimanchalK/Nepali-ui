@@ -45,9 +45,8 @@ export default function Page() {
 />`}>
 <ReceiptDemo />
 </Example>
-<Text>Give it what was sold, and it adds up the bill in whole paisa, so the lines always come to the total. Rice has no VAT in Nepal, so it is marked <code>exempt</code>: the discount is shared out, and only the rest is taxed.</Text>
-<Text>The paper is white in a dark theme too, as it will be when it is printed. It has no state, so it works in a server component.</Text>
-<Text>Give <code>received</code> what was paid. More than the total, and the bill shows the change. Less, and it shows what is left to pay.</Text>
+<Text>Give it what was sold, and it adds up the bill in whole paisa. Rice has no VAT in Nepal, so it is marked <code>exempt</code>. With <code>received</code>, the bill shows the change, or what is left to pay.</Text>
+<Text>It works in a server component. The paper is white in a dark theme too.</Text>
             </>
           ),
         },

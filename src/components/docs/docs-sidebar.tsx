@@ -3,6 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { ChevronRightIcon } from "lucide-react"
 
 import {
   Sidebar,
@@ -17,6 +18,9 @@ import {
 } from "@/components/ui/sidebar"
 import { NewTag } from "@/components/site/new-tag"
 import { DOCS } from "@/lib/docs"
+
+/** How to begin, and with what. Open together until a component is chosen. */
+const [START, SETUPS] = DOCS
 
 export function DocsSidebar() {
   return (
@@ -49,34 +53,73 @@ function DocsNav() {
   return (
     <nav ref={navRef} aria-label="Docs">
       {DOCS.map((group) => (
-        <SidebarGroup key={group.title}>
-          <SidebarGroupLabel className="text-sm text-muted-foreground">
-            {group.title}
-          </SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {group.pages.map(({ href, title, isNew }) => (
-                <SidebarMenuItem key={href}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={pathname === href}
-                    className="relative h-9 text-[0.9375rem] before:absolute before:inset-y-1.5 before:left-0 before:w-1 before:scale-y-0 before:rounded-r-full before:bg-brand before:transition-[scale] before:duration-200 before:ease-out data-[active=true]:before:scale-y-100 motion-reduce:before:transition-none max-md:h-11"
-                  >
-                    <Link
-                      href={href}
-                      aria-current={pathname === href ? "page" : undefined}
-                      onClick={() => setOpenMobile(false)}
-                    >
-                      <span>{title}</span>
-                      {isNew && <NewTag className="ml-auto" />}
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        <DocsNavGroup
+          key={group.title}
+          group={group}
+          pathname={pathname}
+          onChoose={() => setOpenMobile(false)}
+        />
       ))}
     </nav>
+  )
+}
+
+/** Closed, unless it has the page that is being read or tells how to begin. */
+function DocsNavGroup({
+  group,
+  pathname,
+  onChoose,
+}: {
+  group: (typeof DOCS)[number]
+  pathname: string
+  onChoose: () => void
+}) {
+  const id = React.useId()
+  const [chosen, setChosen] = React.useState<boolean>()
+  const has = ({ pages }: typeof group) =>
+    pages.some(({ href }) => href === pathname)
+  const open =
+    chosen ??
+    (has(group) || group === START || (group === SETUPS && has(START)))
+  return (
+    <SidebarGroup className="py-0.5">
+      <SidebarGroupLabel asChild className="h-9 text-[0.9375rem] font-medium text-foreground max-md:h-11">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setChosen(!open)}
+          className="w-full cursor-pointer justify-between hover:bg-sidebar-accent"
+        >
+          <span>{group.title}</span>
+          {group === SETUPS && <NewTag className="mr-auto" />}
+          <ChevronRightIcon
+            aria-hidden
+            className={`text-muted-foreground transition-[rotate] duration-200 ease-out motion-reduce:transition-none ${open ? "rotate-90" : ""}`}
+          />
+        </button>
+      </SidebarGroupLabel>
+      <SidebarGroupContent id={id} hidden={!open}>
+        <SidebarMenu>
+          {group.pages.map(({ href, title }) => (
+            <SidebarMenuItem key={href}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === href}
+                className="relative h-9 text-[0.9375rem] before:absolute before:inset-y-1.5 before:left-0 before:w-1 before:scale-y-0 before:rounded-r-full before:bg-brand before:transition-[scale] before:duration-200 before:ease-out data-[active=true]:before:scale-y-100 motion-reduce:before:transition-none max-md:h-11"
+              >
+                <Link
+                  href={href}
+                  aria-current={pathname === href ? "page" : undefined}
+                  onClick={onChoose}
+                >
+                  <span>{title}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
   )
 }

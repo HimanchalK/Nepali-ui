@@ -30,8 +30,7 @@ const [text, setText] = React.useState("")
 />`}>
 <PreetiInputDemo />
 </Example>
-<Text>Paste text that looks like Preeti, and the field shows how it reads in Unicode. Nothing changes until you press Convert, and then only the pasted piece does. Undo puts the old text back, and so does Ctrl+Z.</Text>
-<Text>For text that is already in the field, select it and press “Preeti to Unicode”.</Text>
+<Text>Paste text that looks like Preeti, and the field shows how it reads in Unicode. Press Convert to change the pasted piece, or Undo to go back. For text that is already there, select it and press “Preeti to Unicode”.</Text>
             </>
           ),
         },

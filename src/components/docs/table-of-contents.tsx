@@ -10,7 +10,8 @@ export function TableOfContents({
   headings,
   reportUrl,
 }: {
-  headings: { id: string; title: string }[]
+  /** `reactOnly` is not there for those who use the HTML tags. */
+  headings: { id: string; title: string; reactOnly?: boolean }[]
   /** Where to say that something on the page is wrong. */
   reportUrl: string
 }) {
@@ -24,8 +25,10 @@ export function TableOfContents({
       const atEnd =
         scrollY > 0 && scrollY + innerHeight >= page.scrollHeight - 2
       const reached = headings.filter(({ id }) => {
-        const top = document.getElementById(id)?.getBoundingClientRect().top
-        return atEnd || (top !== undefined && top <= innerHeight / 3)
+        const heading = document.getElementById(id)
+        // One that is hidden has no place on the page.
+        if (!heading?.getClientRects().length) return false
+        return atEnd || heading.getBoundingClientRect().top <= innerHeight / 3
       })
       setCurrent((reached.at(-1) ?? headings[0])?.id)
     }
@@ -47,8 +50,8 @@ export function TableOfContents({
         On this page
       </p>
       <ul className="border-l">
-        {headings.map(({ id, title }) => (
-          <li key={id} className="relative">
+        {headings.map(({ id, title, reactOnly }) => (
+          <li key={id} data-for={reactOnly ? "react" : undefined} className="relative">
             <a
               href={`#${id}`}
               aria-current={current === id ? "location" : undefined}

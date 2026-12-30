@@ -52,7 +52,7 @@ const [bill, setBill] = React.useState<NepaliBill>({
 <BillMakerDemo />
 </Example>
 <Text>Give the form and the receipt the same <code>vatPercent</code> and <code>ratesIncludeVat</code>, and both show the same total. The discount is taken off before VAT.</Text>
-<Text>Enter goes to the next field, and after the last rate it adds an item. It does not submit the form around it. A removed item can be brought back with Undo.</Text>
+<Text>Enter goes to the next field, and after the last rate it adds an item. Undo brings back a removed one.</Text>
             </>
           ),
         },

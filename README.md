@@ -14,7 +14,13 @@ Everything is distributed as a shadcn registry, works in English and Nepali, use
 
 ## Install
 
-For React with shadcn/ui. Vue, Laravel, plain HTML or only the functions: [npm install nepali-ui](https://nepali-ui.vercel.app/docs/any-framework).
+| You build with | You install | You get |
+| --- | --- | --- |
+| React with shadcn/ui | the command below | the source, in your project, to change |
+| [Laravel](https://nepali-ui.vercel.app/docs/laravel), [Vue](https://nepali-ui.vercel.app/docs/vue), [HTML or PHP](https://nepali-ui.vercel.app/docs/html), [React without shadcn/ui](https://nepali-ui.vercel.app/docs/react) | `npm install nepali-ui`, or one script | the same fields as HTML tags |
+| Any JavaScript, [only the functions](https://nepali-ui.vercel.app/docs/npm) | `npm install nepali-ui` | dates, rupees, phone numbers, Preeti |
+
+For React with shadcn/ui:
 
 ```bash
 npx shadcn@latest add @nepali/nepali-date-picker

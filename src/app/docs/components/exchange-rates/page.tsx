@@ -24,7 +24,7 @@ export default function Page() {
 <NepaliCurrencyConverter rates={rates} defaultAmount={500} />`}>
 <ConverterDemo />
 </Example>
-<Text>Type either amount, and the other follows. The rates on this page were saved on 28 December 2026. Your browser then asks Nepal Rastra Bank for those of today. If that fails, the saved ones stay, with their own date.</Text>
+<Text>Type either amount, and the other follows. Your browser asks Nepal Rastra Bank for the rates of today. If that fails, you see saved ones, with their date.</Text>
             </>
           ),
         },

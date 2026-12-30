@@ -20,14 +20,18 @@ export function SceneCard({
   isNew,
   description,
   scene,
+  reactOnly,
   children,
 }: {
   href: string
   title: string
   isNew?: boolean
   description: string
-  scene: SceneName
-  /** The `StillScene`. */
+  /** Without one, the picture stays as it is. */
+  scene?: SceneName
+  /** There is no HTML tag. Said to those who use the tags. */
+  reactOnly?: boolean
+  /** The `StillScene`, or another picture. */
   children: React.ReactNode
 }) {
   const reduced = useReducedMotion()
@@ -43,13 +47,18 @@ export function SceneCard({
       className="lift group flex flex-col overflow-hidden rounded-xl border bg-card outline-none hover:border-input focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <React.Suspense fallback={children}>
-        {playing ? <Scene name={scene} playing /> : children}
+        {playing && scene ? <Scene name={scene} playing /> : children}
       </React.Suspense>
       <span className="block px-4 pt-3.5 pb-4">
         <span className="block text-lg leading-snug font-semibold transition-colors group-hover:text-primary">
           {title}
           {isNew && <NewTag className="ml-2 align-[0.1em]" />}
         </span>
+        {reactOnly && (
+          <span data-for="tag" className="block text-sm text-muted-foreground">
+            Only for React with shadcn/ui
+          </span>
+        )}
         <span className="mt-0.5 block leading-snug text-pretty text-muted-foreground">
           {description}
         </span>

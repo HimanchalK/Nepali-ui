@@ -1,22 +1,30 @@
+import * as React from "react"
 import Link from "next/link"
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon } from "lucide-react"
 
 import { CodeBlock } from "@/components/docs/code-block"
+import { Fold, Folds } from "@/components/docs/fold"
+import { TagCode } from "@/components/docs/tag-code"
 import { TableOfContents } from "@/components/docs/table-of-contents"
 import { DocsData } from "@/components/site/structured-data"
 import { ExampleTabs } from "@/components/docs/example-tabs"
 import { InstallCommand } from "@/components/site/install-command"
+import { SetupSwitch, ShowReact } from "@/components/site/setup"
 import { SceneOnce } from "@/components/scenes/scene-card"
 import { StillScene } from "@/components/scenes/scenes"
 import { DOCS_PAGES, docsTrail, slugify, titleCase, type DocsEntry } from "@/lib/docs"
 import { GITHUB_URL } from "@/lib/site"
 import { codeIn } from "@/lib/example-code"
+import { tagModule, tagsOf, type Tag } from "@/lib/tags"
 import { cn } from "@/lib/utils"
 
 export interface DocsSection {
   title: string
   content: React.ReactNode
 }
+
+/** The sections of a component that everyone needs. The others are folded. */
+const OPEN = new Set(["Preview", "Install", "Use", "Examples", "Props", "Functions"])
 
 /** A page of the docs. Its title and description come from `lib/docs`. */
 export function DocsPage({
@@ -34,32 +42,60 @@ export function DocsPage({
 }) {
   const index = DOCS_PAGES.findIndex((page) => page.href === href)
   const page = DOCS_PAGES[index]
-  const sections = [first]
+  const tags = page.tag ? tagsOf(page.tag) : []
+  const sections = [
+    tags.length > 0
+      ? { ...first, content: <TagCode code={<TagExample tags={tags} />}>{first.content}</TagCode> }
+      : first,
+  ]
   if (install) {
+    const command = (
+      <>
+        <InstallCommand item={install} />
+        {installNote}
+      </>
+    )
     sections.push({
       title: "Install",
-      content: (
-        <>
-          <InstallCommand item={install} />
-          {installNote}
-          {page.tag && (
-            <Text>
-              No React or shadcn/ui? Use the HTML tag <code>{`<${page.tag}>`}</code>, in{" "}
-              <Link href="/docs/any-framework">Vue, Laravel, PHP and others</Link>.
-            </Text>
-          )}
-        </>
-      ),
+      content:
+        tags.length > 0 ? (
+          <>
+            <SetupSwitch />
+            <div data-for="react" className="space-y-4">{command}</div>
+            <div data-for="tag" className="space-y-4">
+              <TagInstall tags={tags} />
+            </div>
+          </>
+        ) : (
+          <>
+            {command}
+            <div data-for="tag">
+              <Text>There is no HTML tag for this one. The command is for React with shadcn/ui.</Text>
+            </div>
+          </>
+        ),
     })
   }
   sections.push(...rest)
   const { title, fullTitle = title, description, source, scene } = page
   const trail = docsTrail(href)
   const reportUrl = `${GITHUB_URL}/issues/new?title=${encodeURIComponent(`${title}: `)}`
-  const headings = sections.map((section) => ({
+  // On the page of a component, only what everyone needs is open.
+  const isItem = /^\/docs\/(components|blocks)\//.test(href)
+  const parts = sections.map((section, i) => ({
+    ...section,
     id: slugify(section.title),
     title: titleCase(section.title),
+    folded: isItem && !OPEN.has(section.title),
+    reactOnly: tags.length > 0 && i >= (install ? 2 : 1),
   }))
+  // Folded parts that follow one another stand close together.
+  const blocks: (typeof parts)[] = []
+  for (const part of parts) {
+    const last = blocks.at(-1)
+    if (part.folded && last?.[0].folded) last.push(part)
+    else blocks.push([part])
+  }
 
   return (
     <div className="mx-auto flex w-full max-w-[64rem] gap-12 px-4 pt-8 sm:px-8 lg:pt-10">
@@ -120,28 +156,52 @@ export function DocsPage({
           )}
         </header>
         <div className="mt-12 space-y-16">
-          {sections.map(({ content }, i) => (
-            <section key={headings[i].id} aria-labelledby={headings[i].id}>
-              <h2
-                id={headings[i].id}
-                className="found mb-4 w-fit text-2xl leading-snug font-semibold tracking-tight"
-              >
-                <a
-                  href={`#${headings[i].id}`}
-                  className="group rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          {blocks.map((block) => {
+            const [{ id, title, content, folded, reactOnly }] = block
+            const only = reactOnly ? "react" : undefined
+            return folded ? (
+              <div key={id} data-for={only}>
+                <Folds>
+                  {block.map((part) => (
+                    <Fold key={part.id} id={part.id} title={part.title}>
+                      {part.content}
+                    </Fold>
+                  ))}
+                </Folds>
+              </div>
+            ) : (
+              <section key={id} data-for={only} aria-labelledby={id}>
+                <h2
+                  id={id}
+                  className="found mb-4 w-fit text-2xl leading-snug font-semibold tracking-tight"
                 >
-                  {headings[i].title}
-                  <span
-                    aria-hidden
-                    className="ml-2 text-primary opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                  <a
+                    href={`#${id}`}
+                    className="group rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    #
-                  </span>
-                </a>
-              </h2>
-              <div className="space-y-4">{content}</div>
-            </section>
-          ))}
+                    {title}
+                    <span
+                      aria-hidden
+                      className="ml-2 text-primary opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                    >
+                      #
+                    </span>
+                  </a>
+                </h2>
+                <div className="space-y-4">
+                  {isItem && id === "examples" ? <Examples>{content}</Examples> : content}
+                </div>
+              </section>
+            )
+          })}
+          {tags.length > 0 && (
+            <div data-for="tag">
+              <Text>
+                The examples and props of this page are those of the React
+                component. <ShowReact>Show them</ShowReact>
+              </Text>
+            </div>
+          )}
         </div>
         <nav
           aria-label="Previous and next page"
@@ -151,8 +211,64 @@ export function DocsPage({
           <PagerLink page={DOCS_PAGES[index + 1]} next />
         </nav>
       </article>
-      <TableOfContents headings={headings} reportUrl={reportUrl} />
+      <TableOfContents
+        headings={parts.map(({ id, title, reactOnly }) => ({ id, title, reactOnly }))}
+        reportUrl={reportUrl}
+      />
     </div>
+  )
+}
+
+/** The first example is open. Each of the others is behind its heading. */
+function Examples({ children }: { children: React.ReactNode }) {
+  const content = children as React.ReactElement<{ children: React.ReactNode }>
+  const before: React.ReactNode[] = []
+  const examples: { title: string; content: React.ReactNode[] }[] = []
+  for (const child of React.Children.toArray(content.props.children)) {
+    if (React.isValidElement<{ children: string }>(child) && child.type === Heading)
+      examples.push({ title: titleCase(child.props.children), content: [] })
+    else (examples.at(-1)?.content ?? before).push(child)
+  }
+  if (examples.length < 2) return children
+  return (
+    <>
+      {before}
+      <Folds>
+        {examples.map(({ title, content }, i) => (
+          <Fold key={title} title={title} open={i === 0}>
+            {content}
+          </Fold>
+        ))}
+      </Folds>
+    </>
+  )
+}
+
+function TagExample({ tags }: { tags: Tag[] }) {
+  return (
+    <CodeBlock
+      lang="html"
+      code={tags.map(({ example }) => example).join("\n")}
+      className="rounded-none border-0"
+    />
+  )
+}
+
+/** The package, the script to load and the tag, where there is no shadcn/ui. */
+function TagInstall({ tags }: { tags: Tag[] }) {
+  return (
+    <>
+      <InstallCommand />
+      <CodeBlock code={tags.map(({ name }) => `import "${tagModule(name)}"`).join("\n")} />
+      <CodeBlock lang="html" code={tags.map(({ example }) => example).join("\n")} />
+      <Text>
+        Step by step for <Link href="/docs/laravel">Laravel</Link>,{" "}
+        <Link href="/docs/vue">Vue</Link>,{" "}
+        <Link href="/docs/html">HTML and PHP</Link> or{" "}
+        <Link href="/docs/react">React without shadcn/ui</Link>. What each tag
+        sends or takes is in the <Link href="/docs/html-tags">list of tags</Link>.
+      </Text>
+    </>
   )
 }
 

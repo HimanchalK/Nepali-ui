@@ -31,7 +31,7 @@ const [photo, setPhoto] = React.useState<File>()
 />`}>
 <PhotoInputDemo />
 </Example>
-<Text>Drag the photo, or use the buttons and the arrow keys. Two fingers zoom on a phone. The person here is drawn. Choose a photo of your own to try it: it stays in your browser.</Text>
+<Text>Drag the photo, or use the buttons and the arrow keys. Try one of your own: it stays in your browser. The person here is drawn.</Text>
             </>
           ),
         },
