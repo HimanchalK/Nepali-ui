@@ -11,6 +11,7 @@ import {
   parseNationalId,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-national-id"
+import { putBack } from "@/registry/nepali/lib/put-back"
 import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
 
 const TEXT = {
@@ -94,7 +95,16 @@ export function NepaliNationalIdInput(props: NepaliNationalIdInputProps) {
     inputRef.current?.setCustomValidity(message)
   }, [message])
 
-  function handleChange(input: HTMLInputElement, inputType = "") {
+  function handleChange(
+    input: HTMLInputElement,
+    { inputType = "", data }: Partial<InputEvent>
+  ) {
+    const toDigits = (part: string) =>
+      fromDevanagariDigits(part).replace(/\D/g, "")
+    if (inputType === "insertText" && data && !toDigits(data)) {
+      putBack(input, text)
+      return
+    }
     let typed = input.value
     let caret = input.selectionStart ?? typed.length
     // Only a dash was deleted, and it would come straight back. Take the digit
@@ -107,8 +117,6 @@ export function NepaliNationalIdInput(props: NepaliNationalIdInputProps) {
       typed = typed.slice(0, caret) + typed.slice(caret + 1)
     }
 
-    const toDigits = (part: string) =>
-      fromDevanagariDigits(part).replace(/\D/g, "")
     let next = toDigits(typed)
     // One digit too many is a slip, and is not taken. A pasted number that is
     // too long stays: cut to ten digits, it would look right and be wrong.
@@ -156,10 +164,7 @@ export function NepaliNationalIdInput(props: NepaliNationalIdInputProps) {
         aria-invalid={invalid || ariaInvalid}
         value={text}
         onChange={(event) =>
-          handleChange(
-            event.currentTarget,
-            (event.nativeEvent as InputEvent).inputType
-          )
+          handleChange(event.currentTarget, event.nativeEvent as InputEvent)
         }
         onBlur={() => setTyping(false)}
         // Enter submits a form without a blur, so check the number first.

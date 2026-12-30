@@ -84,7 +84,8 @@ export function NepaliAmountInput(props: NepaliAmountInputProps) {
   // True after letters are typed into an empty field, as in "Rs. 500".
   const afterLetters = React.useRef(false)
 
-  function handleChange(input: HTMLInputElement, inputType = "") {
+  function handleChange(input: HTMLInputElement, event: Partial<InputEvent>) {
+    const { inputType = "" } = event
     // The letters of "Rs." are dropped one by one. Drop its period with them,
     // or "Rs. 500" would be read as 0.50.
     if (afterLetters.current && input.value === ".") {
@@ -102,7 +103,7 @@ export function NepaliAmountInput(props: NepaliAmountInputProps) {
       if (inputType === "deleteContentBackward") caret--
       typed = typed.slice(0, caret) + typed.slice(caret + 1)
     }
-    const digits = cleanAmount(isPaste(inputType) ? roundAmount(typed, paisa) : typed)
+    const digits = cleanAmount(isPaste(event) ? roundAmount(typed, paisa) : typed)
 
     // Not an amount: put the old text back, and what was selected in it.
     if (digits === null || (!paisa && digits.includes("."))) {
@@ -152,7 +153,7 @@ export function NepaliAmountInput(props: NepaliAmountInputProps) {
           onChange={(e) =>
             handleChange(
               e.currentTarget,
-              (e.nativeEvent as InputEvent).inputType
+              e.nativeEvent as InputEvent
             )
           }
           onBlur={() => {

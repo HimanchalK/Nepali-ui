@@ -138,13 +138,14 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
         ? showDate(date, "yyyy-MM-dd", locale)
         : ""
 
-  function handleType(input: HTMLInputElement, inputType = "") {
+  function handleType(input: HTMLInputElement, event: Partial<InputEvent>) {
+    const { inputType = "" } = event
     const caret = input.selectionStart ?? input.value.length
     const atEnd = caret === input.value.length
     let text = fromDevanagariDigits(input.value)
 
     // Refuse a typed letter. Pasted text stays, so that it can be corrected.
-    if (inputType === "insertText" && /[^\d\s./-]/.test(text)) {
+    if (inputType === "insertText" && !isPaste(event) && /[^\d\s./-]/.test(text)) {
       putBack(input, shown)
       return
     }
@@ -152,7 +153,7 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
     // Only at the end, and not while deleting, or a dash could not be removed.
     // Nor for a pasted date with a digit too many, which would get lost.
     const isTooLong =
-      isPaste(inputType) &&
+      isPaste(event) &&
       (/^\s*\d{4}\D+\d{1,2}\D+\d{3}/.test(text) || text.replace(/\D/g, "").length > 8)
     if (
       atEnd &&
@@ -199,7 +200,7 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
         inputMode="numeric"
         value={shown}
         onChange={(e) =>
-          handleType(e.currentTarget, (e.nativeEvent as InputEvent).inputType)
+          handleType(e.currentTarget, e.nativeEvent as InputEvent)
         }
         onMouseDown={({ currentTarget: input }) => {
           const { activeElement } = input.getRootNode() as Document | ShadowRoot

@@ -74,11 +74,14 @@ export function NepaliPhoneSignIn({
     setError(undefined)
     // A redirect in a Next.js server action arrives as an error, but it worked.
     let hasFailed = false
-    const message = await action().catch((error) => {
-      if (String(error?.digest).startsWith("NEXT_REDIRECT")) return
-      hasFailed = true
-      return text.failed
-    })
+    let message: string | void = undefined
+    try {
+      message = await action()
+    } catch (error) {
+      const { digest } = (error ?? {}) as { digest?: unknown }
+      hasFailed = !String(digest).startsWith("NEXT_REDIRECT")
+      if (hasFailed) message = text.failed
+    }
     if (started === turn.current) {
       busy.current = false
       setBusy(false)

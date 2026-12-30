@@ -12,6 +12,7 @@ import { NepaliDateInput } from "@/registry/nepali/ui/nepali-date-input"
 import { NepaliDatePicker, NepaliDateRangePicker } from "@/registry/nepali/ui/nepali-date-picker"
 import { NepaliLandAreaInput } from "@/registry/nepali/ui/nepali-land-area-input"
 import { NepaliLeaveRequest } from "@/registry/nepali/ui/nepali-leave-request"
+import { NepaliNationalIdInput } from "@/registry/nepali/ui/nepali-national-id-input"
 
 /** Types as a browser does: each key takes the place of what is selected. */
 function type(input: HTMLInputElement, text: string, inputType = "insertText") {
@@ -20,7 +21,7 @@ function type(input: HTMLInputElement, text: string, inputType = "insertText") {
     const next = input.value.slice(0, start) + key + input.value.slice(end)
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, next)
     input.setSelectionRange(start + key.length, start + key.length)
-    fireEvent(input, new InputEvent("input", { bubbles: true, inputType, data: key }))
+    fireEvent(input, new InputEvent("input", { bubbles: true, inputType: inputType.split(" ")[0], data: key }))
   }
 }
 const paste = (input: HTMLInputElement, text: string) => type(input, text, "insertFromPaste")
@@ -116,6 +117,33 @@ describe("an amount typed over another", () => {
   })
 })
 
+describe("a phone's keyboard, which pastes as if it were typed", () => {
+  it("rounds an amount, and does not cut a date", () => {
+    const { container, unmount } = render(<NepaliAmountInput name="x" />)
+    type(box(), "12345.678", "insertText all")
+    expect(sent(container)).toBe("12345.68")
+    unmount()
+    render(<NepaliDateInput />)
+    type(box(), "2083-01-155", "insertText all")
+    expect(box().value).toBe("2083-01-155")
+  })
+  it("leaves text that is no date to be seen", () => {
+    render(<NepaliDateInput />)
+    type(box(), "Baishakh 1", "insertText all")
+    fireEvent.blur(box())
+    expect([box().value, box().validity.valid]).toEqual(["Baishakh 1", false])
+  })
+})
+
+describe("a national ID", () => {
+  it.each([["a", "1234567890"], ["-", "1234567890"], ["a5", ""], ["५", ""]])("with %s over it", (text, value) => {
+    const { container } = render(<NepaliNationalIdInput name="x" defaultValue="1234567890" />)
+    box().select()
+    type(box(), text)
+    expect(sent(container)).toBe(value)
+  })
+})
+
 describe("a pasted code", () => {
   const setup = (value = "") => {
     const done = jest.fn()
@@ -199,6 +227,16 @@ describe("signing in", () => {
     online = true
     fireEvent.submit(document.querySelector("form")!)
     await waitFor(() => expect(signedIn).toHaveBeenCalledTimes(1))
+  })
+  it("does not stay busy after a function that throws at once", async () => {
+    const send = jest.fn(() => { throw new Error() })
+    render(<NepaliPhoneSignIn sendCode={send} checkCode={async () => {}} />)
+    type(box(), "9841234567")
+    for (const times of [1, 2]) {
+      fireEvent.submit(document.querySelector("form")!)
+      expect(await screen.findByRole("alert")).toBeVisible()
+      expect(send).toHaveBeenCalledTimes(times)
+    }
   })
   it("empties a code that is wrong", async () => {
     await toCode(async () => "Wrong code")

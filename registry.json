@@ -507,6 +507,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "src/registry/nepali/lib/put-back.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "src/registry/nepali/lib/nepali-national-id.ts",
           "type": "registry:lib"
         },

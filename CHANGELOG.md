@@ -18,7 +18,7 @@ The CLI asks before it overwrites a file. If you have changed yours, commit it f
 ### Fixed
 
 - **`nepali-date-input`**: spaces between the numbers work while you type, so `2083 1 15` is Baishakh 15. Before, it became Falgun 5 without a word. A pasted `2083-01-155` is wrong now, instead of being cut to the 15th.
-- **`nepali-amount-input`**: “Rs. 500” typed over a selected 1,200 gives 500, not 1,200,500. A refused letter keeps the selection, there and in `nepali-date-input` and `nepali-land-area-input`. A pasted 12,345.678 is rounded to the paisa, “Rs. 5,000 only” is read, and `1,200.00` goes into a field without paisa.
+- **`nepali-amount-input`**: “Rs. 500” typed over a selected 1,200 gives 500, not 1,200,500. A refused letter keeps the selection, there and in `nepali-date-input`, `nepali-land-area-input` and `nepali-national-id-input`. A pasted 12,345.678 is rounded to the paisa, “Rs. 5,000 only” is read, and `1,200.00` goes into a field without paisa.
 - **`nepali-code-input`**: a whole code that is pasted takes the place of the digits already there.
 - **`nepali-phone-sign-in`**: the code stays when the connection fails, and only empties when it is wrong. “Change number” no longer waits for the old answer.
 - **Pickers and date fields** no longer crash on a `Date` that is none, such as `new Date("")`; it counts as no date. A date before BS 1975 shows as AD.
