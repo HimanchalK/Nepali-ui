@@ -19,7 +19,7 @@ export const QUESTIONS: Question[] = [
       "Load one script and write `<nui-date-picker>` in your Blade form. It is sent like any input, as an AD date such as `2026-04-14`, so Laravel’s `date_format:Y-m-d` rule and a `DATE` column work as usual. The [Laravel guide](/docs/laravel) has old input and errors.",
     code: {
       lang: "html",
-      text: `<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/index.js"></script>
+      text: `<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/date-picker.js"></script>
 
 <nui-date-picker name="date" value="{{ old('date') }}" required></nui-date-picker>`,
     },

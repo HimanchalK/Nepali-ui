@@ -5,7 +5,7 @@ import { PropsTable, Text } from "@/components/docs/page"
 import { WithNepali } from "@/components/site/with-nepali"
 import { InstallCommand } from "@/components/site/install-command"
 import { GUIDES, SETUPS } from "@/lib/setup-script"
-import { codeOf, LOAD_SCRIPT, saveOf, TAG_SETUPS, VUE_CONFIG, type Code } from "@/lib/tag-code"
+import { codeOf, LOAD_SCRIPT, loadScripts, saveOf, TAG_SETUPS, VUE_CONFIG, type Code } from "@/lib/tag-code"
 import { FIELD_ATTRIBUTES, tagModule, type Tag } from "@/lib/tags"
 
 function Snippet({ file, lang, code }: Code) {
@@ -36,6 +36,19 @@ function GuideText({ setup }: { setup: (typeof TAG_SETUPS)[number] }) {
   )
 }
 
+/** The script for those who use many tags. */
+export function AllTags() {
+  return (
+    <>
+      <Text>
+        Each tag has a script of its own. If you use many, this one loads them all, about 250 KB
+        gzipped (<Link href="/docs/versions#size">sizes</Link>):
+      </Text>
+      <CodeBlock lang="html" code={LOAD_SCRIPT} />
+    </>
+  )
+}
+
 /** What a project needs once, before its first tag. */
 export function TagInstall({ tags }: { tags: Tag[] }) {
   return (
@@ -44,10 +57,11 @@ export function TagInstall({ tags }: { tags: Tag[] }) {
         <div key={setup} data-for={setup} className="space-y-4">
           <Text>
             {setup === "laravel"
-              ? "Put this in the head of your layout, once for all tags:"
-              : "Put this in the head of the page, once for all tags:"}
+              ? "Put this in the head of your layout:"
+              : "Put this in the head of the page:"}
           </Text>
-          <CodeBlock lang="html" code={LOAD_SCRIPT} />
+          <CodeBlock lang="html" code={loadScripts(...tags.map(({ name }) => name))} />
+          <AllTags />
           <GuideText setup={setup} />
         </div>
       ))}

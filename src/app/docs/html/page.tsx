@@ -3,12 +3,14 @@ import Link from "next/link"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage, Text } from "@/components/docs/page"
 import { TagNotes } from "@/components/docs/tag-notes"
+import { AllTags } from "@/components/docs/tag-sections"
 import { SetupIs } from "@/components/site/setup"
 import { docsMetadata } from "@/lib/docs"
+import { loadScripts } from "@/lib/tag-code"
 
 export const metadata = docsMetadata("/docs/html")
 
-const html = `<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/index.js"></script>
+const html = `${loadScripts("date-picker", "address-picker")}
 
 <form method="post">
   <label for="date">Date</label>
@@ -38,7 +40,7 @@ $date = (string) filter_input(INPUT_POST, 'date');
 $day = DateTime::createFromFormat('!Y-m-d', $date);
 $valid = $day && $day->format('Y-m-d') === $date;
 ?>
-<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/index.js"></script>
+${loadScripts("date-picker", "date")}
 
 <form method="post">
   <label for="date">Date</label>
@@ -64,7 +66,7 @@ export default function Page() {
               <Text><Link href="/docs/laravel">Laravel</Link>, <Link href="/docs/vue">Vue</Link> and <Link href="/docs/react">React</Link> have pages of their own. Anywhere else, this is all you need:</Text>
               <CodeBlock lang="html" code={html} />
               <Text>The form sends the date as AD text, such as <code>2026-04-14</code>, and the address as JSON with ids. Tags act as inputs do, with <code>value</code>, <code>required</code>, <code>disabled</code>, labels, reset and the <code>input</code> and <code>change</code> events. For Nepali, add <code>{'locale="ne"'}</code>.</Text>
-              <Text>To load less, take one tag at a time: <code>elements/date-picker.js</code> in place of <code>elements/index.js</code>.</Text>
+              <AllTags />
             </>
           ),
         },

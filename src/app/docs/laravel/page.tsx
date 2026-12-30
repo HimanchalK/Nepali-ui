@@ -2,9 +2,10 @@ import { InstallCommand } from "@/components/site/install-command"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage, Text } from "@/components/docs/page"
 import { TagNotes } from "@/components/docs/tag-notes"
+import { AllTags } from "@/components/docs/tag-sections"
 import { SetupIs } from "@/components/site/setup"
 import { docsMetadata } from "@/lib/docs"
-import { LOAD_SCRIPT } from "@/lib/tag-code"
+import { loadScripts } from "@/lib/tag-code"
 
 export const metadata = docsMetadata("/docs/laravel")
 
@@ -52,8 +53,9 @@ export default function Page() {
           title: "Load the tags",
           content: (
             <>
-              <Text>Put this in the head of your layout:</Text>
-              <CodeBlock lang="html" code={LOAD_SCRIPT} />
+              <Text>Put this in the head of your layout, for a date and an address:</Text>
+              <CodeBlock lang="html" code={loadScripts("date-picker", "address-picker")} />
+              <AllTags />
               <Text>With Vite you can install the package instead, and write <code>{'import "@himanchal/nepali-ui/elements"'}</code> in <code>resources/js/app.js</code>.</Text>
               <InstallCommand />
             </>
@@ -84,6 +86,7 @@ export default function Page() {
           content: (
             <>
               <CodeBlock lang="html" code={show} />
+              <Text>These two need <code>elements/date.js</code> and <code>elements/event-calendar.js</code>, unless you load all tags.</Text>
               <Text>An address as text, in English, or in Nepali with <code>{'formatNepaliAddress(address, "ne")'}</code>:</Text>
               <CodeBlock lang="html" code={showAddress} />
               <Text>Each event needs <code>title</code> and <code>from</code>, and can have <code>to</code>, <code>description</code>, <code>holiday</code> and <code>href</code>. Put only what may be seen on the page in the list.</Text>

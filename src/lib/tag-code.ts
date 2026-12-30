@@ -12,7 +12,15 @@ export interface Code {
   code: string
 }
 
-export const LOAD_SCRIPT = `<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/index.js"></script>`
+const script = (file: string) =>
+  `<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/${file}.js"></script>`
+
+/** Loads only the tags named, which is lighter than all of them. */
+export const loadScripts = (...names: string[]) =>
+  names.map((name) => script(name.replace("nui-", ""))).join("\n")
+
+/** Loads every tag. */
+export const LOAD_SCRIPT = script("index")
 
 export const VUE_CONFIG = `// vite.config.js
 vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith("nui-") } } })`
@@ -136,7 +144,7 @@ function plain(tags: Tag[]): Code[] {
   const jsx = lines.length > 1 ? `<>\n${indent(lines.join("\n"), "  ")}\n</>` : lines[0]
   const code = [
     [
-      ...(state.length > 0 ? [`import * as React from "react"`] : []),
+      ...(state.length > 0 ? [`"use client"\n\nimport * as React from "react"`] : []),
       ...tags.map(({ name }) => `import "${tagModule(name)}"`),
     ].join("\n"),
     ...(data.length > 0 ? [data.join("\n")] : []),

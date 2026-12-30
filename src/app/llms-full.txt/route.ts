@@ -2,7 +2,7 @@ import { DOCS, type DocsEntry } from "@/lib/docs"
 import { QUESTIONS } from "@/lib/questions"
 import { addCommand, GITHUB_URL, packageCommand, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
 import { SETUPS } from "@/lib/setup-script"
-import { codeOf, LOAD_SCRIPT, TAG_SETUPS, VUE_CONFIG } from "@/lib/tag-code"
+import { codeOf, loadScripts, LOAD_SCRIPT, TAG_SETUPS, VUE_CONFIG } from "@/lib/tag-code"
 import { FIELD_ATTRIBUTES, tagsOf } from "@/lib/tags"
 
 import registry from "../../../registry.json"
@@ -39,7 +39,8 @@ export function GET() {
     `> ${SITE_DESCRIPTION}`,
     `Source: ${GITHUB_URL}`,
     "## Set up the HTML tags",
-    `Laravel, HTML or PHP, once in the head of the page:\n\n${fence("html", LOAD_SCRIPT)}`,
+    `Laravel, HTML or PHP, in the head of the page. Each tag has a script with its name, without \`nui-\`:\n\n${fence("html", loadScripts("date-picker"))}`,
+    `Or all tags at once, about 250 KB gzipped:\n\n${fence("html", LOAD_SCRIPT)}`,
     `Vue, or React without shadcn/ui:\n\n${fence("bash", packageCommand())}`,
     `Vue also needs this:\n\n${fence("js", VUE_CONFIG)}`,
     `Every field takes:\n\n${FIELD_ATTRIBUTES.map(([name, type, about]) => `- ${name} (${type}): ${about}`).join("\n")}`,

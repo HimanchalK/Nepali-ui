@@ -31,10 +31,12 @@ npx shadcn@latest add @nepali/nepali-date-picker
 For a page without a build step, in Laravel, PHP or HTML:
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/index.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/date-picker.js"></script>
 
 <nui-date-picker name="date" required></nui-date-picker>
 ```
+
+Each tag has a script of its own. `elements/index.js` loads them all, about 250 KB gzipped, against 98 KB for the date picker.
 
 **Using it already?** 0.2.1 fixes many fields: dates typed with spaces, pasted amounts and codes, photos that were still opening, and more. The [changelog](CHANGELOG.md) names each one.
 
