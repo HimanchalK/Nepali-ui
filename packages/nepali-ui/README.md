@@ -1,6 +1,6 @@
 # @himanchal/nepali-ui
 
-Functions and form fields for Nepal in any project: Bikram Sambat dates, rupees, phone numbers, addresses, Nepali text and Preeti. No framework needed.
+A Nepali date picker (Bikram Sambat, BS), a BS to AD converter and form fields for Nepal, for Laravel, Vue, React, plain HTML and Node.js: rupees, phone numbers, addresses, Nepali text and Preeti to Unicode. No framework needed. [Try every field](https://nepali-ui.vercel.app/docs/components).
 
 ```bash
 npm install @himanchal/nepali-ui
@@ -49,6 +49,7 @@ Or `import "@himanchal/nepali-ui/elements"`, or one tag, such as `import "@himan
 
 ## Good to know
 
+- [Common questions](https://nepali-ui.vercel.app/docs/questions), such as how to save a BS date in a database.
 - Works in browsers, Node.js and on servers, with `import` and `require`. Types are included.
 - `convertADToBS` and `convertBSToAD` count months from 0, like `Date`. `toBS` and `toAD` don't: `"2083-01-01"` is 1 Baishakh.
 - Using React and shadcn/ui? The [components](https://nepali-ui.vercel.app/docs) bring these functions with them.

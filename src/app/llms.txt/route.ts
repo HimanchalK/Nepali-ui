@@ -32,6 +32,8 @@ Laravel, Vue, PHP, plain HTML, or React without shadcn/ui: the same fields are H
 
 Date components take and give an ordinary JavaScript Date at local midnight. Months of BS dates count from 0. Set \`locale="ne"\` for Nepali words and digits. The source and every item are on [GitHub](${GITHUB_URL}).
 
+All of it in one file, with the code of every field for each framework: ${SITE_URL}/llms-full.txt
+
 ${groups.join("\n\n")}
 `
   return new Response(text, {

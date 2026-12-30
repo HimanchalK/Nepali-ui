@@ -115,7 +115,7 @@ export const DOCS: {
         fullTitle: "Nepali Date Picker",
         searchTitle: "Nepali Date Picker for React, Vue and Laravel",
         description:
-          "Pick one Bikram Sambat date, or a range of them, from a calendar.",
+          "Pick one Bikram Sambat (BS) date, or a range of them, from a calendar.",
         sample: "मिति",
         sampleToday: "yyyy LLLL d",
         keywords: "miti मिति din दिन bida बिदा leave booking range bs datepicker",
@@ -632,6 +632,15 @@ export const DOCS: {
     title: "About",
     pages: [
       {
+        href: "/docs/questions",
+        title: "Questions",
+        fullTitle: "Common Questions",
+        searchTitle: "Nepali Date Picker and BS Date Questions",
+        description:
+          "Short answers about Nepali dates, rupees, addresses and Preeti in React, Laravel, Vue, HTML and JavaScript.",
+        keywords: "faq help prashna प्रश्न how which database save store free license angular react native",
+      },
+      {
         href: "/docs/versions",
         title: "Versions and support",
         fullTitle: "Versions, Browsers and Support",
@@ -692,7 +701,7 @@ const page = (href: string) => DOCS_PAGES.find((page) => page.href === href)!
 
 /** The links of the menu that are in no group. */
 export const MENU_TOP = ["/docs", "/docs/components", "/docs/npm"].map(page)
-export const MENU_END = ["/docs/versions", "/docs/sources"].map(page)
+export const MENU_END = ["/docs/questions", "/docs/versions", "/docs/sources"].map(page)
 
 /** The pages before and after one, in the order of the menu. */
 export function neighbours(href: string, forTags: boolean) {
@@ -721,12 +730,20 @@ export function docsTrail(href: string): { title: string; href: string }[] {
   ]
 }
 
+/** For whom a page is, after its description in a search result. Left out where it does not fit. */
+function searchDescription(page: DocsEntry) {
+  const isItem = /^\/docs\/(components|blocks)\//.test(page.href)
+  if (!isItem) return page.description
+  const long = `${page.description} Free, for React${page.tag ? ", Vue, Laravel and HTML" : " with shadcn/ui"}.`
+  return long.length <= 160 ? long : page.description
+}
+
 /** The picture that is shown with a shared link. Drawn in `app/og`. */
 export const shareImage = (href: string) => `/og${href}.png`
 
 export function docsMetadata(href: string): Metadata {
   const page = DOCS_PAGES.find((page) => page.href === href)!
-  const { description } = page
+  const description = searchDescription(page)
   const heading = page.fullTitle ?? page.title
   const isComponent = href.startsWith("/docs/components/")
   // As many of the frameworks as a result of Google shows whole.

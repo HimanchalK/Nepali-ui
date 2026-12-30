@@ -5,7 +5,10 @@ import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
 import { START_HERE } from "@/lib/docs"
 
-export const metadata: Metadata = { title: "Page Not Found" }
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  alternates: { canonical: null },
+}
 
 const link =
   "press inline-flex h-12 items-center rounded-lg px-5 font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"

@@ -10,6 +10,7 @@ export const AUTHOR = {
   name: "Himanchal Khatiwada",
   url: "https://himanchalk.com.np",
 }
+export const AUTHOR_GITHUB = "https://github.com/HimanchalK"
 
 export const GITHUB_REPO = "HimanchalK/Nepali-ui"
 export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`

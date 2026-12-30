@@ -6,6 +6,14 @@ import { cn } from "@/lib/utils"
 const link =
   "rounded-sm text-foreground underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
 
+/** What many people search for, and would not find in the menu. */
+const POPULAR = [
+  ["BS to AD converter", "/docs/components/date-converter"],
+  ["Preeti to Unicode", "/docs/text-functions"],
+  ["Nepali date functions", "/docs/date-functions"],
+  ["common questions", "/docs/questions"],
+] as const
+
 export function Footer({ className }: { className?: string }) {
   return (
     <footer
@@ -14,6 +22,17 @@ export function Footer({ className }: { className?: string }) {
         className
       )}
     >
+      <p className="w-full">
+        Popular:{" "}
+        {POPULAR.map(([title, href], i) => (
+          <span key={href}>
+            {i > 0 && ", "}
+            <Link href={href} prefetch={false} className={link}>
+              {title}
+            </Link>
+          </span>
+        ))}
+      </p>
       <p>
         Made in Nepal by{" "}
         <a href="https://himanchalk.com.np" rel="author" className={link}>
