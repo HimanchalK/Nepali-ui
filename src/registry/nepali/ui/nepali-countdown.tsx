@@ -41,6 +41,25 @@ const UNITS = [
   { ms: 1000, one: "second", many: "seconds", ne: "सेकेन्ड" },
 ] as const
 
+/** The date and time on the clock of a time zone, counted as if it were UTC. */
+function readClock(moment: number, timeZone: string) {
+  const [month, day, year, ...time] = new Date(moment)
+    .toLocaleString("en-US", { timeZone, hourCycle: "h23" })
+    .match(/\d+/g)!
+    .map(Number)
+  return Date.UTC(year, month - 1, day, ...time)
+}
+
+/** The moment a day begins in a time zone, whatever the clock of the reader does. */
+function startOfDayIn(day: Date, timeZone: string) {
+  const midnight = Date.UTC(day.getFullYear(), day.getMonth(), day.getDate())
+  const first = midnight - (readClock(midnight, timeZone) - midnight)
+  // Again, in case the clocks there changed in between.
+  const second = midnight - (readClock(first, timeZone) - first)
+  // Where they change at midnight, the day begins at one.
+  return readClock(second, timeZone) < midnight ? first : second
+}
+
 /** "SEE सुरु हुन १२ दिन बाँकी": the days or seconds that are left. */
 export function NepaliCountdown({
   until,
@@ -63,19 +82,18 @@ export function NepaliCountdown({
   const say = (unit: (typeof UNITS)[number], count: number) =>
     `${digits(count)} ${name(unit, count)}`
 
-  // A day is counted from midnight to midnight on the clock of the reader.
+  // Days are counted from midnight to midnight, on the clock of the reader.
   const local =
     now === null
       ? null
       : timeZone
         ? inTimeZone(new Date(now), timeZone)
         : new Date(now)
-  const left =
-    now === null || local === null
-      ? 0
-      : date.isDay
-        ? date.local.getTime() - local.getTime()
-        : date.moment.getTime() - now
+  const end =
+    date.isDay && timeZone
+      ? startOfDayIn(date.local, timeZone)
+      : date.moment.getTime()
+  const left = now === null ? 0 : end - now
   const days =
     local === null ? 0 : toDayNumber(date.local) - toDayNumber(local)
   const isDone = now !== null && left <= 0
@@ -103,6 +121,7 @@ export function NepaliCountdown({
   return (
     <Root
       data-slot="nepali-countdown"
+      lang={locale}
       role="timer"
       title={now === null ? undefined : inFull}
       className={cn("tabular-nums", className)}

@@ -133,7 +133,11 @@ export function NepaliAddressSearch({
   }
 
   return (
-    <div data-slot="address-search" className={cn("relative", className)}>
+    <div
+      data-slot="address-search"
+      lang={locale}
+      className={cn("relative", className)}
+    >
       <InputGroup>
         <InputGroupAddon>
           <SearchIcon aria-hidden />

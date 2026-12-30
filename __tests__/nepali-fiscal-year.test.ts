@@ -6,6 +6,8 @@ import {
   formatFiscalYear,
   getFiscalDate,
   getFiscalPeriod,
+  isPeriod,
+  isSamePeriod,
 } from "@/registry/nepali/lib/nepali-fiscal-year"
 
 const ad = (y: number, m: number, d: number) => new Date(y, m - 1, d)
@@ -50,4 +52,20 @@ it("names periods", () => {
 
   const from = ad(2026, 7, 17)
   expect(formatFiscalPeriod({ from, to: ad(2026, 7, 18) })).toBe(`${formatBSDate(from, "LLL dd, y")} - Shr 02, 2083`)
+})
+
+it("takes a missing or invalid date for none", () => {
+  const ok = getFiscalPeriod("year", 2083)!
+  const bad = new Date("")
+  for (const period of [null, undefined, { from: null, to: null }, { from: ok.from }, { from: bad, to: bad }, { from: ok.from, to: bad }, { from: bad, to: ok.to }]) {
+    const given = period as unknown as typeof ok
+    expect(isPeriod(given)).toBe(false)
+    expect(formatFiscalPeriod(given)).toBe("")
+    expect(isSamePeriod(given, given)).toBe(false)
+    expect(isSamePeriod(ok, given)).toBe(false)
+  }
+  expect(getFiscalDate(null)).toBeNull()
+  expect(isSamePeriod(ok, { ...ok })).toBe(true)
+  expect(formatFiscalPeriod({ from: ad(1900, 1, 1), to: ad(1900, 2, 1) })).toBe("")
+  for (const year of [FIRST_FISCAL_YEAR, LAST_FISCAL_YEAR]) expect(formatFiscalPeriod(getFiscalPeriod("year", year))).toMatch(/^FY /)
 })

@@ -218,6 +218,7 @@ export function NepaliCitizenshipInput(props: NepaliCitizenshipInputProps) {
       id={id}
       disabled={disabled}
       aria-describedby={ariaDescribedby}
+      lang={locale}
       data-slot="nepali-citizenship-input"
       className={cn(
         "w-full min-w-0",

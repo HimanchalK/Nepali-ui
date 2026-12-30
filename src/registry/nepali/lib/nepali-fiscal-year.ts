@@ -53,9 +53,16 @@ export function getFiscalPeriod(
   return from && to && { from, to }
 }
 
+const isDate = (date?: Date | null) => !!date && !Number.isNaN(date.getTime())
+
+/** Whether both ends are there. An empty column of a database gives neither. */
+export const isPeriod = (
+  period?: { from?: Date | null; to?: Date | null } | null
+): period is FiscalPeriod => isDate(period?.from) && isDate(period?.to)
+
 /** Fiscal year, quarter and month of a date, or null if out of range. */
-export function getFiscalDate(date: Date) {
-  const bs = convertADToBS(date)
+export function getFiscalDate(date?: Date | null) {
+  const bs = date && convertADToBS(date)
   if (!bs) return null
   const year = bs.month < 3 ? bs.year - 1 : bs.year
   if (year < FIRST_FISCAL_YEAR || year > LAST_FISCAL_YEAR) return null
@@ -81,12 +88,15 @@ export function fiscalMonthName(n: number, locale: NepaliLocale = "en") {
 
 /**
  * "FY 2083/84", "Q1 2083/84" or "Shrawan 2083" when the dates are exactly that
- * period, and the two dates otherwise.
+ * period, and the two dates otherwise. Returns "" if a date is missing, invalid
+ * or out of range.
  */
 export function formatFiscalPeriod(
-  { from, to }: FiscalPeriod,
+  period: FiscalPeriod | null | undefined,
   locale: NepaliLocale = "en"
 ): string {
+  if (!isPeriod(period)) return ""
+  const { from, to } = period
   const start = getFiscalDate(from)
   if (start) {
     const { year, quarter, month } = start
@@ -104,14 +114,15 @@ export function formatFiscalPeriod(
       return formatBSDate(from, locale === "ne" ? "y MMMM" : "MMMM y", locale)
     }
   }
-  return [from, to]
-    .map((date) => formatBSDate(date, "LLL dd, y", locale))
-    .join(" - ")
+  const ends = [from, to].map((date) => formatBSDate(date, "LLL dd, y", locale))
+  return ends.every(Boolean) ? ends.join(" - ") : ""
 }
 
 /** Whether two periods cover the same days, whatever their time of day. */
 export function isSamePeriod(a: FiscalPeriod, b: FiscalPeriod) {
   return (
+    isPeriod(a) &&
+    isPeriod(b) &&
     a.from.toDateString() === b.from.toDateString() &&
     a.to.toDateString() === b.to.toDateString()
   )

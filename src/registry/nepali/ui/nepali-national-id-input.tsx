@@ -139,6 +139,7 @@ export function NepaliNationalIdInput(props: NepaliNationalIdInputProps) {
       <Input
         ref={inputRef}
         id={id}
+        lang={locale}
         type="text"
         inputMode="numeric"
         // Browsers have no name for this number, and would offer another one.

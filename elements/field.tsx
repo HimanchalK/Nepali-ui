@@ -35,10 +35,17 @@ export abstract class Field extends BaseElement {
   private committed = ""
   private dirty = false
   private off = false
+  /** Something is typed that the value does not have, such as half a date. */
+  private half = false
+  /** A framework may write a new value back at once. That is no order to clear the text. */
+  private echo = false
   private version = 0
+  private drawing = false
 
   constructor() {
     super()
+    // Before the component reads it, and calls `picked` if it is a value.
+    this.root.addEventListener("input", () => (this.half = this.typed), true)
     // The fields inside have events of their own. Only ours may get out.
     this.root.addEventListener("input", (event) => {
       event.stopPropagation()
@@ -53,7 +60,9 @@ export abstract class Field extends BaseElement {
       this.validateLater()
       const next = (event as FocusEvent).relatedTarget as Node | null
       // A picker loses a button it removes; only a typed field waits to be left.
-      if (this.typed && !this.root.contains(next)) this.commit()
+      if (!this.typed || this.root.contains(next)) return
+      this.half = false
+      this.commit()
     })
     this.root.addEventListener("keydown", (event) => this.enter(event as KeyboardEvent))
     // A component may find text wrong, and say so to its own field, at any time.
@@ -198,12 +207,15 @@ export abstract class Field extends BaseElement {
   private put(text: string) {
     const next = text ? this.read(text) : ""
     // Half-typed text, which is not in the value, gives way to what is written.
-    const halfTyped = !this.current && Boolean(this.text)
+    const halfTyped = this.half || (!this.current && Boolean(this.text))
     // Otherwise writing the same value again changes nothing.
-    if (next === this.current && (next || !halfTyped)) return
+    if (next === this.current && (next || !halfTyped || this.echo)) return
+    const focused = halfTyped && this.root.activeElement
     if (halfTyped) this.version++
+    this.half = false
     this.current = this.committed = next
     this.draw()
+    if (focused) this.focus()
   }
 
   /** So that the same text counts as new: a file may change and keep its name. */
@@ -213,10 +225,18 @@ export abstract class Field extends BaseElement {
 
   /** The user chose or typed a new value. */
   protected picked(next: string) {
+    // A field that is taken out while it has the focus is left, and reads its text.
+    if (this.drawing) return
+    this.half = false
     if (next === this.current) return
     this.current = next
     this.dirty = true
+    this.echo = true
+    setTimeout(() => (this.echo = false))
     this.draw()
+    // It hands the focus on, so Firefox never sees it left, and would keep the
+    // message over the page.
+    this.root.querySelector("input.sr-only")?.dispatchEvent(new Event("blur"))
     this.dispatchEvent(new Event("input", { bubbles: true, composed: true }))
     if (!this.typed) this.commit()
   }
@@ -231,18 +251,30 @@ export abstract class Field extends BaseElement {
   private enter(event: KeyboardEvent) {
     if (!(this.typed || this.sendsOnEnter) || event.key !== "Enter" || event.isComposing || event.defaultPrevented) return
     if ((event.target as HTMLElement).tagName !== "INPUT") return
-    this.commit()
-    const form = this.internals.form
-    if (!form) return
-    const button = Array.from(form.elements).find(
-      (el) => (el as HTMLButtonElement).type === "submit"
-    ) as HTMLButtonElement | undefined
-    // After the component's own handler has tidied the text.
+    // After the component's own handler has tidied the text, and the page's have
+    // had their say.
     setTimeout(() => {
+      if (event.defaultPrevented) return
+      this.commit()
+      const form = this.internals.form
+      if (!form) return
       this.validate()
+      const fields = Array.from(form.elements) as HTMLInputElement[]
+      const button =
+        fields.find((field) => field.type === "submit") ??
+        // Not in the list of the form's fields.
+        form.querySelector<HTMLInputElement>("input[type=image]")
       if (button) button.click()
-      else form.requestSubmit()
+      // As the HTML standard has it: without a button, only a single field sends.
+      else if (fields.filter(Field.isTyped).length < 2) form.requestSubmit()
     })
+  }
+
+  /** Whether Enter in it sends the form. */
+  static isTyped(field: Element) {
+    return field instanceof Field
+      ? (field.typed || field.sendsOnEnter) && !field.root.querySelector("textarea")
+      : TYPED.test((field as HTMLInputElement).type)
   }
 
   protected draw() {
@@ -255,7 +287,12 @@ export abstract class Field extends BaseElement {
         texts((this.getAttribute(name)?.split(/\s+/) ?? []).map((id) => document.getElementById(id)))
       const name = textOf("aria-labelledby") || this.getAttribute("aria-label") || texts(this.internals.labels)
       const label = [name, textOf("aria-describedby")].filter(Boolean).join(", ") || undefined
-      render(<Keyed key={this.version}>{this.view(this.current, label)}</Keyed>, this.root)
+      this.drawing = true
+      try {
+        render(<Keyed key={this.version}>{this.view(this.current, label) ?? <span />}</Keyed>, this.root)
+      } finally {
+        this.drawing = false
+      }
       // For what has no prop for a label.
       const target = this.labels ?? (this.typed ? TEXT_FIELD : "")
       const element = target && this.root.querySelector(target)
@@ -285,12 +322,19 @@ export abstract class Field extends BaseElement {
       this.root.querySelector<HTMLElement>(
         "select:invalid:enabled, input:invalid:enabled:not([type=hidden]):not(.sr-only), textarea:invalid:enabled"
       ) ??
-      this.root.querySelector<HTMLElement>("select:enabled, input:not([type=hidden]):not(.sr-only), textarea, button")
+      this.root.querySelector<HTMLElement>("select:enabled, input:enabled:not([type=hidden]):not(.sr-only), textarea:enabled") ??
+      // Safari's engine draws the message in place of what is in its anchor, also
+      // of a button or of the tag itself. An input has nothing to lose.
+      this.root.querySelector<HTMLElement>("input.sr-only") ??
+      this.root.querySelector<HTMLElement>("button") ??
+      this.root.querySelector<HTMLElement>("*")
     this.internals.setValidity(problem?.flags ?? {}, problem?.message, anchor ?? undefined)
   }
 }
 
 const TEXT_FIELD = "input:not([type=hidden]), textarea"
+/** The inputs that "block implicit submission", in the words of the standard. */
+const TYPED = /^(text|search|tel|url|email|password|date|month|week|time|datetime-local|number)$/
 
 function Keyed({ children }: { children?: ComponentChild }) {
   return <>{children}</>

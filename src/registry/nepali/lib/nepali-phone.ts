@@ -66,8 +66,9 @@ export function formatPhone(
   const number = phone && nationalNumber(phone)
   if (!number) return ""
   const mobile = MOBILE.test(number)
-  // Kathmandu Valley's area code is 1. All others have two digits.
-  const split = mobile ? 3 : number[0] === "1" ? 1 : 2
+  // Kathmandu Valley's area code is 1, and its numbers start with 2 to 6. All
+  // others have two digits, also 10 and 11.
+  const split = mobile ? 3 : /^1[2-6]/.test(number) ? 1 : 2
   const local = `${number.slice(0, split)}-${number.slice(split)}`
   const text = international
     ? `+977 ${local}`

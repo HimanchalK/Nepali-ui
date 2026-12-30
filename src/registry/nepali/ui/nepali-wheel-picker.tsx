@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { format, startOfDay } from "date-fns"
+import { format, isValid, startOfDay } from "date-fns"
 
 import { buttonVariants } from "@/components/ui/button"
 import {
@@ -73,6 +73,30 @@ const LAST_DATE = convertBSToAD({
 })!
 const START = convertBSToAD({ year: 2060, month: 0, day: 1 })!
 
+/** The date, or undefined for none, as an empty column of a database gives. */
+const known = (date?: Date | null) => (date && isValid(date) ? date : undefined)
+
+/** Whether a field is disabled, by itself or by a fieldset around it. */
+function useIsDisabled(ref: React.RefObject<HTMLInputElement | null>) {
+  const subscribe = React.useCallback(
+    (onChange: () => void) => {
+      const observer = new MutationObserver(onChange)
+      let fieldset = ref.current?.closest("fieldset")
+      while (fieldset) {
+        observer.observe(fieldset, { attributeFilter: ["disabled"] })
+        fieldset = fieldset.parentElement?.closest("fieldset")
+      }
+      return () => observer.disconnect()
+    },
+    [ref]
+  )
+  return React.useSyncExternalStore(
+    subscribe,
+    () => ref.current?.matches(":disabled") ?? false,
+    () => false
+  )
+}
+
 /**
  * Bikram Sambat date on three wheels: year, month and day. Quicker than a
  * calendar for a date of birth, most of all on a phone.
@@ -85,10 +109,10 @@ export function NepaliWheelPicker(props: NepaliWheelPickerProps) {
     value,
     defaultValue,
     onValueChange,
-    min = FIRST_DATE,
-    max = LAST_DATE,
+    min,
+    max,
     startAt,
-    disabled,
+    disabled: isTurnedOff,
     locale = "en",
     className,
     "aria-label": ariaLabel,
@@ -100,15 +124,18 @@ export function NepaliWheelPicker(props: NepaliWheelPickerProps) {
   const inputRef = React.useRef<HTMLInputElement>(null)
   const groupRef = React.useRef<HTMLDivElement>(null)
   const [internal, setInternal] = React.useState(defaultValue)
-  const date = ("value" in props ? value : internal) ?? undefined
+  const date = known("value" in props ? value : internal)
+  const disabled = useIsDisabled(inputRef) || isTurnedOff
   useFormReset(inputRef, () => setInternal(defaultValue))
 
-  const first = startOfDay(min < FIRST_DATE ? FIRST_DATE : min)
-  const last = startOfDay(max > LAST_DATE ? LAST_DATE : max)
+  const from = known(min) ?? FIRST_DATE
+  const until = known(max) ?? LAST_DATE
+  const first = startOfDay(from < FIRST_DATE ? FIRST_DATE : from)
+  const last = startOfDay(until > LAST_DATE ? LAST_DATE : until)
   const keepWithin = (date: Date) =>
     date < first ? first : date > last ? last : date
   /** Where the wheels stand: at the date, or where they start. */
-  const shown = convertADToBS(keepWithin(date ?? startAt ?? START))!
+  const shown = convertADToBS(keepWithin(date ?? known(startAt) ?? START))!
 
   function setDate(next: Date | undefined) {
     setInternal(next)
@@ -155,6 +182,7 @@ export function NepaliWheelPicker(props: NepaliWheelPickerProps) {
       ref={groupRef}
       id={id}
       data-slot="nepali-wheel-picker"
+      lang={locale}
       role="group"
       aria-label={ariaLabel ?? (ariaLabelledby ? undefined : text.label)}
       aria-labelledby={ariaLabelledby}
@@ -206,6 +234,7 @@ export function NepaliWheelPicker(props: NepaliWheelPickerProps) {
             key={key}
             label={text[key]}
             isChosen={date !== undefined}
+            isInvalid={ariaInvalid}
             disabled={disabled}
             {...wheel}
           />
@@ -227,7 +256,7 @@ export function NepaliWheelPicker(props: NepaliWheelPickerProps) {
             ?.focus()
         }
         required={required}
-        disabled={disabled}
+        disabled={isTurnedOff}
       />
     </div>
   )
@@ -248,6 +277,7 @@ function Wheel({
   items,
   index,
   isChosen,
+  isInvalid,
   disabled,
   onTurn,
 }: {
@@ -256,6 +286,8 @@ function Wheel({
   index: number
   /** False while there is no date, and the wheel only stands somewhere. */
   isChosen: boolean
+  /** Said by each wheel, as a group can't say it. */
+  isInvalid?: boolean
   disabled?: boolean
   onTurn: (index: number) => void
 }) {
@@ -391,6 +423,7 @@ function Wheel({
       role="listbox"
       tabIndex={disabled ? -1 : 0}
       aria-label={label}
+      aria-invalid={isInvalid}
       aria-disabled={disabled}
       aria-activedescendant={`${id}-${index}`}
       onKeyDown={disabled ? undefined : handleKeyDown}

@@ -13,12 +13,12 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import {
-  formatBSDate,
   inTimeZone,
   toDateText,
   toRangeText,
   type DateRangeText,
 } from "@/registry/nepali/lib/nepali-date"
+import { nepaliDateLib } from "@/registry/nepali/lib/nepali-date-lib"
 import {
   RANGE_PRESETS,
   getPresetRange,
@@ -36,6 +36,7 @@ import {
   DateLeaf,
   FormValue,
   useValue,
+  showDate,
 } from "@/registry/nepali/ui/nepali-picker-parts"
 
 /** Any calendar prop (disabled, captionLayout, startMonth...) can be passed. */
@@ -118,6 +119,7 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
       <PopoverTrigger
         ref={triggerRef}
         id={id}
+        lang={locale}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
         // A label replaces the text of a button, so read the date after it.
@@ -133,7 +135,7 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
       >
         <DateLeaf date={date} locale={locale} />
         <span id={valueId} className="truncate">
-          {date ? formatBSDate(date, dateFormat, locale) : placeholder}
+          {date ? showDate(date, dateFormat, locale) : placeholder}
         </span>
         <ChevronDownIcon className="ml-auto text-muted-foreground" />
       </PopoverTrigger>
@@ -201,19 +203,33 @@ const DEFAULT_SHORTCUTS: RangePreset[] = [
   "this-fiscal-year",
 ]
 
+/** Whether the calendar doesn't let one pick a day, or go to its month. */
+export function isBlocked(
+  date: Date,
+  {
+    disabled,
+    startMonth,
+    endMonth,
+  }: Pick<NepaliCalendarProps, "disabled" | "startMonth" | "endMonth">
+): boolean {
+  if (startMonth && date < nepaliDateLib.startOfMonth!(startMonth)) return true
+  if (endMonth && date > nepaliDateLib.endOfMonth!(endMonth)) return true
+  return Boolean(disabled && dateMatchModifiers(date, disabled))
+}
+
 /** Beside the calendar, or above it on a narrow screen. Only rendered in an open popover. */
 function Shortcuts({
   shortcuts,
   range,
   onSelect,
-  calendarProps: { locale = "en", disabled, today: givenToday, timeZone },
+  calendarProps: { locale = "en", today: givenToday, timeZone, ...limits },
 }: {
   shortcuts: readonly (RangePreset | RangeShortcut)[]
   range?: DateRange
   onSelect: (range: NepaliDateRange) => void
   calendarProps: Pick<
     NepaliCalendarProps,
-    "locale" | "disabled" | "today" | "timeZone"
+    "locale" | "disabled" | "startMonth" | "endMonth" | "today" | "timeZone"
   >
 }) {
   const [now] = React.useState(() => new Date())
@@ -232,9 +248,7 @@ function Shortcuts({
           : shortcut.range(today)
         const days =
           whole &&
-          trimRange(whole, (date) =>
-            Boolean(disabled && dateMatchModifiers(date, disabled))
-          )
+          trimRange(whole, (date) => isBlocked(date, limits))
         const isChosen =
           range?.from && range.to && days
             ? isSameDay(range.from, days.from) && isSameDay(range.to, days.to)
@@ -295,6 +309,7 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
       <PopoverTrigger
         ref={triggerRef}
         id={id}
+        lang={locale}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
         // A label replaces the text of a button, so read the date after it.
@@ -313,7 +328,7 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
           {range?.from
             ? [range.from, range.to]
                 .filter((date) => date !== undefined)
-                .map((date) => formatBSDate(date, dateFormat, locale))
+                .map((date) => showDate(date, dateFormat, locale))
                 // One day, as after the first click, is written once.
                 .filter((text, i, all) => text !== all[i - 1])
                 .join(" - ")

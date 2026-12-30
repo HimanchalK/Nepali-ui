@@ -5,6 +5,7 @@ import { render, type ComponentChild } from "preact"
 import type { NepaliLocale } from "@/registry/nepali/lib/nepali-date"
 
 import { BaseElement, localeOf, upgrade } from "./base"
+import { readJSON } from "./json"
 
 export const isObject = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === "object"
@@ -138,7 +139,8 @@ export function written({ data = [], attributes = [], view }: Shown, attach?: (h
         return this["given"][name]
       },
       set(this: Shows, value: unknown) {
-        this["given"][name] = value
+        // Text that is no JSON is no data either, and is reported when it is drawn.
+        this["given"][name] = readJSON(value)
         this["later"]()
       },
     })

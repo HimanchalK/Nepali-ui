@@ -28,6 +28,7 @@ import {
 } from "@/registry/nepali/lib/nepali-leave"
 import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
 import { NepaliDateRangePicker } from "@/registry/nepali/ui/nepali-date-picker"
+import { known } from "@/registry/nepali/ui/nepali-picker-parts"
 
 export interface NepaliLeaveRequestProps
   extends Omit<React.ComponentProps<"fieldset">, "children" | "defaultValue" | "ref"> {
@@ -135,7 +136,7 @@ export function NepaliLeaveRequest(props: NepaliLeaveRequestProps) {
   const ref = React.useRef<HTMLFieldSetElement>(null)
   const [internal, setInternal] = React.useState(defaultValue)
   useFormReset(ref, () => setInternal(defaultValue))
-  const range = ("value" in props ? value : internal) ?? undefined
+  const range = known("value" in props ? value : internal)
 
   const count = countLeaveDays(range ?? {}, policy)
   const rows = count.status === "invalid" ? [] : toRows(count.leftOut, locale)
@@ -150,6 +151,7 @@ export function NepaliLeaveRequest(props: NepaliLeaveRequestProps) {
       aria-label={text.group}
       {...fieldsetProps}
       ref={ref}
+      lang={locale}
       data-slot="nepali-leave-request"
       data-status={count.status}
       className={cn("w-full max-w-md min-w-0 space-y-4", className)}

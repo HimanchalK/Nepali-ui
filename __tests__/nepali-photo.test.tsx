@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { Activity, useState } from "react"
 import { act, fireEvent, render, screen } from "@testing-library/react"
 
 import {
@@ -357,6 +357,110 @@ describe("NepaliPhotoInput", () => {
     await choose("other.jpg")
     expect(screen.getByRole("alert")).toBeEmptyDOMElement()
     expect(inField()).toEqual(["other.jpg"])
+  })
+
+  describe("while a photo is opening", () => {
+    const start = (name: string) => {
+      const input = field()
+      input.files = [new File([""], name)] as never
+      fireEvent.change(input)
+    }
+
+    test("holds the form until it is ready, the first and the next", async () => {
+      setup()
+      expect(field()).toBeValid()
+      start("me.jpg")
+      expect(field().validationMessage).toBe("Opening the photo…")
+      await act(async () => void (await jest.advanceTimersByTimeAsync(1)))
+      expect(field().validationMessage).toBe("Preparing the photo…")
+      await settle()
+      expect(field()).toBeValid()
+      start("two.jpg")
+      expect(inField()).toEqual(["me.jpg"])
+      expect(field()).toBeInvalid()
+      start("three.jpg")
+      await settle()
+      expect(field()).toBeValid()
+      expect(inField()).toEqual(["three.jpg"])
+    })
+
+    test("lets go when it fails, is removed, or the form is reset", async () => {
+      const { container } = render(<form><NepaliPhotoInput {...FRAME} locale="ne" name="photo" /></form>)
+      start("me.broken")
+      expect(field().validationMessage).toBe("फोटो खुल्दै छ…")
+      await settle()
+      expect(field()).toBeValid()
+      start("me.jpg")
+      container.querySelector("form")!.reset()
+      act(() => void jest.advanceTimersByTime(0))
+      await settle()
+      expect(field()).toBeValid()
+      await choose("me.jpg")
+      start("two.jpg")
+      expect(field()).toBeInvalid()
+      fireEvent.click(button("हटाउनुहोस्"))
+      expect(field()).toBeValid()
+      await settle()
+      expect(field()).toBeValid()
+      expect(inField()).toEqual([])
+      expect(container.querySelector("[data-slot=photo-input]")).toHaveAttribute("lang", "ne")
+    })
+
+    test("lets go when React hides it and shows it again", async () => {
+      const tree = (mode: "visible" | "hidden") => (
+        <Activity mode={mode}><NepaliPhotoInput {...FRAME} name="photo" /></Activity>
+      )
+      const { rerender } = render(tree("visible"))
+      start("me.jpg")
+      rerender(tree("hidden"))
+      await settle()
+      rerender(tree("visible"))
+      await settle()
+      expect(field()).toBeValid()
+    })
+
+    test("does nothing more once it is gone", async () => {
+      const { unmount, onValueChange } = setup()
+      start("me.jpg")
+      unmount()
+      await settle()
+      expect(onValueChange).not.toHaveBeenCalled()
+    })
+  })
+
+  test("can not be used in a disabled fieldset, until it is enabled", async () => {
+    const tree = (disabled: boolean) => (
+      <fieldset disabled={disabled}><NepaliPhotoInput {...FRAME} name="photo" /></fieldset>
+    )
+    const { rerender } = render(tree(false))
+    await choose("me.jpg")
+    fireEvent.click(button("Zoom in"))
+    rerender(tree(true))
+    const before = left()
+    const tryAll = async () => {
+      fireEvent.keyDown(frame(), { key: "ArrowLeft" })
+      fireEvent.keyDown(frame(), { key: "+" })
+      for (const [type, clientX] of [["pointerdown", 0], ["pointermove", 30], ["pointerup", 30]] as const) {
+        const event = new MouseEvent(type, { bubbles: true, clientX, clientY: 0 })
+        Object.defineProperty(event, "pointerId", { value: 1 })
+        fireEvent(frame(), event)
+      }
+      const wheel = new WheelEvent("wheel", { ctrlKey: true, deltaY: -50, cancelable: true })
+      act(() => void frame().dispatchEvent(wheel))
+      // Not `fireEvent`, which also reaches a disabled button.
+      act(() => button("Zoom in").click())
+      fireEvent.drop(document.querySelector("[data-slot=photo-input-frame]")!, {
+        dataTransfer: { types: ["Files"], files: [new File([""], "dropped.png")] },
+      })
+      await settle()
+    }
+    await tryAll()
+    expect(left()).toBe(before)
+    expect(screen.getByRole("slider")).toHaveValue("1.15")
+    rerender(tree(false))
+    expect(inField()).toEqual(["me.jpg"])
+    await tryAll()
+    expect(inField()).toEqual(["dropped.jpg"])
   })
 
   test("takes a dropped photo", async () => {

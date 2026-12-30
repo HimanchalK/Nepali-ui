@@ -12,11 +12,13 @@ import {
   RUPEE_SIGN,
   amountInWords,
   cleanAmount,
+  roundAmount,
   formatAmount,
   groupDigits,
   parseAmount,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-amount"
+import { isPaste, putBack } from "@/registry/nepali/lib/put-back"
 import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
 
 export interface NepaliAmountInputProps {
@@ -85,7 +87,11 @@ export function NepaliAmountInput(props: NepaliAmountInputProps) {
   function handleChange(input: HTMLInputElement, inputType = "") {
     // The letters of "Rs." are dropped one by one. Drop its period with them,
     // or "Rs. 500" would be read as 0.50.
-    let typed = afterLetters.current && input.value === "." ? "" : input.value
+    if (afterLetters.current && input.value === ".") {
+      putBack(input, text)
+      return
+    }
+    let typed = input.value
     let caret = input.selectionStart ?? typed.length
     // Only a comma was deleted, and it would come straight back. Take the digit
     // beside it instead.
@@ -96,16 +102,14 @@ export function NepaliAmountInput(props: NepaliAmountInputProps) {
       if (inputType === "deleteContentBackward") caret--
       typed = typed.slice(0, caret) + typed.slice(caret + 1)
     }
-    const digits = cleanAmount(typed)
-    afterLetters.current = typed !== "" && !digits && text === ""
+    const digits = cleanAmount(isPaste(inputType) ? roundAmount(typed, paisa) : typed)
 
-    // Not an amount: put the old text back, with the caret where it was.
+    // Not an amount: put the old text back, and what was selected in it.
     if (digits === null || (!paisa && digits.includes("."))) {
-      input.value = text
-      const at = Math.max(0, text.length - (typed.length - caret))
-      input.setSelectionRange(at, at)
+      afterLetters.current = putBack(input, text) && !/\d/.test(digits ?? "")
       return
     }
+    afterLetters.current = typed !== "" && !digits
 
     // Commas move while typing. Keep the caret before the same digits.
     const next = groupDigits(digits, locale)
@@ -127,6 +131,7 @@ export function NepaliAmountInput(props: NepaliAmountInputProps) {
 
   return (
     <div
+      lang={locale}
       data-slot="amount-input"
       className={cn("flex w-full flex-col gap-1.5", className)}
     >

@@ -96,9 +96,10 @@ export function NepaliCodeInput(props: NepaliCodeInputProps) {
 
   function handleChange(input: HTMLInputElement) {
     // Also from a whole message: "Your code is 123456."
-    const next = fromDevanagariDigits(input.value)
-      .replace(/\D/g, "")
-      .slice(0, length)
+    const typed = fromDevanagariDigits(input.value).replace(/\D/g, "")
+    // A whole code that is pasted takes the place of what is there.
+    const added = typed.startsWith(code) ? typed.slice(code.length) : ""
+    const next = (added.length >= length ? added : typed).slice(0, length)
     if (next === code) return
     setInternal(next)
     onValueChange?.(next)
@@ -112,6 +113,7 @@ export function NepaliCodeInput(props: NepaliCodeInputProps) {
 
   return (
     <div
+      lang={locale}
       data-slot="nepali-code-input"
       className={cn("w-fit max-w-full", className)}
     >
@@ -147,7 +149,6 @@ export function NepaliCodeInput(props: NepaliCodeInputProps) {
         />
         <div
           aria-hidden
-          lang={locale}
           className="flex gap-1.5 group-has-disabled:opacity-50 sm:gap-2"
         >
           {Array.from({ length }, (_, i) => (

@@ -117,3 +117,59 @@ describe("NepaliWheelPicker", () => {
     expect(new FormData(container.querySelector("form")!).get("dob")).toBeNull()
   })
 })
+
+describe("odd input", () => {
+  const BAD = new Date("")
+  it("takes an invalid date for none", () => {
+    for (const prop of ["value", "defaultValue", "startAt", "min", "max"]) {
+      const { container, unmount } = render(<form><NepaliWheelPicker name="dob" required {...{ [prop]: BAD }} /></form>)
+      expect(screen.getByText("Turn the wheels to choose")).toBeInTheDocument()
+      expect(new FormData(container.querySelector("form")!).get("dob")).toBe("")
+      expect(container.querySelector("form")!.checkValidity()).toBe(false)
+      unmount()
+    }
+    const { last } = setup({ defaultValue: BAD })
+    key("Day", "ArrowDown")
+    expect(last()).toBe("2060-01-02")
+  })
+  it("says that it is wrong", () => {
+    const { container } = setup({ locale: "ne", "aria-invalid": true })
+    expect(screen.getAllByRole("listbox").map((list) => list.getAttribute("aria-invalid"))).toEqual(["true", "true", "true"])
+    expect(container.firstElementChild).toHaveAttribute("lang", "ne")
+  })
+  it.each([false, true])("stops in a disabled fieldset, and turns again after (shadow root: %s)", async (isShadow) => {
+    const change = jest.fn()
+    const host = document.body.appendChild(document.createElement("div"))
+    const container = isShadow ? host.attachShadow({ mode: "open" }).appendChild(document.createElement("div")) : host
+    const view = (disabled: boolean, own = false) => (
+      <fieldset disabled={disabled}><fieldset><NepaliWheelPicker defaultValue={bs(2060, 1, 1)} disabled={own} onValueChange={change} /></fieldset></fieldset>
+    )
+    const { rerender, unmount } = render(view(true), { container, baseElement: container })
+    const day = () => container.querySelector<HTMLElement>("[role=listbox][aria-label=Day]")!
+    const turn = () => {
+      fireEvent.keyDown(day(), { key: "ArrowDown" })
+      fireEvent.click(day().children[4])
+      fireEvent.touchStart(day())
+      day().scrollTop = 8 * 40
+      fireEvent(day(), new Event("scrollend"))
+      return change.mock.calls.length
+    }
+    expect(day()).toHaveAttribute("tabindex", "-1")
+    expect(day()).toHaveAttribute("aria-disabled", "true")
+    expect(turn()).toBe(0)
+    // By a script, which React doesn't know of.
+    const fieldset = container.querySelector("fieldset")!
+    await act(async () => void (fieldset.disabled = false))
+    expect(day()).toHaveAttribute("tabindex", "0")
+    expect(turn()).toBe(3)
+    await act(async () => void (fieldset.disabled = true))
+    expect(turn()).toBe(3)
+    await act(async () => rerender(view(false, true)))
+    await act(async () => void (fieldset.disabled = false))
+    expect(turn()).toBe(3)
+    await act(async () => rerender(view(false)))
+    expect(day()).toHaveAttribute("tabindex", "0")
+    unmount()
+    host.remove()
+  })
+})

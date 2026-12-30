@@ -60,7 +60,7 @@ export interface NepaliPostalCodeInputProps {
    */
   value?: NepaliAddress | null
   defaultValue?: NepaliAddress
-  /** Called once a whole code is typed, and with {} when it is taken out. */
+  /** Called once a whole code is typed, and with {} when it is taken out or wrong. */
   onValueChange?: (value: NepaliAddress) => void
   /** Show the code of the ward, with 7 digits. Many forms abroad take only 5. */
   ward?: boolean
@@ -156,7 +156,13 @@ export function NepaliPostalCodeInput(props: NepaliPostalCodeInputProps) {
 
   function finishTyping() {
     setTyping(false)
-    if (typed === undefined || isWrong) return
+    if (typed === undefined) return
+    if (isWrong) {
+      // The text stays, to be corrected, but the address before it is gone.
+      setDraft({ digits: typed })
+      if (place) change({})
+      return
+    }
     setDraft(undefined)
     if (typed === "" && place) change({})
   }
@@ -187,7 +193,7 @@ export function NepaliPostalCodeInput(props: NepaliPostalCodeInputProps) {
     (showPlace && isWhole && formatShortAddress(address, locale))
 
   return (
-    <div data-slot="nepali-postal-code-input" className={cn("w-full", className)}>
+    <div lang={locale} data-slot="nepali-postal-code-input" className={cn("w-full", className)}>
       <InputGroup>
         <InputGroupInput
           ref={inputRef}

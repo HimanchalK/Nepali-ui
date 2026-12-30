@@ -136,6 +136,7 @@ export function NepaliOpeningHours({
   return (
     <section
       data-slot="nepali-opening-hours"
+      lang={locale}
       data-status={state?.status}
       aria-label={text.label}
       aria-busy={state === null || undefined}

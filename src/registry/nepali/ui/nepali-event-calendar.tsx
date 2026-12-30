@@ -216,11 +216,16 @@ export function NepaliEventCalendar<Event extends NepaliEvent>({
   const digits = (value: number) =>
     locale === "ne" ? toDevanagariDigits(value) : String(value)
   const sameYear = first.getFullYear() === last.getFullYear()
-  const navButton = cn(buttonVariants({ variant: "outline" }), "size-9 p-0")
+  // Not `disabled` at either end, where the keyboard would lose its place.
+  const navButton = cn(
+    buttonVariants({ variant: "outline" }),
+    "size-9 p-0 aria-disabled:pointer-events-none aria-disabled:opacity-50"
+  )
 
   return (
     <div
       data-slot="nepali-event-calendar"
+      lang={locale}
       className={cn("@container w-full", className)}
     >
       <div className="flex items-center gap-1.5 pb-3">
@@ -244,7 +249,7 @@ export function NepaliEventCalendar<Event extends NepaliEvent>({
           type="button"
           aria-label={text.previous}
           title={text.previous}
-          disabled={month === FIRST_MONTH}
+          aria-disabled={month === FIRST_MONTH}
           onClick={() => turn(month - 1)}
           className={navButton}
         >
@@ -254,7 +259,7 @@ export function NepaliEventCalendar<Event extends NepaliEvent>({
           type="button"
           aria-label={text.next}
           title={text.next}
-          disabled={month === LAST_MONTH}
+          aria-disabled={month === LAST_MONTH}
           onClick={() => turn(month + 1)}
           className={navButton}
         >

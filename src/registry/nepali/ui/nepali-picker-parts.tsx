@@ -32,6 +32,25 @@ export function DateLeaf({
   )
 }
 
+type Period = { from?: Date; to?: Date }
+
+/**
+ * The date or the range, or undefined if there is none: null, and what an empty
+ * column of a database turns into, such as `new Date("")` or `{ from: null }`.
+ */
+export function known<T>(value: T | null | undefined): T | undefined {
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? undefined : value
+  }
+  if (!value) return undefined
+  const { from, to } = value as Period
+  const start = known(from)
+  const end = known(to)
+  if (!start) return undefined
+  // The same object, if there is nothing to take out.
+  return start === from && end === to ? value : { ...value, to: end }
+}
+
 /**
  * Controlled when the `value` prop is present at all: with `useState<Date>()`
  * it is undefined until a date is picked, and again after a reset. Null counts
@@ -50,7 +69,7 @@ export function useValue<T>(
     setInternal(next)
     onValueChange?.(next)
   }
-  return [isControlled ? (value ?? undefined) : internal, setValue] as const
+  return [known(isControlled ? value : internal), setValue] as const
 }
 
 /**
@@ -59,6 +78,11 @@ export function useValue<T>(
  */
 export const POPOVER_CLASS =
   "max-h-[var(--radix-popover-content-available-height,var(--available-height,none))] w-auto overflow-y-auto p-0"
+
+/** A date as it is shown. One that the BS calendar lacks is still sent, so say it in AD. */
+export const showDate = (date: Date, format: string, locale: NepaliLocale) =>
+  formatBSDate(date, format, locale) ||
+  `${toDateText(date)} ${locale === "ne" ? "ई.सं." : "AD"}`
 
 /** What a form submits: the AD date, as a native date input would. */
 export const toFormValue = (date?: Date) => toDateText(date) ?? ""

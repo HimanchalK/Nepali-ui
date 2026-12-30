@@ -246,6 +246,7 @@ export function NepaliSearch(props: NepaliSearchProps) {
           {chosen && !required && !disabled ? (
             <InputGroupButton
               size="icon-xs"
+              lang={locale}
               aria-label={text.clear}
               title={text.clear}
               onMouseDown={(event) => event.preventDefault()}
@@ -270,7 +271,8 @@ export function NepaliSearch(props: NepaliSearchProps) {
           disabled={disabled}
         />
       )}
-      <p role="status" className="sr-only">
+      {/* The options may be in either language, so only our words are marked. */}
+      <p role="status" lang={locale} className="sr-only">
         {open && query?.trim() && listed && text.count(found.length)}
       </p>
       {open && (
@@ -317,12 +319,19 @@ export function NepaliSearch(props: NepaliSearchProps) {
               ))}
             </ul>
           ) : (
-            <p role="status" className="px-2 py-1.5 text-muted-foreground">
+            <p
+              role="status"
+              lang={locale}
+              className="px-2 py-1.5 text-muted-foreground"
+            >
               {emptyText}
             </p>
           )}
           {found.length > shown.length && (
-            <p className="px-2 py-1.5 text-xs text-muted-foreground">
+            <p
+              lang={locale}
+              className="px-2 py-1.5 text-xs text-muted-foreground"
+            >
               {text.more(found.length - shown.length)}
             </p>
           )}

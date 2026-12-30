@@ -47,6 +47,7 @@ export function NepaliRelativeTime({
   return (
     <time
       data-slot="nepali-relative-time"
+      lang={locale}
       dateTime={
         date.isDay ? String(value).trim() : date.moment.toISOString()
       }

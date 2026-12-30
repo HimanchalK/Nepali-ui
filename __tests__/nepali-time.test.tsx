@@ -194,3 +194,65 @@ describe("NepaliTimeInput", () => {
     expect(field).toHaveValue("07:00")
   })
 })
+
+describe("the first and last time", () => {
+  const field = () => screen.getByRole<HTMLInputElement>("combobox")
+  /** The option that the list opens at. */
+  const opensAt = (props: NepaliTimeInputProps) => {
+    const { unmount } = render(<NepaliTimeInput {...props} />)
+    fireEvent.keyDown(field(), { key: "ArrowDown" })
+    const text = screen.getByRole("option", { selected: true }).textContent
+    unmount()
+    return text
+  }
+  const NIGHT = { min: "20:00", max: "04:00" }
+
+  it("opens the list at the time, or the last one before it", () => {
+    expect(opensAt({ defaultValue: "23:45" })).toBe("11:30 PM")
+    expect(opensAt({ defaultValue: "00:10" })).toBe("12:00 AM")
+    expect(opensAt({})).toBe("9:00 AM")
+    expect(opensAt({ ...NIGHT, defaultValue: "01:00" })).toBe("1:00 AM")
+    expect(opensAt({ ...NIGHT, defaultValue: "23:59" })).toBe("11:30 PM")
+    expect(opensAt(NIGHT)).toBe("8:00 PM")
+    expect(opensAt({ min: "10:00", max: "17:00" })).toBe("10:00 AM")
+    expect(opensAt({ min: "10:00", max: "17:00", defaultValue: "18:00" })).toBe("5:00 PM")
+    expect(opensAt({ min: "10:00", max: "17:00", defaultValue: "08:00" })).toBe("10:00 AM")
+    expect(opensAt({ min: "10:10", max: "17:00", step: 45, defaultValue: "17:00" })).toBe("4:55 PM")
+  })
+
+  it.each([
+    ["en", "Enter a time from 10:00 AM to 5:00 PM."],
+    ["ne", "बिहान १०:०० देखि साँझ ५:०० सम्मको समय लेख्नुहोस्।"],
+  ] as const)("refuses a given time outside them: %s", (locale, message) => {
+    jest.useFakeTimers()
+    const { container } = render(<form><NepaliTimeInput name="time" locale={locale} min="10:00" max="17:00" defaultValue="18:00" /></form>)
+    const form = container.querySelector("form")!
+    expect(screen.getByText(message)).toBeInTheDocument()
+    expect(field()).toHaveAttribute("aria-invalid", "true")
+    expect(field().validationMessage).toBe(message)
+    expect(form.checkValidity()).toBe(false)
+    for (const text of ["", "11 am"]) {
+      fireEvent.change(field(), { target: { value: text } })
+      fireEvent.blur(field())
+      expect(form.checkValidity()).toBe(true)
+      expect(screen.queryByText(message)).toBeNull()
+    }
+    form.reset()
+    act(() => void jest.runAllTimers())
+    expect(form.checkValidity()).toBe(false)
+    jest.useRealTimers()
+  })
+
+  it("takes the first and the last, and a range over midnight", () => {
+    const { rerender } = render(<NepaliTimeInput value="10:00" min="10:00" max="17:00" />)
+    const isValid = (value: string, props: NepaliTimeInputProps) => {
+      rerender(<NepaliTimeInput value={value} {...props} />)
+      return field().validity.valid
+    }
+    expect(["09:59", "10:00", "17:00:30", "17:01"].map((time) => isValid(time, { min: "10:00", max: "17:00" }))).toEqual([false, true, true, false])
+    expect(["19:59", "20:00", "00:00", "04:00", "04:01"].map((time) => isValid(time, NIGHT))).toEqual([false, true, true, true, false])
+    expect(isValid("03:00", { min: "soon" })).toBe(true)
+    rerender(<NepaliTimeInput value="09:00" min="10:00" disabled />)
+    expect(screen.queryByText(/Enter a time/)).toBeNull()
+  })
+})

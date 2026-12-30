@@ -117,10 +117,19 @@ describe("components", () => {
     const error = jest.spyOn(console, "error").mockImplementation(() => {})
     const box = document.createElement("div")
     document.body.append(box)
-    box.innerHTML = '<time data-slot="nepali-relative-time" dateTime="2024-04-27" title="Baishakh 15th, 2081" class="tabular-nums">Baishakh 15th, 2081</time>'
+    box.innerHTML = '<time data-slot="nepali-relative-time" lang="en" dateTime="2024-04-27" title="Baishakh 15th, 2081" class="tabular-nums">Baishakh 15th, 2081</time>'
     await act(async () => void hydrateRoot(box, <NepaliRelativeTime value="2024-04-27" />))
     expect(screen.getByText(/ago$/)).toBeInTheDocument()
     expect(error).not.toHaveBeenCalled()
     error.mockRestore()
   })
+})
+
+it("reads no year before 100, which JavaScript takes for 19xx", () => {
+  for (const value of ["0050-01-01", "0000-01-01", "0099-12-31", "0050-01-01T10:00:00Z", "0050-01-01 10:00", new Date("0050-01-01T10:00:00Z"), Date.parse("0050-01-01T10:00:00Z")]) {
+    expect(readDate(value)).toBeNull()
+    expect(readDate(value, "Asia/Kathmandu")).toBeNull()
+  }
+  expect(readDate("1950-01-01")!.local.getFullYear()).toBe(1950)
+  expect(readDate("0100-01-01")!.local.getFullYear()).toBe(100)
 })

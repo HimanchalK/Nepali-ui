@@ -114,7 +114,7 @@ export default function Page() {
             <>
 <Text>Give a field a <code>name</code> and the form receives its value. Dates are sent as AD. With <code>required</code>, the browser won&apos;t submit without one.</Text>
 <CodeBlock code={plainForm} />
-<Text>Resetting the form returns each field to its <code>defaultValue</code>. If you control a field with <code>value</code>, reset your own state.</Text>
+<Text>Resetting the form returns each field to its <code>defaultValue</code>. If you control a field with <code>value</code>, reset your own state. Text that is not finished, such as half a date, is not in that state, so a field that was empty keeps it. Give the field a new <code>key</code> at each reset to clear that too.</Text>
             </>
           ),
         },

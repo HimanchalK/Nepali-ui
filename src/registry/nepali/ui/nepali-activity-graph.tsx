@@ -187,6 +187,7 @@ export function NepaliActivityGraph({
   return (
     <div
       data-slot="nepali-activity-graph"
+      lang={locale}
       className={cn("w-full min-w-0 text-xs", className)}
     >
       <div className="flex gap-2">

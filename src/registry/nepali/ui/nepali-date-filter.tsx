@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 import { isSameDay } from "date-fns"
-import { dateMatchModifiers, type DateRange } from "react-day-picker"
+import type { DateRange } from "react-day-picker"
 
 import { buttonVariants } from "@/components/ui/button"
 import {
@@ -20,6 +20,7 @@ import { useToday } from "@/registry/nepali/lib/use-now"
 import {
   NepaliDateRangePicker,
   type NepaliDateRangePickerProps,
+  isBlocked,
 } from "@/registry/nepali/ui/nepali-date-picker"
 import { useValue } from "@/registry/nepali/ui/nepali-picker-parts"
 
@@ -91,6 +92,7 @@ export function NepaliDateFilter(props: NepaliDateFilterProps) {
       data-slot="nepali-date-filter"
       role="group"
       aria-label={label}
+      lang={locale}
       className={cn("flex w-full flex-wrap items-center gap-2", className)}
     >
       <div className="flex max-w-full flex-wrap gap-0.5 rounded-md border bg-card p-0.5">
@@ -109,9 +111,7 @@ export function NepaliDateFilter(props: NepaliDateFilterProps) {
           const whole = today && getPresetRange(preset, today)
           const days =
             whole &&
-            trimRange(whole, (date) =>
-              Boolean(disabled && dateMatchModifiers(date, disabled))
-            )
+            trimRange(whole, (date) => isBlocked(date, pickerProps))
           const isOn = Boolean(
             days &&
               range?.from &&

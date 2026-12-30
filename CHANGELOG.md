@@ -17,9 +17,36 @@ The CLI asks before it overwrites a file. If you have changed yours, commit it f
 
 ### Fixed
 
+- **`nepali-date-input`**: spaces between the numbers work while you type, so `2083 1 15` is Baishakh 15. Before, it became Falgun 5 without a word. A pasted `2083-01-155` is wrong now, instead of being cut to the 15th.
+- **`nepali-amount-input`**: “Rs. 500” typed over a selected 1,200 gives 500, not 1,200,500. A refused letter keeps the selection, there and in `nepali-date-input` and `nepali-land-area-input`. A pasted 12,345.678 is rounded to the paisa, “Rs. 5,000 only” is read, and `1,200.00` goes into a field without paisa.
+- **`nepali-code-input`**: a whole code that is pasted takes the place of the digits already there.
+- **`nepali-phone-sign-in`**: the code stays when the connection fails, and only empties when it is wrong. “Change number” no longer waits for the old answer.
+- **Pickers and date fields** no longer crash on a `Date` that is none, such as `new Date("")`; it counts as no date. A date before BS 1975 shows as AD.
+- **Shortcuts** in `nepali-date-picker` and `nepali-date-filter` stay within `startMonth` and `endMonth`.
+- **`nepali-calendar`** with a list of years goes to 2100 BS. Before, it ended at this year. A date of birth now needs `endMonth={new Date()}`, or the list offers years to come.
+- **`nepali-countdown`** counts to midnight of its `timeZone`, wherever the reader is.
+- **`nepali-event-calendar`** and `placeEvents` show an event whose `to` is empty.
+- **`nepali-timeline`** repeats no date heading after a step without a date.
+- **`nepali-data-table`** finds an amount as it is shown, 1,234.50. At the first and last page, there and in the event calendar, the arrows keep the focus.
+- **`nepali-time-input`** opens its list at the time in the field, or the last one before it, and says when a given time is outside `min` and `max`.
+- **`nepali-wheel-picker`** follows a disabled `<fieldset>`.
+- **`nepali-fiscal-year-picker`** takes `aria-label`, `aria-labelledby` and `aria-describedby`.
+- **`nepali-form-steps`**: a double click on “Next” is one step. Before, the second click could submit the form.
+- **`nepali-photo-input`**: the form waits while a photo opens. Before, it was sent without the photo. It follows a disabled `<fieldset>` too.
+- **`nepali-phone`**: numbers of the areas 010 and 011 are split at the right place.
+- **`nepali-text`**: a search finds काठमाडौँ and काठमाडौं with the same letters.
+- **`nepali-name-input`** keeps your correction of a Nepali word when the same word is there twice.
+- **`nepali-postal-code-input`**: a wrong code gives `{}`, so the address before it is not sent. The text stays, to be corrected.
+- **`nepali-map-picker`** keeps the focus when a button goes away, and follows a disabled `<fieldset>`.
+- **`nepali-bill-maker`** works by keyboard inside a shadow root, as in its tag, and a refused letter keeps the selection.
+- **Screen readers** read our Nepali words as Nepali: each component says its own language.
 - **`nepali-date-input`**, also in `nepali-date-converter`: a tap on a field with a date selects it, so typing gives a new date. Before, typing did nothing until the old date was deleted.
 - **`nepali-preeti-input`**: the button converts the whole text when nothing is selected, and leaves lines of English.
 - **Tags**: an address or range that was encoded as JSON twice, as Laravel’s array cast does with text, is read.
+- **Tags in Safari**: a required button, list or date filter no longer vanishes while its message shows.
+- **Tags with data** take JSON text as a property too, as Vue and Nuxt give it.
+- **Tags and Enter**: `preventDefault()` of the page counts, and a form without a submit button is sent only if it has a single field, as in HTML.
+- **Tags** keep their own look on a page with CSS for `*`, half-typed text goes when a script clears the field, and the label of a land area goes to its first number.
 
 ## 0.2.0, 30 December 2026
 

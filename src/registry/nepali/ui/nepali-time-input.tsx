@@ -137,12 +137,12 @@ export function NepaliTimeInput(props: NepaliTimeInputProps) {
     (toMinutes(candidate)! - first + DAY) % DAY <= length
 
   const read = (typed: string) => findNepaliTimes(typed, { clock })
+  const gap = Math.max(1, Math.floor(step) || 30)
   const all = React.useMemo(() => {
-    const gap = Math.max(1, Math.floor(step) || 30)
     return Array.from({ length: Math.floor(length / gap) + 1 }, (_, i) =>
       toValue((first + i * gap) % DAY)
     )
-  }, [first, length, step])
+  }, [first, length, gap])
 
   const isSearching = typing && !!draft?.trim()
   const possible = draft?.trim() ? read(draft) : []
@@ -152,14 +152,20 @@ export function NepaliTimeInput(props: NepaliTimeInputProps) {
 
   const isWrong = draft !== null && !typing && !time
   const isUnclear = isWrong && allowed.length > 1
-  const problem = !isWrong
-    ? ""
-    : isUnclear
-      ? text.either(write(allowed[0]), write(allowed[1]))
-      : possible.length > 0
-        ? text.between(write(toValue(first)), write(toValue(last)))
-        : text.unknown(write("10:30"))
-  // Stops a form from submitting text that is not a time.
+  // A time that was given, and not typed: that one would not have been taken.
+  const isOutside = time !== undefined && !isAllowed(time)
+  const between = text.between(write(toValue(first)), write(toValue(last)))
+  const problem = isOutside
+    ? between
+    : !isWrong
+      ? ""
+      : isUnclear
+        ? text.either(write(allowed[0]), write(allowed[1]))
+        : possible.length > 0
+          ? between
+          : text.unknown(write("10:30"))
+  const isInvalid = isWrong || (isOutside && !typing && !disabled)
+  // Stops a form from submitting text that is not a time, or not one on offer.
   React.useEffect(() => {
     inputRef.current?.setCustomValidity(problem)
   }, [problem])
@@ -203,7 +209,8 @@ export function NepaliTimeInput(props: NepaliTimeInputProps) {
   React.useEffect(() => {
     if (!open) return
     const closeOutside = (event: PointerEvent) => {
-      if (rootRef.current?.contains(event.target as Node)) return
+      // In a shadow root, the target would be the element around it.
+      if (event.composedPath().includes(rootRef.current!)) return
       setOpen(false)
       setActive(-1)
     }
@@ -211,8 +218,18 @@ export function NepaliTimeInput(props: NepaliTimeInputProps) {
     return () => document.removeEventListener("pointerdown", closeOutside)
   }, [open])
 
-  /** Where the list opens: at the time, or at nine, when most days begin. */
-  const near = Math.max(0, all.findIndex((option) => option >= (time ?? "09:00")))
+  /**
+   * Where the list opens: at the time or the last one before it, or at nine, when
+   * most days begin. Counted from the first time, as it may go past midnight.
+   */
+  const wanted = toMinutes(time) ?? 9 * 60
+  const since = (wanted - first + DAY) % DAY
+  const near =
+    since <= length
+      ? Math.floor(since / gap)
+      : time && wanted > last
+        ? all.length - 1
+        : 0
 
   function handleType(event: React.ChangeEvent<HTMLInputElement>) {
     const input = event.target
@@ -270,6 +287,7 @@ export function NepaliTimeInput(props: NepaliTimeInputProps) {
     <div
       ref={rootRef}
       data-slot="nepali-time-input"
+      lang={locale}
       className={cn("relative w-full", className)}
     >
       <div className="relative">
@@ -281,7 +299,7 @@ export function NepaliTimeInput(props: NepaliTimeInputProps) {
             aria-label={ariaLabel}
             aria-labelledby={ariaLabelledby}
             aria-describedby={[ariaDescribedby, messageId].filter(Boolean).join(" ")}
-            aria-invalid={isWrong || ariaInvalid}
+            aria-invalid={isInvalid || ariaInvalid}
             aria-autocomplete="list"
             aria-expanded={listed}
             aria-controls={listed ? listId : undefined}
@@ -370,7 +388,7 @@ export function NepaliTimeInput(props: NepaliTimeInputProps) {
         )}
       </div>
       <div id={messageId} aria-live="polite" className="text-sm">
-        {isWrong && (
+        {isInvalid && (
           <p className="mt-2 leading-snug text-destructive">
             {isUnclear ? text.which : problem}
           </p>

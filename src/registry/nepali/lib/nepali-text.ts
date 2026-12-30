@@ -184,6 +184,9 @@ function addWord(to: Map<string, string[]>, entry: string) {
 
 let listed: Map<string, string> | undefined
 
+/** काठमाडौँ and काठमाडौं are one word, written with either sign. */
+const oneNasal = (word: string) => word.replace(/ँ/g, "ं")
+
 /**
  * Every way a Nepali word may be written in English letters, as `foldRoman`
  * leaves them. For finding श्रेष्ठ by "shrestha".
@@ -193,9 +196,9 @@ export function romanSpellings(word: string): string[] {
     WORDS.trim()
       .split(/\s+/)
       .filter((entry) => entry.includes(":"))
-      .map((entry) => entry.split(":") as [string, string])
+      .map((entry) => oneNasal(entry).split(":") as [string, string])
   )
-  const known = listed.get(word)?.split(",").map(foldRoman) ?? []
+  const known = listed.get(oneNasal(word))?.split(",").map(foldRoman) ?? []
   return [...new Set([...known, ...spellings(word)])]
 }
 
@@ -298,8 +301,9 @@ export function toNepaliText(
 /**
  * Keeps Nepali text in step with the romanized text it comes from, such as a
  * name that a form asks for in both. `before` and `after` are the romanized
- * text. Words that were corrected in the Nepali text stay corrected. If it no
- * longer matches word for word, it is left alone until it is emptied.
+ * text. Words that were corrected in the Nepali text stay corrected, each at its
+ * own place. If it no longer matches word for word, it is left alone until it is
+ * emptied.
  */
 export function followText(
   nepali: string,
@@ -311,8 +315,29 @@ export function followText(
   const from = split(before)
   const written = split(nepali)
   if (written.length > 0 && written.length !== from.length) return nepali
-  const known = new Map(from.map((word, i) => [word, written[i]]))
-  return split(after)
-    .map((word) => known.get(word) ?? toNepaliText(word, options))
+  const to = split(after)
+  const kept: (string | undefined)[] = []
+  // By place from both ends, as the same word may be there twice. What is left
+  // over in the middle has been moved.
+  const most = written.length && Math.min(from.length, to.length)
+  let start = 0
+  while (start < most && from[start] === to[start]) {
+    kept[start] = written[start]
+    start++
+  }
+  let end = 0
+  while (end < most - start && from.at(-1 - end) === to.at(-1 - end)) {
+    end++
+    kept[to.length - end] = written[from.length - end]
+  }
+  const left = written.length ? from.slice(start, from.length - end) : []
+  return to
+    .map((word, i) => {
+      if (kept[i] !== undefined) return kept[i]
+      const at = left.indexOf(word)
+      if (at < 0) return toNepaliText(word, options)
+      left[at] = ""
+      return written[start + at]
+    })
     .join(" ")
 }

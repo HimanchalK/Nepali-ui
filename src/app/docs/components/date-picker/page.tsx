@@ -63,6 +63,7 @@ const [range, setRange] = React.useState<DateRange>()
     id="date-of-birth"
     captionLayout="dropdown"
     disabled={(date) => date > new Date()}
+    endMonth={new Date()}
   />
 </Field>`}>
 <DateOfBirthDemo />

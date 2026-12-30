@@ -11,12 +11,6 @@ class TimeInput extends Field {
   protected typed = true
   protected messages: [string, string] = ["Please enter a time.", "समय लेख्नुहोस्"]
 
-  constructor() {
-    super()
-    // The list closes on a press outside the component. From the document, a press
-    // in a shadow root looks like one on the tag, which is outside.
-    this.root.addEventListener("pointerdown", (event) => event.stopPropagation())
-  }
   protected read(text: string) {
     return readTime(text) || text
   }

@@ -14,6 +14,16 @@ export function readObject(text: string): Record<string, unknown> | null {
   }
 }
 
+/** What JSON text says: a framework may set a property to the text of an attribute. */
+export function readJSON(data: unknown) {
+  if (typeof data !== "string") return data
+  try {
+    return JSON.parse(data) as unknown
+  } catch {
+    return data
+  }
+}
+
 /** "" for an object with nothing in it. */
 export function toJSON(data: object | undefined) {
   const text = JSON.stringify(data ?? {}, (_, value) => (value === "" ? undefined : value))

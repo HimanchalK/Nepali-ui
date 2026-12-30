@@ -135,7 +135,11 @@ function searchText(type: string | undefined, value: unknown) {
       formatBSDate(date, "MMMM", "ne"),
     ].join(" ")
   }
-  return String(value)
+  // Also as it is shown, with the paisa: "1234.50".
+  const number = isNumeric(type) ? sortValue(type, value) : null
+  return typeof number === "number"
+    ? `${value} ${number.toFixed(2)}`
+    : String(value)
 }
 
 /**
@@ -185,8 +189,14 @@ export function NepaliDataTable<Row>({
 
   const found = React.useMemo(() => {
     const all = rows.map((row, at) => ({ row, id: getRowId(row, at) }))
+    // An amount may be typed as it is shown, "1,23,456". Other text with commas,
+    // such as "ward 1,2", is found too, after it.
+    const amount = query.replace(/([\d०-९]),(?=[\d०-९])/g, "$1")
+    const queries = amount === query ? [query] : [amount, query]
     const matches = query.trim()
-      ? searchIndex(index, query).map(({ value }) => all[Number(value)])
+      ? [...new Set(queries.flatMap((query) => searchIndex(index, query)))].map(
+          ({ value }) => all[Number(value)]
+        )
       : all
     const column = columns.find(({ key }) => key === sort?.key)
     if (!sort || !column) return matches
@@ -256,11 +266,16 @@ export function NepaliDataTable<Row>({
   }
 
   const hasTotal = columns.some(({ total }) => total)
-  const pageButton = cn(buttonVariants({ variant: "outline" }), "size-9 p-0")
+  // Not `disabled` at either end, where the keyboard would lose its place.
+  const pageButton = cn(
+    buttonVariants({ variant: "outline" }),
+    "size-9 p-0 aria-disabled:pointer-events-none aria-disabled:opacity-50"
+  )
 
   return (
     <div
       data-slot="nepali-data-table"
+      lang={locale}
       className={cn("flex w-full min-w-0 flex-col gap-3", className)}
     >
       {search && (
@@ -424,8 +439,8 @@ export function NepaliDataTable<Row>({
                 type="button"
                 aria-label={text.previous}
                 title={text.previous}
-                disabled={at === 0}
-                onClick={() => setPage(at - 1)}
+                aria-disabled={at === 0}
+                onClick={() => setPage(Math.max(0, at - 1))}
                 className={pageButton}
               >
                 <ChevronLeftIcon aria-hidden className="size-4" />
@@ -434,8 +449,8 @@ export function NepaliDataTable<Row>({
                 type="button"
                 aria-label={text.next}
                 title={text.next}
-                disabled={at === lastPage}
-                onClick={() => setPage(at + 1)}
+                aria-disabled={at === lastPage}
+                onClick={() => setPage(Math.min(lastPage, at + 1))}
                 className={pageButton}
               >
                 <ChevronRightIcon aria-hidden className="size-4" />

@@ -481,6 +481,13 @@ console.log("\n== each alone, set before the script loads, in New York")
     await page.addScriptTag({ url: `/nui/${tag}.js`, type: "module" })
     await settle(page)
     has(`nui-${tag}`, await shows(page, "x"), want)
+    if (typeof value === "object") {
+      // As Vue and React set what is an attribute in the page's HTML.
+      await set(page, "x", name, null)
+      await set(page, "x", name, JSON.stringify(value))
+      await settle(page)
+      has("  and from JSON text in the property", await shows(page, "x"), want)
+    }
     same("  no errors, and no form field", [errors, await page.evaluate((tag) => customElements.get(`nui-${tag}`).formAssociated ?? false, tag)], [[], false])
     // Moved, then taken out.
     await page.evaluate(() => {

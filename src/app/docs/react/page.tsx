@@ -53,6 +53,7 @@ export default function Page() {
           content: (
             <>
               <CodeBlock code={react} />
+              <Text><code>value</code> is also what a field starts with. <code>defaultValue</code> does nothing on a tag.</Text>
             </>
           ),
         },

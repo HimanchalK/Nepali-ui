@@ -184,6 +184,7 @@ export function NepaliDataMap({
     <figure
       id={id}
       data-slot="nepali-data-map"
+      lang={locale}
       className={cn("@container w-full min-w-0 text-sm", className)}
     >
       <figcaption id={captionId} className="text-base leading-snug font-medium">

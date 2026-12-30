@@ -253,6 +253,9 @@ export function NepaliPhotoInput(props: NepaliPhotoInputProps) {
   const made = React.useRef(new WeakSet<File>())
   const pointers = React.useRef(new Map<number, { x: number; y: number }>())
 
+  /** A `<fieldset disabled>` around it counts too, but React isn't told. */
+  const isOff = () => disabled || !!inputRef.current?.matches(":disabled")
+
   function tell(file?: File) {
     if (known.current && known.current.file === file) return
     known.current = { file }
@@ -327,6 +330,9 @@ export function NepaliPhotoInput(props: NepaliPhotoInputProps) {
     () => () => {
       turn.current++
       known.current = null
+      // What was opening is dropped, and must not hold the form when React
+      // shows this again.
+      setIsOpening(false)
     },
     []
   )
@@ -388,7 +394,7 @@ export function NepaliPhotoInput(props: NepaliPhotoInputProps) {
     const canvas = canvasRef.current
     if (!photo || !canvas || disabled) return
     const zoom = (event: WheelEvent) => {
-      if (!event.ctrlKey) return
+      if (!event.ctrlKey || inputRef.current?.matches(":disabled")) return
       event.preventDefault()
       const box = canvas.getBoundingClientRect()
       setView((old) =>
@@ -433,8 +439,11 @@ export function NepaliPhotoInput(props: NepaliPhotoInputProps) {
         : text.notAPhoto)
 
   // A photo that can be seen but not used must not be left out in silence.
-  const blocked = photo && (shown ? problem : text.preparing)
-  React.useEffect(() => {
+  const blocked = isOpening
+    ? text.opening
+    : photo && (shown ? problem : text.preparing)
+  // At once, so that no form gets away between a render and its effects.
+  React.useLayoutEffect(() => {
     inputRef.current?.setCustomValidity(blocked ?? "")
   }, [blocked])
 
@@ -456,7 +465,7 @@ export function NepaliPhotoInput(props: NepaliPhotoInputProps) {
   }
 
   function handleKeyDown(event: React.KeyboardEvent) {
-    if (disabled || event.ctrlKey || event.metaKey || event.altKey) return
+    if (isOff() || event.ctrlKey || event.metaKey || event.altKey) return
     const step = event.shiftKey ? LONG_STEP : STEP
     const keys: Record<string, () => void> = {
       ArrowLeft: () => move(-step, 0),
@@ -473,7 +482,7 @@ export function NepaliPhotoInput(props: NepaliPhotoInputProps) {
   }
 
   function handlePointerDown(event: React.PointerEvent<HTMLCanvasElement>) {
-    if (disabled || event.button !== 0) return
+    if (isOff() || event.button !== 0) return
     event.currentTarget.setPointerCapture(event.pointerId)
     pointers.current.set(event.pointerId, {
       x: event.clientX,
@@ -483,7 +492,7 @@ export function NepaliPhotoInput(props: NepaliPhotoInputProps) {
 
   function handlePointerMove(event: React.PointerEvent<HTMLCanvasElement>) {
     const from = pointers.current.get(event.pointerId)
-    if (!from || !photo) return
+    if (!from || !photo || isOff()) return
     const box = event.currentTarget.getBoundingClientRect()
     const to = { x: event.clientX, y: event.clientY }
     // With two fingers, the other one is the fixed end.
@@ -519,13 +528,13 @@ export function NepaliPhotoInput(props: NepaliPhotoInputProps) {
     ? undefined
     : {
         onDragOver: (event: React.DragEvent) => {
-          if (!event.dataTransfer.types.includes("Files")) return
+          if (isOff() || !event.dataTransfer.types.includes("Files")) return
           event.preventDefault()
           setIsOver(true)
         },
         onDragLeave: () => setIsOver(false),
         onDrop: (event: React.DragEvent) => {
-          if (!event.dataTransfer.types.includes("Files")) return
+          if (isOff() || !event.dataTransfer.types.includes("Files")) return
           event.preventDefault()
           setIsOver(false)
           choose(event.dataTransfer.files)
@@ -574,6 +583,7 @@ export function NepaliPhotoInput(props: NepaliPhotoInputProps) {
   return (
     <div
       data-slot="photo-input"
+      lang={locale}
       aria-busy={isOpening || undefined}
       className={cn(
         "group/photo flex w-full max-w-xl flex-wrap items-start gap-x-6 gap-y-4",
@@ -627,9 +637,8 @@ export function NepaliPhotoInput(props: NepaliPhotoInputProps) {
             onLostPointerCapture={release}
             className={cn(
               "block size-full rounded-md transition-opacity duration-200 ease-out outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset motion-reduce:transition-none starting:opacity-0",
-              disabled
-                ? "opacity-50"
-                : "cursor-grab touch-none active:cursor-grabbing",
+              "group-has-[[type=file]:disabled]/photo:pointer-events-none group-has-[[type=file]:disabled]/photo:opacity-50",
+              !disabled && "cursor-grab touch-none active:cursor-grabbing",
               isOpening && "opacity-50"
             )}
           />
@@ -639,7 +648,8 @@ export function NepaliPhotoInput(props: NepaliPhotoInputProps) {
             className={cn(
               "absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-md border border-dashed border-input p-2 text-center transition-colors",
               "group-has-[[type=file]:focus-visible]/photo:border-ring group-has-[[type=file]:focus-visible]/photo:ring-[3px] group-has-[[type=file]:focus-visible]/photo:ring-ring/50 group-has-[[type=file]:focus-visible]/photo:ring-inset",
-              disabled ? "opacity-50" : "cursor-pointer hover:bg-accent/60"
+              "group-has-[[type=file]:disabled]/photo:pointer-events-none group-has-[[type=file]:disabled]/photo:opacity-50",
+              !disabled && "cursor-pointer hover:bg-accent/60"
             )}
           >
             <ImageIcon aria-hidden className="size-5 text-muted-foreground" />
@@ -739,7 +749,7 @@ export function NepaliPhotoInput(props: NepaliPhotoInputProps) {
               variant="outline"
               className={cn(
                 "cursor-pointer group-has-[[type=file]:focus-visible]/photo:border-ring group-has-[[type=file]:focus-visible]/photo:ring-[3px] group-has-[[type=file]:focus-visible]/photo:ring-ring/50 pointer-coarse:h-11",
-                disabled && "pointer-events-none opacity-50"
+                "group-has-[[type=file]:disabled]/photo:pointer-events-none group-has-[[type=file]:disabled]/photo:opacity-50"
               )}
             >
               <label htmlFor={inputId}>

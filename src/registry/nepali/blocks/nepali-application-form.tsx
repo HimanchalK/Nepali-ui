@@ -15,6 +15,7 @@ import {
 } from "@/registry/nepali/lib/nepali-address"
 import { NepaliAddressPicker } from "@/registry/nepali/ui/nepali-address-picker"
 import { NepaliAmountInput } from "@/registry/nepali/ui/nepali-amount-input"
+import { useToday } from "@/registry/nepali/lib/use-now"
 import { NepaliDateInput } from "@/registry/nepali/ui/nepali-date-input"
 import { NepaliNameInput } from "@/registry/nepali/ui/nepali-name-input"
 import { NepaliPhoneInput } from "@/registry/nepali/ui/nepali-phone-input"
@@ -56,6 +57,7 @@ export function NepaliApplicationForm({
   ...props
 }: Omit<React.ComponentProps<"form">, "children"> & { locale?: "en" | "ne" }) {
   const id = React.useId()
+  const today = useToday("Asia/Kathmandu") ?? undefined
   const text = TEXT[locale]
   const [name, setName] = React.useState({ en: "", ne: "" })
   const [place, setPlace] = React.useState<NepaliAddress>({})
@@ -121,7 +123,8 @@ export function NepaliApplicationForm({
               name="birth-date"
               locale={locale}
               captionLayout="dropdown"
-              disabled={(date) => date > new Date()}
+              disabled={today && { after: today }}
+              endMonth={today}
               required
             />
           </Field>

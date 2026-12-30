@@ -101,6 +101,12 @@ describe("followText", () => {
     ["", "sita", "sita t", "सीता त"], // emptied, so it starts over
     ["सीता", "sita", "", ""],
     ["", "", "SITA THAPA", "सीता थापा"],
+    // Each correction belongs to its own word, not to every equal one.
+    ["राम रम", "ram ram", "ram ram rai", "राम रम राई"],
+    ["रम राम", "ram ram", "hari ram ram", "हरि रम राम"],
+    ["रम राम राई", "ram ram rai", "ram ram ram rai", "रम राम राम राई"],
+    ["सिता थापा", "sita thapa", "thapa sita", "थापा सिता"], // moved
+    ["सिता", "sita", "sita sita", "सिता सीता"],
   ])("%s, from %s to %s", (nepali, before, after, result) =>
     expect(followText(nepali, before, after)).toBe(result)
   )
@@ -172,6 +178,7 @@ describe("NepaliTextInput", () => {
     const onKeyDown = jest.fn()
     render(<div onKeyDown={onKeyDown}><NepaliTextInput locale="ne" /></div>)
     const button = screen.getByRole("button", { name: /टाइप गर्ने तरिका/ })
+    expect(button).toHaveAttribute("lang", "ne")
     expect(button).toHaveAttribute("aria-expanded", "false")
     fireEvent.click(button)
     const menu = screen.getByRole("group", { name: "कसरी टाइप गर्ने?" })

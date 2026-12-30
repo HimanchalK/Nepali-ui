@@ -59,14 +59,28 @@ export function formatCompactAmount(
  * "Rs. 1,234.5" gives "1234.5". Returns null if it can't be one.
  */
 export function cleanAmount(text: string): string | null {
-  const plain = text
-    .replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x0966))
-    .replace(/^\s*(nrs|rs|npr|₨|रु|रू)\.?/i, "")
-    .replace(/\/[-=]\s*$/, "") // the "/-" written after an amount on a bill
-    .replace(/[,\s]/g, "")
+  const plain = plainAmount(text)
   if (!/^\d*(\.\d{0,2})?$/.test(plain)) return null
   const digits = plain.replace(/^0+(?=\d)/, "").replace(/^\./, "0.")
   return isSupported(Number(digits)) ? digits : null
+}
+
+/** For a pasted amount: "12345.678" to the nearest paisa, or "500.00" to rupees. */
+export function roundAmount(text: string, paisa = true): string {
+  const plain = plainAmount(text)
+  if (!paisa) return plain.replace(/^(\d+)\.0*$/, "$1")
+  return /^\d*\.\d{3,}$/.test(plain) ? Number(plain).toFixed(2) : text
+}
+
+/** Without what is written around an amount, and its commas. */
+function plainAmount(text: string) {
+  return text
+    .replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x0966))
+    .replace(/^\s*(nrs|rs|npr|₨|रु|रू)\.?/i, "")
+    // "/-" and "only" are written after an amount on a bill
+    .replace(/\s*(only|मात्र)\s*[.।]?\s*$/i, "")
+    .replace(/\/[-=]\s*$/, "")
+    .replace(/[,\s]/g, "")
 }
 
 /** Number in the text, or null: "रु. १,२३४/-" gives 1234. */

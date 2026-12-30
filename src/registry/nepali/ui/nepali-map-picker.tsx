@@ -172,7 +172,7 @@ export function NepaliMapPicker(props: NepaliMapPickerProps) {
   const [hovered, setHovered] = React.useState<Shape | null>(null)
   /** The place that the Tab key comes to. */
   const [current, setCurrent] = React.useState<number | null>(null)
-  /** After a key has changed what there is to choose from. */
+  /** When what there is to choose from changes, and the focus would be lost. */
   const moveFocus = React.useRef(false)
   useFormReset(inputRef, () => {
     setInternal(defaultValue)
@@ -193,10 +193,14 @@ export function NepaliMapPicker(props: NepaliMapPickerProps) {
     shapes.find((shape) => shape.id === chosenId) ??
     shapes[0]
 
+  function focusMap() {
+    mapRef.current?.querySelector<SVGElement>("[tabindex='0']")?.focus()
+  }
+
   React.useEffect(() => {
     if (!moveFocus.current) return
     moveFocus.current = false
-    mapRef.current?.querySelector<SVGElement>("[tabindex='0']")?.focus()
+    focusMap()
   }, [inside])
 
   function change(next: NepaliAddress) {
@@ -204,8 +208,11 @@ export function NepaliMapPicker(props: NepaliMapPickerProps) {
     onValueChange?.(next)
   }
 
+  /** A `<fieldset disabled>` around it counts too, but React isn't told. */
+  const isOff = () => disabled || !!inputRef.current?.matches(":disabled")
+
   function choose(shape: Shape) {
-    if (disabled) return
+    if (isOff()) return
     setHovered(null)
     if (inside) {
       setCurrent(shape.id)
@@ -219,20 +226,21 @@ export function NepaliMapPicker(props: NepaliMapPickerProps) {
   }
 
   function goBack() {
+    // Its button goes away.
+    moveFocus.current = true
     setZoomedOut(true)
     setCurrent(province ?? null)
     setHovered(null)
   }
 
   function handleKeyDown(event: React.KeyboardEvent, shape: Shape) {
-    if (event.ctrlKey || event.metaKey || event.altKey) return
+    if (isOff() || event.ctrlKey || event.metaKey || event.altKey) return
     let next: Shape | undefined
     if (event.key === "Enter" || event.key === " ") {
       moveFocus.current = !inside && smallest === "district"
       choose(shape)
     } else if (event.key === "Escape" && inside) {
       event.stopPropagation()
-      moveFocus.current = true
       goBack()
     } else if (event.key in ARROWS) {
       next = neighbour(shape, shapes, ARROWS[event.key])
@@ -277,8 +285,9 @@ export function NepaliMapPicker(props: NepaliMapPickerProps) {
   return (
     <div
       id={id}
+      lang={locale}
       data-slot="nepali-map-picker"
-      className={cn("@container relative w-full", disabled && "opacity-50", className)}
+      className={cn("@container relative w-full has-[:disabled]:opacity-50", className)}
     >
       <div className="flex min-h-9 items-center gap-2 text-sm">
         {inside && (
@@ -313,6 +322,9 @@ export function NepaliMapPicker(props: NepaliMapPickerProps) {
             type="button"
             disabled={disabled}
             onClick={() => {
+              // This button goes away. Keep the place of the keyboard.
+              if (inside) moveFocus.current = true
+              else focusMap()
               setCurrent(null)
               setZoomedOut(false)
               change({})
@@ -363,7 +375,7 @@ export function NepaliMapPicker(props: NepaliMapPickerProps) {
                 d={shape.path}
                 vectorEffect="non-scaling-stroke"
                 onClick={() => {
-                  if (disabled) return
+                  if (isOff()) return
                   setCurrent(null)
                   change({ province: shape.id })
                 }}
@@ -439,9 +451,7 @@ export function NepaliMapPicker(props: NepaliMapPickerProps) {
         name={name && `${name}-${smallest}`}
         value={isChosen ?? ""}
         onChange={() => {}}
-        onFocus={() =>
-          mapRef.current?.querySelector<SVGElement>("[tabindex='0']")?.focus()
-        }
+        onFocus={focusMap}
         required={required}
         disabled={disabled}
       />

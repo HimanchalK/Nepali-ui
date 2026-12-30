@@ -95,11 +95,23 @@ ${sources.join("\n")}
     all: initial;
     visibility: inherit;
     display: block;
-    color: var(--foreground);
-    font: 16px/1.5 system-ui, "Noto Sans Devanagari", sans-serif;
+    /* What is passed on to the inside. A page's own "* { ... }" would win without
+       !important. */
+    color: var(--foreground) !important;
+    font: 16px/1.5 system-ui, "Noto Sans Devanagari", sans-serif !important;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+    text-align: start !important;
+    text-indent: 0 !important;
+    text-transform: none !important;
+    text-shadow: none !important;
+    white-space: normal !important;
   }
   :host(nui-date-picker), :host(nui-avatar) { display: inline-block; }
   :host([hidden]) { display: none; }
+  /* Where the browser's message shows: below the buttons, not over the first. */
+  :host(nui-date-filter) { position: relative; }
+  :host(nui-date-filter) input.sr-only { bottom: 0; }
   * { @apply border-border outline-ring/50; }
   [data-slot="popover-trigger"] { border-color: var(--input); }
 }

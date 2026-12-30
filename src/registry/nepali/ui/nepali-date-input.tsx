@@ -3,7 +3,6 @@
 import * as React from "react"
 import { cn } from "cn"
 import { isSameDay } from "date-fns"
-import { dateMatchModifiers } from "react-day-picker"
 
 import { buttonVariants } from "@/components/ui/button"
 import {
@@ -17,20 +16,24 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import {
-  formatBSDate,
   fromDevanagariDigits,
   parseBSDate,
   toDateText,
   toDevanagariDigits,
 } from "@/registry/nepali/lib/nepali-date"
-import { nepaliDateLib } from "@/registry/nepali/lib/nepali-date-lib"
+import { isPaste, putBack } from "@/registry/nepali/lib/put-back"
 import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
 import { NepaliCalendar } from "@/registry/nepali/ui/nepali-calendar"
-import type { NepaliDatePickerProps } from "@/registry/nepali/ui/nepali-date-picker"
+import {
+  isBlocked,
+  type NepaliDatePickerProps,
+} from "@/registry/nepali/ui/nepali-date-picker"
 import {
   ClearButton,
   POPOVER_CLASS,
   DateLeaf,
+  known,
+  showDate,
   toFormValue,
 } from "@/registry/nepali/ui/nepali-picker-parts"
 
@@ -42,7 +45,8 @@ export type NepaliDateInputProps = Omit<NepaliDatePickerProps, "dateFormat">
  * as "15-01-2081", is returned as it is.
  */
 function addDashes(text: string): string {
-  const match = /^(\d{4})(.*)$/.exec(text.trim())
+  // A space at the end counts: it ends a month, as in "2081 1 15".
+  const match = /^(\d{4})(.*)$/.exec(text.trimStart())
   if (!match) return text
   const [, year, rest] = match
 
@@ -79,14 +83,14 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
     "aria-invalid": ariaInvalid,
     ...calendarProps
   } = props
-  const { disabled, startMonth, endMonth } = calendarProps
+  const { disabled } = calendarProps
   const pickLabel = locale === "ne" ? "मिति छान्नुहोस्" : "Select date"
   const [open, setOpen] = React.useState(false)
   const [internal, setInternal] = React.useState(defaultValue)
   // Typed text, kept after blur only if it is not a date. Null shows the date.
   const [draft, setDraft] = React.useState<string | null>(null)
   const [typing, setTyping] = React.useState(false)
-  const date = ("value" in props ? value : internal) ?? undefined
+  const date = known("value" in props ? value : internal)
   // A new date from outside takes the place of text that was none, for good.
   // Only a new one: a parent may be slow to take the old one away.
   const time = date?.getTime()
@@ -124,18 +128,15 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
   /** The date in the text, if it is one that can be picked. */
   function read(text: string) {
     const typed = parseBSDate(text)
-    if (!typed) return
-    // Nor could the calendar go to a month before or after these.
-    if (startMonth && typed < nepaliDateLib.startOfMonth!(startMonth)) return
-    if (endMonth && typed > nepaliDateLib.endOfMonth!(endMonth)) return
-    if (disabled && dateMatchModifiers(typed, disabled)) return
-    return typed
+    if (typed && !isBlocked(typed, calendarProps)) return typed
   }
 
   const shown =
     draft !== null && (typing || !date)
       ? draft
-      : formatBSDate(date, "yyyy-MM-dd", locale)
+      : date
+        ? showDate(date, "yyyy-MM-dd", locale)
+        : ""
 
   function handleType(input: HTMLInputElement, inputType = "") {
     const caret = input.selectionStart ?? input.value.length
@@ -144,14 +145,21 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
 
     // Refuse a typed letter. Pasted text stays, so that it can be corrected.
     if (inputType === "insertText" && /[^\d\s./-]/.test(text)) {
-      input.value = shown
-      const at = Math.max(0, shown.length - (text.length - caret))
-      input.setSelectionRange(at, at)
+      putBack(input, shown)
       return
     }
 
     // Only at the end, and not while deleting, or a dash could not be removed.
-    if (atEnd && !/^(delete|history)/.test(inputType) && /^[\d\s./-]*$/.test(text)) {
+    // Nor for a pasted date with a digit too many, which would get lost.
+    const isTooLong =
+      isPaste(inputType) &&
+      (/^\s*\d{4}\D+\d{1,2}\D+\d{3}/.test(text) || text.replace(/\D/g, "").length > 8)
+    if (
+      atEnd &&
+      !isTooLong &&
+      !/^(delete|history)/.test(inputType) &&
+      /^[\d\s./-]*$/.test(text)
+    ) {
       text = addDashes(text)
     }
     if (locale === "ne") text = toDevanagariDigits(text)
@@ -175,7 +183,7 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
   }
 
   return (
-    <InputGroup className={className}>
+    <InputGroup lang={locale} className={className}>
       <InputGroupInput
         ref={inputRef}
         id={id}

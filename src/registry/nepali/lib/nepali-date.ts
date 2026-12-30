@@ -12,10 +12,13 @@ import {
 
 /**
  * The day of a date as "2026-12-29", in AD: what to save or send. In JSON a
- * `Date` itself turns into UTC, which in Nepal is the day before.
+ * `Date` itself turns into UTC, which in Nepal is the day before. Undefined for
+ * no date, and for an invalid one, such as `new Date("")`.
  */
 export const toDateText = (date?: Date) =>
-  date && formatGregorian(date, "yyyy-MM-dd")
+  date && !Number.isNaN(date.getTime())
+    ? formatGregorian(date, "yyyy-MM-dd")
+    : undefined
 
 /** Both ends of a range as text. An end that isn't chosen yet is undefined. */
 export const toRangeText = (range?: { from?: Date; to?: Date }) =>

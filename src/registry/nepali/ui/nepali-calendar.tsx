@@ -25,6 +25,7 @@ import {
   convertBSToAD,
   formatBSDate,
   inTimeZone,
+  toDevanagariDigits,
   type NepaliDayInfoOf,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-date"
@@ -77,6 +78,9 @@ const NE_LABELS: Partial<Labels> = {
   labelYearDropdown: () => "वर्ष छान्नुहोस्",
   labelNext: () => "अर्को महिना",
   labelPrevious: () => "अघिल्लो महिना",
+  labelNav: () => "महिना बदल्नुहोस्",
+  labelWeekNumber: (week) => `हप्ता ${toDevanagariDigits(week)}`,
+  labelWeekNumberHeader: () => "हप्ता",
 }
 
 const NAV_BUTTON =
@@ -412,10 +416,6 @@ function Calendar({
     locale,
     action,
   }
-  // With a year dropdown, DayPicker picks its own default (the last 100 years).
-  const hasYearDropdown =
-    props.captionLayout === "dropdown" ||
-    props.captionLayout === "dropdown-years"
   const weekEndsOnSaturday =
     !props.weekStartsOn && !props.ISOWeek && !props.broadcastCalendar
 
@@ -424,9 +424,10 @@ function Calendar({
       <DayPicker
         showOutsideDays
         today={today}
-        startMonth={hasYearDropdown ? undefined : FIRST_MONTH}
-        endMonth={hasYearDropdown ? undefined : LAST_MONTH}
         {...(props as DayPickerProps)}
+        // Also with a list of years, which DayPicker would end at this year.
+        startMonth={props.startMonth ?? FIRST_MONTH}
+        endMonth={props.endMonth ?? LAST_MONTH}
         data-slot="calendar"
         data-gregorian={showGregorian}
         className={cn(

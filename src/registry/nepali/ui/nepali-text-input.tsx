@@ -369,6 +369,7 @@ export function NepaliTextInput(props: NepaliTextInputProps) {
           className={cn(rows && "self-start pt-2")}
         >
           <InputGroupButton
+            lang={locale}
             aria-expanded={menuOpen}
             aria-controls={menuOpen ? `${listId}-menu` : undefined}
             title={scripts[script][0]}

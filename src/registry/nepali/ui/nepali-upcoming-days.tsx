@@ -114,6 +114,7 @@ export function NepaliUpcomingDays({
   return (
     <section
       data-slot="nepali-upcoming-days"
+      lang={locale}
       aria-labelledby={heading ? id : undefined}
       aria-busy={now === null || undefined}
       className={cn("w-full", now === null && "min-h-72", className)}

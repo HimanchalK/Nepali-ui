@@ -140,6 +140,7 @@ describe("NepaliExchangeRates", () => {
   })
   it("speaks Nepali", () => {
     const { container } = render(<NepaliExchangeRates rates={SAVED_RATES} locale="ne" />)
+    expect(container.firstChild).toHaveAttribute("lang", "ne")
     expect(container).toHaveTextContent("२०८३ पौष १३")
     expect(screen.getByRole("row", { name: /भारतीय रुपैयाँ/ })).toHaveTextContent("१०० INR१६०.००१६०.१५")
   })
@@ -236,6 +237,7 @@ describe("NepaliCurrencyConverter", () => {
   it("speaks Nepali", () => {
     render(<NepaliCurrencyConverter rates={SAVED_RATES} locale="ne" defaultAmount={500} />)
     expect(screen.getByRole("status")).toHaveTextContent("५०० INR = रु. ८००")
+    expect(screen.getByRole("status").closest("[lang]")).toHaveAttribute("lang", "ne")
     expect(screen.getByText("बैंकले तपाईंबाट INR किन्छ। खरिद दर: १०० INR को रु. १६०.००।")).toBeInTheDocument()
   })
 })

@@ -3,7 +3,7 @@ import { NepaliSearch } from "@/registry/nepali/ui/nepali-search"
 
 import { define, upgrade } from "../base"
 import { Field } from "../field"
-import { bad } from "../json"
+import { bad, readJSON } from "../json"
 
 /** Keeps only what the search knows. Throws for what is no list of options. */
 function cleanOptions(data: unknown): SearchOption[] {
@@ -40,7 +40,7 @@ class Search extends Field {
     return this.data ?? []
   }
   set options(options: unknown) {
-    this.data = options
+    this.data = readJSON(options)
     this.list = undefined
     this.draw()
   }
@@ -52,12 +52,7 @@ class Search extends Field {
 
   attributeChangedCallback(name: string) {
     if (name !== "options") return super.attributeChangedCallback(name)
-    try {
-      this.options = JSON.parse(this.getAttribute("options") ?? "[]")
-    } catch {
-      this.options = []
-      bad(this, "options")
-    }
+    this.options = this.getAttribute("options")
   }
 
   protected view(value: string, label?: string) {

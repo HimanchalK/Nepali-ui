@@ -187,7 +187,7 @@ for (const t of TAGS) {
 }
 
 const probe = async (title, inner, run) => {
-  if (only && !only.includes("extra")) return
+  if (only && !only.some((word) => word === "extra" || title.includes(word))) return
   console.log(`\n== ${title} (${engine})`)
   const { page, context, errors } = await open(FORM(inner) + '<button type="button" id="out">Elsewhere</button>')
   await settle(page)
@@ -274,6 +274,11 @@ await probe("untrusted data", `<nui-search id="a" name="a" options='{"1":"One"}'
   await set(page, "c", "options", "text")
   await settle(page)
   same("text set as options is one line", errors, ["nui-search: bad `options`."])
+  // Vue and React set the text of an attribute as the property.
+  await set(page, "c", "options", '["Ram", "Sita"]')
+  await set(page, "c", "value", "Sita")
+  await settle(page)
+  same("JSON text set as options is read", [await page.locator("#c input:not([type=hidden])").inputValue(), errors.length], ["Sita", 1])
 })
 
 await probe("bill: a buyer before the first item", `<nui-bill-maker id="a" name="a"></nui-bill-maker>`, async (page, errors) => {
@@ -379,6 +384,189 @@ await probe("photo", `<fieldset id="set"><label for="a">L</label><nui-photo-inpu
     }
   }
   same("no errors", errors, [])
+})
+
+/** What has the focus in a tag: its id's part, name or text. */
+const focusIn = (page, id = "a") =>
+  ev(page, (id) => {
+    const el = document.getElementById(id).shadowRoot.activeElement
+    return el && (el.id.replace(/^.*?-(?=(name|rate|remove|add))/, "").replace(/-\d+$/, "") || el.getAttribute("aria-label") || el.textContent || el.localName)
+  }, id)
+
+await probe("bill: by keyboard, two on a page", `<nui-bill-maker id="a" name="a"></nui-bill-maker><nui-bill-maker id="b" name="b" locale="ne"></nui-bill-maker>`, async (page, errors) => {
+  for (const id of ["a", "b"]) {
+    await page.locator(`#${id} input[id*=name-]`).focus()
+    for (const text of ["Tea", "2", "50"]) {
+      await page.keyboard.type(text)
+      await page.keyboard.press("Enter")
+    }
+    await page.keyboard.type("7Up")
+    await settle(page)
+    same(`${id}: Enter on the rate goes to a new item`, JSON.parse(await prop(page, id)).items.map(({ name, rate }) => [name, rate]), [["Tea", 50], ["7Up", 0]])
+  }
+  await ev(page, () => document.body.append(document.getElementById("a")))
+  await settle(page)
+  const press = async (name) => {
+    await page.locator("#a").getByRole("button", { name, exact: true }).focus()
+    await page.keyboard.press("Enter")
+    await settle(page)
+    return focusIn(page)
+  }
+  same("the focus after Add, in a moved tag", await press("Add item"), "name")
+  same("after Remove", await press("Remove: Tea"), "remove")
+  same("after Undo", await press("Undo: Tea"), "remove")
+  const quantity = page.locator("#a input[id*=quantity-]").first()
+  await quantity.fill("12")
+  await quantity.selectText()
+  await page.keyboard.type("x5")
+  same("a refused letter keeps the selection", await quantity.inputValue(), "5")
+  same("no errors", errors, [])
+})
+
+await probe("Enter, and what the page has to say", "", async () => {
+  const amount = (id) => `<nui-amount-input id="${id}" name="${id}" value="5"></nui-amount-input>`
+  const cases = [
+    ["is blocked by the page's own keydown", `${amount("a")}<button>Go</button>`, null, (page) => ev(page, () => document.addEventListener("keydown", (event) => event.preventDefault()))],
+    ["sends a single field without a button", amount("a"), "5"],
+    ["not one of two fields", amount("a") + amount("b"), null],
+    ["nor one beside an input", `${amount("a")}<input name="n">`, null],
+    ["but one beside a box of several lines", `${amount("a")}<nui-sms-input name="b"></nui-sms-input><input type="hidden" name="h"><textarea name="t"></textarea>`, "5"],
+    ["not with a button that is off", `${amount("a")}<button disabled>Go</button>`, null],
+    ["presses an image button", `${amount("a")}<input name="n"><input type="image" name="i" alt="Go">`, "5"],
+  ]
+  for (const [title, inner, want, before] of cases) {
+    const { page, context } = await open(FORM(inner).replace('<button id="send">Send</button>', ""))
+    await settle(page)
+    await before?.(page)
+    await takeLog(page)
+    await page.locator("#a input").focus()
+    await page.keyboard.type("5")
+    await page.keyboard.press("Backspace")
+    await page.keyboard.press("Enter")
+    await settle(page)
+    same(`Enter ${title}`, (await submitted(page))?.a ?? null, want)
+    await context.close()
+  }
+})
+
+await probe("postal code: wrong text over a saved code", `<nui-postal-code-input id="a" name="a" value="30608"></nui-postal-code-input>`, async (page, errors) => {
+  const input = page.locator("#a input:not([type=hidden])")
+  for (const leave of [() => page.locator("#out").focus(), () => input.press("Enter")]) {
+    await input.fill("101")
+    await leave()
+    await settle(page)
+    same("the value is gone, the text and the error stay", [await prop(page, "a"), await sent(page, "a"), await input.inputValue(), await prop(page, "a", "validationMessage")], ["", "", "101", "A postal code has 5 digits, or 7 with the ward."])
+    await input.fill("30608")
+    await settle(page)
+    same("corrected", [await prop(page, "a"), await valid(page, "a")], ["30608", true])
+  }
+  same("no errors", errors, [])
+})
+
+await probe("cleared by a script while half is typed", `<nui-date-input id="a" name="a" value="2026-04-14"></nui-date-input><nui-time-input id="t" name="t" value="19:30"></nui-time-input>
+  <nui-amount-input id="m" name="m" value="5"></nui-amount-input>`, async (page, errors) => {
+  for (const [id, half, whole, shown] of [["a", "2083-0", "2026-04-20", "2083-01-07"], ["t", "7:", "08:15", "8:15 AM"], ["m", "7.", "8", "8"]]) {
+    const input = page.locator(`#${id} input:not([type=hidden])`)
+    for (const [value, want] of [["", ""], [whole, shown]]) {
+      await reset(page)
+      await settle(page)
+      await input.click()
+      await input.selectText()
+      await page.keyboard.type(half)
+      const before = await prop(page, id)
+      await ev(page, (id) => (document.getElementById(id).value = document.getElementById(id).value), id)
+      await settle(page)
+      same(`${id}: the same value again leaves the text`, await input.inputValue(), half)
+      if (before === value) continue
+      await set(page, id, "value", value)
+      await settle(page)
+      same(`${id}: ${JSON.stringify(value)} takes its place`, [await input.inputValue(), await prop(page, id), await valid(page, id)], [want, value, true])
+      same("there is one field, and no event", [await page.locator(`#${id} input:not([type=hidden])`).count(), (await takeLog(page)).filter((line) => line.endsWith(":"))], [1, []])
+      check("and the focus stays", await ev(page, (id) => document.getElementById(id).shadowRoot.activeElement?.localName === "input", id))
+    }
+  }
+  await reset(page)
+  await settle(page)
+  await page.locator("#a input:not([type=hidden])").focus()
+  await page.keyboard.type("2083-0")
+  await ev(page, () => document.querySelector("form").reset())
+  await settle(page)
+  same("a reset while typing", [await page.locator("#a input:not([type=hidden])").inputValue(), await prop(page, "a")], ["2083-01-01", "2026-04-14"])
+  same("no errors", errors, [])
+})
+
+await probe("a wrong date given back at once, as React does", `<nui-date-input id="a" name="a" value="2026-04-14"></nui-date-input>`, async (page) => {
+  await ev(page, () => document.getElementById("a").addEventListener("input", (event) => queueMicrotask(() => (event.target.value = event.target.value))))
+  const input = page.locator("#a input:not([type=hidden])")
+  await input.selectText()
+  await page.keyboard.type("2083-0")
+  await page.locator("#out").focus()
+  await settle(page)
+  same("the text and the error stay", [await input.inputValue(), await prop(page, "a"), await valid(page, "a")], ["2083-0", "", false])
+  await set(page, "a", "value", "")
+  await settle(page)
+  same("a script can still clear it", [await input.inputValue(), await valid(page, "a")], ["", true])
+})
+
+await probe("a page's menu, and the list of times", `<nui-time-input id="a" name="a"></nui-time-input>`, async (page) => {
+  await ev(page, () => document.addEventListener("pointerdown", () => (window.presses = (window.presses ?? 0) + 1)))
+  await page.locator("#a input").click()
+  await page.locator("#a [data-slot=nepali-time-list]").dispatchEvent("pointerdown", { bubbles: true, composed: true })
+  await settle(page)
+  same("the page hears presses, and the list stays open", [await ev(page, () => window.presses), await page.locator("#a [role=option]").count() > 0], [2, true])
+  await page.locator("#out").dispatchEvent("pointerdown", { bubbles: true })
+  await settle(page)
+  same("a press outside closes it", await page.locator("#a [role=option]").count(), 0)
+})
+
+await probe("land: the label, and focus()", `<label id="l" for="a">Area</label><nui-land-area-input id="a" name="a"></nui-land-area-input>`, async (page) => {
+  await page.locator("#l").click()
+  same("the label goes to the first number", await focusIn(page), "input")
+  await page.locator("#a button").nth(1).click()
+  await page.locator("#out").focus()
+  await ev(page, () => document.getElementById("a").focus())
+  same("so does focus()", await focusIn(page), "input")
+  same("and the units stay", await page.locator("#a button").nth(1).getAttribute("aria-pressed"), "true")
+})
+
+await probe("map: buttons that go away", `<nui-map-picker id="a" name="a" value='{"province":1,"district":4}'></nui-map-picker>`, async (page) => {
+  for (const [name, zoomOut] of [["All of Nepal"], ["Clear"], ["Clear", true]]) {
+    await reset(page)
+    await settle(page)
+    if (zoomOut) await page.locator("#a button").getByText("All of Nepal").click()
+    await page.locator("#a button").getByText(name).focus()
+    await page.keyboard.press("Enter")
+    await settle(page)
+    same(`the focus after ${name}${zoomOut ? ", zoomed out" : ""} is on the map`, await ev(page, () => document.getElementById("a").shadowRoot.activeElement?.localName), "path")
+  }
+})
+
+await probe("a page with CSS for everything", `<style>body *{font:italic 30px/3 monospace;color:red;letter-spacing:3px;word-spacing:9px;text-align:center;text-indent:9px;text-transform:uppercase;text-shadow:1px 1px red;white-space:pre}</style>
+  <nui-date-picker id="a"></nui-date-picker><nui-sms-input id="b" style="width:200px"></nui-sms-input>`, async (page) => {
+  const styles = () => ev(page, () => ["a", "b"].map((id) => {
+    const style = getComputedStyle(document.getElementById(id).shadowRoot.querySelector("button, textarea"))
+    return ["fontFamily", "fontSize", "fontStyle", "lineHeight", "color", "letterSpacing", "wordSpacing", "textAlign", "textIndent", "textTransform", "textShadow", "whiteSpace"].map((name) => style[name])
+  }))
+  const got = await styles()
+  same("a page can still size a tag", await ev(page, () => document.getElementById("b").offsetWidth), 200)
+  await ev(page, () => document.querySelector("style").remove())
+  same("the tags look the same without it", got, await styles())
+})
+
+await probe("a message on every empty field", "", async () => {
+  for (const { tag, attrs = "" } of [...TAGS, ...["date-picker", "amount-input", "phone-input", "address-picker"].map((tag) => ({ tag })), { tag: "photo-input", attrs: 'width="300" height="300"' }]) {
+    const { page, context, errors } = await open(FORM(`<nui-${tag} id="a" name="a" ${attrs} required></nui-${tag}>`))
+    await settle(page)
+    const sizes = () => ev(page, () => {
+      const el = document.getElementById("a")
+      return [el, ...(el.shadowRoot?.querySelectorAll("button, select") ?? [])].map((e) => `${e.offsetWidth}x${e.offsetHeight}`)
+    })
+    const before = await sizes()
+    await ev(page, () => document.getElementById("send").click())
+    await settle(page)
+    same(`${tag}: nothing of the field goes, and it has the focus`, [await sizes(), await ev(page, () => document.activeElement.id), errors], [before, "a", []])
+    await context.close()
+  }
 })
 
 await probe("properties set before the script, and a server", ``, async () => {

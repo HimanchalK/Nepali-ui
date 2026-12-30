@@ -100,7 +100,7 @@ describe("NepaliDataTable", () => {
   it("turns pages, and starts over when sorted or searched", () => {
     const { rerender } = table({ pageSize: 3, search: true })
     expect(ids()).toBe("123")
-    expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "Previous page" })).toHaveAttribute("aria-disabled", "true")
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
     expect(ids()).toBe("4")
     expect(screen.getByRole("status")).toHaveTextContent("4–4 of 4")
@@ -116,5 +116,38 @@ describe("NepaliDataTable", () => {
     table({ rows: [], pageSize: 5, search: true, emptyText: "No fees yet." })
     expect(screen.getByText("No fees yet.")).toBeInTheDocument()
     expect(screen.queryByRole("button", { name: "Next page" })).toBeNull()
+  })
+})
+
+describe("amounts and pages", () => {
+  const ROWS = [
+    { id: 1, name: "ward 1,2", amount: 123456 }, { id: 2, name: "राम", amount: 1234.5 },
+    { id: 3, name: "sita", amount: "5000.50" }, { id: 4, name: "ram sita", amount: null }, { id: 5, name: "hari", amount: -750 },
+  ]
+  const COLUMNS: NepaliColumn<(typeof ROWS)[number]>[] = [{ key: "name", header: "Name" }, { key: "amount", header: "Amount", type: "amount" }]
+  const names = () => screen.getAllByRole("row").slice(1).map((row) => row.firstElementChild!.textContent)
+
+  it.each([
+    ["1,23,456.00", ["ward 1,2"]], ["1,23,456", ["ward 1,2"]], ["१,२३,४५६", ["ward 1,2"]], ["१,२३,४५६.००", ["ward 1,2"]], ["123456", ["ward 1,2"]],
+    ["1,23,4", ["राम", "ward 1,2"]], ["1,234.5", ["राम"]], ["1,234.50", ["राम"]], ["5,000.50", ["sita"]], ["-750.00", ["hari"]],
+    ["ram, sita", ["ram sita"]], ["ward 1,2", ["ward 1,2"]],
+  ])("finds %s", (query, found) => {
+    render(<NepaliDataTable caption="Fees" columns={COLUMNS} rows={ROWS} search />)
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: query } })
+    expect(names()).toEqual(found)
+  })
+
+  it("keeps the focus on the arrow at either end", () => {
+    const { container } = render(<NepaliDataTable caption="Fees" columns={COLUMNS} rows={ROWS} pageSize={3} locale="ne" />)
+    expect(container.firstElementChild).toHaveAttribute("lang", "ne")
+    for (const [name, status] of [["अर्को पृष्ठ", "५ मध्ये ४–५"], ["अघिल्लो पृष्ठ", "५ मध्ये १–३"]]) {
+      const button = screen.getByRole("button", { name })
+      button.focus()
+      fireEvent.click(button)
+      expect(button).toHaveFocus()
+      expect(button).toHaveAttribute("aria-disabled", "true")
+      fireEvent.click(button)
+      expect(screen.getByRole("status")).toHaveTextContent(status)
+    }
   })
 })

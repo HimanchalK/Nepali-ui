@@ -148,6 +148,7 @@ export function NepaliExchangeRates({
   return (
     <section
       data-slot="nepali-exchange-rates"
+      lang={locale}
       aria-label={text.table}
       aria-busy={status === "loading" || undefined}
       className={cn("@container w-full max-w-xl", className)}
@@ -243,6 +244,7 @@ export function NepaliCurrencyConverter(props: NepaliCurrencyConverterProps) {
   return (
     <section
       data-slot="nepali-currency-converter"
+      lang={locale}
       aria-label={text.converter}
       aria-busy={status === "loading" || undefined}
       className={cn("@container w-full max-w-lg", className)}

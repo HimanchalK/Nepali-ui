@@ -84,6 +84,35 @@ describe("NepaliMapPicker", () => {
     expect(focused()).toBe("Koshi")
   })
 
+  it("keeps the focus when a button goes away", () => {
+    render(<NepaliMapPicker defaultValue={{ province: 1, district: 4 }} locale="ne" />)
+    const click = (name: string) => {
+      const button = screen.getByRole("button", { name })
+      act(() => button.focus())
+      fireEvent.click(button)
+    }
+    click("पूरै नेपाल")
+    expect(focused()).toBe("कोशी")
+    fireEvent.click(place("कोशी"))
+    click("हटाउनुहोस्")
+    expect(names()).toContain(focused())
+    fireEvent.click(place("कोशी"))
+    click("पूरै नेपाल")
+    click("हटाउनुहोस्")
+    expect(names()).toContain(focused())
+    expect(document.querySelector("[data-slot=nepali-map-picker]")).toHaveAttribute("lang", "ne")
+  })
+
+  it("does nothing in a disabled fieldset", () => {
+    const onValueChange = jest.fn()
+    render(<fieldset disabled><NepaliMapPicker defaultValue={{ province: 1 }} onValueChange={onValueChange} /></fieldset>)
+    fireEvent.click(place("Jhapa"))
+    act(() => place("Jhapa").focus())
+    press("Enter")
+    fireEvent.click(document.querySelector("path[aria-hidden]")!)
+    expect(onValueChange).not.toHaveBeenCalled()
+  })
+
   it("reaches every place with the arrows", () => {
     render(<NepaliMapPicker />)
     const reach = () => {

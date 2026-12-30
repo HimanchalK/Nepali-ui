@@ -30,6 +30,7 @@ import {
   formatFiscalYear,
   getFiscalDate,
   getFiscalPeriod,
+  isPeriod,
   isSamePeriod,
   type FiscalPeriod,
   type FiscalUnit,
@@ -38,6 +39,7 @@ import {
   ClearButton,
   POPOVER_CLASS,
   FormValue,
+  showDate,
   useValue,
 } from "@/registry/nepali/ui/nepali-picker-parts"
 
@@ -62,6 +64,9 @@ export interface NepaliFiscalYearPickerProps {
   placeholder?: string
   /** Classes for the trigger button. */
   className?: string
+  "aria-label"?: string
+  "aria-labelledby"?: string
+  "aria-describedby"?: string
   "aria-invalid"?: boolean
 }
 
@@ -81,15 +86,19 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
       ? "आर्थिक वर्ष छान्नुहोस्"
       : "Pick a fiscal year",
     className,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledby,
+    "aria-describedby": ariaDescribedby,
     "aria-invalid": ariaInvalid,
   } = props
   const triggerRef = React.useRef<HTMLButtonElement>(null)
   const valueId = React.useId()
   const [open, setOpen] = React.useState(false)
+  // Half a period is none.
   const [period, setPeriod] = useValue(
     "value" in props,
-    value,
-    defaultValue,
+    isPeriod(value) ? value : undefined,
+    isPeriod(defaultValue) ? defaultValue : undefined,
     (next) => onValueChange?.(next, toRangeText(next)),
     triggerRef
   )
@@ -105,8 +114,11 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
       <PopoverTrigger
         ref={triggerRef}
         id={id}
+        lang={locale}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
         // A label hides the text of a button, so the chosen year is read after it.
-        aria-describedby={valueId}
+        aria-describedby={cn(valueId, ariaDescribedby)}
         aria-invalid={ariaInvalid}
         disabled={disabled === true}
         data-empty={!period}
@@ -118,7 +130,12 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
       >
         <CalendarRangeIcon className="text-muted-foreground" />
         <span id={valueId} className="truncate">
-          {period ? formatFiscalPeriod(period, locale) : placeholder}
+          {period
+            ? formatFiscalPeriod(period, locale) ||
+              [period.from, period.to]
+                .map((date) => showDate(date, "LLL dd, y", locale))
+                .join(" - ")
+            : placeholder}
         </span>
         <ChevronDownIcon className="ml-auto text-muted-foreground" />
       </PopoverTrigger>
@@ -133,6 +150,7 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
         />
       ))}
       <PopoverContent
+        lang={locale}
         aria-label={placeholder}
         className={POPOVER_CLASS}
         align="start"

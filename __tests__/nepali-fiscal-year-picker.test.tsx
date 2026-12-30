@@ -67,3 +67,40 @@ it("goes to a far year through the list, and picks nothing on the way", () => {
   fireEvent.click(named(/^Whole year/))
   expect(onValueChange).toHaveBeenCalledWith(far, toRangeText(far))
 })
+
+it("shows an empty field for half a period, or none", () => {
+  const from = year(0).from
+  const bad = new Date("")
+  for (const period of [null, { from: null, to: null }, { from }, { from: bad, to: bad }, { from, to: bad }]) {
+    for (const prop of ["value", "defaultValue"]) {
+      const { container, unmount } = render(<form><NepaliFiscalYearPicker name="fy" required {...{ [prop]: period }} /></form>)
+      expect(screen.getByRole("button")).toHaveTextContent(/^Pick a fiscal year$/)
+      const form = container.querySelector("form")!
+      expect([...new FormData(form).values()]).toEqual(["", ""])
+      expect(form.checkValidity()).toBe(false)
+      open()
+      expect(screen.getByRole("dialog")).toBeInTheDocument()
+      unmount()
+    }
+  }
+})
+
+it("shows a period before 1975 BS in AD, as it is still sent", () => {
+  render(<NepaliFiscalYearPicker value={{ from: new Date(1900, 0, 1), to: new Date(1900, 11, 31) }} />)
+  expect(screen.getByRole("button")).toHaveTextContent("1900-01-01 AD - 1900-12-31 AD")
+})
+
+it("takes a name and a hint, and still tells the year", () => {
+  const props = { defaultValue: getFiscalPeriod("year", 2083)!, "aria-describedby": "hint" }
+  render(
+    <>
+      <p id="hint">For the report</p>
+      <h2 id="title">Budget</h2>
+      <NepaliFiscalYearPicker aria-label="Year" locale="ne" {...props} />
+      <NepaliFiscalYearPicker aria-labelledby="title" {...props} />
+    </>
+  )
+  expect(named("Year")).toHaveAccessibleDescription("आ.व. २०८३/८४ For the report")
+  expect(named("Year")).toHaveAttribute("lang", "ne")
+  expect(named("Budget")).toHaveAccessibleDescription("FY 2083/84 For the report")
+})

@@ -115,6 +115,7 @@ export default function Page() {
             <>
               <Text>Tags that show something take lists as they are:</Text>
               <CodeBlock lang="html" code={events} />
+              <Text>To change one, give a new list: <code>push()</code> into the old one isn’t seen.</Text>
             </>
           ),
         },
@@ -124,6 +125,7 @@ export default function Page() {
             <>
               <CodeBlock code={nuxt} />
               <Text>The fields appear once the page has loaded, as they are drawn in the browser.</Text>
+              <Text>Write <code>.prop</code> after a list or object, as in <code>{':events.prop="events"'}</code>, or it doesn’t arrive on the first load.</Text>
             </>
           ),
         },

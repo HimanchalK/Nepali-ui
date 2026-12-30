@@ -34,7 +34,7 @@ const showAddress = `<p data-address="{{ json_encode($booking->address) }}"></p>
   import { formatNepaliAddress } from "https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/+esm"
 
   for (const element of document.querySelectorAll("[data-address]"))
-    element.textContent = formatNepaliAddress(JSON.parse(element.dataset.address))
+    element.textContent = formatNepaliAddress(JSON.parse(element.dataset.address || "null") ?? {})
   // Pokhara Metropolitan City-6, Kaski, Gandaki Province
 </script>`
 

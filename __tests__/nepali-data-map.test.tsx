@@ -80,6 +80,7 @@ describe("NepaliDataMap", () => {
 
   it("speaks Nepali", () => {
     const { container } = render(<NepaliDataMap level="province" locale="ne" caption="अर्डर" values={ORDERS} steps={[10, 100]} />)
+    expect(container.firstChild).toHaveAttribute("lang", "ne")
     expect(rows()[0]).toEqual(["बागमती", "१,२३,४५६"])
     expect(rows()[6]).toEqual(["सुदूरपश्चिम", "तथ्याङ्क छैन"])
     expect(legend(container)).toEqual(["१० भन्दा कम", "१० देखि १०० भन्दा कम", "१०० वा बढी", "तथ्याङ्क छैन"])

@@ -67,12 +67,15 @@ export function NepaliTimeline({
   return (
     <ol
       data-slot="nepali-timeline"
+      lang={locale}
       className={cn("w-full", className)}
       {...props}
     >
       {items.map(({ id, title, date, description, status = "done", icon }, i) => {
         const isLast = i === items.length - 1
-        const isNew = groups[i] && groups[i] !== groups[i - 1]
+        // A step without a date belongs to the group it stands in.
+        const group = groups.slice(0, i).filter(Boolean).at(-1)
+        const isNew = groups[i] && groups[i] !== group
         // The line takes the look of the step it leads to.
         const isDashed = !isLast && items[i + 1].status === "upcoming"
         return (

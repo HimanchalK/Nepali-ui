@@ -39,8 +39,9 @@ export function placeEvents<Event extends NepaliEvent>(
   return events
     .flatMap((event) => {
       const from = readDate(event.from, timeZone)
-      const to = readDate(event.to ?? event.from, timeZone)
-      if (!from || !to) return []
+      if (!from) return []
+      // An empty column of a database is no last day, like none at all.
+      const to = readDate(event.to, timeZone) ?? from
       const { local } = from
       const start = toDayNumber(local)
       return {

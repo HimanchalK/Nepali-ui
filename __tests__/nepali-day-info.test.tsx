@@ -135,3 +135,22 @@ describe("NepaliUpcomingDays", () => {
     expect(screen.queryByRole("heading")).toBeNull()
   })
 })
+
+describe("a calendar with a list of years", () => {
+  const years = () => within(screen.getAllByRole("combobox").at(-1)!).getAllByRole("option").map(({ textContent }) => textContent)
+  it("reaches every year that the arrows reach, unless told otherwise", () => {
+    for (const captionLayout of ["dropdown", "dropdown-years"] as const) {
+      const { unmount } = render(<NepaliCalendar mode="single" captionLayout={captionLayout} startMonth={undefined} />)
+      expect([years()[0], years().at(-1), years().length]).toEqual(["1975", "2100", 126])
+      unmount()
+    }
+    render(<NepaliCalendar mode="single" captionLayout="dropdown" defaultMonth={bs(7, 1)} endMonth={bs(12, 1)} />)
+    expect([years()[0], years().at(-1)]).toEqual(["1975", "2083"])
+  })
+  it("names its parts in Nepali", () => {
+    render(<NepaliCalendar mode="single" locale="ne" showWeekNumber defaultMonth={bs(1, 1)} />)
+    expect(screen.getByRole("navigation")).toHaveAccessibleName("महिना बदल्नुहोस्")
+    expect(screen.getByRole("rowheader", { name: "हप्ता १" })).toBeInTheDocument()
+    expect(screen.queryByLabelText(/[a-z]/i)).toBeNull()
+  })
+})

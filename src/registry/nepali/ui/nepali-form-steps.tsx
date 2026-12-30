@@ -55,6 +55,7 @@ export function NepaliSteps({
   return (
     <nav
       data-slot="nepali-steps"
+      lang={locale}
       aria-label={text.label}
       className={cn("@container w-full", className)}
       {...props}
@@ -252,7 +253,17 @@ export function NepaliStepForm({
           {content}
         </section>
       ))}
-      <div className="flex justify-between gap-3">
+      <div
+        lang={locale}
+        className="flex justify-between gap-3"
+        // One press, one step. The second click of a double click would press
+        // what the button has just become, such as "Submit". Keys count as 0.
+        onClickCapture={(event) => {
+          if (event.detail < 2) return
+          event.preventDefault()
+          event.stopPropagation()
+        }}
+      >
         {current > 0 && (
           <button
             type="button"

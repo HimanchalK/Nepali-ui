@@ -122,6 +122,26 @@ describe("NepaliPostalCodeInput", () => {
     expect(onValueChange).not.toHaveBeenCalled()
   })
 
+  it("takes the address away when wrong text is left in the field", () => {
+    const onValueChange = jest.fn()
+    const { container } = render(
+      <form><NepaliPostalCodeInput defaultValue={kathmandu} onValueChange={onValueChange} /></form>
+    )
+    type("101")
+    expect(onValueChange).not.toHaveBeenCalled()
+    fireEvent.blur(field())
+    expect(onValueChange.mock.calls).toEqual([[{}]])
+    expect(field()).toHaveValue("101")
+    expect(field()).toBeInvalid()
+    expect(container.querySelector("form")!.checkValidity()).toBe(false)
+    fireEvent.blur(field())
+    expect(onValueChange).toHaveBeenCalledTimes(1)
+    type("30608")
+    fireEvent.blur(field())
+    expect(onValueChange).toHaveBeenLastCalledWith(expect.objectContaining({ municipality: 307 }))
+    expect(field()).toBeValid()
+  })
+
   it("shows the ward and the place, in Nepali", () => {
     render(<NepaliPostalCodeInput defaultValue={{ ...kathmandu, ward: 16 }} ward showPlace locale="ne" />)
     expect(field()).toHaveValue("३०६०८१६")

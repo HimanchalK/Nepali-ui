@@ -44,6 +44,16 @@ describe("searchNepali", () => {
     expect(find("  ")).toHaveLength(PEOPLE.length)
   })
 
+  it("takes ँ and ं for the same sign", () => {
+    const places = list("काठमाडौँ", "काठमाडौं", "Kathmandu", "कुंवर", "कुँवर")
+    for (const query of ["kathmandu", "katmandu", "kathmandau", "काठमाडौँ", "काठमाडौं"])
+      expect([query, searchNepali(places, query)]).toEqual([query, expect.arrayContaining(places.slice(0, 2))])
+    expect(searchNepali(places, "kuwar")).toHaveLength(2)
+    // Two known words that differ only in the sign would hide each other.
+    const known = WORDS.trim().split(/\s+/).filter((entry) => entry.includes(":")).map((entry) => entry.split(":")[0].replace(/ँ/g, "ं"))
+    expect(new Set(known).size).toBe(known.length)
+  })
+
   it("searches descriptions and keywords, after labels", () => {
     const options = [
       { value: "1", label: "चामल", description: "५ के.जी.", keywords: ["rice"] },
@@ -175,7 +185,9 @@ describe("NepaliSearch", () => {
     render(<NepaliSearch options={["झापा", "मोरङ", "इलाम"]} limit={2} locale="ne" />)
     press("ArrowDown")
     expect(shown()).toEqual(["झापा", "मोरङ"])
-    expect(screen.getByText(/अझै १ छन्/)).toBeInTheDocument()
+    expect(screen.getByText(/अझै १ छन्/)).toHaveAttribute("lang", "ne")
+    // The options may be in either language.
+    expect(screen.getAllByRole("option")[0].closest("[lang]")).toBeNull()
     type("ilam")
     expect(shown()).toEqual(["इलाम"])
   })

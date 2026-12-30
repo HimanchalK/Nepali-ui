@@ -31,6 +31,7 @@ import {
   getReceiptTotals,
   type ReceiptItem,
 } from "@/registry/nepali/lib/nepali-receipt"
+import { putBack } from "@/registry/nepali/lib/put-back"
 import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
 import { NepaliAmountInput } from "@/registry/nepali/ui/nepali-amount-input"
 
@@ -282,7 +283,9 @@ export function NepaliBillMaker(props: NepaliBillMakerProps) {
     id: `${uid}-${key}`,
     "aria-invalid": (isShown && !!problems[`${uid}-${key}`]) || undefined,
   })
-  const fieldAt = (key: string) => document.getElementById(`${uid}-${key}`)
+  // Not from the document, which can't see into a shadow root.
+  const fieldAt = (key: string) =>
+    rootRef.current!.querySelector<HTMLElement>(`[id="${uid}-${key}"]`)
   const changeItem = (row: Row, item: DraftItem) =>
     update({ rows: rows.map((other) => (other === row ? { ...row, item } : other)) })
 
@@ -351,6 +354,7 @@ export function NepaliBillMaker(props: NepaliBillMakerProps) {
     <fieldset
       ref={rootRef}
       id={id}
+      lang={locale}
       disabled={disabled}
       aria-describedby={ariaDescribedby}
       data-slot="nepali-bill-maker"
@@ -659,13 +663,15 @@ function DigitsInput({
   function handleChange(input: HTMLInputElement) {
     const typed = input.value
     const cleaned = clean(typed)
-    const next = cleaned ?? shown
-    // The digits may change script, or go back. Keep the caret where it was.
+    if (cleaned === null) {
+      putBack(input, inScript(shown))
+      return
+    }
+    // The digits may change script. Keep the caret where it was.
     const after = typed.length - (input.selectionStart ?? typed.length)
-    input.value = inScript(next)
-    const at = Math.max(0, next.length - after)
+    input.value = inScript(cleaned)
+    const at = Math.max(0, cleaned.length - after)
     input.setSelectionRange(at, at)
-    if (cleaned === null) return
     setDraft(cleaned)
     onTextChange(cleaned)
   }

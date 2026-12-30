@@ -173,6 +173,10 @@
       ],
       "files": [
         {
+          "path": "src/registry/nepali/lib/put-back.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "src/registry/nepali/ui/nepali-date-input.tsx",
           "type": "registry:ui"
         },
@@ -255,6 +259,10 @@
         {
           "path": "src/registry/nepali/ui/nepali-date-converter.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/put-back.ts",
+          "type": "registry:lib"
         },
         {
           "path": "src/registry/nepali/ui/nepali-date-input.tsx",
@@ -439,6 +447,10 @@
         "input-group"
       ],
       "files": [
+        {
+          "path": "src/registry/nepali/lib/put-back.ts",
+          "type": "registry:lib"
+        },
         {
           "path": "src/registry/nepali/ui/nepali-amount-input.tsx",
           "type": "registry:ui"
@@ -791,6 +803,10 @@
       ],
       "files": [
         {
+          "path": "src/registry/nepali/lib/put-back.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "src/registry/nepali/ui/nepali-land-area-input.tsx",
           "type": "registry:ui"
         },
@@ -948,6 +964,10 @@
       ],
       "files": [
         {
+          "path": "src/registry/nepali/lib/put-back.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "src/registry/nepali/ui/nepali-bill-maker.tsx",
           "type": "registry:ui"
         },
@@ -997,6 +1017,10 @@
         {
           "path": "src/registry/nepali/ui/nepali-exchange-rates.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/nepali/lib/put-back.ts",
+          "type": "registry:lib"
         },
         {
           "path": "src/registry/nepali/ui/nepali-amount-input.tsx",
@@ -1849,6 +1873,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "src/registry/nepali/lib/put-back.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "src/registry/nepali/ui/nepali-date-input.tsx",
           "type": "registry:ui"
         },
@@ -2059,7 +2087,15 @@
           "type": "registry:lib"
         },
         {
+          "path": "src/registry/nepali/lib/use-now.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "src/registry/nepali/lib/use-form-reset.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/put-back.ts",
           "type": "registry:lib"
         },
         {
@@ -2337,6 +2373,10 @@
         },
         {
           "path": "src/registry/nepali/lib/use-now.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/put-back.ts",
           "type": "registry:lib"
         },
         {

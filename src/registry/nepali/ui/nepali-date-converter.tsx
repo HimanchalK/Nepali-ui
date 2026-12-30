@@ -21,7 +21,7 @@ import {
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-date"
 import { NepaliDateInput } from "@/registry/nepali/ui/nepali-date-input"
-import { toFormValue } from "@/registry/nepali/ui/nepali-picker-parts"
+import { known, toFormValue } from "@/registry/nepali/ui/nepali-picker-parts"
 
 export interface NepaliDateConverterProps {
   value?: Date | null
@@ -110,7 +110,7 @@ export function NepaliDateConverter(props: NepaliDateConverterProps) {
   // What the AD field holds when that is no date we know. Null shows the date.
   const [draft, setDraft] = React.useState<string | null>(null)
   const [typing, setTyping] = React.useState(false)
-  const date = ("value" in props ? value : internal) ?? undefined
+  const date = known("value" in props ? value : internal)
   // What the BS field was left with, if it is no date. It keeps its own text.
   const [leftBS, setLeftBS] = React.useState("")
   // A year is typed digit by digit, and "0002" is not a mistake yet.
@@ -153,6 +153,7 @@ export function NepaliDateConverter(props: NepaliDateConverterProps) {
     <div
       role="group"
       aria-label={text.group}
+      lang={locale}
       data-slot="nepali-date-converter"
       className={cn("@container w-full max-w-lg", className)}
     >

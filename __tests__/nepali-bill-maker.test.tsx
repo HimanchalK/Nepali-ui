@@ -142,6 +142,32 @@ test("removes rows, keeps the focus near, and brings them back in order", () => 
   expect(screen.getByRole("button", { name: "Remove: Rice" })).toHaveFocus()
 })
 
+test("finds its fields in a shadow root, and in Nepali says so", () => {
+  const host = document.body.appendChild(document.createElement("div"))
+  const root = host.attachShadow({ mode: "open" })
+  const place = root.appendChild(document.createElement("div"))
+  const { unmount } = render(<NepaliBillMaker locale="ne" defaultValue={BILL} />, { container: place })
+  expect(place.firstElementChild).toHaveAttribute("lang", "ne")
+  const button = (text: string) => [...place.querySelectorAll("button")].find((el) => (el.getAttribute("aria-label") ?? el.textContent)!.includes(text))!
+  fireEvent.click(button("सामान थप्नुहोस्"))
+  expect(root.activeElement!.id).toMatch(/-name-2$/)
+  fireEvent.click(button("Rice"))
+  expect(root.activeElement!.id).toMatch(/-remove-1$/)
+  unmount()
+  host.remove()
+})
+
+test("a refused letter in the quantity keeps what was selected", () => {
+  render(<NepaliBillMaker defaultValue={{ items: [{ name: "Tea", rate: 5, quantity: 12 }] }} />)
+  const field = screen.getByLabelText<HTMLInputElement>("Quantity")
+  // "x" over the whole text.
+  act(() => field.focus())
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(field, "x")
+  field.setSelectionRange(1, 1)
+  fireEvent.input(field)
+  expect([field.value, field.selectionStart, field.selectionEnd]).toEqual(["12", 0, 2])
+})
+
 test("another bill from outside drops the blank rows and the undo", () => {
   render(<Controlled start={BILL} />)
   press("Remove: Rice")

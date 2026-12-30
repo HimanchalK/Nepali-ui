@@ -105,7 +105,8 @@ describe("NepaliAddressPicker", () => {
         </>
       )
     }
-    render(<Form />)
+    const { container } = render(<Form />)
+    expect(container.querySelector("[data-slot=address-picker]")).toHaveAttribute("lang", "ne")
     expect(field("वडा").selectedOptions[0].text).toBe("६")
     fireEvent.click(screen.getByRole("button"))
     expect(field("प्रदेश")).toHaveValue("")

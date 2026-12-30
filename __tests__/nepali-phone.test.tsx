@@ -32,6 +32,11 @@ it("formats phone numbers", () => {
   expect(formatPhone("+9779841234567", { international: true, locale: "ne" })).toBe("+९७७ ९८४-१२३४५६७")
   expect(formatPhone("+97714567890")).toBe("01-4567890")
   expect(formatPhone("+97761523456")).toBe("061-523456")
+  // 1 is an area only before 2 to 6. Areas 10 and 11 have two digits.
+  expect(formatPhone("+97711490497")).toBe("011-490497")
+  expect(formatPhone("+97710490497", { international: true, locale: "ne" })).toBe("+९७७ १०-४९०४९७")
+  expect(formatPhone("+97712345678")).toBe("01-2345678")
+  expect(formatPhone("+97716345678")).toBe("01-6345678")
   expect([undefined, "", "9841234567", "+919841234567"].map((phone) => formatPhone(phone))).toEqual(["", "", "", ""])
   expect(["+9779841234567", "+97714567890"].map(isMobilePhone)).toEqual([true, false])
 })
@@ -118,5 +123,21 @@ describe("NepaliPhoneInput", () => {
     expect(Object.fromEntries(new FormData(form))).toEqual({ phone: "+97714567890" })
     fireEvent.blur(input())
     expect(input()).toHaveValue("1-4567890")
+  })
+
+  it("splits the numbers of areas 10 and 11 in the field, and saves them as before", () => {
+    const onValueChange = jest.fn()
+    const { container } = render(<NepaliPhoneInput landline locale="ne" defaultValue="+97711490497" onValueChange={onValueChange} />)
+    expect(input()).toHaveValue("११-४९०४९७")
+    expect(container.firstChild).toHaveAttribute("lang", "ne")
+    // A digit changed in the middle stays as typed until the field is left.
+    type("११-४९५४९७")
+    expect(input()).toHaveValue("११-४९५४९७")
+    fireEvent.blur(input())
+    expect(input()).toHaveValue("११-४९५४९७")
+    type("010490497")
+    fireEvent.blur(input())
+    expect(input()).toHaveValue("१०-४९०४९७")
+    expect(onValueChange.mock.calls).toEqual([["+97711495497"], ["+97710490497"]])
   })
 })

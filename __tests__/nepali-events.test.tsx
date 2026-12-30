@@ -124,7 +124,7 @@ describe("NepaliEventCalendar", () => {
   })
   it("starts and ends at the years it knows", () => {
     render(<NepaliEventCalendar events={[]} defaultMonth={bs(1975, 1, 1)} locale="ne" />)
-    expect(day(/अघिल्लो महिना/)).toBeDisabled()
+    expect(day(/अघिल्लो महिना/)).toHaveAttribute("aria-disabled", "true")
     const first = within(screen.getByRole("grid")).getAllByRole("button").find((b) => !(b as HTMLButtonElement).disabled)!
     fireEvent.keyDown(first, { key: "ArrowLeft" })
     expect(screen.getByRole("grid", { name: "वैशाख १९७५" })).toBeInTheDocument()
@@ -155,4 +155,31 @@ describe("NepaliTimeline", () => {
     expect(screen.getAllByText("Mangsir 2083")).toHaveLength(1)
     expect(screen.getAllByText("Poush 2083")).toHaveLength(1)
   })
+})
+
+it("takes an empty or unreadable last day for none", () => {
+  const event = { id: 1, title: "", from: "2026-12-26" }
+  const [plain] = placeEvents([event])
+  for (const to of ["", "soon", "2026-02-30", null, undefined, new Date("")])
+    expect(placeEvents([{ ...event, to: to as string }])).toEqual([{ ...plain, event: { ...event, to } }])
+  expect(placeEvents([{ id: 1, title: "", from: "", to: "2026-12-26" }])).toEqual([])
+})
+
+it("does not repeat a heading after a step without a date", () => {
+  const { rerender } = render(<NepaliTimeline groupBy="month" items={[{ id: 1, title: "a", date: "2026-12-26" }, { id: 2, title: "b" }, { id: 3, title: "c", date: "soon" }, { id: 4, title: "d", date: "2026-12-27" }]} />)
+  expect(screen.getAllByText("Poush 2083")).toHaveLength(1)
+  rerender(<NepaliTimeline groupBy="month" items={[{ id: 1, title: "a" }, { id: 2, title: "b", date: "2026-12-26" }, { id: 3, title: "c" }, { id: 4, title: "d", date: "2027-01-20" }]} />)
+  expect(screen.getAllByText(/^(Poush|Magh) 2083$/)).toHaveLength(2)
+})
+
+it("keeps the focus on the arrow at either end", () => {
+  render(<NepaliEventCalendar events={[]} defaultMonth={bs(2100, 11, 1)} locale="ne" />)
+  const next = screen.getByRole("button", { name: "अर्को महिना" })
+  next.focus()
+  fireEvent.click(next)
+  expect(next).toHaveFocus()
+  expect(next).toHaveAttribute("aria-disabled", "true")
+  fireEvent.click(next)
+  expect(screen.getAllByText(/२१००/).length).toBeGreaterThan(0)
+  expect(next.closest("[data-slot=nepali-event-calendar]")).toHaveAttribute("lang", "ne")
 })

@@ -170,6 +170,7 @@ export function NepaliAddressPicker(props: NepaliAddressPickerProps) {
       aria-labelledby={ariaLabelledby}
       aria-describedby={ariaDescribedby}
       data-slot="address-picker"
+      lang={locale}
       className={cn(
         "grid w-full gap-4 sm:grid-cols-2 [&_[data-slot=native-select-wrapper]]:w-full",
         className

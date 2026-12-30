@@ -21,6 +21,7 @@ import {
   type LandUnit,
 } from "@/registry/nepali/lib/nepali-land-area"
 import { toDevanagariDigits } from "@/registry/nepali/lib/nepali-digits"
+import { putBack } from "@/registry/nepali/lib/put-back"
 import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
 
 export interface NepaliLandAreaInputProps {
@@ -144,14 +145,16 @@ export function NepaliLandAreaInput(props: NepaliLandAreaInputProps) {
       digits !== null &&
       digits.split(".")[0].length <= MAX_DIGITS &&
       (unit === smallest || !digits.includes("."))
-    const shown = isAmount ? digits : fields.texts[unit]!
+    if (!isAmount) {
+      putBack(input, toScript(fields.texts[unit]!, locale))
+      return
+    }
 
-    // The digits may change script, or go back. Keep the caret where it was.
+    // The digits may change script. Keep the caret where it was.
     const after = typed.length - (input.selectionStart ?? typed.length)
-    input.value = toScript(shown, locale)
-    const at = Math.max(0, shown.length - after)
+    input.value = toScript(digits, locale)
+    const at = Math.max(0, digits.length - after)
     input.setSelectionRange(at, at)
-    if (!isAmount) return
 
     const parts = { ...fields.parts, [unit]: Number(digits) }
     const texts = { ...fields.texts, [unit]: digits }
@@ -175,6 +178,7 @@ export function NepaliLandAreaInput(props: NepaliLandAreaInputProps) {
 
   return (
     <div
+      lang={locale}
       data-slot="land-area-input"
       className={cn("flex w-full flex-col gap-2.5", className)}
     >

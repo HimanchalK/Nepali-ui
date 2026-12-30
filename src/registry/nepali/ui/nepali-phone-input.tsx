@@ -91,7 +91,7 @@ export function NepaliPhoneInput(props: NepaliPhoneInputProps) {
   }
 
   return (
-    <InputGroup className={className}>
+    <InputGroup lang={locale} className={className}>
       <InputGroupAddon>
         {/* Outlined, to show that it is fixed and not part of the text. */}
         <span className="rounded-sm border bg-muted px-1.5 py-0.5 text-xs tabular-nums">

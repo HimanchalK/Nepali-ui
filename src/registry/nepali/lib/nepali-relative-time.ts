@@ -36,13 +36,13 @@ export function readDate(
     if (day) {
       const [year, month, date] = day.slice(1, 4).map(Number)
       const local = new Date(year, month - 1, date)
-      // Not the 30th of February.
-      if (local.getMonth() !== month - 1) return null
+      // Not the 30th of February, nor the year 50, which `Date` takes for 1950.
+      if (year < 100 || local.getMonth() !== month - 1) return null
       if (!day[4]) return { moment: local, local, isDay: true }
     }
   }
   const moment = new Date(value)
-  if (Number.isNaN(moment.getTime())) return null
+  if (Number.isNaN(moment.getTime()) || moment.getFullYear() < 100) return null
   const hasZone =
     typeof value === "number" ||
     (typeof value === "string" && /:\d{2}.*(Z|UTC|GMT|[+-]\d{2}(:?\d{2})?)$/i.test(value.trim()))

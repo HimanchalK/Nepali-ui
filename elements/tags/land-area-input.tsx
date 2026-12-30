@@ -14,6 +14,17 @@ class LandAreaInput extends Field {
   protected labels = ""
   protected messages: [string, string] = ["Please enter the area.", "क्षेत्रफल लेख्नुहोस्"]
 
+  constructor() {
+    super()
+    // A press on its label, for which the browser looks for the first thing to focus.
+    this.addEventListener("click", (event) => {
+      if (event.composedPath()[0] === this) this.focus()
+    })
+  }
+  /** The first number, and not the units before it. */
+  focus(options?: FocusOptions) {
+    this.root.querySelector<HTMLElement>("input")?.focus(options)
+  }
   protected read(text: string) {
     return String(readArea(text) ?? text)
   }

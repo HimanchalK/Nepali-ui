@@ -73,7 +73,7 @@ They act as inputs do:
 ## Tags that only show something
 
 No form fields. Data is JSON in an attribute, or a property of the same name in camel case
-(`special-days`, `element.specialDays`). Give a new value to change it; pushing into the old
+(`special-days`, `element.specialDays`), which takes the JSON text too. Give a new value to change it; pushing into the old
 one is not seen. `locale="ne"` works on all. Wrong data shows nothing and logs one error;
 only `http` and `https` links and pictures are used. Numbers may be text, as a database
 sends a decimal.
@@ -140,7 +140,7 @@ vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith("n
 <nui-event-calendar :events="events" />
 ```
 
-If the script may arrive after Vue has drawn the page, write `:events.prop`, and keep
+If the script may arrive after Vue has drawn the page, or with Nuxt, write `:events.prop`, and keep
 `|| null` on `disabled` and `required`: before the script, Vue writes `disabled="false"`,
 which in HTML means disabled.
 
@@ -159,13 +159,13 @@ browser, `CHROME` a Chromium of your own.
 
 ## Tested
 
-| What | Chromium | Firefox |
-|---|---|---|
-| `check-tags.mjs`: the first six tags, value, events, reset, validity, moving, two pickers, early properties | pass | pass |
-| `check-fields.mjs`: the other tags, the same steps, and what is their own | pass | pass, but for composing with an input method, which was tried in Chromium only |
-| `check-display.mjs`: the tags that only show something, printing, New York time | pass | pass |
-| `check.mjs`: Laravel pages, plain and with Bootstrap 5.3 | pass | pass |
-| A Vue 3 app built with Vite, the script before and after it | pass | pass |
+| What | Chromium | Firefox | WebKit |
+|---|---|---|---|
+| `check-tags.mjs`: the first six tags, value, events, reset, validity, moving, two pickers, early properties | pass | pass | pass |
+| `check-fields.mjs`: the other tags, the same steps, and what is their own | pass | pass, but for composing with an input method, which was tried in Chromium only | as Firefox |
+| `check-display.mjs`: the tags that only show something, printing, New York time | pass | pass | pass |
+| `check.mjs`: Laravel pages, plain and with Bootstrap 5.3 | pass | pass | not run |
+| A Vue 3 app built with Vite, the script before and after it | pass | pass | not run |
 
 In Firefox the Bootstrap comparison leaves out CSS variables, which it lists differently.
 
@@ -221,7 +221,7 @@ A new tag is a file in `tags/`. The build finds it.
 
 ## Not covered
 
-- Not tried: Safari (WebKit would not start here: system libraries missing), phones, a screen
+- Not tried: Safari itself (its engine, WebKit, was), phones, a screen
   reader, Angular, Svelte, React, inside a Bootstrap modal, a real Nepali keyboard (composing
   was imitated in Chromium).
 - The Nepali validation messages need a native reader.
@@ -246,12 +246,13 @@ library's component drawn in its shadow root. `field.tsx` holds what they share.
 | Without the portal, focus opens on the month button | `onOpenAutoFocus` is prevented |
 | A shadow root ignores `@property`, so borders vanish | The build turns on Tailwind's fallback for old browsers |
 | The theme is written for `:root` | The build rewrites it to `:host` |
-| The time list closes on a press outside, and a press in a shadow root looks outside | The tag keeps the press inside |
+| A page's `* { color: … }` beats `:host`, and what is inherited reaches the inside | Those properties are `!important` on `:host` |
+| Safari's engine draws the message of an empty field in place of what is in its anchor | The anchor is an input, out of sight if there is no other |
 | Preact writes `tabIndex` on an SVG path, which no key reaches | The map tag writes `tabindex` too |
 | Preact leaves a refused letter in the code's box | The tag writes the code back |
 | Preact runs effects after the next frame, too late for a form sent at once | `field.tsx` runs them at once |
 | Inner fields fire their own `input` events | Stopped at the shadow root |
-| Enter in a shadow root does not send the outer form | The tag presses the form's submit button |
+| Enter in a shadow root does not send the outer form | The tag presses the form's submit button. Without one, only a form with a single text field is sent, as HTML has it |
 | Preact does not block `javascript:` links | The tag keeps only web links |
 
 ## Preact and the existing tests

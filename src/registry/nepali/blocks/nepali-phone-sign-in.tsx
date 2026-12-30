@@ -61,22 +61,31 @@ export function NepaliPhoneSignIn({
   const [isBusy, setBusy] = React.useState(false)
   /** Known at once, unlike state: the last digit and Enter can come together. */
   const busy = React.useRef(false)
+  /** Counts "Change number": what comes back after it is about the old number. */
+  const turn = React.useRef(0)
   const formRef = React.useRef<HTMLFormElement>(null)
 
-  /** True if it worked. Shows why if it didn't. */
+  /** Shows why if it didn't work, which is "refused" only if the server said so. */
   async function run(action: () => Promise<string | void>) {
-    if (busy.current) return false
+    if (busy.current) return "busy"
+    const started = turn.current
     busy.current = true
     setBusy(true)
     setError(undefined)
     // A redirect in a Next.js server action arrives as an error, but it worked.
-    const message = await action().catch((error) =>
-      String(error?.digest).startsWith("NEXT_REDIRECT") ? undefined : text.failed
-    )
-    busy.current = false
-    setBusy(false)
-    if (message) setError(message)
-    return !message
+    let hasFailed = false
+    const message = await action().catch((error) => {
+      if (String(error?.digest).startsWith("NEXT_REDIRECT")) return
+      hasFailed = true
+      return text.failed
+    })
+    if (started === turn.current) {
+      busy.current = false
+      setBusy(false)
+      if (message) setError(message)
+    }
+    if (!message) return "done"
+    return hasFailed || started !== turn.current ? "failed" : "refused"
   }
 
   /** The other field takes the focus, as the one that had it is gone. */
@@ -88,14 +97,16 @@ export function NepaliPhoneSignIn({
 
   async function check(code: string) {
     if (!sentTo) return
-    if (await run(() => checkCode(sentTo, code))) onSignedIn?.()
-    else setCode("")
+    const result = await run(() => checkCode(sentTo, code))
+    if (result === "done") onSignedIn?.()
+    // Without a connection the code may still be right.
+    if (result === "refused") setCode("")
   }
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
     if (sentTo) return check(code)
-    if (phone && (await run(() => sendCode(phone)))) show(phone)
+    if (phone && (await run(() => sendCode(phone))) === "done") show(phone)
   }
 
   const invalid = {
@@ -114,6 +125,9 @@ export function NepaliPhoneSignIn({
                 type="button"
                 className="rounded-sm underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={() => {
+                  turn.current++
+                  busy.current = false
+                  setBusy(false)
                   setError(undefined)
                   show()
                 }}
@@ -129,7 +143,7 @@ export function NepaliPhoneSignIn({
               onComplete={check}
               onResend={async () => {
                 // Refused: the field then lets one try again at once.
-                if (!(await run(() => sendCode(sentTo)))) throw new Error()
+                if ((await run(() => sendCode(sentTo))) !== "done") throw new Error()
               }}
               required
               {...invalid}

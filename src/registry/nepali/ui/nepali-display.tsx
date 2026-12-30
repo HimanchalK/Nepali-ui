@@ -54,6 +54,7 @@ export function NepaliDate({
   return (
     <time
       data-slot="nepali-date"
+      lang={locale}
       dateTime={
         date.isDay || date.local === date.moment
           ? formatGregorian(date.local, "yyyy-MM-dd")
@@ -113,6 +114,7 @@ export function NepaliAmount({
   return (
     <data
       data-slot="nepali-amount"
+      lang={locale}
       value={value!}
       title={compact && text !== whole ? whole : undefined}
       className={cn("whitespace-nowrap tabular-nums", className)}
