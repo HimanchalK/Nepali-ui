@@ -151,7 +151,8 @@ pnpm install            # in the repository root
 npm ci && npm run build # here; writes ../build/elements
 npm run typecheck
 ./setup-demo.sh         # fresh Laravel app beside the repository; needs php, composer, pnpm
-npm run check           # here, while `php artisan serve` runs in the app
+npm run check           # here, after the build; CI runs it too
+npm run check:laravel   # here, while `php artisan serve` runs in the app
 ```
 
 `check-tags.mjs` and `check-display.mjs` need no server. `BASE` sets the Laravel address, `BROWSER=firefox` another

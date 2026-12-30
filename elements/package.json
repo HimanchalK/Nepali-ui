@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "check": "node check-tags.mjs && node check-fields.mjs && node check-display.mjs && node check.mjs",
+    "check": "node check-tags.mjs && node check-fields.mjs && node check-display.mjs",
+    "check:laravel": "node check.mjs",
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {

@@ -31,3 +31,27 @@ jobs:
       - run: pnpm build
       # After the build, which generates next-env.d.ts.
       - run: pnpm typecheck
+
+  # The HTML tags, which Laravel, Vue and PHP pages get from npm.
+  elements:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      # The tags are built from the components, with the packages of the website.
+      - run: pnpm install --frozen-lockfile
+      - run: npm ci
+        working-directory: elements
+      - run: npm run typecheck
+        working-directory: elements
+      - run: npm run build
+        working-directory: elements
+      - run: npx playwright-core install --with-deps chromium
+        working-directory: elements
+      - run: npm run check
+        working-directory: elements
