@@ -44,6 +44,15 @@ export const FIELD_TAGS: Tag[] = [
   field("nui-bill-maker", '{"items":[…], "discount":…, "customer":…}', "A bill. vat-percent=\"13\" adds VAT.", 'name="bill" vat-percent="13"'),
 ]
 
+/** What every field takes. */
+export const FIELD_ATTRIBUTES: [string, string, string][] = [
+  ["name", "text", "The name the form sends it under."],
+  ["value", "text", "What the field starts with, written as it is sent. In a script, what it holds now."],
+  ["required, disabled", "–", "As on an input."],
+  ["locale", '"en" | "ne"', "Language and digits. English if left out."],
+  ["aria-label, aria-describedby, aria-invalid", "text", "Passed on. A <label> works too."],
+]
+
 const EVENTS = `events='[{"id": "1", "title": "Exam", "from": "2027-04-20"}]'`
 
 /** Tags that only show something. */
