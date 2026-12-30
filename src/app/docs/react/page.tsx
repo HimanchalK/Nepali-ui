@@ -52,7 +52,7 @@ export default function Page() {
           content: (
             <>
               <CodeBlock code={react} />
-              <Text>See <Link href="/docs/html-tags">all tags</Link>, or open a <Link href="/docs/components">component</Link> and choose “HTML tag”.</Text>
+              <Text>See <Link href="/docs/html-tags">all tags</Link>, or open a <Link href="/docs/components">component</Link> and choose “HTML”.</Text>
             </>
           ),
         },

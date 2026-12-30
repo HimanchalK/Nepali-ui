@@ -16,6 +16,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
+import { NewTag } from "@/components/site/new-tag"
 import { DOCS } from "@/lib/docs"
 
 /** How to begin, and with what. Open together until a component is chosen. */
@@ -91,6 +92,7 @@ function DocsNavGroup({
           className="w-full cursor-pointer justify-between hover:bg-sidebar-accent"
         >
           <span>{group.title}</span>
+          {group === SETUPS && <NewTag className="mr-auto" />}
           <ChevronRightIcon
             aria-hidden
             className={`text-muted-foreground transition-[rotate] duration-200 ease-out motion-reduce:transition-none ${open ? "rotate-90" : ""}`}

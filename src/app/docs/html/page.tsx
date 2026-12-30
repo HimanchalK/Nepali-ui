@@ -44,7 +44,7 @@ export default function Page() {
               <CodeBlock lang="html" code={html} />
               <Text>The form sends the date as AD text, such as <code>2026-04-14</code>. Tags act as inputs do, with <code>value</code>, <code>required</code>, <code>disabled</code>, labels, reset and the <code>input</code> and <code>change</code> events. For Nepali, add <code>{'locale="ne"'}</code>.</Text>
               <Text>To load less, take one tag at a time: <code>elements/date-picker.js</code> in place of <code>elements/index.js</code>.</Text>
-              <Text>See <Link href="/docs/html-tags">all tags</Link>, or open a <Link href="/docs/components">component</Link> and choose “HTML tag”.</Text>
+              <Text>See <Link href="/docs/html-tags">all tags</Link>, or open a <Link href="/docs/components">component</Link> and choose “HTML”.</Text>
             </>
           ),
         },

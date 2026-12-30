@@ -20,8 +20,8 @@ export function SetupSwitch() {
       <div className="inline-flex max-w-full rounded-lg border bg-code p-1">
         {(
           [
-            ["react", "React with shadcn/ui"],
-            ["tag", "HTML tag"],
+            ["react", "shadcn"],
+            ["tag", "HTML"],
           ] as const
         ).map(([value, label]) => (
           <label

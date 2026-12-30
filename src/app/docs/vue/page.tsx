@@ -38,7 +38,7 @@ export default function Page() {
           content: (
             <>
               <CodeBlock lang="html" code={vue} />
-              <Text>See <Link href="/docs/html-tags">all tags</Link>, or open a <Link href="/docs/components">component</Link> and choose “HTML tag”.</Text>
+              <Text>See <Link href="/docs/html-tags">all tags</Link>, or open a <Link href="/docs/components">component</Link> and choose “HTML”.</Text>
             </>
           ),
         },

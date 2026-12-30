@@ -214,7 +214,7 @@ describe("the setup", () => {
         <SetupSwitch />
       </>
     )
-    const tags = () => screen.getAllByRole("radio", { name: "HTML tag" })
+    const tags = () => screen.getAllByRole("radio", { name: "HTML" })
     expect(tags()[1]).not.toBeChecked()
     await act(async () => {
       fireEvent.click(tags()[0])
@@ -277,6 +277,8 @@ describe("the menu of the docs", () => {
         .getAllByRole("button", { expanded: true })
         .map((button) => button.textContent)
     expect(open()).toEqual(["Start Here", "Money"])
+    expect(screen.getAllByText("New")).toHaveLength(1)
+    expect(screen.getByRole("button", { name: /^Other Setups/ })).toHaveTextContent("New")
     expect(screen.getByRole("link", { name: "Receipt" })).toHaveAttribute("aria-current", "page")
     expect(screen.queryByRole("link", { name: "Date Picker" })).toBeNull()
     fireEvent.click(screen.getByRole("button", { name: "Dates" }))
