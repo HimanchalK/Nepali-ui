@@ -1,6 +1,8 @@
 # Nepali UI
 
-Components for Nepal, for [shadcn/ui](https://ui.shadcn.com): Bikram Sambat (BS) date pickers and an event calendar, a Nepali text input for any keyboard, address and map pickers, rupee and phone inputs, tables that sort क to ज्ञ, receipts and tax invoices, and functions such as Preeti to Unicode and back.
+[![npm](https://img.shields.io/npm/v/%40himanchal%2Fnepali-ui)](https://www.npmjs.com/package/@himanchal/nepali-ui) [![MIT license](https://img.shields.io/npm/l/%40himanchal%2Fnepali-ui)](LICENSE)
+
+Form fields and components for Nepal, for React with [shadcn/ui](https://ui.shadcn.com), Laravel, Vue and plain HTML: Bikram Sambat (BS) date pickers and an event calendar, a Nepali text input for any keyboard, address and map pickers, rupee and phone inputs, tables that sort क to ज्ञ, receipts and tax invoices, and functions such as Preeti to Unicode and back.
 
 Try every field at [nepali-ui.vercel.app](https://nepali-ui.vercel.app). Switch between ENG and NP at the top to see the components, and their code, in either language.
 
@@ -8,7 +10,7 @@ Try every field at [nepali-ui.vercel.app](https://nepali-ui.vercel.app). Switch 
 
 The calendar is styled after the printed Nepali wall calendar. Saturdays are red, the AD date sits in small print beside each BS date, and the day you pick gets a pen ring.
 
-Everything is distributed as a shadcn registry, works in English and Nepali, uses your theme colours, and gives you ordinary values such as `Date`.
+Everything works in English and Nepali. With shadcn/ui the source is copied into your project and uses your theme colours. Everywhere else the fields come as HTML tags from [npm](https://www.npmjs.com/package/@himanchal/nepali-ui).
 
 ![The Nepali UI home page, with a Nepali membership form beside a morning sky](public/og-image.png)
 
@@ -25,6 +27,16 @@ For React with shadcn/ui:
 ```bash
 npx shadcn@latest add @nepali/nepali-date-picker
 ```
+
+For a page without a build step, in Laravel, PHP or HTML:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/index.js"></script>
+
+<nui-date-picker name="date" required></nui-date-picker>
+```
+
+The names below are for `shadcn add`. The tags have [a list of their own](https://nepali-ui.vercel.app/docs/html-tags).
 
 | Item | What you get |
 | --- | --- |
@@ -262,7 +274,7 @@ parseBSDate("2081-01-15")                       // Date for 27 April 2024
 
 More components will be added. Finance tools for Nepal are planned next.
 
-Each new item is added to the same registry, so you install it with the same command. What you have already copied into your project does not change until you add it again. The [changelog](CHANGELOG.md) says what is new and what was fixed.
+Each new item is added to the same registry, so you install it with the same command. What you have already copied into your project does not change until you add it again. The npm package updates as any other. The [changelog](CHANGELOG.md) says what is new and what was fixed.
 
 Missing something, or found a mistake? [Open an issue](https://github.com/HimanchalK/Nepali-ui/issues).
 

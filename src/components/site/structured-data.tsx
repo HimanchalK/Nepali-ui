@@ -2,6 +2,7 @@ import { docsTrail, type DocsEntry } from "@/lib/docs"
 import {
   AUTHOR,
   GITHUB_URL,
+  NPM_URL,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
@@ -42,7 +43,8 @@ export function HomeData() {
           url: `${SITE_URL}/`,
           codeRepository: GITHUB_URL,
           programmingLanguage: "TypeScript",
-          runtimePlatform: "React",
+          runtimePlatform: ["React", "Vue", "Laravel", "HTML", "Node.js"],
+          sameAs: NPM_URL,
           license: "https://opensource.org/license/mit",
           author: person,
         },

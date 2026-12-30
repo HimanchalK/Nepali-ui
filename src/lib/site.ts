@@ -2,9 +2,9 @@
 export const SITE_URL = "https://nepali-ui.vercel.app"
 
 export const SITE_NAME = "Nepali UI"
-export const SITE_TITLE = "Nepali UI: Nepali Date Picker and React Components"
+export const SITE_TITLE = "Nepali UI: Nepali Date Picker for React, Laravel and Vue"
 export const SITE_DESCRIPTION =
-  "Free React components for Nepal, made for shadcn/ui: Bikram Sambat (BS) date pickers, address and rupee inputs, Nepali typing, receipts, Preeti to Unicode."
+  "Free form fields for Nepal, for React, Laravel, Vue and HTML: Bikram Sambat (BS) date pickers, addresses, rupees, Nepali typing and Preeti to Unicode."
 
 export const AUTHOR = {
   name: "Himanchal Khatiwada",
@@ -32,6 +32,7 @@ export const addCommand = (
 
 /** The npm package, with the functions and the HTML tags. */
 export const PACKAGE = "@himanchal/nepali-ui"
+export const NPM_URL = `https://www.npmjs.com/package/${PACKAGE}`
 
 const ADDERS = {
   npm: "npm install",

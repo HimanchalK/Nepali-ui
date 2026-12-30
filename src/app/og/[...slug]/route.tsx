@@ -61,7 +61,9 @@ export async function GET(
           <div style={{ marginTop: 24, maxWidth: 940, textWrap: "balance", fontSize: 34, lineHeight: 1.35, color: "#4c5a75" }}>
             {/* The font has no Nepali letters, so a sentence with some is left out. */}
             {/[ऀ-ॿ]/.test(page.description)
-              ? "Free and open source, for React and shadcn/ui."
+              ? page.tag
+                ? "Free and open source, for React, Laravel, Vue and HTML."
+                : "Free and open source, for React and shadcn/ui."
               : page.description}
           </div>
         </div>

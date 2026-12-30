@@ -73,7 +73,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         fullTitle: "Nepali Fields for Laravel",
         searchTitle: "Nepali Date Picker for Laravel",
         description:
-          "Use the fields as HTML tags in Blade, with old input and validation.",
+          "Bikram Sambat dates, addresses and rupees as HTML tags in Blade, with old input and validation.",
         keywords: "blade php html tag cdn npm web component",
       },
       {
@@ -81,7 +81,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         title: "Vue",
         fullTitle: "Nepali Fields for Vue",
         searchTitle: "Nepali Date Picker for Vue",
-        description: "Use the fields as HTML tags in Vue, with v-model.",
+        description: "Bikram Sambat dates, addresses and rupees as HTML tags in Vue, with v-model.",
         keywords: "vite html tag npm web component custom element",
       },
       {
@@ -90,7 +90,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         fullTitle: "Nepali Fields for HTML and PHP",
         searchTitle: "Nepali Date Picker for HTML and PHP",
         description:
-          "Use the fields as HTML tags on any page, with one script and no build step.",
+          "Bikram Sambat dates, addresses and rupees on any page, with one script and no build step.",
         keywords:
           "cdn script web component custom element angular svelte javascript any framework tag",
       },
@@ -99,7 +99,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         title: "React without shadcn/ui",
         fullTitle: "Nepali Fields for React without shadcn/ui",
         description:
-          "Use the fields as HTML tags in React 19, with nothing else to set up.",
+          "Bikram Sambat dates, addresses and rupees as HTML tags in React 19, with nothing else to set up.",
         keywords: "npm html tag web component typescript mui bootstrap",
       },
       {
@@ -114,7 +114,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
       {
         href: "/docs/html-tags",
         title: "All HTML tags",
-        description: "Every tag, and what it sends or takes.",
+        description: "Every tag for Nepali dates, addresses, rupees and more, and what it sends or takes.",
         keywords: "list reference attributes nui web component custom element",
       },
     ],

@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { GITHUB_URL } from "@/lib/site"
+import { GITHUB_URL, NPM_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const link =
@@ -24,6 +24,10 @@ export function Footer({ className }: { className?: string }) {
         Free under the MIT license.{" "}
         <a href={GITHUB_URL} className={link}>
           Source on GitHub
+        </a>
+        {", "}
+        <a href={NPM_URL} className={link}>
+          package on npm
         </a>
         {", "}
         <Link href="/docs/sources" className={link}>
