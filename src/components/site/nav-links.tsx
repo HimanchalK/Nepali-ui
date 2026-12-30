@@ -4,6 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
+import { GUIDES, useSetup } from "@/lib/setup"
 import { cn } from "@/lib/utils"
 
 const LINKS = [
@@ -25,6 +26,7 @@ export function NavLinks({ className }: { className?: string }) {
     setSeen(path)
     setClicked(undefined)
   }
+  const guide = GUIDES[useSetup() ?? "react"]
   const at = clicked ?? path
   const part = at?.startsWith("/docs/components")
     ? "/docs/components"
@@ -34,7 +36,7 @@ export function NavLinks({ className }: { className?: string }) {
   return LINKS.map(({ href, title }) => (
     <Link
       key={href}
-      href={href}
+      href={href === "/docs" ? guide : href}
       onNavigate={() => setClicked(href)}
       aria-current={path === href ? "page" : part === href ? "true" : undefined}
       data-lit={part === href || undefined}

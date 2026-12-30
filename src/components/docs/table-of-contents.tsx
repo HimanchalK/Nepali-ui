@@ -10,8 +10,8 @@ export function TableOfContents({
   headings,
   reportUrl,
 }: {
-  /** `reactOnly` is not there for those who use the HTML tags. */
-  headings: { id: string; title: string; reactOnly?: boolean }[]
+  /** `only` says which setups it is for, as in `data-for`. */
+  headings: { id: string; title: string; only?: string }[]
   /** Where to say that something on the page is wrong. */
   reportUrl: string
 }) {
@@ -50,8 +50,8 @@ export function TableOfContents({
         On this page
       </p>
       <ul className="border-l">
-        {headings.map(({ id, title, reactOnly }) => (
-          <li key={id} data-for={reactOnly ? "react" : undefined} className="relative">
+        {headings.map(({ id, title, only }) => (
+          <li key={id} data-for={only} className="relative">
             <a
               href={`#${id}`}
               aria-current={current === id ? "location" : undefined}

@@ -1,9 +1,10 @@
+import Link from "next/link"
+
 import { SceneCard } from "@/components/scenes/scene-card"
 import { StillScene } from "@/components/scenes/scenes"
 import { PageSample } from "@/components/site/sample"
-import { SetupSwitch } from "@/components/site/setup"
 import { DocsData } from "@/components/site/structured-data"
-import { DOCS, DOCS_PAGES, docsMetadata, slugify } from "@/lib/docs"
+import { DOCS, DOCS_PAGES, docsMetadata, isReactOnly, slugify } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/components")
 
@@ -13,6 +14,18 @@ const GROUPS = DOCS.map(({ title, pages }) => ({
   title,
   pages: pages.filter((page) => page.sample),
 })).filter(({ pages }) => pages.length > 0)
+
+const REACT_ONLY = GROUPS.flatMap(({ pages }) => pages).filter(isReactOnly)
+
+/** Where the groups of before began. People and search engines have the links. */
+const ANCHORS: Record<string, string> = {
+  "date-picker": "dates",
+  "upcoming-days": "calendar-add-ons",
+  "name-input": "people",
+  "address-picker": "places",
+  "amount-input": "money",
+  search: "lists-and-progress",
+}
 
 export default function Page() {
   return (
@@ -24,12 +37,10 @@ export default function Page() {
       <p className="mt-3 max-w-prose text-lg leading-snug text-muted-foreground">
         {page.description}
       </p>
-      <div className="mt-5">
-        <SetupSwitch />
-      </div>
       {GROUPS.map((group) => (
         <section
           key={group.title}
+          data-for={group.pages.every(isReactOnly) ? "react none" : undefined}
           aria-labelledby={slugify(group.title)}
           className="mt-12"
         >
@@ -41,14 +52,18 @@ export default function Page() {
           </h2>
           <ul className="mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {group.pages.map((page) => (
-              <li key={page.href} className="grid">
+              <li
+                key={page.href}
+                id={page.scene && ANCHORS[page.scene]}
+                data-for={isReactOnly(page) ? "react none" : undefined}
+                className="grid scroll-mt-28"
+              >
                 <SceneCard
                   href={page.href}
                   title={page.title}
                   isNew={page.isNew}
                   description={page.description}
                   scene={page.scene}
-                  reactOnly={!page.tag && group.title !== "Functions"}
                 >
                   {page.scene ? (
                     <StillScene name={page.scene} />
@@ -67,6 +82,23 @@ export default function Page() {
           </ul>
         </section>
       ))}
+      <section data-for="laravel vue html plain" aria-labelledby="only-in-react" className="mt-12">
+        <h2 id="only-in-react" className="text-2xl leading-snug font-semibold tracking-tight">
+          Only in React with shadcn/ui
+        </h2>
+        <ul className="mt-3 flex max-w-prose flex-wrap gap-x-5">
+          {REACT_ONLY.map(({ href, title }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="inline-flex min-h-9 items-center rounded-sm underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11"
+              >
+                {title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   )
 }

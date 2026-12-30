@@ -5,26 +5,22 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ChevronRightIcon } from "lucide-react"
 
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  useSidebar,
-} from "@/components/ui/sidebar"
-import { NewTag } from "@/components/site/new-tag"
-import { DOCS } from "@/lib/docs"
+import { GuideLink, SetupInAddress, SetupSelect } from "@/components/site/setup"
+import { Sidebar, SidebarContent, useSidebar } from "@/components/ui/sidebar"
+import { DOCS, isReactOnly, MENU_END, MENU_TOP, type DocsEntry } from "@/lib/docs"
 
-/** How to begin, and with what. Open together until a component is chosen. */
-const [START, SETUPS] = DOCS
+const GROUPS = DOCS.filter(({ inMenu }) => inMenu)
+const GUIDES = DOCS.find(({ title }) => title === "Guides")!.pages.map(({ href }) => href)
+
+/** The link of the menu that a page without its own belongs to. */
+const parentOf = (path: string) =>
+  GUIDES.includes(path) ? "/docs" : path.endsWith("-functions") ? "/docs/npm" : path
 
 export function DocsSidebar() {
   return (
     <Sidebar className="top-(--header) h-[calc(100svh-var(--header))]!">
+      <SetupInAddress />
+      <SetupSelect className="border-b px-4 pt-3 pb-4 max-md:hidden" />
       <SidebarContent className="scroll-fade-y py-3">
         <DocsNav />
       </SidebarContent>
@@ -34,92 +30,102 @@ export function DocsSidebar() {
 
 /** On a phone this is only there while the menu is open. */
 function DocsNav() {
-  const pathname = usePathname()
+  const path = usePathname()
   const { setOpenMobile } = useSidebar()
   const navRef = React.useRef<HTMLElement>(null)
+  const close = () => setOpenMobile(false)
 
   // Brings the current page into view, unless it can be seen already.
   React.useEffect(() => {
     const list = navRef.current?.parentElement
-    const link = navRef.current?.querySelector("[aria-current=page]")
+    const link = navRef.current?.querySelector("[aria-current]")
     if (!list || !link) return
     const { top, bottom, height } = list.getBoundingClientRect()
     const at = link.getBoundingClientRect()
     if (at.top < top || at.bottom > bottom) {
       list.scrollTop += at.top - top - (height - at.height) / 2
     }
-  }, [pathname])
+  }, [path])
 
-  return (
-    <nav ref={navRef} aria-label="Docs">
-      {DOCS.map((group) => (
-        <DocsNavGroup
-          key={group.title}
-          group={group}
-          pathname={pathname}
-          onChoose={() => setOpenMobile(false)}
-        />
+  const links = (pages: DocsEntry[]) => (
+    <ul>
+      {pages.map((page) => (
+        <DocsLink key={page.href} page={page} path={path} onClick={close} />
       ))}
+    </ul>
+  )
+  return (
+    <nav ref={navRef} aria-label="Docs" className="space-y-3 px-2">
+      {links(MENU_TOP)}
+      <div className="border-y py-3">
+        {GROUPS.map((group) => (
+          <DocsNavGroup key={group.title} group={group} path={path}>
+            {links(group.pages)}
+          </DocsNavGroup>
+        ))}
+      </div>
+      {links(MENU_END)}
     </nav>
   )
 }
 
-/** Closed, unless it has the page that is being read or tells how to begin. */
+function DocsLink({
+  page,
+  path,
+  onClick,
+}: {
+  page: DocsEntry
+  path: string
+  onClick: () => void
+}) {
+  const { href, title } = page
+  const isHere = path === href
+  const props = {
+    className: "docs-link",
+    onClick,
+    "aria-current": isHere ? ("page" as const) : parentOf(path) === href ? ("true" as const) : undefined,
+    children: title,
+  }
+  return (
+    // Nobody should be on a page that their menu lacks.
+    <li data-for={isReactOnly(page) && !isHere ? "react none" : undefined}>
+      {href === "/docs" ? <GuideLink {...props} /> : <Link href={href} {...props} />}
+    </li>
+  )
+}
+
+/** Closed, unless it has the page that is being read. The first one is open to begin with. */
 function DocsNavGroup({
   group,
-  pathname,
-  onChoose,
+  path,
+  children,
 }: {
   group: (typeof DOCS)[number]
-  pathname: string
-  onChoose: () => void
+  path: string
+  children: React.ReactNode
 }) {
   const id = React.useId()
   const [chosen, setChosen] = React.useState<boolean>()
-  const has = ({ pages }: typeof group) =>
-    pages.some(({ href }) => href === pathname)
-  const open =
-    chosen ??
-    (has(group) || group === START || (group === SETUPS && has(START)))
+  const has = ({ pages }: typeof group) => pages.some(({ href }) => href === path)
+  const open = chosen ?? (has(group) || (group === GROUPS[0] && !GROUPS.some(has)))
   return (
-    <SidebarGroup className="py-0.5">
-      <SidebarGroupLabel asChild className="h-9 text-[0.9375rem] font-medium text-foreground max-md:h-11">
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={id}
-          onClick={() => setChosen(!open)}
-          className="w-full cursor-pointer justify-between hover:bg-sidebar-accent"
-        >
-          <span>{group.title}</span>
-          {group === SETUPS && <NewTag className="mr-auto ml-2" />}
-          <ChevronRightIcon
-            aria-hidden
-            className={`text-muted-foreground transition-[rotate] duration-200 ease-out motion-reduce:transition-none ${open ? "rotate-90" : ""}`}
-          />
-        </button>
-      </SidebarGroupLabel>
-      <SidebarGroupContent id={id} hidden={!open}>
-        <SidebarMenu>
-          {group.pages.map(({ href, title }) => (
-            <SidebarMenuItem key={href}>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === href}
-                className="relative h-9 text-[0.9375rem] before:absolute before:inset-y-1.5 before:left-0 before:w-1 before:scale-y-0 before:rounded-r-full before:bg-brand before:transition-[scale] before:duration-200 before:ease-out data-[active=true]:before:scale-y-100 motion-reduce:before:transition-none max-md:h-11"
-              >
-                <Link
-                  href={href}
-                  aria-current={pathname === href ? "page" : undefined}
-                  onClick={onChoose}
-                >
-                  <span>{title}</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
+    <div data-for={group.pages.every(isReactOnly) && !has(group) ? "react none" : undefined}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setChosen(!open)}
+        className="docs-link w-full cursor-pointer justify-between font-medium text-foreground"
+      >
+        {group.title}
+        <ChevronRightIcon
+          aria-hidden
+          className={`size-4 text-muted-foreground transition-[rotate] duration-200 ease-out motion-reduce:transition-none ${open ? "rotate-90" : ""}`}
+        />
+      </button>
+      <div id={id} hidden={!open}>
+        {children}
+      </div>
+    </div>
   )
 }

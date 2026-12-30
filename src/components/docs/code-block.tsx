@@ -1,6 +1,7 @@
 import { codeToHtml } from "shiki"
 
 import { CopyButton } from "@/components/site/copy-button"
+import { PACKAGE } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 /** Code, highlighted when the page is built. */
@@ -8,11 +9,29 @@ export async function CodeBlock({
   code,
   lang = "tsx",
   className,
+  fromPackage = false,
 }: {
   code: string
   lang?: "tsx" | "bash" | "css" | "html" | "php"
   className?: string
+  /** Functions, which come from `@/lib` with shadcn/ui and from npm for all others. */
+  fromPackage?: boolean
 }) {
+  if (fromPackage)
+    return (
+      <>
+        <div data-for="react">
+          <CodeBlock code={code} lang={lang} className={className} />
+        </div>
+        <div data-for="none laravel vue html plain">
+          <CodeBlock
+            code={code.replace(/@\/lib\/[\w-]+/g, PACKAGE)}
+            lang={lang}
+            className={className}
+          />
+        </div>
+      </>
+    )
   const html = await codeToHtml(code, {
     lang,
     themes: { light: "github-light-default", dark: "github-dark-default" },

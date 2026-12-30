@@ -1,80 +1,36 @@
 import Link from "next/link"
-import { ArrowRightIcon } from "lucide-react"
 
 import { SetupLink } from "@/components/site/setup"
+import { GUIDES, type Setup } from "@/lib/setup-script"
 import { cn } from "@/lib/utils"
 
-const card = "rounded-xl border bg-card px-5 pt-4 pb-4"
-const whole =
-  "press group flex flex-col outline-none hover:border-input hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+const door =
+  "press flex min-h-13 flex-col justify-center rounded-lg border-[1.5px] border-foreground bg-card px-4 py-2.5 text-lg leading-snug font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 
-const GUIDES = [
-  ["Laravel", "/docs/laravel"],
-  ["Vue", "/docs/vue"],
-  ["HTML and PHP", "/docs/html"],
-  ["React", "/docs/react"],
+const DOORS: [Setup, string][] = [
+  ["react", "React"],
+  ["laravel", "Laravel"],
+  ["vue", "Vue"],
+  ["html", "HTML or PHP"],
 ]
 
-function Title({ children }: { children: string }) {
-  return (
-    <span className="flex items-center justify-between gap-3 text-lg leading-snug font-semibold">
-      {children}
-      <ArrowRightIcon
-        aria-hidden
-        className="size-4.5 shrink-0 text-muted-foreground transition-[translate] duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none"
-      />
-    </span>
-  )
-}
-
-function About({ children }: { children: string }) {
-  return (
-    <span className="mt-1 block leading-snug text-pretty text-muted-foreground">
-      {children}
-    </span>
-  )
-}
-
-function Command({ children }: { children: string }) {
-  return (
-    <code translate="no" className="mt-auto pt-3 font-mono text-[0.8125rem] text-primary">
-      {children}
-    </code>
-  )
-}
-
-/** The three ways to use the library. */
+/** Each leads to the guide of what someone builds with, and remembers it. */
 export function SetupChoices({ className }: { className?: string }) {
   return (
-    <ul className={cn("grid gap-3", className)}>
-      <li className="grid">
-        <SetupLink setup="react" href="/docs#install" className={cn(card, whole)}>
-          <Title>React with shadcn/ui</Title>
-          <About>Copies the source into your project. Change anything you like.</About>
-          <Command>npx shadcn add</Command>
-        </SetupLink>
-      </li>
-      <li className={cn(card, "flex flex-col")}>
-        <span className="text-lg leading-snug font-semibold">Laravel, Vue, PHP or HTML</span>
-        <About>Nearly all of the same fields, as HTML tags from npm. Choose your guide:</About>
-        <span className="mt-auto flex flex-wrap gap-2 pt-3">
-          {GUIDES.map(([name, href]) => (
-            <SetupLink
-              key={href}
-              setup="tag"
-              href={href}
-              className="press inline-flex h-9 items-center rounded-lg border px-3 text-[0.9375rem] font-medium outline-none hover:border-input hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-11"
-            >
-              {name}
-            </SetupLink>
-          ))}
-        </span>
-      </li>
-      <li className="grid">
-        <Link href="/docs/npm" className={cn(card, whole)}>
-          <Title>Only the functions</Title>
-          <About>BS dates, rupees, phone numbers and Preeti, in the browser or on a server.</About>
-          <Command>npm install @himanchal/nepali-ui</Command>
+    <ul className={cn("grid max-w-[33rem] grid-cols-2 gap-2.5", className)}>
+      {DOORS.map(([setup, title]) => (
+        <li key={setup} className="grid">
+          <SetupLink setup={setup} href={GUIDES[setup]} className={door}>
+            {title}
+          </SetupLink>
+        </li>
+      ))}
+      <li className="col-span-2 grid">
+        <Link href="/docs/npm" className={door}>
+          Only the Functions
+          <span className="text-base leading-snug font-normal text-muted-foreground">
+            BS to AD, rupees and phone numbers, in any JavaScript
+          </span>
         </Link>
       </li>
     </ul>

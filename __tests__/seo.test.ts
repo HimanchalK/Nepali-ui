@@ -22,8 +22,8 @@ test("the trail above a heading leads to places that exist", () => {
   expect(docsTrail("/docs")).toEqual([])
   expect(docsTrail("/docs/sources")).toEqual([{ title: "Docs", href: "/docs" }])
   expect(docsTrail("/docs/components/tithi").at(-1)).toEqual({
-    title: "Calendar Add-ons",
-    href: "/docs/components#calendar-add-ons",
+    title: "Dates and Calendars",
+    href: "/docs/components#dates-and-calendars",
   })
   const shown = DOCS.filter(({ pages }) => pages.some(({ scene }) => scene)).map(({ title }) => slugify(title))
   for (const { href } of DOCS_PAGES) {

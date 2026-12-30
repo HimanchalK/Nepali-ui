@@ -4,6 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { MenuIcon } from "lucide-react"
 
+import { GuideLink } from "@/components/site/setup"
 import {
   Sheet,
   SheetContent,
@@ -33,16 +34,16 @@ export function MobileMenu() {
           Pages of the site
         </SheetDescription>
         <nav aria-label="Menu">
-          <Link href="/docs" onClick={close} className={link}>
+          <GuideLink onClick={close} className={link}>
             Get Started
-          </Link>
-          <Link href="/docs#choose-your-setup" onClick={close} className={link}>
-            Laravel, Vue, HTML and npm
-          </Link>
+          </GuideLink>
           <Link href="/docs/components" onClick={close} className={link}>
             All Components
           </Link>
-          {DOCS.filter(({ pages }) => pages.some(({ scene }) => scene)).map(({ title }) => (
+          <Link href="/docs/npm" onClick={close} className={link}>
+            Functions
+          </Link>
+          {DOCS.filter(({ inMenu }) => inMenu).map(({ title }) => (
             <Link
               key={title}
               href={`/docs/components#${slugify(title)}`}

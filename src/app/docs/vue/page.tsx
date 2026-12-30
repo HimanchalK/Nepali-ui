@@ -4,6 +4,7 @@ import { InstallCommand } from "@/components/site/install-command"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage, Text } from "@/components/docs/page"
 import { TagNotes } from "@/components/docs/tag-notes"
+import { SetupIs } from "@/components/site/setup"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/vue")
@@ -76,6 +77,8 @@ export default defineNuxtPlugin(() => {})`
 
 export default function Page() {
   return (
+    <>
+    <SetupIs setup="vue" />
     <DocsPage
       href="/docs/vue"
       sections={[
@@ -140,5 +143,6 @@ export default function Page() {
         },
       ]}
     />
+    </>
   )
 }

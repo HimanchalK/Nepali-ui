@@ -41,8 +41,13 @@ const component = ({
   ...entry,
 })
 
-/** The sidebar, in reading order. Also used for page titles and the sitemap. */
-export const DOCS: { title: string; pages: DocsEntry[] }[] = [
+/** All pages, in reading order: for the menu, the search, page titles and the sitemap. */
+export const DOCS: {
+  title: string
+  /** A group of the menu. The pages of the others are links of their own there, or in a guide. */
+  inMenu?: boolean
+  pages: DocsEntry[]
+}[] = [
   {
     title: "Start here",
     pages: [
@@ -51,7 +56,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         title: "Get started",
         fullTitle: "Get Started with Nepali UI",
         description:
-          "Nepali dates, addresses, rupees and phone numbers for your forms. Choose how you build, and add the first field.",
+          "Nepali dates, addresses, rupees and phone numbers for your forms. Choose what you build with, and add the first field.",
         keywords: "install setup npm shadcn suru सुरु",
       },
       {
@@ -65,46 +70,11 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
     ],
   },
   {
-    title: "Other setups",
+    title: "Functions",
     pages: [
       {
-        href: "/docs/laravel",
-        title: "Laravel",
-        fullTitle: "Nepali Fields for Laravel",
-        searchTitle: "Nepali Date Picker for Laravel",
-        description:
-          "Bikram Sambat dates, addresses and rupees as HTML tags in Blade, with old input and validation.",
-        keywords: "blade php html tag cdn npm mysql migration web component",
-      },
-      {
-        href: "/docs/vue",
-        title: "Vue",
-        fullTitle: "Nepali Fields for Vue",
-        searchTitle: "Nepali Date Picker for Vue",
-        description: "Bikram Sambat dates, addresses and rupees as HTML tags in Vue, with v-model.",
-        keywords: "vite nuxt html tag npm web component custom element typescript",
-      },
-      {
-        href: "/docs/html",
-        title: "HTML and PHP",
-        fullTitle: "Nepali Fields for HTML and PHP",
-        searchTitle: "Nepali Date Picker for HTML and PHP",
-        description:
-          "Bikram Sambat dates, addresses and rupees on any page, with one script and no build step.",
-        keywords:
-          "cdn script web component custom element angular svelte javascript jquery bootstrap mysql any framework tag",
-      },
-      {
-        href: "/docs/react",
-        title: "React without shadcn/ui",
-        fullTitle: "Nepali Fields for React without shadcn/ui",
-        description:
-          "Bikram Sambat dates, addresses and rupees as HTML tags in React 19, with nothing else to set up.",
-        keywords: "npm html tag web component typescript mui bootstrap",
-      },
-      {
         href: "/docs/npm",
-        title: "npm functions",
+        title: "Functions",
         fullTitle: "Nepali Functions from npm",
         searchTitle: "Nepali Date and Text Functions for npm",
         description:
@@ -112,15 +82,32 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         keywords: "package node server javascript typescript install library convert",
       },
       {
-        href: "/docs/html-tags",
-        title: "All HTML tags",
-        description: "Every tag for Nepali dates, addresses, rupees and more, and what it sends or takes.",
-        keywords: "list reference attributes events min max dark nui web component custom element",
+        href: "/docs/date-functions",
+        title: "Date functions",
+        fullTitle: "Nepali Date Conversion Functions",
+        description:
+          "Convert, format and parse Bikram Sambat dates. Works without React.",
+        source: "src/registry/nepali/lib/nepali-date.ts",
+        scene: "date-functions",
+        sample: "वि.सं.",
+        keywords: "miti मिति convert ad bs",
+      },
+      {
+        href: "/docs/text-functions",
+        title: "Text functions",
+        fullTitle: "Preeti to Unicode and Text Functions",
+        description:
+          "Preeti to Unicode and back, Nepali slugs and Nepali digits. Small, and without React or other packages.",
+        source: "src/registry/nepali/lib/nepali-preeti.ts",
+        scene: "text-functions",
+        sample: "प्रीति",
+        keywords: "preeti प्रीति font unicode slug digits numbers",
       },
     ],
   },
   {
-    title: "Dates",
+    title: "Dates and calendars",
+    inMenu: true,
     pages: [
       component({
         slug: "date-picker",
@@ -231,11 +218,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         sample: "१२ दिन",
         keywords: "miti मिति din दिन baki बाँकी exam timer",
       }),
-    ],
-  },
-  {
-    title: "Calendar add-ons",
-    pages: [
       component({
         slug: "tithi",
         tag: undefined,
@@ -292,7 +274,8 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
     ],
   },
   {
-    title: "People",
+    title: "People and places",
+    inMenu: true,
     pages: [
       component({
         slug: "name-input",
@@ -389,11 +372,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         sample: "नागरिकता",
         keywords: "nagarikta नागरिकता praman patra प्रमाणपत्र jilla जिल्ला kyc id number certificate",
       }),
-    ],
-  },
-  {
-    title: "Places",
-    pages: [
       component({
         slug: "address-picker",
         title: "Address picker",
@@ -448,7 +426,8 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
     ],
   },
   {
-    title: "Money",
+    title: "Money and lists",
+    inMenu: true,
     pages: [
       component({
         slug: "amount-input",
@@ -487,11 +466,6 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         sample: "विनिमय दर",
         keywords: "binimaya विनिमय dar दर mudra मुद्रा currency converter nrb rastra bank forex dollar डलर usd inr भारु",
       }),
-    ],
-  },
-  {
-    title: "Lists and progress",
-    pages: [
       component({
         slug: "search",
         title: "Search",
@@ -542,6 +516,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
   },
   {
     title: "Forms",
+    inMenu: true,
     pages: [
       {
         href: "/docs/forms",
@@ -608,29 +583,48 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
     ],
   },
   {
-    title: "Functions",
+    title: "Guides",
     pages: [
       {
-        href: "/docs/date-functions",
-        title: "Date functions",
-        fullTitle: "Nepali Date Conversion Functions",
+        href: "/docs/laravel",
+        title: "Laravel",
+        fullTitle: "Nepali Fields for Laravel",
+        searchTitle: "Nepali Date Picker for Laravel",
         description:
-          "Convert, format and parse Bikram Sambat dates. Works without React.",
-        source: "src/registry/nepali/lib/nepali-date.ts",
-        scene: "date-functions",
-        sample: "वि.सं.",
-        keywords: "miti मिति convert ad bs",
+          "Bikram Sambat dates, addresses and rupees as HTML tags in Blade, with old input and validation.",
+        keywords: "blade php html tag cdn npm mysql migration web component",
       },
       {
-        href: "/docs/text-functions",
-        title: "Text functions",
-        fullTitle: "Preeti to Unicode and Text Functions",
+        href: "/docs/vue",
+        title: "Vue",
+        fullTitle: "Nepali Fields for Vue",
+        searchTitle: "Nepali Date Picker for Vue",
+        description: "Bikram Sambat dates, addresses and rupees as HTML tags in Vue, with v-model.",
+        keywords: "vite nuxt html tag npm web component custom element typescript",
+      },
+      {
+        href: "/docs/html",
+        title: "HTML and PHP",
+        fullTitle: "Nepali Fields for HTML and PHP",
+        searchTitle: "Nepali Date Picker for HTML and PHP",
         description:
-          "Preeti to Unicode and back, Nepali slugs and Nepali digits. Small, and without React or other packages.",
-        source: "src/registry/nepali/lib/nepali-preeti.ts",
-        scene: "text-functions",
-        sample: "प्रीति",
-        keywords: "preeti प्रीति font unicode slug digits numbers",
+          "Bikram Sambat dates, addresses and rupees on any page, with one script and no build step.",
+        keywords:
+          "cdn script web component custom element angular svelte javascript jquery bootstrap mysql any framework tag",
+      },
+      {
+        href: "/docs/react",
+        title: "React without shadcn/ui",
+        fullTitle: "Nepali Fields for React without shadcn/ui",
+        description:
+          "Bikram Sambat dates, addresses and rupees as HTML tags in React 19, with nothing else to set up.",
+        keywords: "npm html tag web component typescript mui bootstrap",
+      },
+      {
+        href: "/docs/html-tags",
+        title: "All HTML tags",
+        description: "Every tag for Nepali dates, addresses, rupees and more, and what it sends or takes.",
+        keywords: "list reference attributes events min max dark nui web component custom element",
       },
     ],
   },
@@ -688,6 +682,31 @@ export const START_HERE = [
   "amount-input",
   "name-input",
 ].map((slug) => DOCS_PAGES.find((page) => page.scene === slug)!)
+
+/** Only for React with shadcn/ui: no tag, and code of its own to copy. */
+export const isReactOnly = ({ href, tag }: DocsEntry) =>
+  !tag && /^\/docs\/(components\/|blocks\/|forms$)/.test(href)
+
+const inMenu = DOCS.filter((group) => group.inMenu).flatMap(({ pages }) => pages)
+const page = (href: string) => DOCS_PAGES.find((page) => page.href === href)!
+
+/** The links of the menu that are in no group. */
+export const MENU_TOP = ["/docs", "/docs/components", "/docs/npm"].map(page)
+export const MENU_END = ["/docs/versions", "/docs/sources"].map(page)
+
+/** The pages before and after one, in the order of the menu. */
+export function neighbours(href: string, forTags: boolean) {
+  const menu = [
+    ...MENU_TOP,
+    ...inMenu.filter((page) => !forTags || !isReactOnly(page)),
+    ...MENU_END,
+  ]
+  const at = menu.findIndex((page) => page.href === href)
+  if (at >= 0) return [menu[at - 1], menu[at + 1]]
+  // Under "Functions", or a guide, which stands for "Get Started".
+  if (href.endsWith("-functions")) return [page("/docs/npm"), page("/docs/components")]
+  return [undefined, page("/docs/components")]
+}
 
 /** Where a page is on the site, from the docs down to its group. */
 export function docsTrail(href: string): { title: string; href: string }[] {

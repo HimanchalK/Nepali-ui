@@ -31,7 +31,7 @@ const [amount, setAmount] = React.useState<number | undefined>(1250000)
 <NepaliAmountInput value={amount} onValueChange={setAmount} words />`}>
 <AmountDemo />
 </Example>
-<Text>The value is an ordinary number, in rupees.</Text>
+<div data-for="react"><Text>The value is an ordinary number, in rupees.</Text></div>
             </>
           ),
         },

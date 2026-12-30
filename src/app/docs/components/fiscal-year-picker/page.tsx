@@ -38,7 +38,7 @@ const [period, setPeriod] = React.useState<FiscalPeriod>()
 <NepaliFiscalYearPicker value={period} onValueChange={setPeriod} />`}>
 <FiscalYearDemo />
 </Example>
-<Text>The value is <code>{"{ from, to }"}</code>, the first and last day, so it also works with the range picker. This year and last year are one press away, and the title opens a list of all years.</Text>
+<div data-for="react"><Text>The value is <code>{"{ from, to }"}</code>, the first and last day, so it also works with the range picker. This year and last year are one press away, and the title opens a list of all years.</Text></div>
             </>
           ),
         },

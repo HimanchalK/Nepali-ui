@@ -46,7 +46,7 @@ export default function Page() {
 <ReceiptDemo />
 </Example>
 <Text>Give it what was sold, and it adds up the bill in whole paisa. Rice has no VAT in Nepal, so it is marked <code>exempt</code>. With <code>received</code>, the bill shows the change, or what is left to pay.</Text>
-<Text>It works in a server component. The paper is white in a dark theme too.</Text>
+<div data-for="react"><Text>It works in a server component. The paper is white in a dark theme too.</Text></div>
             </>
           ),
         },

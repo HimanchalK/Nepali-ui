@@ -2,52 +2,100 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { usePathname, useRouter } from "next/navigation"
+import { ChevronDownIcon } from "lucide-react"
 
-import { setSetup, useSetup } from "@/lib/setup"
-import type { Setup } from "@/lib/setup-script"
+import { GUIDES, setSetup, SETUPS, showInAddress, useSetup, type Setup } from "@/lib/setup"
 import { cn } from "@/lib/utils"
 
-/**
- * shadcn/ui or an HTML tag, for every page of the site. The stylesheet marks
- * the chosen one, so it is right before any script runs.
- */
-export function SetupSwitch() {
+const ALL = Object.keys(SETUPS) as Setup[]
+const isGuide = (path: string) => Object.values(GUIDES).includes(path)
+
+/** The one place to choose, on every page of the docs. */
+export function SetupSelect({ className }: { className?: string }) {
+  const setup = useSetup()
+  const path = usePathname()
+  const router = useRouter()
+  return (
+    <label className={cn("block", className)}>
+      <span className="mb-1 block text-sm text-muted-foreground">You build with</span>
+      <span className="relative flex h-11 items-center justify-between rounded-lg border border-input bg-card px-3 font-medium text-foreground transition-colors hover:bg-accent has-focus-visible:ring-2 has-focus-visible:ring-ring">
+        {/* Written by the stylesheet, so it is right before any script runs. */}
+        <span aria-hidden className="truncate">
+          <span data-for="none">Choose…</span>
+          {ALL.map((name) => (
+            <span key={name} data-for={name}>
+              {SETUPS[name]}
+            </span>
+          ))}
+        </span>
+        <ChevronDownIcon aria-hidden className="size-4.5 shrink-0 text-muted-foreground" />
+        <select
+          value={setup ?? ""}
+          onChange={(event) => {
+            const next = event.target.value as Setup
+            setSetup(next)
+            // One guide takes the place of the other.
+            if (isGuide(path)) router.push(GUIDES[next])
+          }}
+          className="absolute inset-0 w-full cursor-pointer bg-popover text-base text-popover-foreground opacity-0"
+        >
+          <option value="" disabled>
+            Choose…
+          </option>
+          {ALL.map((name) => (
+            <option key={name} value={name}>
+              {SETUPS[name]}
+            </option>
+          ))}
+        </select>
+      </span>
+    </label>
+  )
+}
+
+const TABS = ["react", "laravel", "vue", "html"] as const
+
+/** The same choice, above the code it changes. */
+export function SetupTabs() {
   const setup = useSetup()
   const name = React.useId()
   return (
-    <fieldset>
-      <legend className="sr-only">How you use it</legend>
-      <div className="relative inline-flex rounded-lg border bg-code p-1 before:absolute before:inset-y-1 before:left-1 before:w-20 before:rounded-md before:bg-primary before:transition-[translate] before:duration-200 before:ease-out motion-reduce:before:transition-none in-data-[setup=tag]:before:translate-x-full">
-        {(
-          [
-            ["react", "shadcn"],
-            ["tag", "HTML"],
-          ] as const
-        ).map(([value, label]) => (
-          <label
-            key={value}
-            className={cn(
-              "relative flex h-9 w-20 cursor-pointer items-center justify-center rounded-md text-[0.9375rem] transition-colors has-focus-visible:ring-2 has-focus-visible:ring-ring",
-              // The chosen one keeps its colour under the pointer.
-              value === "react"
-                ? "text-primary-foreground in-data-[setup=tag]:text-muted-foreground in-data-[setup=tag]:hover:text-foreground"
-                : "text-muted-foreground hover:text-foreground in-data-[setup=tag]:text-primary-foreground in-data-[setup=tag]:hover:text-primary-foreground"
-            )}
-          >
-            <input
-              type="radio"
-              name={name}
-              value={value}
-              checked={setup === value}
-              onChange={() => setSetup(value)}
-              className="sr-only"
-            />
-            <span className="leading-tight">{label}</span>
-          </label>
-        ))}
-      </div>
+    <fieldset className="scroll-fade-x flex overflow-x-auto border-y px-2">
+      <legend className="sr-only">You build with</legend>
+      {TABS.map((value) => (
+        <label
+          key={value}
+          data-setup-tab={value}
+          className="flex h-11 cursor-pointer items-center rounded-md border-b-2 border-transparent px-3 text-[0.9375rem] text-muted-foreground transition-colors hover:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-inset"
+        >
+          <input
+            type="radio"
+            name={name}
+            value={value}
+            checked={setup === value || (value === "react" && setup === "plain")}
+            onChange={() => setSetup(value)}
+            className="sr-only"
+          />
+          <span className="leading-none">{SETUPS[value]}</span>
+        </label>
+      ))}
     </fieldset>
   )
+}
+
+/** Keeps the address of a component up to date with the choice. */
+export function SetupInAddress() {
+  const path = usePathname()
+  const setup = useSetup()
+  React.useEffect(() => showInAddress(path), [path, setup])
+  return null
+}
+
+/** On a guide: it is what is built with, however someone came here. */
+export function SetupIs({ setup }: { setup: Setup }) {
+  React.useEffect(() => setSetup(setup, { keep: false }), [setup])
+  return null
 }
 
 /** A link that also chooses the setup, so that the next page fits. */
@@ -58,13 +106,18 @@ export function SetupLink({
   return <Link {...props} onClick={() => setup && setSetup(setup)} />
 }
 
-/** Goes back to the React component, from a page that shows the tag. */
+/** To the first page of the docs, which is the guide for what was chosen. */
+export function GuideLink(props: Omit<React.ComponentProps<typeof Link>, "href">) {
+  return <Link {...props} href={GUIDES[useSetup() ?? "react"]} />
+}
+
+/** Shows the React version for once, from a page that has no other. */
 export function ShowReact({ children }: { children: React.ReactNode }) {
   return (
     <button
       type="button"
-      onClick={() => setSetup("react")}
-      className="cursor-pointer rounded-sm underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
+      onClick={() => setSetup("react", { keep: false })}
+      className="cursor-pointer rounded-sm text-foreground underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
     >
       {children}
     </button>

@@ -18,8 +18,10 @@ export default function Page() {
       sections={[
         {
           title: "Choose your setup",
+          only: "none laravel vue html plain",
           content: (
             <>
+<Text>What do you build with? The code on every page then fits.</Text>
 <SetupChoices />
 <Text>Not a developer? <Link href="/docs/components/date-converter">Convert a date</Link> or <Link href="/docs/text-functions">turn Preeti into Unicode</Link> right here.</Text>
             </>
@@ -27,9 +29,10 @@ export default function Page() {
         },
         {
           title: "Install",
+          only: "react",
           content: (
             <>
-<Text>This is for React with <a href="https://ui.shadcn.com">shadcn/ui</a> and Tailwind CSS. No shadcn/ui yet? Run <code>npx shadcn@latest init</code> first. In a new Vite project, follow <a href="https://ui.shadcn.com/docs/installation/vite">its Vite guide</a>.</Text>
+<Text>This is for React with <a href="https://ui.shadcn.com">shadcn/ui</a> and Tailwind CSS. No shadcn/ui yet? Run <code>npx shadcn@latest init</code> first. In a new Vite project, follow <a href="https://ui.shadcn.com/docs/installation/vite">its Vite guide</a>. To go without shadcn/ui, <Link href="/docs/react">use the npm package</Link>.</Text>
 <InstallCommand item="nepali-date-picker" />
 <Text>The source is now in your project, with the shadcn components it uses and one colour, <code>--saturday</code>. If the CLI offers to overwrite one of those that you have changed, such as your button, answer no.</Text>
 <Text>Your copy doesn&apos;t change by itself. To get a fix, commit your work, add the item again, let the CLI overwrite our files, and put your own changes back. The <a href={`${GITHUB_URL}/blob/main/CHANGELOG.md`}>changelog</a> says when.</Text>
@@ -38,6 +41,7 @@ export default function Page() {
         },
         {
           title: "Use",
+          only: "react",
           content: (
             <>
 <Example code={`"use client"
@@ -58,6 +62,7 @@ export function Example() {
         },
         {
           title: "Language",
+          only: "react",
           content: (
             <>
 <CodeBlock code={`<NepaliDatePicker locale="ne" />`} />
@@ -67,6 +72,7 @@ export function Example() {
         },
         {
           title: "Theme",
+          only: "react",
           content: (
             <>
 <Text>The fields use the shadcn colours of your project. Try one on this site, and copy it into your <code>globals.css</code>.</Text>

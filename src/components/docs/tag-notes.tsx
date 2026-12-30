@@ -13,7 +13,7 @@ export function TagNotes() {
       </Text>
       <Text>
         See <Link href="/docs/html-tags">all tags</Link>, or open a{" "}
-        <Link href="/docs/components">component</Link> and choose “HTML”.
+        <Link href="/docs/components">component</Link> for its code.
       </Text>
     </>
   )

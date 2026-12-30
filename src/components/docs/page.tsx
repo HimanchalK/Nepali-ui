@@ -6,29 +6,38 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { Fold, Folds } from "@/components/docs/fold"
 import { WithNepali } from "@/components/site/with-nepali"
 import { TagCode } from "@/components/docs/tag-code"
+import { TagInstall, TagOptions, TagSave, TagSnippets } from "@/components/docs/tag-sections"
 import { TableOfContents } from "@/components/docs/table-of-contents"
 import { DocsData } from "@/components/site/structured-data"
 import { ExampleTabs } from "@/components/docs/example-tabs"
 import { InstallCommand } from "@/components/site/install-command"
-import { SetupLink, SetupSwitch, ShowReact } from "@/components/site/setup"
-import { SceneOnce } from "@/components/scenes/scene-card"
-import { StillScene } from "@/components/scenes/scenes"
-import { DOCS_PAGES, docsTrail, slugify, titleCase, type DocsEntry } from "@/lib/docs"
+import { ShowReact } from "@/components/site/setup"
+import {
+  DOCS_PAGES,
+  docsTrail,
+  isReactOnly,
+  neighbours,
+  slugify,
+  titleCase,
+  type DocsEntry,
+} from "@/lib/docs"
 import { GITHUB_URL } from "@/lib/site"
 import { codeIn } from "@/lib/example-code"
-import { FIELD_TAGS, tagModule, tagsOf, type Tag } from "@/lib/tags"
+import { FIELD_TAGS, tagsOf } from "@/lib/tags"
 import { cn } from "@/lib/utils"
 
 export interface DocsSection {
   title: string
   content: React.ReactNode
+  /** The setups it is for, as in `data-for`. For all, without one. */
+  only?: string
 }
 
-/** The sections of a component that everyone needs. The others are folded. */
-const OPEN = new Set(["Preview", "Install", "Use", "Examples", "Props", "Functions"])
+/** Those who use the tags. */
+const TAGS = "laravel vue html plain"
 
-/** Tools that people also come to use, not only to install. On a phone they come first. */
-const TOOLS = new Set(["/docs/components/date-converter", "/docs/components/preeti-input"])
+/** The sections of a component that everyone needs. The others are folded. */
+const OPEN = new Set(["Preview", "Install", "Save", "Value and options", "Use", "Examples", "Props", "Functions"])
 
 /** A page of the docs. Its title and description come from `lib/docs`. */
 export function DocsPage({
@@ -44,131 +53,119 @@ export function DocsPage({
   installNote?: React.ReactNode
   sections: DocsSection[]
 }) {
-  const index = DOCS_PAGES.findIndex((page) => page.href === href)
-  const page = DOCS_PAGES[index]
+  const page = DOCS_PAGES.find((page) => page.href === href)!
   const tags = page.tag ? tagsOf(page.tag) : []
-  const sections = [
+  const reactOnly = isReactOnly(page)
+  // What follows the preview is about the React component.
+  const react = tags.length > 0 ? "react" : reactOnly ? "react none" : undefined
+  const command = install && (
+    <>
+      <InstallCommand item={install} />
+      {installNote}
+      {FIELD_TAGS.includes(tags[0]) && (
+        <Text>
+          Next, <Link href="/docs/forms">use it in a form</Link>.
+        </Text>
+      )}
+    </>
+  )
+  const isField = FIELD_TAGS.includes(tags[0])
+  const sections: DocsSection[] = [
     tags.length > 0
-      ? { ...first, content: <TagCode code={<TagExample tags={tags} />}>{first.content}</TagCode> }
+      ? { ...first, content: <TagCode code={<TagSnippets tags={tags} />}>{first.content}</TagCode> }
       : first,
+    ...(command
+      ? [
+          tags.length > 0
+            ? {
+                title: "Install",
+                only: `react ${TAGS}`,
+                content: (
+                  <>
+                    <div data-for="react" className="space-y-4">{command}</div>
+                    <TagInstall tags={tags} />
+                  </>
+                ),
+              }
+            : { title: "Install", only: react, content: command },
+        ]
+      : []),
+    ...(isField
+      ? [
+          { title: "Save", only: "laravel html", content: <TagSave tags={tags} /> },
+          { title: "Value and options", only: TAGS, content: <TagOptions tags={tags} /> },
+        ]
+      : []),
+    ...rest.map((section) => ({ ...section, only: section.only ?? react })),
   ]
-  if (install) {
-    const command = (
-      <>
-        <InstallCommand item={install} />
-        {installNote}
-        {FIELD_TAGS.includes(tags[0]) && (
-          <Text>
-            Next, <Link href="/docs/forms">use it in a form</Link>.
-          </Text>
-        )}
-      </>
-    )
-    sections.push({
-      title: "Install",
-      content:
-        tags.length > 0 ? (
-          <>
-            <SetupSwitch />
-            <div data-for="react" className="space-y-4">{command}</div>
-            <div data-for="tag" className="space-y-4">
-              <TagInstall tags={tags} />
-            </div>
-          </>
-        ) : (
-          <>
-            {command}
-            <div data-for="tag">
-              <Text>There is no HTML tag for this one. The command is for React with shadcn/ui.</Text>
-            </div>
-          </>
-        ),
-    })
-  }
-  sections.push(...rest)
-  const { title, fullTitle = title, description, source, scene } = page
+  const { title, fullTitle = title, description, source } = page
   const trail = docsTrail(href)
   const reportUrl = `${GITHUB_URL}/issues/new?title=${encodeURIComponent(`${title}: `)}`
   // On the page of a component, only what everyone needs is open.
   const isItem = /^\/docs\/(components|blocks)\//.test(href)
-  const parts = sections.map((section, i) => ({
+  const parts = sections.map((section) => ({
     ...section,
     id: slugify(section.title),
     title: titleCase(section.title),
     folded: isItem && !OPEN.has(section.title),
-    reactOnly: tags.length > 0 && i >= (install ? 2 : 1),
   }))
   // Folded parts that follow one another stand close together.
   const blocks: (typeof parts)[] = []
   for (const part of parts) {
     const last = blocks.at(-1)
-    if (part.folded && last?.[0].folded) last.push(part)
+    if (part.folded && last?.[0].folded && last[0].only === part.only) last.push(part)
     else blocks.push([part])
   }
 
   return (
     <div className="mx-auto flex w-full max-w-[64rem] gap-12 px-4 pt-8 sm:px-8 lg:pt-10">
       <DocsData page={page} />
-      <article className="min-w-0 flex-1">
-        <header
-          className={
-            scene &&
-            "grid items-center gap-x-10 gap-y-6 md:grid-cols-[minmax(0,1fr)_20rem] md:max-lg:grid-cols-1"
-          }
-        >
-          <div className="min-w-0">
-            {trail.length > 0 && (
-              <nav aria-label="Breadcrumb" className="mb-2">
-                <ol className="flex flex-wrap items-center gap-x-1.5 text-[0.9375rem] text-muted-foreground">
-                  {trail.map((step, i) => (
-                    <li key={step.href} className="flex items-center gap-1.5">
-                      {i > 0 && (
-                        <ChevronRightIcon aria-hidden className="size-3.5" />
-                      )}
-                      <Link
-                        href={step.href}
-                        prefetch={false}
-                        className="rounded-sm py-1 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        {step.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            )}
-            <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight sm:text-[2.75rem]">
-              {fullTitle}
-            </h1>
-            <p className="mt-3 max-w-prose text-lg leading-snug text-muted-foreground">
-              <WithNepali>{description}</WithNepali>
+      <article className="min-w-0 flex-1" data-react-only={reactOnly || undefined}>
+        <header>
+          {trail.length > 0 && (
+            <nav aria-label="Breadcrumb" className="mb-2">
+              <ol className="flex flex-wrap items-center gap-x-1.5 text-[0.9375rem] text-muted-foreground">
+                {trail.map((step, i) => (
+                  <li key={step.href} className="flex items-center gap-1.5">
+                    {i > 0 && (
+                      <ChevronRightIcon aria-hidden className="size-3.5" />
+                    )}
+                    <Link
+                      href={step.href}
+                      prefetch={false}
+                      className="rounded-sm py-1 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {step.title}
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight sm:text-[2.75rem]">
+            {fullTitle}
+          </h1>
+          <p className="mt-3 max-w-prose text-lg leading-snug text-muted-foreground">
+            <WithNepali>{description}</WithNepali>
+          </p>
+          {reactOnly && (
+            <p data-for={TAGS} className="mt-4 max-w-prose rounded-lg border bg-code px-4 py-3 leading-snug">
+              This one is only for React with shadcn/ui. <ShowReact>Show its code</ShowReact>
+              {source?.includes("/lib/") && (
+                <>
+                  . Its functions work anywhere,{" "}
+                  <Link href="/docs/npm" className="text-foreground underline decoration-foreground/40 underline-offset-4">
+                    from npm
+                  </Link>
+                  .
+                </>
+              )}
             </p>
-            {isItem && <WorksWith page={page} />}
-            {source && (
-              <a
-                href={`${GITHUB_URL}/blob/main/${source}`}
-                className="press group mt-4 inline-flex h-11 items-center gap-1.5 rounded-lg border bg-card px-3.5 font-medium outline-none hover:border-input hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span className="leading-none">Source on GitHub</span>
-                <ArrowUpRightIcon
-                  aria-hidden
-                  className="size-4 text-muted-foreground transition-[translate] duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-                />
-              </a>
-            )}
-          </div>
-          {scene && (
-            <div className={cn("w-full max-w-md", TOOLS.has(href) && "max-md:hidden")}>
-              <SceneOnce name={scene}>
-                <StillScene name={scene} className="rounded-xl" />
-              </SceneOnce>
-            </div>
           )}
         </header>
         <div className="mt-12 space-y-16">
           {blocks.map((block) => {
-            const [{ id, title, content, folded, reactOnly }] = block
-            const only = reactOnly ? "react" : undefined
+            const [{ id, title, content, folded, only }] = block
             return folded ? (
               <div key={id} data-for={only}>
                 <Folds>
@@ -204,57 +201,50 @@ export function DocsPage({
               </section>
             )
           })}
-          {tags.length > 0 && (
-            <div data-for="tag">
-              <Text>
-                The examples and props of this page are those of the React
-                component. <ShowReact>Show them</ShowReact>
-              </Text>
-            </div>
-          )}
         </div>
-        <nav
-          aria-label="Previous and next page"
-          className="mt-20 mb-12 grid gap-4 sm:grid-cols-2"
-        >
-          <PagerLink page={DOCS_PAGES[index - 1]} />
-          <PagerLink page={DOCS_PAGES[index + 1]} next />
-        </nav>
+        <Pager href={href} />
+        {source && (
+          <p className="mb-12 text-muted-foreground">
+            <a
+              href={`${GITHUB_URL}/blob/main/${source}`}
+              className="inline-flex items-center gap-1 rounded-sm underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Source on GitHub
+              <ArrowUpRightIcon aria-hidden className="size-4" />
+            </a>
+          </p>
+        )}
       </article>
       <TableOfContents
-        headings={parts.map(({ id, title, reactOnly }) => ({ id, title, reactOnly }))}
+        headings={parts.map(({ id, title, only }) => ({ id, title, only }))}
         reportUrl={reportUrl}
       />
     </div>
   )
 }
 
-/** Says who a component is for, before anything else on its page. */
-function WorksWith({ page: { tag, source } }: { page: DocsEntry }) {
-  const link =
-    "rounded-sm text-foreground underline decoration-foreground/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring"
-  return (
-    <p className="mt-3 max-w-prose leading-snug text-muted-foreground">
-      {tag ? (
-        <>
-          For React with shadcn/ui, and as an{" "}
-          <SetupLink setup="tag" href="#install" className={link}>
-            HTML tag
-          </SetupLink>{" "}
-          for Vue, Laravel and any other page.
-        </>
-      ) : source?.includes("/lib/") ? (
-        <>
-          For React with shadcn/ui. Its functions work anywhere,{" "}
-          <Link href="/docs/npm" className={link}>
-            from npm
-          </Link>
-          .
-        </>
-      ) : (
-        "Only for React with shadcn/ui."
-      )}
-    </p>
+/** Those who use the tags are not led to a page that is only for React. */
+function Pager({ href }: { href: string }) {
+  const react = neighbours(href, false)
+  const tags = neighbours(href, true)
+  const same = react.every((page, i) => page === tags[i])
+  const row = ([before, after]: (DocsEntry | undefined)[], only?: string) => (
+    <nav
+      data-for={only}
+      aria-label="Previous and next page"
+      className="mt-20 mb-8 grid gap-4 sm:grid-cols-2"
+    >
+      <PagerLink page={before} />
+      <PagerLink page={after} next />
+    </nav>
+  )
+  return same ? (
+    row(react)
+  ) : (
+    <>
+      {row(react, "react none")}
+      {row(tags, TAGS)}
+    </>
   )
 }
 
@@ -279,38 +269,6 @@ function Examples({ children }: { children: React.ReactNode }) {
           </Fold>
         ))}
       </Folds>
-    </>
-  )
-}
-
-function TagExample({ tags }: { tags: Tag[] }) {
-  return (
-    <CodeBlock
-      lang="html"
-      code={tags.map(({ example }) => example).join("\n")}
-      className="rounded-none border-0"
-    />
-  )
-}
-
-/** The package, the script to load and the tag, where there is no shadcn/ui. */
-function TagInstall({ tags }: { tags: Tag[] }) {
-  return (
-    <>
-      <InstallCommand />
-      <CodeBlock code={tags.map(({ name }) => `import "${tagModule(name)}"`).join("\n")} />
-      <CodeBlock lang="html" code={tags.map(({ example }) => example).join("\n")} />
-      {tags.some(({ name }) => /date-(range-)?picker|date-input|wheel/.test(name)) && (
-        <Text>The tag can’t limit which dates are picked. Check them on the server.</Text>
-      )}
-      <Text>
-        No build step? One <Link href="/docs/html">script</Link> is enough.{" "}
-        Step by step for <Link href="/docs/laravel">Laravel</Link>,{" "}
-        <Link href="/docs/vue">Vue</Link>,{" "}
-        <Link href="/docs/html">HTML and PHP</Link> or{" "}
-        <Link href="/docs/react">React without shadcn/ui</Link>. What each tag
-        sends or takes is in the <Link href="/docs/html-tags">list of tags</Link>.
-      </Text>
     </>
   )
 }
@@ -352,6 +310,20 @@ export function Text({ children }: { children: React.ReactNode }) {
   )
 }
 
+/** What a page of functions needs: the files with shadcn/ui, the package for all others. */
+export function InstallFunctions({ item }: { item: string }) {
+  return (
+    <>
+      <div data-for="react">
+        <InstallCommand item={item} />
+      </div>
+      <div data-for="none laravel vue html plain">
+        <InstallCommand />
+      </div>
+    </>
+  )
+}
+
 export function Heading({ children }: { children: string }) {
   return (
     <h3 className="pt-6 text-lg leading-snug font-semibold">
@@ -365,6 +337,7 @@ export function Example({
   code,
   en = code,
   fixed = false,
+  fromPackage,
   children,
 }: {
   code: string
@@ -372,13 +345,15 @@ export function Example({
   en?: string
   /** The example is about Nepali, and stays in it. */
   fixed?: boolean
+  /** The code is a function of the npm package. */
+  fromPackage?: boolean
   children: React.ReactNode
 }) {
   const [english, nepali] = fixed
     ? [code, code]
     : [codeIn(en, "en"), codeIn(code, "ne")]
   const block = (code: string) => (
-    <CodeBlock code={code} className="rounded-none border-0" />
+    <CodeBlock code={code} fromPackage={fromPackage} className="rounded-none border-0" />
   )
   return (
     <ExampleTabs

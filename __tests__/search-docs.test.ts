@@ -21,7 +21,7 @@ test.each([
   ["vue", "Vue"],
   ["laravel", "Laravel"],
   ["php", "HTML and PHP"],
-  ["npm", "npm Functions"],
+  ["npm", "Functions"],
   ["nuxt", "Vue"],
   ["date of birth", "Date Converter"],
   ["nepali calendar", "Calendar"],

@@ -159,6 +159,53 @@
   }
 }
 
+/* A line of the docs menu. One name, as there are many of them on every page. */
+@utility docs-link {
+  position: relative;
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  border-radius: var(--radius);
+  padding-inline: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  outline: none;
+  @media (width < 48rem) {
+    min-height: 2.75rem;
+  }
+  @media (hover: hover) {
+    &:hover {
+      background: var(--accent);
+      color: var(--accent-foreground);
+    }
+  }
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--ring);
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.375rem;
+    left: 0;
+    width: 0.25rem;
+    scale: 1 0;
+    border-radius: 0 999px 999px 0;
+    background: var(--brand);
+    transition: scale 200ms var(--ease-out);
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+  &[aria-current] {
+    background: var(--accent);
+    color: var(--accent-foreground);
+    font-weight: 500;
+    &::before {
+      scale: 1;
+    }
+  }
+}
+
 /* Dark blue ink under a morning sky, and one red line. */
 :root {
   color-scheme: light;
@@ -333,11 +380,31 @@ html:not([data-language="ne"]) [data-in="ne"] {
   display: none;
 }
 
-/* What is only for one way to use the library. A link that leads into the
-   other one still shows its part. */
-html[data-setup="tag"] [data-for="react"]:not(:has(:target)),
-html:not([data-setup="tag"]) [data-for="tag"] {
+/* `data-for` names the setups something is for, or "none" for when nothing was
+   chosen. A link that leads into another one still shows its part. */
+html:not([data-setup]) [data-for]:not([data-for~="none"], :has(:target)),
+html[data-setup="react"] [data-for]:not([data-for~="react"], :has(:target)),
+html[data-setup="laravel"] [data-for]:not([data-for~="laravel"], :has(:target)),
+html[data-setup="vue"] [data-for]:not([data-for~="vue"], :has(:target)),
+html[data-setup="html"] [data-for]:not([data-for~="html"], :has(:target)),
+html[data-setup="plain"] [data-for]:not([data-for~="plain"], :has(:target)) {
   display: none;
+}
+
+/* The live example of what is only for React stays, without its code. */
+html[data-setup]:not([data-setup="react"]) [data-react-only] :is([role="tablist"], [role="tabpanel"][id$="code"]) {
+  display: none;
+}
+
+/* The chosen one is marked before any script runs, and keeps it under the pointer. */
+html[data-setup="react"] [data-setup-tab="react"],
+html[data-setup="plain"] [data-setup-tab="react"],
+html[data-setup="laravel"] [data-setup-tab="laravel"],
+html[data-setup="vue"] [data-setup-tab="vue"],
+html[data-setup="html"] [data-setup-tab="html"] {
+  border-bottom-color: var(--brand);
+  color: var(--foreground);
+  font-weight: 500;
 }
 
 /* Shiki writes both colours of each token; the theme decides which is used. */

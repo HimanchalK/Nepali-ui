@@ -7,10 +7,10 @@ import { DocsSidebar } from "@/components/docs/docs-sidebar"
 import { ExampleTabs } from "@/components/docs/example-tabs"
 import { Fold } from "@/components/docs/fold"
 import { TagCode } from "@/components/docs/tag-code"
-import { SetupSwitch } from "@/components/site/setup"
+import { SetupSelect, SetupTabs } from "@/components/site/setup"
 import { SidebarProvider } from "@/components/ui/sidebar"
 import { setSetup } from "@/lib/setup"
-import { SETUP_SCRIPT } from "@/lib/setup-script"
+import { SETUP_KEY, SETUP_SCRIPT } from "@/lib/setup-script"
 import { setLanguage } from "@/lib/language"
 
 const push = jest.fn()
@@ -243,26 +243,66 @@ describe("the setup", () => {
     delete document.documentElement.dataset.setup
   })
 
-  test("is the same in every switch, and kept for the next visit", async () => {
+  test("is the same everywhere, and kept for the next visit", async () => {
     render(
       <>
-        <SetupSwitch />
-        <SetupSwitch />
+        <SetupSelect />
+        <SetupTabs />
       </>
     )
-    const tags = () => screen.getAllByRole("radio", { name: "HTML" })
-    expect(tags()[1]).not.toBeChecked()
+    const select = screen.getByRole("combobox", { name: /You build with/ })
+    expect(select).toHaveValue("")
+    for (const tab of screen.getAllByRole("radio")) expect(tab).not.toBeChecked()
     await act(async () => {
-      fireEvent.click(tags()[0])
+      fireEvent.click(screen.getByRole("radio", { name: "Laravel" }))
     })
-    for (const tag of tags()) expect(tag).toBeChecked()
-    cleanup()
-    delete document.documentElement.dataset.setup
-    new Function(SETUP_SCRIPT)()
-    expect(document.documentElement.dataset.setup).toBe("tag")
+    expect(select).toHaveValue("laravel")
+    await act(async () => {
+      fireEvent.change(select, { target: { value: "plain" } })
+    })
+    expect(screen.getByRole("radio", { name: "React" })).toBeChecked()
+    start("/docs/components/receipt")
+    expect(chosen()).toBe("plain")
   })
 
-  test("decides which code an example shows", async () => {
+  const chosen = () => document.documentElement.dataset.setup
+  /** Opens an address, as the script in the page does. */
+  const start = (address: string) => {
+    delete document.documentElement.dataset.setup
+    history.replaceState(null, "", address)
+    new Function(SETUP_SCRIPT)()
+  }
+
+  test("comes from a shared link for the visit, without replacing what was chosen", () => {
+    start("/docs/components/receipt?for=vue")
+    expect(chosen()).toBe("vue")
+    expect(localStorage.getItem(SETUP_KEY)).toBe("vue") // nothing was chosen before
+    start("/docs/components/receipt?for=laravel")
+    expect(chosen()).toBe("laravel")
+    start("/docs/html")
+    expect(chosen()).toBe("html")
+    start("/docs")
+    expect(chosen()).toBe("vue")
+  })
+
+  test("is nothing for a new visitor or a wrong name, and HTML for the old “tag”", () => {
+    start("/docs/components/receipt?for=toString")
+    expect(chosen()).toBeUndefined()
+    localStorage.setItem(SETUP_KEY, "tag")
+    start("/docs")
+    expect(chosen()).toBe("html")
+  })
+
+  test("is in the address of a component, and of nothing else", () => {
+    start("/docs/components/receipt?x=1#props")
+    setSetup("vue")
+    expect(location.search + location.hash).toBe("?x=1&for=vue#props")
+    start("/docs/sources")
+    setSetup("html")
+    expect(location.search).toBe("")
+  })
+
+  test("the main example has the code of every setup, and asks a new visitor", () => {
     render(
       <TagCode code="the tag">
         <ExampleTabs fixed={false} code="the component">
@@ -270,11 +310,9 @@ describe("the setup", () => {
         </ExampleTabs>
       </TagCode>
     )
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "Code" }))
-    expect(screen.getByText("the component")).toBeVisible()
-    await act(async () => setSetup("tag"))
-    expect(screen.getByText("the tag")).toBeVisible()
-    expect(screen.queryByText("the component")).toBeNull()
+    expect(screen.getByText("the component")).toHaveAttribute("data-for", "react")
+    expect(screen.getByText(/Choose what you build with/)).toHaveAttribute("data-for", "none")
+    expect(screen.queryByRole("tab")).toBeNull()
   })
 })
 
@@ -301,24 +339,41 @@ describe("a folded part of a page", () => {
 })
 
 describe("the menu of the docs", () => {
-  test("only opens how to begin and the group of the page", () => {
-    path = "/docs/components/receipt"
+  const menu = () =>
     render(
       <SidebarProvider>
         <DocsSidebar />
       </SidebarProvider>
     )
-    const open = () =>
-      screen
-        .getAllByRole("button", { expanded: true })
-        .map((button) => button.textContent)
-    expect(open()).toEqual(["Start Here", "Money"])
-    expect(screen.getAllByText("New")).toHaveLength(1)
-    expect(screen.getByRole("button", { name: /^Other Setups/ })).toHaveTextContent("New")
+  const open = () =>
+    screen.getAllByRole("button", { expanded: true }).map((button) => button.textContent)
+
+  test("has four groups, and only opens that of the page", () => {
+    path = "/docs/components/receipt"
+    menu()
+    expect(screen.getAllByRole("button", { name: /^(Dates|People|Money|Forms)/ })).toHaveLength(4)
+    expect(open()).toEqual(["Money and Lists"])
     expect(screen.getByRole("link", { name: "Receipt" })).toHaveAttribute("aria-current", "page")
     expect(screen.queryByRole("link", { name: "Date Picker" })).toBeNull()
-    fireEvent.click(screen.getByRole("button", { name: "Dates" }))
+    fireEvent.click(screen.getByRole("button", { name: "Dates and Calendars" }))
     expect(screen.getByRole("link", { name: "Date Picker" })).toBeVisible()
+  })
+
+  test("marks where a page without a link of its own belongs", () => {
+    path = "/docs/laravel"
+    menu()
+    expect(open()).toEqual(["Dates and Calendars"])
+    expect(screen.getByRole("link", { name: "Get Started" })).toHaveAttribute("aria-current", "true")
+  })
+
+  test("leaves out for others what is only for React, but not the page being read", () => {
+    path = "/docs/components/tithi"
+    menu()
+    const only = (name: string) =>
+      screen.getByRole("link", { name }).closest("[data-for]")?.getAttribute("data-for")
+    expect(only("Holidays")).toBe("react none")
+    expect(only("Tithi")).toBeUndefined()
+    expect(only("Date Picker")).toBeUndefined()
   })
 })
 

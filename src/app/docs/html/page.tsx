@@ -3,6 +3,7 @@ import Link from "next/link"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage, Text } from "@/components/docs/page"
 import { TagNotes } from "@/components/docs/tag-notes"
+import { SetupIs } from "@/components/site/setup"
 import { docsMetadata } from "@/lib/docs"
 
 export const metadata = docsMetadata("/docs/html")
@@ -51,6 +52,8 @@ $valid = $day && $day->format('Y-m-d') === $date;
 
 export default function Page() {
   return (
+    <>
+    <SetupIs setup="html" />
     <DocsPage
       href="/docs/html"
       sections={[
@@ -86,5 +89,6 @@ export default function Page() {
         },
       ]}
     />
+    </>
   )
 }

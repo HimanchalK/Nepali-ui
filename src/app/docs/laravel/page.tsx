@@ -2,11 +2,11 @@ import { InstallCommand } from "@/components/site/install-command"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage, Text } from "@/components/docs/page"
 import { TagNotes } from "@/components/docs/tag-notes"
+import { SetupIs } from "@/components/site/setup"
 import { docsMetadata } from "@/lib/docs"
+import { LOAD_SCRIPT } from "@/lib/tag-code"
 
 export const metadata = docsMetadata("/docs/laravel")
-
-const script = `<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/index.js"></script>`
 
 const fields = `<nui-date-picker name="date" value="{{ old('date', $booking->date) }}" required></nui-date-picker>
 <nui-address-picker name="address" value="{{ old('address', json_encode($booking->address)) }}" required></nui-address-picker>`
@@ -43,6 +43,8 @@ const show = `<nui-date value="{{ $booking->date }}" locale="ne"></nui-date>
 
 export default function Page() {
   return (
+    <>
+    <SetupIs setup="laravel" />
     <DocsPage
       href="/docs/laravel"
       sections={[
@@ -51,7 +53,7 @@ export default function Page() {
           content: (
             <>
               <Text>Put this in the head of your layout:</Text>
-              <CodeBlock lang="html" code={script} />
+              <CodeBlock lang="html" code={LOAD_SCRIPT} />
               <Text>With Vite you can install the package instead, and write <code>{'import "@himanchal/nepali-ui/elements"'}</code> in <code>resources/js/app.js</code>.</Text>
               <InstallCommand />
             </>
@@ -94,5 +96,6 @@ export default function Page() {
         },
       ]}
     />
+    </>
   )
 }
