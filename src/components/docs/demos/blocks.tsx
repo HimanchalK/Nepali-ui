@@ -27,7 +27,7 @@ export function PhoneSignInDemo() {
       sendCode={() => wait().then(() => undefined)}
       checkCode={async (phone, code) => {
         await wait()
-        if (code !== "123456") return ne ? "कोड मिलेन। १२३४५६ लेख्नुहोस्।" : "Wrong code. Try 123456."
+        if (code !== "123456") return ne ? "कोड मिलेन। १२३४५६ प्रयास गर्नुहोस्।" : "Wrong code. Try 123456."
       }}
       onSignedIn={() => setIn(true)}
     />

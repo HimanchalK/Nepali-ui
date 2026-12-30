@@ -117,7 +117,7 @@ describe("NepaliNationalIdInput", () => {
     expect(input().validationMessage).toBe("A National Identity Number has 10 digits.")
     rerender(<NepaliNationalIdInput locale="ne" />)
     expect(input()).toHaveValue("१२३-४५")
-    expect(input().validationMessage).toBe("राष्ट्रिय परिचय नम्बर १० अङ्कको हुन्छ।")
+    expect(input().validationMessage).toBe("परिचय पत्र नम्बर १० अङ्कको हुन्छ।")
     type("")
     fireEvent.blur(input())
     expect(input()).toBeValid()

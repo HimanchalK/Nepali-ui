@@ -563,7 +563,7 @@ export const DOCS: { title: string; pages: DocsEntry[] }[] = [
         source: "src/registry/nepali/blocks/nepali-billing.tsx",
         isNew: true,
         sample: "बिल",
-        keywords: "bill invoice बीजक pasal पसल print vat block",
+        keywords: "bill invoice बिल pasal पसल print vat block",
       },
     ],
   },

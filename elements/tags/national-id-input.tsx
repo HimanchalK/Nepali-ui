@@ -6,7 +6,7 @@ import { Field } from "../field"
 
 class NationalIdInput extends Field {
   protected typed = true
-  protected messages: [string, string] = ["Please enter the ID number.", "परिचय नम्बर लेख्नुहोस्"]
+  protected messages: [string, string] = ["Please enter the ID number.", "परिचय पत्र नम्बर लेख्नुहोस्।"]
 
   protected read(text: string) {
     return parseNationalId(text) ?? text

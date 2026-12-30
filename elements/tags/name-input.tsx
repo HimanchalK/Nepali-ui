@@ -18,7 +18,7 @@ class NameInput extends Field {
   protected typed = true
   // The group has the label, and each field its own.
   protected labels = ""
-  protected messages: [string, string] = ["Please enter the name in both.", "नाम दुवैमा लेख्नुहोस्"]
+  protected messages: [string, string] = ["Please enter the name in both.", "नाम अङ्ग्रेजी र नेपाली दुवैमा लेख्नुहोस्"]
 
   protected read(text: string) {
     const name = readName(text)
