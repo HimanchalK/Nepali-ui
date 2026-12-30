@@ -13,6 +13,7 @@ The CLI asks before it overwrites a file. If you have changed yours, commit it f
 ### New
 
 - **`nepali-calendar`**, and so every picker with a calendar: a “Today” (आज) button below the days. It picks today, or goes to it where a range is picked. `showToday={false}` hides it. Let the CLI overwrite `nepali-picker-parts` when it asks, as “Clear” now stands beside it.
+- **`nepali-fiscal-year-picker`**: “This year” (यो वर्ष) and “Last year” (गत वर्ष) in one press, and the title opens a list of years.
 
 ### Fixed
 

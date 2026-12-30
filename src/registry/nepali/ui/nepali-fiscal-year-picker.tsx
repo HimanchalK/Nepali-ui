@@ -94,6 +94,11 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
     triggerRef
   )
 
+  function choose(next: FiscalPeriod) {
+    if (!period || !isSamePeriod(period, next)) setPeriod(next)
+    setOpen(false)
+  }
+
   const Panel = smallest === "year" ? YearList : YearSheet
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -137,13 +142,19 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
           months={smallest === "month"}
           locale={locale}
           isDisabled={typeof disabled === "function" ? disabled : undefined}
-          onSelect={(next) => {
-            if (!period || !isSamePeriod(period, next)) setPeriod(next)
-            setOpen(false)
-          }}
+          onSelect={choose}
         />
-        {period && !required && (
-          <div className="flex border-t p-1.5">
+        <div className="flex gap-1 border-t p-1.5">
+          {[0, 1].map((back) => (
+            <YearButton
+              key={back}
+              back={back}
+              locale={locale}
+              isDisabled={typeof disabled === "function" ? disabled : undefined}
+              onSelect={choose}
+            />
+          ))}
+          {period && !required && (
             <ClearButton
               locale={locale}
               onClick={() => {
@@ -151,12 +162,42 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
                 setOpen(false)
               }}
             />
-          </div>
-        )}
+          )}
+        </div>
       </PopoverContent>
     </Popover>
   )
 }
+
+/** This fiscal year, or the one before it, whole and in one press. */
+function YearButton({
+  back,
+  locale,
+  isDisabled,
+  onSelect,
+}: Pick<PanelProps, "locale" | "isDisabled" | "onSelect"> & { back: number }) {
+  const [today] = React.useState(() => getFiscalDate(new Date()))
+  const period = today && getFiscalPeriod("year", today.year - back)
+  if (!period) return null
+  const label =
+    locale === "ne"
+      ? ["यो वर्ष", "गत वर्ष"][back]
+      : ["This year", "Last year"][back]
+  return (
+    <button
+      type="button"
+      aria-label={`${label}, ${formatFiscalPeriod(period, locale)}`}
+      disabled={isDisabled?.(period)}
+      onClick={() => onSelect(period)}
+      className={cn(buttonVariants({ variant: "ghost" }), "h-8 flex-1 px-1.5")}
+    >
+      {label}
+    </button>
+  )
+}
+
+/** For what takes the place of a button that had the focus. */
+const focusOnMount = (element: HTMLElement | null) => element?.focus()
 
 interface PanelProps {
   selected?: FiscalPeriod
@@ -179,13 +220,32 @@ function YearSheet({ months, ...props }: PanelProps) {
   const { selected, locale } = props
   const [today, start] = useStart(selected)
   const [year, setYear] = React.useState(start)
+  const [list, setList] = React.useState<"open" | "left">()
   const isThisYear = today?.year === year
   const whole = getFiscalPeriod("year", year)!
+  const width = months ? "w-80" : "w-60"
 
+  if (list === "open") {
+    return (
+      <YearList
+        locale={locale}
+        months={months}
+        selected={whole}
+        className={width}
+        focusSelected
+        onSelect={({ from }) => {
+          setYear(getFiscalDate(from)!.year)
+          setList("left")
+        }}
+      />
+    )
+  }
   return (
-    <div className={cn("p-3", months ? "w-80" : "w-60")}>
+    <div className={cn("p-3", width)}>
       <Header
         locale={locale}
+        onTitle={() => setList("open")}
+        titleRef={list === "left" ? focusOnMount : undefined}
         title={formatFiscalPeriod(whole, locale)}
         subtitle={`${format(whole.from, "d MMM yyyy")} - ${format(whole.to, "d MMM yyyy")}`}
         previous={year > FIRST_FISCAL_YEAR ? () => setYear(year - 1) : undefined}
@@ -243,7 +303,11 @@ function YearSheet({ months, ...props }: PanelProps) {
 const PAGE = 12
 
 /** Fiscal years only, twelve at a time. */
-function YearList(props: PanelProps) {
+function YearList({
+  className = "w-72",
+  focusSelected,
+  ...props
+}: PanelProps & { className?: string; focusSelected?: boolean }) {
   const { selected, locale } = props
   const [today, start] = useStart(selected)
   // The year to open on sits in the third row, with one row of later years.
@@ -253,7 +317,7 @@ function YearList(props: PanelProps) {
   )
 
   return (
-    <div className="w-72 p-3">
+    <div className={cn("p-3", className)}>
       <Header
         locale={locale}
         title={locale === "ne" ? "आर्थिक वर्ष" : "Fiscal year"}
@@ -274,6 +338,7 @@ function YearList(props: PanelProps) {
             {...props}
             period={getFiscalPeriod("year", year)!}
             current={today?.year === year}
+            buttonRef={focusSelected && year === start ? focusOnMount : undefined}
           >
             {formatFiscalYear(year, locale)}
           </PeriodButton>
@@ -287,12 +352,17 @@ function Header({
   locale,
   title,
   subtitle,
+  onTitle,
+  titleRef,
   previous,
   next,
 }: {
   locale: NepaliLocale
   title: string
   subtitle: string
+  /** Opens the list of years. */
+  onTitle?: () => void
+  titleRef?: React.Ref<HTMLButtonElement>
   previous?: () => void
   next?: () => void
 }) {
@@ -300,7 +370,22 @@ function Header({
   return (
     <div className="flex items-start justify-between pb-3">
       <div aria-live="polite">
-        <p className="text-lg leading-tight font-semibold">{title}</p>
+        {onTitle ? (
+          <button
+            ref={titleRef}
+            type="button"
+            onClick={onTitle}
+            className="flex items-center gap-1 rounded-sm text-lg leading-tight font-semibold outline-none hover:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {title}
+            <span className="sr-only">
+              {ne ? ", अर्को वर्ष छान्नुहोस्" : ", choose another year"}
+            </span>
+            <ChevronDownIcon className="size-3.5 text-muted-foreground" />
+          </button>
+        ) : (
+          <p className="text-lg leading-tight font-semibold">{title}</p>
+        )}
         <p className="text-xs text-muted-foreground">{subtitle}</p>
       </div>
       <div className="flex gap-1">
@@ -346,6 +431,7 @@ function PeriodButton({
   locale,
   isDisabled,
   onSelect,
+  buttonRef,
   className,
   children,
 }: Omit<PanelProps, "months"> & {
@@ -354,12 +440,14 @@ function PeriodButton({
   label?: string
   /** Contains today. */
   current?: boolean
+  buttonRef?: React.Ref<HTMLButtonElement>
   className?: string
   children: React.ReactNode
 }) {
   const isSelected = selected !== undefined && isSamePeriod(selected, period)
   return (
     <button
+      ref={buttonRef}
       type="button"
       aria-label={label ?? formatFiscalPeriod(period, locale)}
       aria-pressed={isSelected}

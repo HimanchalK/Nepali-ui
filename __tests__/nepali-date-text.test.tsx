@@ -112,7 +112,7 @@ describe("dates as text, beside the Date", () => {
   it("in the fiscal year picker", () => {
     render(<NepaliFiscalYearPicker smallest="year" onValueChange={change} />)
     fireEvent.click(button(/Pick a fiscal year/))
-    fireEvent.click(button(/2082\/83/))
+    fireEvent.click(button(/^FY 2082\/83/))
     expect(last()[1]).toEqual({ from: "2025-07-17", to: "2026-07-16" })
   })
   it("in the leave request, after the count", () => {
