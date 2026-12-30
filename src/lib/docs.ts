@@ -729,8 +729,16 @@ export function docsMetadata(href: string): Metadata {
   const { description } = page
   const heading = page.fullTitle ?? page.title
   const isComponent = href.startsWith("/docs/components/")
+  // As many of the frameworks as a result of Google shows whole.
   const title =
-    page.searchTitle ?? (isComponent ? `${heading} for React` : heading)
+    page.searchTitle ??
+    (isComponent && page.tag
+      ? [`${heading} for React, Vue and Laravel`, `${heading} for React and HTML`].find(
+          (title) => title.length + SITE_NAME.length + 3 <= 60
+        ) ?? heading
+      : isComponent
+        ? `${heading} for React`
+        : heading)
   const images = [
     { url: shareImage(href), width: 1200, height: 630, alt: heading },
   ]

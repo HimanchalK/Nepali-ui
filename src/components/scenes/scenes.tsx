@@ -1837,8 +1837,8 @@ export function Stage({
 }
 
 /**
- * The finished picture. Render it on the server and hand it to `SceneCard` or
- * `SceneOnce`, so that a page needs none of this file to show it.
+ * The finished picture. Render it on the server and hand it to
+ * `SceneCard`, so that a page needs none of this file to show it.
  */
 export function StillScene({
   name,

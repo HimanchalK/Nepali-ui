@@ -56,6 +56,7 @@ export function DocsPage({
   const page = DOCS_PAGES.find((page) => page.href === href)!
   const tags = page.tag ? tagsOf(page.tag) : []
   const reactOnly = isReactOnly(page)
+  const isItem = /^\/docs\/(components|blocks)\//.test(href)
   // What follows the preview is about the React component.
   const react = tags.length > 0 ? "react" : reactOnly ? "react none" : undefined
   const command = install && (
@@ -73,7 +74,9 @@ export function DocsPage({
   const sections: DocsSection[] = [
     tags.length > 0
       ? { ...first, content: <TagCode code={<TagSnippets tags={tags} />}>{first.content}</TagCode> }
-      : first,
+      : isItem
+        ? first
+        : { ...first, only: first.only ?? react },
     ...(command
       ? [
           tags.length > 0
@@ -102,7 +105,6 @@ export function DocsPage({
   const trail = docsTrail(href)
   const reportUrl = `${GITHUB_URL}/issues/new?title=${encodeURIComponent(`${title}: `)}`
   // On the page of a component, only what everyone needs is open.
-  const isItem = /^\/docs\/(components|blocks)\//.test(href)
   const parts = sections.map((section) => ({
     ...section,
     id: slugify(section.title),
@@ -149,11 +151,16 @@ export function DocsPage({
             <WithNepali>{description}</WithNepali>
           </p>
           {reactOnly && (
-            <p data-for={TAGS} className="mt-4 max-w-prose rounded-lg border bg-code px-4 py-3 leading-snug">
-              This one is only for React with shadcn/ui. <ShowReact>Show its code</ShowReact>
+            <p data-for={`none ${TAGS}`} className="mt-4 max-w-prose rounded-lg border bg-code px-4 py-3 leading-snug">
+              This one is only for React with shadcn/ui.
+              <span data-for={TAGS}>
+                {" "}
+                <ShowReact>Show its code</ShowReact>.
+              </span>
               {source?.includes("/lib/") && (
                 <>
-                  . Its functions work anywhere,{" "}
+                  {" "}
+                  Its functions work anywhere,{" "}
                   <Link href="/docs/npm" className="text-foreground underline decoration-foreground/40 underline-offset-4">
                     from npm
                   </Link>
@@ -392,7 +399,7 @@ export function PropsTable({
         aria-label={label}
         className="scroll-fade-x overflow-x-auto outline-none"
       >
-        <table className="w-full text-[0.9375rem] leading-snug">
+        <table className="w-full text-[0.9375rem] leading-snug [&_td]:px-4 [&_td]:py-3 [&_td]:align-top [&_td:nth-child(1)]:font-mono [&_td:nth-child(1)]:text-[0.8125rem] [&_td:nth-child(1)]:font-medium [&_td:nth-child(1)]:text-primary [&_td:nth-child(2)]:font-mono [&_td:nth-child(2)]:text-xs [&_td:nth-child(2)]:leading-5 [&_td:nth-child(2)]:text-muted-foreground [&_td:nth-child(3)]:min-w-56 [&_tbody_tr]:hover:bg-accent/50">
           <thead className="border-b bg-code text-left">
             <tr>
               {headings.map((heading) => (
@@ -404,17 +411,10 @@ export function PropsTable({
           </thead>
           <tbody className="divide-y">
             {rows.map(([name, type, description], i) => (
-              <tr key={i} className="hover:bg-accent/50">
-                <td
-                  translate="no"
-                  className="px-4 py-3 align-top font-mono text-[0.8125rem] font-medium text-primary"
-                >
-                  {name}
-                </td>
-                <td className="px-4 py-3 align-top font-mono text-xs leading-5 text-muted-foreground">
-                  {type}
-                </td>
-                <td className="min-w-56 px-4 py-3 align-top">{description}</td>
+              <tr key={i}>
+                <td translate="no">{name}</td>
+                <td>{type}</td>
+                <td>{description}</td>
               </tr>
             ))}
           </tbody>

@@ -206,6 +206,13 @@
   }
 }
 
+/* A block of code. One name, as a page has up to thirty. */
+@utility code {
+  & pre {
+    @apply scroll-fade-x overflow-x-auto rounded-lg py-3.5 pr-4 pl-4 outline-none focus-visible:ring-2 focus-visible:ring-ring;
+  }
+}
+
 /* Dark blue ink under a morning sky, and one red line. */
 :root {
   color-scheme: light;
@@ -402,12 +409,25 @@ html[data-setup="plain"] [data-setup-tab="react"],
 html[data-setup="laravel"] [data-setup-tab="laravel"],
 html[data-setup="vue"] [data-setup-tab="vue"],
 html[data-setup="html"] [data-setup-tab="html"] {
-  border-bottom-color: var(--brand);
   color: var(--foreground);
   font-weight: 500;
+  &::before {
+    background: var(--brand);
+  }
 }
 
-/* Shiki writes both colours of each token; the theme decides which is used. */
+/* Both colours of each word of code, also in `lib/code-colours`. The theme decides which is used. */
+.shiki {
+  --shiki-light: #1f2328;
+  --shiki-dark: #f0f6fc;
+}
+.shiki .c1 { --shiki-light: #CF222E; --shiki-dark: #FF7B72; }
+.shiki .c2 { --shiki-light: #0550AE; --shiki-dark: #79C0FF; }
+.shiki .c3 { --shiki-light: #0A3069; --shiki-dark: #A5D6FF; }
+.shiki .c4 { --shiki-light: #0550AE; --shiki-dark: #7EE787; }
+.shiki .c5 { --shiki-light: #6639BA; --shiki-dark: #D2A8FF; }
+.shiki .c6 { --shiki-light: #59636E; --shiki-dark: #9198A1; }
+.shiki .c7 { --shiki-light: #953800; --shiki-dark: #FFA657; }
 .shiki,
 .shiki span {
   color: var(--shiki-light);

@@ -67,7 +67,7 @@ export function SetupTabs() {
         <label
           key={value}
           data-setup-tab={value}
-          className="flex h-11 cursor-pointer items-center rounded-md border-b-2 border-transparent px-3 text-[0.9375rem] text-muted-foreground transition-colors hover:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-inset"
+          className="relative flex h-11 cursor-pointer items-center rounded-md px-3 before:absolute before:inset-x-0 before:bottom-0 before:h-0.5 text-[0.9375rem] text-muted-foreground transition-colors hover:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-inset"
         >
           <input
             type="radio"

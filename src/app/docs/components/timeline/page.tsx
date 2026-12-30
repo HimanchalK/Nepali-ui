@@ -28,7 +28,7 @@ export default function Page() {
 />`}>
 <TimelineDemo />
 </Example>
-<Text>It has no state, so it works in a server component.</Text>
+<div data-for="react"><Text>It has no state, so it works in a server component.</Text></div>
             </>
           ),
         },

@@ -46,6 +46,18 @@ function php(value: unknown): string {
   return line.length < 72 ? line : `[\n${indent(items.join(",\n"), "    ")},\n]`
 }
 
+/** Data as people write it: names without quotes, and a line for each item of a long list. */
+function js(value: unknown): string {
+  if (value === null || typeof value !== "object") return JSON.stringify(value)
+  const list = Array.isArray(value)
+  const items = list
+    ? value.map(js)
+    : Object.entries(value).map(([key, item]) => `${/^[A-Za-z_]\w*$/.test(key) ? key : JSON.stringify(key)}: ${js(item)}`)
+  const line = list ? `[${items.join(", ")}]` : `{ ${items.join(", ")} }`
+  if (line.length < 72) return line
+  return `${list ? "[" : "{"}\n${indent(items.join(",\n"), "  ")},\n${list ? "]" : "}"}`
+}
+
 const attribute = ({ key, text }: { key: string; text?: string }) =>
   text === undefined ? key : `${key}="${text}"`
 
@@ -78,7 +90,7 @@ function vue(tags: Tag[]): Code[] {
   const lines = tags.map((tag) => {
     const attributes = attributesOf(tag).flatMap(({ key, text }) => {
       if (text !== undefined && isJSON(text)) {
-        script.push(`const ${camel(key)} = ${text}`)
+        script.push(`const ${camel(key)} = ${js(JSON.parse(text))}`)
         return `:${key}="${camel(key)}"`
       }
       if (!isField(tag) || key !== "name") return attribute({ key, text })
@@ -105,7 +117,7 @@ function plain(tags: Tag[]): Code[] {
   const lines = tags.map((tag) => {
     const attributes = attributesOf(tag).flatMap(({ key, text }) => {
       if (text !== undefined && isJSON(text)) {
-        data.push(`const ${camel(key)} = ${text}`)
+        data.push(`const ${camel(key)} = ${js(JSON.parse(text))}`)
         return `${key}={${camel(key)}}`
       }
       if (!isField(tag) || key !== "name") return attribute({ key, text })

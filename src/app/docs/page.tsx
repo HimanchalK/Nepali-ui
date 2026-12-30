@@ -1,7 +1,6 @@
 import Link from "next/link"
 
-import { DatePickerDemo } from "@/components/docs/demos/date-picker"
-import { DocsPage, Example, Text } from "@/components/docs/page"
+import { DocsPage, Text } from "@/components/docs/page"
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/site/install-command"
 import { SetupChoices } from "@/components/site/setup-choices"
@@ -44,7 +43,7 @@ export default function Page() {
           only: "react",
           content: (
             <>
-<Example code={`"use client"
+<CodeBlock code={`"use client"
 
 import * as React from "react"
 import { NepaliDatePicker } from "@/components/ui/nepali-date-picker"
@@ -52,9 +51,7 @@ import { NepaliDatePicker } from "@/components/ui/nepali-date-picker"
 export function Example() {
   const [day, setDay] = React.useState<string>() // "2026-12-29", in AD
   return <NepaliDatePicker onValueChange={(date, text) => setDay(text)} />
-}`}>
-<DatePickerDemo />
-</Example>
+}`} />
 <Text>Save the text, not the <code>Date</code>: in JSON a <code>Date</code> turns into UTC, which in Nepal is the day before. More about this in <Link href="/docs/forms#sending-dates-to-a-server">forms</Link>.</Text>
 <Text>Dates from 1975 to 2100 BS (April 1918 to April 2044) are supported. Those from 2084 are worked out ahead, and <Link href="/docs/sources#dates">may move by a day</Link> once the official calendar is out.</Text>
             </>

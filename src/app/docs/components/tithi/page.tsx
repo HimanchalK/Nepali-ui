@@ -34,7 +34,7 @@ const [date, setDate] = React.useState<Date>()
 />`}>
 <DayInfoDemo show="tithi" />
 </Example>
-<Text>Choose a day for its full name and when it ends. The date pickers take <code>dayInfo</code> too.</Text>
+<Text>Choose a day for its full name and when it ends.<span data-for="react none"> The date pickers take <code>dayInfo</code> too.</span></Text>
             </>
           ),
         },

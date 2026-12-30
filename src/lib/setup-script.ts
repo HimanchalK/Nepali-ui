@@ -4,7 +4,7 @@ export const SETUPS = {
   laravel: "Laravel",
   vue: "Vue",
   html: "HTML",
-  plain: "React without shadcn/ui",
+  plain: "React without shadcn",
 }
 export type Setup = keyof typeof SETUPS
 

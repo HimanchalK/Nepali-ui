@@ -1,6 +1,7 @@
 import { codeToHtml } from "shiki"
 
 import { CopyButton } from "@/components/site/copy-button"
+import { shorter } from "@/lib/code-colours"
 import { PACKAGE } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -32,11 +33,13 @@ export async function CodeBlock({
         </div>
       </>
     )
-  const html = await codeToHtml(code, {
-    lang,
-    themes: { light: "github-light-default", dark: "github-dark-default" },
-    defaultColor: false,
-  })
+  const html = shorter(
+    await codeToHtml(code, {
+      lang,
+      themes: { light: "github-light-default", dark: "github-dark-default" },
+      defaultColor: false,
+    })
+  )
   return (
     <div
       translate="no"
@@ -46,7 +49,7 @@ export async function CodeBlock({
       )}
     >
       <div
-        className="min-w-0 flex-1 [&_pre]:scroll-fade-x [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:py-3.5 [&_pre]:pr-4 [&_pre]:pl-4 [&_pre]:outline-none [&_pre]:focus-visible:ring-2 [&_pre]:focus-visible:ring-ring"
+        className="code min-w-0 flex-1"
         // Shiki escapes the code.
         dangerouslySetInnerHTML={{ __html: html }}
       />
