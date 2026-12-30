@@ -540,9 +540,9 @@ html[data-setup="html"] [data-setup-tab="html"] {
       animation-timeline: view();
       animation-range: entry 0 entry 14rem;
     }
+    /* Only the position: a section may rest halfway, and must stay readable. */
     @keyframes reveal {
       from {
-        opacity: 0.2;
         translate: 0 1.75rem;
       }
     }
