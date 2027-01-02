@@ -13,7 +13,8 @@ const radix = await realpath(path.join(here, "../node_modules/radix-ui"))
 const out = path.join(here, "../build/elements")
 const theme = path.join(here, "../src/app/globals.css")
 
-const tags = (await readdir(path.join(here, "tags"))).map((file) => file.replace(".tsx", ""))
+const tags = (await readdir(path.join(here, "tags"))).filter((file) => file.endsWith(".tsx"))
+  .map((file) => file.replace(".tsx", ""))
 await rm(out, { recursive: true, force: true })
 
 const bundle = (css, options) =>
@@ -38,6 +39,15 @@ const bundle = (css, options) =>
     },
     define: { "process.env.NODE_ENV": '"production"', __CSS__: JSON.stringify(css) },
     plugins: [
+      {
+        // A tag without Tailwind brings its own CSS, as text.
+        name: "own-css",
+        setup: ({ onLoad }) =>
+          onLoad({ filter: /tags\/.*\.css$/ }, async ({ path: file }) => ({
+            loader: "text",
+            contents: (await esbuild.transform(await readFile(file, "utf8"), { loader: "css", minify: true })).code.trim(),
+          })),
+      },
       {
         name: "all-tags",
         setup: ({ onResolve, onLoad }) => {

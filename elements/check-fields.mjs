@@ -19,6 +19,8 @@ const fruit = `options='[{"value":"a","label":"Apple"},{"value":"b","label":"Ban
 const TAGS = [
   { tag: "date-input", first: "2026-04-14", second: "2026-04-20", junk: "2026-02-30", want: "2026-04-20", message: "Please enter a date.",
     type: (page) => field(page).pressSequentially("20830107"), ne: ["value", "२०८३-०१-०१"] },
+  { tag: "date-field", first: "2026-04-14", second: "2026-04-20", junk: "2026-02-30", want: "2026-04-20", message: "Please enter a date.",
+    type: (page) => field(page).pressSequentially("20830107"), ne: ["value", "२०८३-०१-०१"] },
   { tag: "time-input", first: "19:30", second: "08:15", junk: "noonish", want: "20:15", message: "Please enter a time.",
     type: (page) => field(page).pressSequentially("8:15 pm"), ne: ["value", "७:३०"] },
   { tag: "date-range-picker", first: range("2026-04-14", "2026-04-20"), second: range("2026-04-15", "2026-04-16"), junk: "soon",
