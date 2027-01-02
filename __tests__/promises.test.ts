@@ -23,7 +23,8 @@ const names = (file: string) => {
   const checker = program.getTypeChecker()
   return checker.getExportsOfModule(checker.getSymbolAtLocation(program.getSourceFile(file)!)!).map(({ name }) => name).sort()
 }
-const exported: Record<string, string[]> = { index: names(config.fileNames.find((file) => file.endsWith("/index.ts"))!) }
+const own = (name: string) => names(config.fileNames.find((file) => file.endsWith(`/src/${name}.ts`))!)
+const exported: Record<string, string[]> = { index: own("index"), date: own("date") }
 for (const file of logic) exported[nameOf(file)] = names(file)
 
 /** `import { a, type B as C } from "x"`: [["x", ["a", "B"]]]. Null for `import * as`. */

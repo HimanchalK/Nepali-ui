@@ -1,12 +1,12 @@
 // A date field without Preact and without Tailwind: typed or picked. Drawn from the
-// days as text in nepali-day.ts. It never touches what is inside the tag in the page,
+// days as text of `@himanchal/nepali-ui/date`. It never touches what is inside the tag in the page,
 // so a framework can draw the tag again at any time.
-import { adOf, addDays, addMonths, bsOf, getMonthWeeks, tidyDay } from "@/registry/nepali/lib/nepali-day"
 import { BS_MAX_YEAR, BS_MIN_YEAR, BS_MONTHS } from "@/registry/nepali/lib/nepali-date"
 import { fromDevanagariDigits, toDevanagariDigits } from "@/registry/nepali/lib/nepali-digits"
 import { addDashes, isWhole } from "@/registry/nepali/lib/nepali-typed-date"
 import { isPaste, putBack } from "@/registry/nepali/lib/put-back"
 
+import { addBSDays, addBSMonths, getBSMonthWeeks, toAD, toBS } from "../../packages/nepali-ui/src/date"
 import { BaseElement, calendarOf, define, localeOf, upgrade } from "../base"
 import { dayOf } from "../day"
 import css from "./date-field.css"
@@ -163,15 +163,14 @@ class DateField extends BaseElement {
     if (text === "today") return this.today
     if (calendarOf(this) === "bs") return tidyDay(text) ?? ""
     const ad = dayOf(text)
-    return (ad && bsOf(`${ad.getFullYear()}-${two(ad.getMonth() + 1)}-${two(ad.getDate())}`)) || ""
+    return (ad && toBS(ad)) || ""
   }
   /** A BS day in the calendar of the value. */
   private out(bs: string) {
-    return calendarOf(this) === "bs" ? bs : (adOf(bs) ?? "")
+    return calendarOf(this) === "bs" ? bs : (toAD(bs) ?? "")
   }
   private get today() {
-    const now = new Date()
-    return bsOf(`${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`) ?? ""
+    return toBS(new Date()) ?? ""
   }
   /** The chosen day in BS. */
   private get day() {
@@ -392,7 +391,7 @@ class DateField extends BaseElement {
   /** Draws the month that `at` is in. */
   private month() {
     const { popup, at, words, day, today } = this
-    const weeks = getMonthWeeks(at)!
+    const weeks = getBSMonthWeeks(at)!
     const [year, month] = at.split("-").map(Number)
     for (const button of popup.querySelectorAll<HTMLElement>("[data-go]")) button.ariaDisabled = String(!this.turn(Number(button.dataset.go)))
     const [months, years] = popup.querySelectorAll("select")
@@ -425,7 +424,7 @@ class DateField extends BaseElement {
   }
   /** Where the arrows over the calendar lead, or "" at its end. */
   private turn(months: number) {
-    const next = addMonths(this.at, months)
+    const next = addBSMonths(this.at, months)
     const near = next && this.near(next)
     return near && near.slice(0, 7) !== this.at.slice(0, 7) ? near : ""
   }
@@ -454,7 +453,7 @@ class DateField extends BaseElement {
     const { list } = (event.target as HTMLElement).dataset
     const value = Number((event.target as HTMLSelectElement).value)
     const [year, month] = this.at.split("-").map(Number)
-    const next = addMonths(this.at, list === "year" ? (value - year) * 12 : value + 1 - month)
+    const next = addBSMonths(this.at, list === "year" ? (value - year) * 12 : value + 1 - month)
     if (next) this.at = this.near(next)
     this.month()
   }
@@ -471,13 +470,14 @@ class DateField extends BaseElement {
     const { key } = event
     if (!(key in days || key in months)) return
     event.preventDefault()
-    const next = key in days ? addDays(this.at, days[key]) : addMonths(this.at, months[key])
+    const next = key in days ? addBSDays(this.at, days[key]) : addBSMonths(this.at, months[key])
     if (!next) return
     this.at = this.near(next)
     this.month()
     this.focusDay()
   }
 }
-const two = (value: number) => String(value).padStart(2, "0")
+/** A day as it is kept: "२०८३/१/५" gives "2083-01-05". */
+const tidyDay = (bs: string) => addBSDays(bs, 0)
 
 define("nui-date-field", DateField)

@@ -1,6 +1,7 @@
 /** @jest-environment node */
 import { readdirSync, readFileSync } from "node:fs"
 
+import * as date from "../packages/nepali-ui/src/date"
 import * as pkg from "../packages/nepali-ui/src/index"
 import { toAD, toBS } from "../packages/nepali-ui/src/index"
 
@@ -60,10 +61,12 @@ it("depends on the version of date-fns that the library uses", () => {
   expect(read("packages/nepali-ui/package.json")).toBe(read("package.json"))
 })
 
-const examples = [...readFileSync("packages/nepali-ui/README.md", "utf8").matchAll(/^(\w+\(.*\))\s+\/\/ (["[].*)$/gm)]
-it("has examples in its README", () => expect(examples.length).toBeGreaterThan(8))
-it.each(examples.map(([, code, result]) => [code, result]))("README: %s gives %s", (code, result) => {
-  const run = (text: string) => new Function(...Object.keys(pkg), `return ${text}`)(...Object.values(pkg))
+const examplesOf = (file: string) => [...readFileSync(file, "utf8").matchAll(/^(\w+\(.*\))\s+\/\/ (["[{].*?)`?$/gm)].map(([, code, result]) => [code, result])
+const examples = [...examplesOf("packages/nepali-ui/README.md"), ...examplesOf("src/app/docs/date/page.tsx")]
+it("has examples in its README and on the page of the dates", () => expect(examples.length).toBeGreaterThan(16))
+it.each(examples)("the documentation: %s gives %s", (code, result) => {
+  const all = { ...date, ...pkg }
+  const run = (text: string) => new Function(...Object.keys(all), `return (${text})`)(...Object.values(all))
   expect(run(code)).toEqual(run(result))
 })
 

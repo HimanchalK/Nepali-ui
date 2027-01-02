@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process"
 import { readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { it } from "node:test"
+import { gzipSync } from "node:zlib"
 
 const out = path.join(import.meta.dirname, "../../build/nepali-ui")
 const json = (file) => JSON.parse(readFileSync(file, "utf8"))
@@ -21,7 +22,7 @@ it("has every logic file, which load by import and by require, without a browser
   const run = (type, load) =>
     JSON.parse(execFileSync("node", [`--input-type=${type}`, "-e", `
       const all = {}
-      for (const name of ${JSON.stringify(["", ...logic.map((file) => `/lib/${path.parse(file).name}`)])})
+      for (const name of ${JSON.stringify(["", "/date", ...logic.map((file) => `/lib/${path.parse(file).name}`)])})
         all[name] = Object.keys(${load}("@himanchal/nepali-ui" + name)).filter((key) => !["default", "module.exports"].includes(key)).sort()
       console.log(JSON.stringify(all))`], { cwd: out, encoding: "utf8" }))
   const imported = run("module", "await import")
@@ -34,7 +35,7 @@ it("has every logic file, which load by import and by require, without a browser
 it("holds what it should, and nothing else", () => {
   const [{ files }] = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json"], { cwd: out, encoding: "utf8", stdio: "pipe" }))
   const paths = files.map((file) => file.path)
-  assert.deepEqual([...new Set(paths.map((file) => file.split("/")[0]))].sort(), ["DATA-LICENSES.txt", "LICENSE", "README.md", "cjs", "convert.d.ts", "convert.js", "data", "elements", "index.d.ts", "index.js", "lib", "package.json"])
+  assert.deepEqual([...new Set(paths.map((file) => file.split("/")[0]))].sort(), ["DATA-LICENSES.txt", "LICENSE", "README.md", "cjs", "convert.d.ts", "convert.js", "data", "date.d.ts", "date.js", "elements", "index.d.ts", "index.js", "lib", "package.json"])
   assert.deepEqual(paths.filter((file) => file.startsWith("data/")).sort(), ["data/calendar.json", "data/cases.json", "data/festivals.json", "data/holidays.json"])
   assert.deepEqual(paths.filter((file) => /(?<!\.d)\.tsx?$|\.map$|\.mjs$|test|notes/.test(file)), [])
 })
@@ -48,6 +49,23 @@ it("loads no more files for its main functions than 0.2.1 did", () => {
   }
   follow(path.join(out, "index.js"))
   assert.ok(seen.size <= 38, `${seen.size} files`)
+})
+
+it("has the dates alone in one small file that loads nothing", async () => {
+  for (const file of ["date.js", "cjs/date.js"]) {
+    const code = readFileSync(path.join(out, file), "utf8")
+    assert.doesNotMatch(code, /^import |require\(|from "/m)
+    assert.ok(!/date-fns/.test(code))
+  }
+  for (const file of ["date.d.ts", "cjs/date.d.ts"]) assert.doesNotMatch(readFileSync(path.join(out, file), "utf8"), /^import |from "/m)
+  const esbuild = path.join(out, "../../elements/node_modules/.bin/esbuild")
+  const size = gzipSync(execFileSync(esbuild, [path.join(out, "date.js"), "--minify", "--format=esm"])).length
+  assert.ok(size <= 3000, `${size} bytes`)
+
+  const { toAD, toBS } = await import(path.join(out, "date.js"))
+  const { dates, notDates } = data("cases")
+  for (const { bs, ad } of dates) assert.deepEqual([toAD(bs), toBS(ad)], [ad, bs])
+  for (const text of notDates) assert.equal(toAD(text), null)
 })
 
 it("gives the same calendar, holidays and festivals as JSON and as functions", async () => {

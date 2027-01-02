@@ -34,6 +34,7 @@ export default function Page() {
               <CodeBlock code={functions} />
               <Text>Text goes in and text comes out, so no time zone can move a day. What is no date gives <code>null</code>.</Text>
               <Text>All <Link href="/docs/date-functions">date functions</Link> and <Link href="/docs/text-functions">text functions</Link> are in the package. Where a page says <code>@/lib/…</code>, import from <code>@himanchal/nepali-ui</code>.</Text>
+              <Text>Only need dates? <Link href="/docs/date">A file of 1.8 KB</Link> converts them, adds months and years, and gives an age or a month to draw.</Text>
             </>
           ),
         },

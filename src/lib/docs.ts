@@ -93,6 +93,15 @@ export const DOCS: {
         keywords: "miti मिति convert ad bs",
       },
       {
+        href: "/docs/date",
+        title: "Dates alone",
+        fullTitle: "Nepali Dates in 2 KB",
+        searchTitle: "Small Nepali Date Converter for JavaScript",
+        description:
+          "Convert Bikram Sambat dates, add months and years, get an age or the days of a month. No other packages.",
+        keywords: "nepali-date-converter alternative bs ad add months years age umer उमेर मिति calendar roster react native node small",
+      },
+      {
         href: "/docs/text-functions",
         title: "Text functions",
         fullTitle: "Preeti to Unicode and Text Functions",
@@ -673,7 +682,7 @@ export const DOCS: {
 const SMALL_WORDS = /^(a|an|and|as|at|but|by|for|from|in|of|on|or|the|to|with)$/
 
 /** Names that are never written with a capital letter. */
-const OWN_SPELLING = /^(npm|shadcn\/ui)$/
+const OWN_SPELLING = /^(npm|shadcn\/ui|nepali-date-converter)$/
 
 /** "Date of birth" to "Date of Birth". */
 export const titleCase = (title: string) =>

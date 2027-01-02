@@ -8,6 +8,12 @@ npx shadcn@latest add @nepali/nepali-date-picker
 
 The CLI asks before it overwrites a file. If you have changed yours, commit it first and compare the two.
 
+## Not released yet
+
+### New
+
+- **Dates alone**, from `@himanchal/nepali-ui/date`: one file of 1.8 KB that loads nothing else, not even date-fns. It converts, adds days, months and years in BS, finds the first and last day of a month, and gives an age, or the weeks of a month to draw a calendar from. Dates are text, `2083-01-15`. [How to use it](https://nepali-ui.vercel.app/docs/date), also when you come from nepali-date-converter.
+
 ## 0.2.3, 2 January 2027
 
 ### New
