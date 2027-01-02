@@ -62,7 +62,7 @@ test("nonsense finds nothing, and no query finds everything", () => {
 })
 
 test("every tag that a page names exists, and only these pages have none", () => {
-  const tags = readdirSync("elements/tags").map((file) => `nui-${file.replace(".tsx", "")}`)
+  const tags = readdirSync("elements/tags").filter((file) => file.endsWith(".tsx")).map((file) => `nui-${file.replace(".tsx", "")}`)
   expect([...FIELD_TAGS, ...SHOWN_TAGS].map(({ name }) => name).sort()).toEqual(tags.sort())
   const pages = DOCS_PAGES.filter(({ href }) => href.startsWith("/docs/components/"))
   for (const { tag } of pages) if (tag) expect(tags).toContain(tag)

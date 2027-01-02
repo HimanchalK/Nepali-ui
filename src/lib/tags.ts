@@ -19,6 +19,7 @@ const shown = field
 
 /** Tags that are fields of a form. */
 export const FIELD_TAGS: Tag[] = [
+  field("nui-date-field", "2026-04-14", "A light date field: typed or picked, and takes min and max.", 'name="date" required'),
   field("nui-date-picker", "2026-04-14", "The AD day, picked in BS.", 'name="date" required'),
   field("nui-date-input", "2026-04-14", "The same, typed.", 'name="date" required'),
   field("nui-wheel-picker", "2026-04-14", "The same on wheels, for a date of birth.", 'name="born" required'),

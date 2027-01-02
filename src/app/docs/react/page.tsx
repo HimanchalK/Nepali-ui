@@ -55,6 +55,7 @@ export default function Page() {
           title: "Use",
           content: (
             <>
+              <Text>Only need a date? The <Link href="/docs/date-field">light date field</Link> has a React component with types, also for React 18, and is about 8 KB. The other fields are tags:</Text>
               <CodeBlock code={react} />
               <Text><code>value</code> is also what a field starts with. <code>defaultValue</code> does nothing on a tag.</Text>
             </>

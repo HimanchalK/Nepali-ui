@@ -621,6 +621,15 @@ export const DOCS: {
         keywords: "npm html tag web component typescript mui bootstrap",
       },
       {
+        href: "/docs/date-field",
+        title: "Light date field",
+        fullTitle: "Light Nepali Date Field",
+        searchTitle: "Light Nepali Date Picker for Any Website",
+        description:
+          "A Bikram Sambat date field of 8 KB, typed or picked, for HTML, Laravel, Vue and React.",
+        keywords: "small lightweight jquery nepali datepicker sajan maharjan bootstrap miti tarikh मिति min max today dark css part",
+      },
+      {
         href: "/docs/html-tags",
         title: "All HTML tags",
         description: "Every tag for Nepali dates, addresses, rupees and more, and what it sends or takes.",
