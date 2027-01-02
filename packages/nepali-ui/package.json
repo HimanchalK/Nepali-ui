@@ -26,7 +26,10 @@
     "./elements": { "types": "./elements/index.d.ts", "default": "./elements/index.js" },
     "./elements/*.js": { "types": "./elements/index.d.ts", "default": "./elements/*.js" },
     "./elements/*": { "types": "./elements/index.d.ts", "default": "./elements/*.js" },
+    "./react": { "types": "./elements/react.d.ts", "default": "./elements/react.js" },
     "./package.json": "./package.json"
   },
-  "dependencies": { "date-fns": "^4.4.0" }
+  "dependencies": { "date-fns": "^4.4.0" },
+  "peerDependencies": { "react": ">=18" },
+  "peerDependenciesMeta": { "react": { "optional": true } }
 }

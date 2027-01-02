@@ -12,8 +12,16 @@ export interface NuiField extends HTMLElement {
   reportValidity(): boolean
 }
 
+/** `<nui-date-field>`: a light date field, typed or picked. */
+export interface NuiDateField extends NuiField {
+  /** The first and the last day that can be chosen, written like the value, or "today". */
+  min: string
+  max: string
+}
+
 declare global {
   interface HTMLElementTagNameMap {
+    "nui-date-field": NuiDateField
     "nui-date-picker": NuiField
     "nui-amount-input": NuiField
     "nui-phone-input": NuiField

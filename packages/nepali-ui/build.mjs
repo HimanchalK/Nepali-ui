@@ -42,6 +42,13 @@ for (const [to, ...options] of [
 execFileSync("node", [path.join(root, "elements/build.mjs")], { stdio: "inherit" })
 cpSync(path.join(root, "build/elements"), path.join(out, "elements"), { recursive: true })
 cpSync(path.join(root, "elements/index.d.ts"), path.join(out, "elements/index.d.ts"))
+// The light date field for React. React itself is the project's own.
+execFileSync(
+  path.join(root, "node_modules/.bin/tsc"),
+  [path.join(root, "elements/react.ts"), "--outDir", path.join(out, "elements"), "--declaration", "--strict", "--skipLibCheck",
+    "--target", "es2022", "--module", "esnext", "--moduleResolution", "bundler", "--types", "react"],
+  { stdio: "inherit", cwd: root }
+)
 
 writeFileSync(path.join(out, "cjs/package.json"), '{ "type": "commonjs" }\n')
 for (const file of ["package.json", "README.md", "DATA-LICENSES.txt"]) cpSync(path.join(here, file), path.join(out, file))
