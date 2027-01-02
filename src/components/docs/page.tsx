@@ -63,7 +63,7 @@ export function DocsPage({
     <>
       <InstallCommand item={install} />
       <Text>
-        It needs React with shadcn/ui and Tailwind CSS. New to them?{" "}
+        It needs React with shadcn/ui and Tailwind CSS 4. New to them?{" "}
         <Link href="/docs#install">Set them up first</Link>.
       </Text>
       {installNote}

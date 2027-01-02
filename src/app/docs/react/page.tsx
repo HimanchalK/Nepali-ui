@@ -47,7 +47,7 @@ export default function Page() {
           content: (
             <>
               <InstallCommand />
-              <Text>You need React 19. If you use Tailwind CSS and want to change the components, <Link href="/docs#install">add shadcn/ui</Link> instead: you then get their source.</Text>
+              <Text>You need React 19. If you use Tailwind CSS 4 and want to change the components, <Link href="/docs#install">add shadcn/ui</Link> instead: you then get their source.</Text>
             </>
           ),
         },
