@@ -177,6 +177,10 @@
           "type": "registry:lib"
         },
         {
+          "path": "src/registry/nepali/lib/nepali-typed-date.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "src/registry/nepali/ui/nepali-date-input.tsx",
           "type": "registry:ui"
         },
@@ -262,6 +266,10 @@
         },
         {
           "path": "src/registry/nepali/lib/put-back.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-typed-date.ts",
           "type": "registry:lib"
         },
         {
@@ -1881,6 +1889,10 @@
           "type": "registry:lib"
         },
         {
+          "path": "src/registry/nepali/lib/nepali-typed-date.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "src/registry/nepali/ui/nepali-date-input.tsx",
           "type": "registry:ui"
         },
@@ -2100,6 +2112,10 @@
         },
         {
           "path": "src/registry/nepali/lib/put-back.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/nepali/lib/nepali-typed-date.ts",
           "type": "registry:lib"
         },
         {

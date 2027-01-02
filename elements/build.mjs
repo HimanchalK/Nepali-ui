@@ -1,5 +1,8 @@
 // Writes build/elements: a module for each tag in tags/, index.js with all of them,
-// and what they share (Preact, the CSS, the form field) in files of its own.
+// and what they share (Preact, the CSS, the form field) in files of its own. A tag
+// with CSS of its own (tags/date-field.css) is light: one file that shares nothing,
+// so that a page loads no more than it needs.
+import { existsSync } from "node:fs"
 import { readFile, readdir, realpath, rm, writeFile } from "node:fs/promises"
 import { gzipSync } from "node:zlib"
 import { fileURLToPath } from "node:url"
@@ -16,11 +19,12 @@ const theme = path.join(here, "../src/app/globals.css")
 const tags = (await readdir(path.join(here, "tags"))).filter((file) => file.endsWith(".tsx"))
   .map((file) => file.replace(".tsx", ""))
 await rm(out, { recursive: true, force: true })
+const isLight = (tag) => existsSync(path.join(here, `tags/${tag}.css`))
 
 const bundle = (css, options) =>
   esbuild.build({
     absWorkingDir: here,
-    entryPoints: ["index", ...tags.map((tag) => `tags/${tag}`)].map((file) => ({
+    entryPoints: ["index", ...tags.filter((tag) => !isLight(tag)).map((tag) => `tags/${tag}`)].map((file) => ({
       in: file === "index" ? "all-tags" : `${file}.tsx`,
       out: path.basename(file),
     })),
@@ -40,20 +44,12 @@ const bundle = (css, options) =>
     define: { "process.env.NODE_ENV": '"production"', __CSS__: JSON.stringify(css) },
     plugins: [
       {
-        // A tag without Tailwind brings its own CSS, as text.
-        name: "own-css",
-        setup: ({ onLoad }) =>
-          onLoad({ filter: /tags\/.*\.css$/ }, async ({ path: file }) => ({
-            loader: "text",
-            contents: (await esbuild.transform(await readFile(file, "utf8"), { loader: "css", minify: true })).code.trim(),
-          })),
-      },
-      {
         name: "all-tags",
         setup: ({ onResolve, onLoad }) => {
           onResolve({ filter: /^all-tags$/ }, () => ({ path: "all-tags", namespace: "all-tags" }))
+          onResolve({ filter: /^\.\/[\w-]+\.js$/, namespace: "all-tags" }, ({ path }) => ({ path, external: true }))
           onLoad({ filter: /.*/, namespace: "all-tags" }, () => ({
-            contents: tags.map((tag) => `import "./tags/${tag}"`).join("\n"),
+            contents: tags.map((tag) => `import "${isLight(tag) ? `./${tag}.js` : `./tags/${tag}`}"`).join("\n"),
             resolveDir: here,
           }))
         },
@@ -139,6 +135,30 @@ const { code: css } = await esbuild.transform(
 
 const { metafile: made } = await bundle(css, { metafile: true })
 
+for (const tag of tags.filter(isLight)) {
+  const { metafile } = await esbuild.build({
+    absWorkingDir: here,
+    entryPoints: [`tags/${tag}.tsx`],
+    outdir: out,
+    bundle: true,
+    minify: true,
+    format: "esm",
+    metafile: true,
+    tsconfig: "../tsconfig.json",
+    plugins: [
+      {
+        name: "css-as-text",
+        setup: ({ onLoad }) =>
+          onLoad({ filter: /\.css$/ }, async ({ path: file }) => ({
+            loader: "text",
+            contents: (await esbuild.transform(await readFile(file, "utf8"), { loader: "css", minify: true })).code.trim(),
+          })),
+      },
+    ],
+  })
+  Object.assign(made.outputs, metafile.outputs)
+}
+
 // The licenses of what is bundled ask for their text to come along.
 const packages = new Map()
 for (const file of [...Object.keys(made.inputs), "../node_modules/tailwindcss/package.json"]) {
@@ -160,7 +180,8 @@ const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`
 const zipped = async (file) => gzipSync(await readFile(path.resolve(here, file))).length
 for (const [file, { imports }] of Object.entries(made.outputs)) {
   if (path.basename(file).startsWith("shared-")) continue
-  const sizes = await Promise.all([file, ...imports.map((shared) => shared.path)].map(zipped))
+  const files = imports.map((shared) => (shared.external ? path.join(out, shared.path) : shared.path))
+  const sizes = await Promise.all([file, ...files].map(zipped))
   console.log(path.basename(file).padEnd(20), kb(sizes.reduce((sum, size) => sum + size)))
 }
 console.log("CSS in them".padEnd(20), kb(gzipSync(css).length))

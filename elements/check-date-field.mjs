@@ -118,6 +118,38 @@ await probe("a server's text", ["2026-04-14 00:00:00", "2026-04-13T18:15:00.0000
   same("in Nepali", [await box(page, "n").inputValue(), await sent(page, "n")], ["२०८३-०१-०१", "2083-01-01"])
 })
 
+await probe("awkward pages", `<style>* { margin: 9px; text-transform: uppercase; letter-spacing: 3px } button, td { display: none !important; color: red }</style>
+  <label id="l">Born <nui-date-field id="a" name="a" value="2026-04-14"></nui-date-field></label><div id="there"></div>`, async (page) => {
+  const button = await page.locator('#a [part="button"]').boundingBox()
+  const press = async () => {
+    await page.mouse.move(button.x + 9, button.y + 9)
+    await page.mouse.down()
+    await page.waitForTimeout(200)
+    await page.mouse.up()
+    await settle(page)
+  }
+  await press()
+  check("a slow press opens it", await isOpen(page))
+  await press()
+  check("and another closes it", !(await isOpen(page)))
+  await openIt(page)
+  await page.locator("#a [data-go='1']").click()
+  await page.locator('#a [data-day="2083-02-03"] button').click()
+  await settle(page)
+  same("inside its label", [await prop(page, "a"), await isOpen(page), await box(page).getAttribute("aria-label")], ["2026-05-17", false, "Born"])
+  await openIt(page)
+  same("the page's CSS stays out", await ev(page, () => { const day = document.getElementById("a").shadowRoot.querySelector("[part~=day]"), s = getComputedStyle(day); return [s.display, s.letterSpacing, s.textTransform] }), ["block", "normal", "none"])
+  await page.keyboard.press("Escape")
+  await box(page).fill("2083-0")
+  await ev(page, () => document.getElementById("there").append(document.getElementById("a")))
+  await settle(page)
+  same("moved in the page, it keeps what is typed", await box(page).inputValue(), "2083-0")
+  await ev(page, () => document.getElementById("a").click())
+  await attr(page, "a", "min", "2026-04-01")
+  await box(page).fill("2083-01-07")
+  same("and still works", await sent(page, "a"), "2026-04-20")
+})
+
 // Firefox and WebKit have it, but Safari 16 and Chrome before 114 do not.
 console.log(`\n== without the browser's popover (${engine})`)
 {
@@ -139,7 +171,7 @@ console.log(`\n== without the browser's popover (${engine})`)
 
 await probe("accessibility", F('value="2026-04-14"'), async (page) => {
   await openIt(page)
-  await page.addScriptTag({ content: readFileSync(process.env.AXE ?? createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8") })
+  await page.addScriptTag({ content: readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8") })
   const found = await page.evaluate(async () => (await window.axe.run(document.getElementById("a"))).violations.map((v) => `${v.id}: ${v.nodes.length} ${v.nodes[0].html.slice(0, 120)} ${v.nodes[0].failureSummary.slice(0, 160)}`))
   same("axe finds nothing", found, [])
   if (process.env.SHOTS) for (const [width, scheme] of [[360, "light"], [700, "dark"]]) {

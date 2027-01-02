@@ -23,7 +23,7 @@
 input, button, select { font: inherit; color: inherit; background: none; border: 0; margin: 0; }
 button, select { cursor: pointer; border-radius: calc(var(--r) - 2px); }
 button:disabled { cursor: default; }
-input { flex: 1; min-width: 0; padding: 0.45em 0.75em; outline: 0; }
+input { flex: 1; min-width: 0; padding: 0.375em 0.75em; outline: 0; }
 input::placeholder { color: var(--m); opacity: 1; }
 svg { display: block; width: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 [part="button"] { padding: 0 0.7em; color: var(--m); }
@@ -43,6 +43,13 @@ svg { display: block; width: 1.2em; fill: none; stroke: currentColor; stroke-wid
   background: var(--nui-popup, var(--bs-body-bg, Canvas));
   color: var(--nui-popup-text, var(--bs-body-color, CanvasText));
   box-shadow: 0 8px 28px rgb(0 0 0 / 0.16);
+  /* What the page passes on is meant for its own text. */
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+  white-space: normal;
 }
 [part="calendar"]:empty { display: none; }
 [popover] { position: fixed; }
