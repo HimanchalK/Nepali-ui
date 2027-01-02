@@ -58,8 +58,9 @@ export default function Page() {
                 rows={[
                   ["Phone tag", "42 KB", "All it needs, as the page has no React."],
                   ["Address tag", "64 KB", "The list of all local levels."],
+                  ["Light date field", "8 KB", "The same file as a tag and in React."],
                   ["Date picker tag", "98 KB", "The calendar, and every BS month."],
-                  ["All tags", "250 KB", "What they share is loaded once."],
+                  ["All tags", "260 KB", "What they share is loaded once."],
                   ["Converting a date", "7 KB", "The function alone, from npm."],
                 ]}
               />

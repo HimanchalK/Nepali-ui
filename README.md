@@ -36,7 +36,9 @@ For a page without a build step, in Laravel, PHP or HTML:
 <nui-date-picker name="date" required></nui-date-picker>
 ```
 
-Each tag has a script of its own. `elements/index.js` loads them all, about 250 KB gzipped, against 98 KB for the date picker.
+Only need a date? [`<nui-date-field>`](https://nepali-ui.vercel.app/docs/date-field) does that in 8 KB, and has a React component too.
+
+Each tag has a script of its own. `elements/index.js` loads them all, about 260 KB gzipped, against 98 KB for the date picker.
 
 **Using it already?** From 0.2.2 a new year's calendar and holidays reach you with an update of the npm package, also with shadcn/ui. The [changelog](CHANGELOG.md) names every change.
 

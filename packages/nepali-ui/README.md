@@ -47,6 +47,16 @@ Dates, rupees, phone numbers, addresses, names, receipts, tables and more, for V
 
 A date is in AD. With `value-calendar="bs"` the tag reads and sends BS, `2083-01-01`.
 
+For a date alone there is a light field of 8 KB, typed or picked, which follows the look of your page: `<nui-date-field>` from `elements/date-field.js`, or in React 18 and 19:
+
+```tsx
+import { NepaliDateField } from "@himanchal/nepali-ui/react"
+
+<NepaliDateField name="born" max="today" onValueChange={setBorn} />
+```
+
+[How to use it](https://nepali-ui.vercel.app/docs/date-field), also when you come from the jQuery-style picker.
+
 Each tag has a script of its own, and `elements/index.js` loads them all. With a bundler, `import "@himanchal/nepali-ui/elements/date-picker"`, or `import "@himanchal/nepali-ui/elements"` for all. Step by step for [Laravel](https://nepali-ui.vercel.app/docs/laravel), [Vue](https://nepali-ui.vercel.app/docs/vue), [HTML and PHP](https://nepali-ui.vercel.app/docs/html) and [React without shadcn/ui](https://nepali-ui.vercel.app/docs/react), and [all tags](https://nepali-ui.vercel.app/docs/html-tags).
 
 ## The data, for any language
