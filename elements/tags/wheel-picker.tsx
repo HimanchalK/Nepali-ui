@@ -1,25 +1,11 @@
-import { toDateText } from "@/registry/nepali/lib/nepali-date"
 import { NepaliWheelPicker } from "@/registry/nepali/ui/nepali-wheel-picker"
 
-import { dayOf } from "../day"
 import { define } from "../base"
-import { Field } from "../field"
+import { DayField } from "../day-field"
 
-class WheelPicker extends Field {
-  protected messages: [string, string] = ["Please pick a date.", "मिति छान्नुहोस्"]
-
-  protected read(text: string) {
-    return toDateText(dayOf(text)) ?? text
-  }
+class WheelPicker extends DayField {
   protected view(value: string, label?: string) {
-    return (
-      <NepaliWheelPicker
-        {...this.common}
-        value={dayOf(value)}
-        aria-label={label}
-        onValueChange={(_, text) => this.picked(text ?? "")}
-      />
-    )
+    return <NepaliWheelPicker {...this.day(value, label)} />
   }
 }
 

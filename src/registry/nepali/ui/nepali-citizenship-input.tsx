@@ -20,6 +20,7 @@ import {
   parseBSDate,
   toDateText,
   toDevanagariDigits,
+  type DateCalendar,
 } from "@/registry/nepali/lib/nepali-date"
 import { openOnClick } from "@/registry/nepali/lib/open-on-click"
 import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
@@ -42,9 +43,14 @@ export interface NepaliCitizenshipInputProps {
   onValueChange?: (value: NepaliCitizenship, issuedOn?: string) => void
   /**
    * Name in a form, which receives `name-number`, `name-district`,
-   * `name-issued-on` (in AD, as yyyy-MM-dd) and `name-type`.
+   * `name-issued-on` (as yyyy-MM-dd) and `name-type`.
    */
   name?: string
+  /**
+   * The calendar of the date of issue as text, in a form and in `onValueChange`:
+   * "ad", as "2003-04-28", or "bs", as "2060-01-15". The `Date` is the same for both.
+   */
+  valueCalendar?: DateCalendar
   /** Heading of the group. */
   legend?: string
   /** Your own messages, such as those of a server, shown under the fields. */
@@ -113,6 +119,7 @@ export function NepaliCitizenshipInput(props: NepaliCitizenshipInputProps) {
     defaultValue,
     onValueChange,
     name,
+    valueCalendar,
     locale = "en",
     legend = TEXT[locale].legend,
     errors = {},
@@ -158,7 +165,7 @@ export function NepaliCitizenshipInput(props: NepaliCitizenshipInputProps) {
       if (!next[key]) delete next[key]
     }
     setInternal(next)
-    onValueChange?.(next, toDateText(next.issuedOn))
+    onValueChange?.(next, toDateText(next.issuedOn, valueCalendar))
   }
 
   /** Runs after the date field has made up its own mind about the text. */
@@ -283,6 +290,7 @@ export function NepaliCitizenshipInput(props: NepaliCitizenshipInputProps) {
             <NepaliDateInput
               {...field("issuedOn")}
               name={name && `${name}-issued-on`}
+              valueCalendar={valueCalendar}
               value={issuedOn}
               onValueChange={(date) => {
                 setDateError(undefined)

@@ -16,6 +16,7 @@ import {
   inTimeZone,
   toDateText,
   toRangeText,
+  type DateCalendar,
   type DateRangeText,
 } from "@/registry/nepali/lib/nepali-date"
 import { nepaliDateLib } from "@/registry/nepali/lib/nepali-date-lib"
@@ -47,16 +48,21 @@ type PickerProps<T, Text> = Omit<
   /** Id of the trigger button, for a label's `htmlFor`. */
   id?: string
   /**
-   * Name in a form, which receives the AD date as "2024-04-27". A range sends
-   * two, `name-from` and `name-to`.
+   * Name in a form, which receives the date as "2024-04-27". A range sends two,
+   * `name-from` and `name-to`.
    */
   name?: string
+  /**
+   * The calendar of the text that a form and `onValueChange` get: "ad", as
+   * "2024-04-27", or "bs", as "2081-01-15". The `Date` is the same for both.
+   */
+  valueCalendar?: DateCalendar
   /** Stops a form from submitting without a date, and removes "Clear". */
   required?: boolean
   /** Controls the picker. Pass undefined for "no date". */
   value?: T | null
   defaultValue?: T
-  /** Also gives the AD date as text, "2024-04-27". Save or send the text. */
+  /** Also gives the date as text, "2024-04-27". Save or send the text. */
   onValueChange?: (value: T | undefined, text?: Text) => void
   placeholder?: string
   /** date-fns format tokens, shown in BS. */
@@ -89,6 +95,7 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
   const {
     id,
     name,
+    valueCalendar,
     required,
     value,
     defaultValue,
@@ -110,7 +117,7 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
     "value" in props,
     value,
     defaultValue,
-    (next) => onValueChange?.(next, toDateText(next)),
+    (next) => onValueChange?.(next, toDateText(next, valueCalendar)),
     triggerRef
   )
 
@@ -142,6 +149,7 @@ export function NepaliDatePicker(props: NepaliDatePickerProps) {
       <FormValue
         name={name}
         date={date}
+        calendar={valueCalendar}
         required={required}
         disabled={calendarProps.disabled === true}
         triggerRef={triggerRef}
@@ -278,6 +286,7 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
   const {
     id,
     name,
+    valueCalendar,
     required,
     value,
     defaultValue,
@@ -300,7 +309,7 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
     "value" in props,
     value,
     defaultValue,
-    (next) => onValueChange?.(next, toRangeText(next)),
+    (next) => onValueChange?.(next, toRangeText(next, valueCalendar)),
     triggerRef
   )
 
@@ -341,6 +350,7 @@ export function NepaliDateRangePicker(props: NepaliDateRangePickerProps) {
           key={end}
           name={name && `${name}-${end}`}
           date={range?.[end]}
+          calendar={valueCalendar}
           required={required}
           disabled={calendarProps.disabled === true}
           triggerRef={triggerRef}

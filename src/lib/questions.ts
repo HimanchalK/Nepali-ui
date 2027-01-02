@@ -16,7 +16,7 @@ export const QUESTIONS: Question[] = [
   {
     question: "How do I add a Nepali date picker to Laravel?",
     answer:
-      "Load one script and write `<nui-date-picker>` in your Blade form. It is sent like any input, as an AD date such as `2026-04-14`, so Laravel’s `date_format:Y-m-d` rule and a `DATE` column work as usual. The [Laravel guide](/docs/laravel) has old input and errors.",
+      "Load one script and write `<nui-date-picker>` in your Blade form. It is sent like any input, as an AD date such as `2026-04-14`, so Laravel’s `date_format:Y-m-d` rule and a `DATE` column work as usual. If your table has Nepali dates, `value-calendar=\"bs\"` sends `2083-01-01`. The [Laravel guide](/docs/laravel) has old input and errors.",
     code: {
       lang: "html",
       text: `<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/date-picker.js"></script>
@@ -51,7 +51,7 @@ toBS("2026-04-14", "PPP", "ne") // "२०८३ वैशाख १"`,
   {
     question: "Should I save Nepali dates in BS or AD?",
     answer:
-      "Save the AD date, as `YYYY-MM-DD` in a `DATE` column, and show it in BS. Databases can then sort and compare it, and count the days between two dates. BS months have 29 to 32 days, which a `DATE` column refuses. All fields here send AD. The [forms guide](/docs/forms) has more.",
+      "Save the AD date, as `YYYY-MM-DD` in a `DATE` column, and show it in BS. Databases can then sort and compare it, and count the days between two dates. BS months have 29 to 32 days, which a `DATE` column refuses. All fields here send AD. If your data is in BS already, they can send that: `valueCalendar=\"bs\"` in React, `value-calendar=\"bs\"` on the HTML tags. The [forms guide](/docs/forms#dates-in-bs) has more.",
   },
   {
     question: "Which years does the calendar cover?",

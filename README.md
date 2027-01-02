@@ -22,7 +22,7 @@ Everything works in English and Nepali. With shadcn/ui the source of the compone
 | [Laravel](https://nepali-ui.vercel.app/docs/laravel), [Vue](https://nepali-ui.vercel.app/docs/vue), [HTML or PHP](https://nepali-ui.vercel.app/docs/html), [React without shadcn/ui](https://nepali-ui.vercel.app/docs/react) | `npm install @himanchal/nepali-ui`, or one script | the same fields as HTML tags |
 | Any JavaScript, [only the functions](https://nepali-ui.vercel.app/docs/npm) | `npm install @himanchal/nepali-ui` | dates, rupees, phone numbers, Preeti |
 
-For React with shadcn/ui:
+For React with shadcn/ui and Tailwind CSS 4:
 
 ```bash
 npx shadcn@latest add @nepali/nepali-date-picker
@@ -125,6 +125,8 @@ These go in a client component (`"use client"`).
 The object reads the clock while the page is prerendered. That stops the build in projects with `cacheComponents` on, the default for new Next.js apps. The function reads it in the browser. For a fixed date, the object is fine. The list of years of `captionLayout="dropdown"` goes to 2100 BS. For a date of birth, end it with a fixed date, such as `endMonth={new Date(2027, 11, 31)}`.
 
 In a form, `name` sends the AD date as `2024-04-27`, and `required` works as on a native input. Range and fiscal year pickers send `name-from` and `name-to`.
+
+If your data is in BS, `valueCalendar="bs"` sends `2081-01-15`, and `onValueChange` gives that as text. Every field with a date takes it. On the HTML tags it is `value-calendar="bs"`.
 
 Other props are passed to the calendar, which takes the props of [React DayPicker](https://daypicker.dev). Set `showGregorian={false}` to hide the AD dates.
 

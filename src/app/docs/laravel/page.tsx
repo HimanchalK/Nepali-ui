@@ -74,10 +74,11 @@ export default function Page() {
           title: "Save",
           content: (
             <>
-              <Text>A date arrives as AD text, <code>2026-04-14</code>. An address arrives as JSON with ids, <code>{'{"province":4,"district":38,"municipality":414,"ward":6}'}</code>.</Text>
+              <Text>A date arrives in AD, <code>2026-04-14</code>. An address arrives as JSON with ids, <code>{'{"province":4,"district":38,"municipality":414,"ward":6}'}</code>.</Text>
               <CodeBlock lang="php" code={model} />
               <CodeBlock lang="php" code={rules} />
               <Text><code>json</code> doesn’t check the ids inside. With <code>required</code> on the tag, the browser asks for all four.</Text>
+              <Text>Does your table keep Nepali dates as text? Add <code>{'value-calendar="bs"'}</code> to the tag: it then reads and sends <code>2083-01-01</code>, and <code>{"<nui-date>"}</code> takes it too. Check the text with <code>{'regex:/^\\d{4}-\\d\\d-\\d\\d$/'}</code>, as <code>date_format</code> refuses days such as 32 Asar.</Text>
             </>
           ),
         },

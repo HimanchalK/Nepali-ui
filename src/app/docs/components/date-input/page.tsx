@@ -39,7 +39,7 @@ export default function Page() {
           title: "Dates that can’t be read",
           content: (
             <>
-<Text>Text that is not a valid, enabled date stays in the field when it loses focus, marked <code>aria-invalid</code>, and the value becomes undefined. A form receives the AD date, not the text.</Text>
+<Text>Text that is not a valid, enabled date stays in the field when it loses focus, marked <code>aria-invalid</code>, and the value becomes undefined. A form receives the date, not the text: in AD, or in BS with <code>{'valueCalendar="bs"'}</code>.</Text>
             </>
           ),
         },

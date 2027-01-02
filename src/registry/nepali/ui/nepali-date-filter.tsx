@@ -31,8 +31,8 @@ export type NepaliDateFilterProps = Omit<
   /** The buttons, in order. */
   presets?: readonly RangePreset[]
   /**
-   * Also gives the preset, to save "this month" and not its dates, and the AD
-   * dates as text, to send to a server.
+   * Also gives the preset, to save "this month" and not its dates, and the dates
+   * as text, to send to a server.
    */
   onValueChange?: (
     range: DateRange | undefined,
@@ -61,14 +61,19 @@ export function NepaliDateFilter(props: NepaliDateFilterProps) {
     "aria-label": ariaLabel,
     ...pickerProps
   } = props
-  const { locale = "en", required, disabled, timeZone } = pickerProps
+  const { locale = "en", required, disabled, timeZone, valueCalendar } = pickerProps
   const ref = React.useRef<HTMLButtonElement>(null)
   const chosenPreset = React.useRef<RangePreset>(undefined)
   const [range, setRange] = useValue(
     "value" in props,
     value,
     defaultValue,
-    (next) => onValueChange?.(next, chosenPreset.current, toRangeText(next)),
+    (next) =>
+      onValueChange?.(
+        next,
+        chosenPreset.current,
+        toRangeText(next, valueCalendar)
+      ),
     ref
   )
   const clock = useToday(timeZone)

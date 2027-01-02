@@ -8,7 +8,7 @@ npx shadcn@latest add @nepali/nepali-date-picker
 
 The CLI asks before it overwrites a file. If you have changed yours, commit it first and compare the two.
 
-## 0.2.2
+## 0.2.2, 2 January 2027
 
 ### With shadcn/ui: add your items once more
 
@@ -17,6 +17,8 @@ The CLI asks before it overwrites a file. If you have changed yours, commit it f
 
 ### New
 
+- **Every field with a date** can give the Nepali date: `valueCalendar="bs"` in React, `value-calendar="bs"` on the HTML tags. A form and the text of `onValueChange` then have `2083-01-01`. A tag also reads its `value` in BS, and so does `<nui-date>`. AD stays the default. With shadcn/ui, add the item again to get it.
+- **`toDateText`** and **`toRangeText`** take `"bs"` as a second argument.
 - **npm**: every logic file is there by its own name, such as `@himanchal/nepali-ui/lib/nepali-date`.
 - **npm**: the calendar, public holidays and festivals as JSON, and dates to test a converter with, for any language: `data/calendar.json`, `holidays.json`, `festivals.json` and `cases.json`.
 - **`nepali-calendar`**, and so every picker with a calendar, and **`nepali-date-converter`** say “Estimated” (अनुमानित) for a year whose official calendar is not published yet. The HTML tags too.

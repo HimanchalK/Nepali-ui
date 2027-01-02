@@ -17,20 +17,26 @@ import {
   toDateText,
   toDevanagariDigits,
   type BSDate,
+  type DateCalendar,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-date"
 import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
 
 export interface NepaliWheelPickerProps {
   id?: string
-  /** A form receives the AD date, as yyyy-MM-dd. */
+  /** A form receives the date, as yyyy-MM-dd. */
   name?: string
+  /**
+   * The calendar of the text that a form and `onValueChange` get: "ad", as
+   * "2024-04-27", or "bs", as "2081-01-15". The `Date` is the same for both.
+   */
+  valueCalendar?: DateCalendar
   /** Stops a form from submitting without a date, and removes "Clear". */
   required?: boolean
   /** Controls the picker. Pass undefined for "no date". */
   value?: Date | null
   defaultValue?: Date
-  /** Also gives the AD date as text, "2024-04-27". Save or send the text. */
+  /** Also gives the date as text, "2024-04-27". Save or send the text. */
   onValueChange?: (value: Date | undefined, text?: string) => void
   /** First and last date on offer. The wheels turn back to them. */
   min?: Date
@@ -105,6 +111,7 @@ export function NepaliWheelPicker(props: NepaliWheelPickerProps) {
   const {
     id,
     name,
+    valueCalendar,
     required,
     value,
     defaultValue,
@@ -139,7 +146,7 @@ export function NepaliWheelPicker(props: NepaliWheelPickerProps) {
 
   function setDate(next: Date | undefined) {
     setInternal(next)
-    onValueChange?.(next, toDateText(next))
+    onValueChange?.(next, toDateText(next, valueCalendar))
   }
 
   function turn(part: Partial<BSDate>) {
@@ -248,7 +255,7 @@ export function NepaliWheelPicker(props: NepaliWheelPickerProps) {
         autoComplete="off"
         className="sr-only bottom-0 left-0"
         name={name}
-        value={toDateText(date) ?? ""}
+        value={toDateText(date, valueCalendar) ?? ""}
         onChange={() => {}}
         onFocus={() =>
           groupRef.current

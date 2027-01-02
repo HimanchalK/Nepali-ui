@@ -58,7 +58,7 @@ const [period, setPeriod] = React.useState<FiscalPeriod>()
           title: "Props",
           content: (
             <>
-<Text>Takes <code>value</code>, <code>defaultValue</code>, <code>onValueChange</code>, <code>name</code>, <code>required</code>, <code>locale</code>, <code>placeholder</code>, <code>className</code> and <code>id</code> like the range picker, and these:</Text>
+<Text>Takes <code>value</code>, <code>defaultValue</code>, <code>onValueChange</code>, <code>name</code>, <code>valueCalendar</code>, <code>required</code>, <code>locale</code>, <code>placeholder</code>, <code>className</code> and <code>id</code> like the range picker, and these:</Text>
 <PropsTable label="NepaliFiscalYearPicker props" rows={[
             [
               "smallest",

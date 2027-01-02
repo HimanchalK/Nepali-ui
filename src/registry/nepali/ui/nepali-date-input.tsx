@@ -68,12 +68,14 @@ const isWhole = (text: string) =>
  * Date picker with a text field that accepts typed BS dates ("2081-01-15",
  * ASCII or Devanagari digits) and adds the dashes. A whole date that is not
  * valid or not enabled clears the value at once, half a date when the field loses
- * focus, which also marks it invalid. A form receives the AD date, not the text.
+ * focus, which also marks it invalid. A form receives the date, not the text: in
+ * AD, or in BS with `valueCalendar`.
  */
 export function NepaliDateInput(props: NepaliDateInputProps) {
   const {
     id,
     name,
+    valueCalendar,
     required,
     value,
     defaultValue,
@@ -126,7 +128,7 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
 
   function setDate(next: Date | undefined) {
     setInternal(next)
-    onValueChange?.(next, toDateText(next))
+    onValueChange?.(next, toDateText(next, valueCalendar))
   }
 
   /** The date in the text, if it is one that can be picked. */
@@ -234,7 +236,7 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
         <input
           type="hidden"
           name={name}
-          value={toFormValue(date)}
+          value={toFormValue(date, valueCalendar)}
           disabled={disabled === true}
         />
       )}

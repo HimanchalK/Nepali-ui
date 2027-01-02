@@ -91,6 +91,28 @@ const TAGS = [
     }, ne: ["text", "पूरै नेपाल"] },
 ]
 
+/** The date tags once more, with their values in BS. */
+const inBS = {
+  "date-input": { first: "2083-01-01", second: "2083-01-07", junk: "2083-13-01", want: "2083-01-07" },
+  "date-range-picker": { first: range("2083-01-01", "2083-01-07"), second: range("2083-01-02", "2083-01-03"),
+    start: range("2083-01-01", "2083-01-01"), want: range("2083-01-01", "2083-01-05") },
+  "date-filter": { first: range("2083-01-01", "2083-01-07"), second: range("2083-01-02", "2083-01-03") },
+  // Asar has 32 days, which no month in AD has.
+  "fiscal-year-picker": { first: range("2082-04-01", "2083-03-32"), second: range("2081-04-01", "2082-03-32") },
+  "wheel-picker": { first: "2083-01-01", second: "2083-01-07", junk: "2083-01-32" },
+  "citizenship-input": { first: json({ ...certificate, issuedOn: "2077-01-02" }), second: json({ ...certificate, number: "99", issuedOn: "2077-01-02" }),
+    want: json({ ...certificate, issuedOn: "2077-01-02" }) },
+}
+TAGS.push(
+  { tag: "date-picker", first: "2083-01-01", second: "2083-01-07", junk: "2083-01-32", start: "2083-01-01", want: "2083-01-05", message: "Please pick a date.",
+    type: async (page) => {
+      await el(page, "button").first().click()
+      await day(page, "2083-01-05")
+    }, ne: ["text", "वैशाख"] },
+  ...TAGS.filter(({ tag }) => inBS[tag]).map((t) => ({ ...t, ...inBS[t.tag] }))
+)
+for (const t of TAGS.slice(-1 - Object.keys(inBS).length)) Object.assign(t, { attrs: 'value-calendar="bs"', in: " in BS" })
+
 const page_ = (tag, inner) =>
   FORM(`<fieldset id="set"><label for="a">L</label>${inner}</fieldset>`) + '<button type="button" id="out">Elsewhere</button>'
 
@@ -98,7 +120,7 @@ const only = process.env.ONLY?.split(",")
 
 for (const t of TAGS) {
   if (only && !only.includes(t.tag)) continue
-  console.log(`\n== ${t.tag} (${engine})`)
+  console.log(`\n== ${t.tag}${t.in ?? ""} (${engine})`)
   const name = `nui-${t.tag}`
   const first = t.first.replaceAll("'", "&#39;")
   const { page, context, errors } = await open(
@@ -225,6 +247,39 @@ await probe("Enter, and text that is half typed", `<nui-date-input id="a" name="
   await settle(page)
   check("a time chosen from the list", /^\d\d:\d\d$/.test(await prop(page, "t")), await prop(page, "t"))
   same("no errors", errors, [])
+})
+
+await probe("value-calendar", `<nui-date-picker id="a" name="a" value="२०८३/१/१" value-calendar="BS"></nui-date-picker><nui-date-picker id="b" name="b" value="2026-04-14"></nui-date-picker>
+  <nui-date-picker id="c" name="c" value="2026-04-14" value-calendar="bs"></nui-date-picker><div id="later"></div>`, async (page, errors) => {
+  const text = (id) => page.locator(`#${id} button`).first().innerText()
+  same("any way to write it is read, and sent in one", [await sent(page, "a"), await text("a")], ["2083-01-01", "1\nBaishakh 1st, 2083"])
+  same("without it the value is in AD", [await sent(page, "b"), await text("b")], ["2026-04-14", "1\nBaishakh 1st, 2083"])
+  // Nothing tells a date in AD from one in BS, so it is read as told.
+  same("a date in AD is taken for one in BS", [await sent(page, "c"), await text("c")], ["2026-04-14", "14\nShrawan 14th, 2026"])
+  // As React does it: the attributes one by one, in the order they are written.
+  await ev(page, () => {
+    for (const [id, tag, value] of [["d", "nui-date-picker", "2040-3-32"], ["e", "nui-date-range-picker", '{"from":"2040-03-31","to":"2040-03-32"}']]) {
+      const el = document.createElement(tag)
+      el.id = id
+      el.setAttribute("name", id)
+      el.setAttribute("value", value)
+      el.setAttribute("value-calendar", "bs")
+      document.getElementById("later").append(el)
+    }
+  })
+  await settle(page)
+  same("also set after the value", [await sent(page, "d"), await sent(page, "e")], ["2040-03-32", range("2040-03-31", "2040-03-32")])
+  check("and shown", /32/.test(await text("d")) && /32, 2040/.test(await text("e")), `${await text("d")} ${await text("e")}`)
+  await page.locator("#b button").first().click()
+  await page.locator('#b [data-day="2083-01-05"] button').click()
+  await settle(page)
+  same("a date picked without it is in AD", await sent(page, "b"), "2026-04-18")
+  await attr(page, "a", "value-calendar", "bs")
+  await reset(page)
+  await settle(page)
+  same("reset reads the attribute in BS", [await sent(page, "a"), await text("a")], ["2083-01-01", "1\nBaishakh 1st, 2083"])
+  // The range was read before its calendar was known.
+  same("no errors", errors, ["nui-date-range-picker: bad `value`."])
 })
 
 await probe("a whole date that is wrong", `<nui-date-input id="a" name="a" value="2026-04-14"></nui-date-input><nui-citizenship-input id="b" name="b" value='{"issuedOn":"2026-04-14"}'></nui-citizenship-input>`, async (page, errors) => {
