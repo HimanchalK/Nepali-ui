@@ -95,7 +95,7 @@ amountInWords(1500) // "One thousand five hundred rupees only"`,
   {
     question: "When is another package the better choice?",
     answer:
-      "For React Native, as Nepali UI is for the web. And for converting dates in PHP, as the functions here are JavaScript: look for a BS date package on Packagist, and use the fields here for the form.",
+      "For converting dates in PHP, as the functions here are JavaScript: look for a BS date package on Packagist, and use the fields here for the form. And for fields in React Native, as those here are for the web. [The dates alone](/docs/date) work there too.",
   },
 ]
 
