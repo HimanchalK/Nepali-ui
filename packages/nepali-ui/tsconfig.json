@@ -13,6 +13,7 @@
   "files": ["src/index.ts"],
   "include": ["../../src/registry/nepali/lib/*.ts"],
   "exclude": [
+    "../../src/registry/nepali/lib/nepali-day.ts",
     "../../src/registry/nepali/lib/nepali-date-lib.ts",
     "../../src/registry/nepali/lib/open-on-click.ts",
     "../../src/registry/nepali/lib/use-form-reset.ts",

@@ -8,7 +8,7 @@ npx shadcn@latest add @nepali/nepali-date-picker
 
 The CLI asks before it overwrites a file. If you have changed yours, commit it first and compare the two.
 
-## 0.2.3, not released yet
+## 0.2.3, 2 January 2027
 
 ### New
 

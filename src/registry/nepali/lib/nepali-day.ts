@@ -4,7 +4,6 @@
  * Text that is no day, and a day outside the calendar, gives null.
  */
 import {
-  BS_MIN_YEAR,
   convertADToBS,
   convertBSToAD,
   getDaysInBSMonth,
@@ -97,5 +96,3 @@ export function getMonthWeeks(bs: string): (MonthDay | null)[][] | null {
     })
   )
 }
-
-export { BS_MIN_YEAR }

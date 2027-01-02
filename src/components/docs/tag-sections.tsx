@@ -41,7 +41,7 @@ export function AllTags() {
   return (
     <>
       <Text>
-        Each tag has a script of its own. If you use many, this one loads them all, about 250 KB
+        Each tag has a script of its own. If you use many, this one loads them all, about 260 KB
         gzipped (<Link href="/docs/versions#size">sizes</Link>):
       </Text>
       <CodeBlock lang="html" code={LOAD_SCRIPT} />
