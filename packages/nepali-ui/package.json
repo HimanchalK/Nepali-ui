@@ -1,6 +1,6 @@
 {
   "name": "@himanchal/nepali-ui",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Nepali date picker (Bikram Sambat), BS to AD converter and form fields for Nepal: rupees, phone numbers, addresses, Nepali text and Preeti to Unicode. For Laravel, Vue, React, HTML or Node.js.",
   "keywords": ["nepali", "nepal", "bikram-sambat", "nepali-date", "nepali-date-picker", "nepali-datepicker", "nepali-calendar", "datepicker", "nepali-date-converter", "bs-to-ad", "ad-to-bs", "devanagari", "preeti", "preeti-to-unicode", "npr", "web-components", "laravel", "vue", "react"],
   "author": "Himanchal Khatiwada (https://himanchalk.com.np)",

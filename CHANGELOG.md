@@ -8,11 +8,16 @@ npx shadcn@latest add @nepali/nepali-date-picker
 
 The CLI asks before it overwrites a file. If you have changed yours, commit it first and compare the two.
 
-## Not released yet
+## 0.2.4, 3 January 2027
 
 ### New
 
 - **Dates alone**, from `@himanchal/nepali-ui/date`: one file of 1.8 KB that loads nothing else, not even date-fns. It converts, adds days, months and years in BS, finds the first and last day of a month, and gives an age, or the weeks of a month to draw a calendar from. Dates are text, `2083-01-15`. [How to use it](https://nepali-ui.vercel.app/docs/date), also when you come from nepali-date-converter.
+
+### Fixed
+
+- **The HTML tags in your own tests.** In jsdom and happy-dom, which Jest and Vitest use, most tags stopped with an error as soon as they were on a page. Now all of them show there, take a value and say what is wrong. [What only a browser can test](https://nepali-ui.vercel.app/docs/html#in-your-own-tests)
+- **`nepali-wheel-picker`** no longer needs `ResizeObserver`, which jsdom lacks.
 
 ## 0.2.3, 2 January 2027
 
