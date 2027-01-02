@@ -1,0 +1,72 @@
+:host {
+  --a: var(--nui-primary, var(--bs-primary, #1a5cb0));
+  --b: var(--nui-border, var(--bs-border-color, color-mix(in srgb, currentColor 28%, transparent)));
+  --r: var(--nui-radius, var(--bs-border-radius, 0.5rem));
+  --m: var(--nui-muted, color-mix(in srgb, currentColor 65%, transparent));
+  --h: var(--nui-holiday, light-dark(#b42318, #ff9d8f));
+  display: inline-block;
+  position: relative;
+  width: 15rem;
+  max-width: 100%;
+}
+:host([hidden]) { display: none; }
+* { box-sizing: border-box; }
+[part="field"] {
+  display: flex;
+  border: 1px solid var(--b);
+  border-radius: var(--r);
+  background: var(--nui-background, var(--bs-body-bg, transparent));
+}
+[part="field"]:focus-within { border-color: var(--a); box-shadow: 0 0 0 3px color-mix(in srgb, var(--a) 25%, transparent); }
+[part="field"]:has([aria-invalid="true"]) { border-color: var(--h); }
+[part="field"]:has(:disabled) { opacity: 0.55; }
+input, button, select { font: inherit; color: inherit; background: none; border: 0; margin: 0; }
+button, select { cursor: pointer; border-radius: calc(var(--r) - 2px); }
+button:disabled { cursor: default; }
+input { flex: 1; min-width: 0; padding: 0.45em 0.75em; outline: 0; }
+input::placeholder { color: var(--m); opacity: 1; }
+svg { display: block; width: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+[part="button"] { padding: 0 0.7em; color: var(--m); }
+:is(button, select):focus-visible { outline: 2px solid var(--a); outline-offset: -1px; }
+[part="calendar"] {
+  position: absolute;
+  z-index: 1000;
+  inset: auto;
+  top: calc(100% + 6px);
+  left: 0;
+  margin: 0;
+  width: 19rem;
+  max-width: calc(100vw - 8px);
+  padding: 0.75rem;
+  border: 1px solid var(--b);
+  border-radius: calc(var(--r) + 4px);
+  background: var(--nui-popup, var(--bs-body-bg, Canvas));
+  color: var(--nui-popup-text, var(--bs-body-color, CanvasText));
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.16);
+}
+[part="calendar"]:empty { display: none; }
+[popover] { position: fixed; }
+header, footer { display: flex; align-items: center; gap: 0.25rem; }
+select { flex: 1; min-width: 0; height: 2.5rem; font-weight: 600; background: inherit; }
+option { color: CanvasText; background: Canvas; }
+[part="nav"] { width: 2.5rem; height: 2.5rem; font-size: 1.3em; line-height: 1; }
+[part="nav"][aria-disabled="true"] { opacity: 0.35; cursor: default; }
+p { margin: 0 0 0.35rem; text-align: center; font-size: 0.8em; color: var(--m); }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { padding: 0.25rem 0; font-size: 0.8em; font-weight: 500; color: var(--m); }
+td { padding: 1px; }
+[part~="day"] { display: block; width: 100%; height: 2.5rem; padding: 0; line-height: 1.1; }
+/* The day in AD. Small print: what is said for the day is its label. */
+[part~="day"]::after { content: attr(data-ad); display: block; font-size: 0.65em; color: var(--m); }
+[part~="holiday"], th:last-child { color: var(--h); }
+[part~="outside"] { color: var(--m); }
+[part~="today"] { box-shadow: inset 0 0 0 1px currentColor; }
+[part~="selected"] { background: var(--a); color: var(--nui-primary-text, #fff); }
+[part~="selected"]::after { color: inherit; }
+[part~="day"]:disabled { opacity: 0.35; text-decoration: line-through; }
+@media (hover: hover) {
+  button:not(:disabled, [part~="selected"], [aria-disabled="true"]):hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+}
+footer { margin-top: 0.35rem; }
+footer button { flex: 1; height: 2.25rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
