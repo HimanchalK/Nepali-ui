@@ -18,6 +18,20 @@ Text goes in and text comes out, so no time zone can move a day. What is no date
 
 `toBS` also takes text with a time from a database. A moment with a zone, such as `2026-04-13T18:15:00Z` or `2026-04-13 18:15:00+00`, is read on Nepal's clock. A `Date` is read on the clock of the machine: on a server outside Nepal, give it `date.toISOString()` if it holds a moment.
 
+### Dates alone, in 1.8 KB
+
+`@himanchal/nepali-ui/date` is one file that loads nothing else, with the same conversion:
+
+```js
+import { addBSMonths, getBSAge, lastDayOfBSMonth, toBS } from "@himanchal/nepali-ui/date"
+
+addBSMonths("2083-01-15", 1)         // "2083-02-15"
+lastDayOfBSMonth("2083-01-15")       // "2083-01-31"
+getBSAge("2058-03-12", "2083-09-18") // { years: 25, months: 6, days: 6 }
+```
+
+Also `toAD`, `addBSDays`, `addBSYears`, `firstDayOfBSMonth`, and `getBSMonthWeeks` for a calendar of your own. [All of them](https://nepali-ui.vercel.app/docs/date), also when you come from nepali-date-converter.
+
 ## Also in the box
 
 ```js

@@ -43,6 +43,7 @@ export const SOURCES: SourceGroup[] = [
       "/docs/components/date-converter",
       "/docs/components/calendar",
       "/docs/date-functions",
+      "/docs/date",
     ],
     parts: [
       {

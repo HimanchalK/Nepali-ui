@@ -38,6 +38,16 @@ for (const [to, ...options] of [
   rmSync(raw, { recursive: true })
 }
 
+// The dates are one file that loads nothing: Node.js and React Native load every
+// import of a file, used or not, and the conversion stands beside the formatting of date-fns.
+for (const [format, file] of [["esm", "date.js"], ["cjs", "cjs/date.js"]])
+  execFileSync(
+    path.join(root, "elements/node_modules/.bin/esbuild"),
+    [path.join(here, "src/date.ts"), "--bundle", `--format=${format}`, "--target=es2022", `--tsconfig=${path.join(root, "tsconfig.json")}`,
+      `--outfile=${path.join(out, file)}`, "--allow-overwrite", "--log-level=warning"],
+    { stdio: "inherit" }
+  )
+
 // The HTML tags, which have a build of their own.
 execFileSync("node", [path.join(root, "elements/build.mjs")], { stdio: "inherit" })
 cpSync(path.join(root, "build/elements"), path.join(out, "elements"), { recursive: true })

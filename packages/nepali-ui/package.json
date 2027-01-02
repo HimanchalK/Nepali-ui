@@ -18,6 +18,10 @@
       "import": { "types": "./index.d.ts", "default": "./index.js" },
       "require": { "types": "./cjs/index.d.ts", "default": "./cjs/index.js" }
     },
+    "./date": {
+      "import": { "types": "./date.d.ts", "default": "./date.js" },
+      "require": { "types": "./cjs/date.d.ts", "default": "./cjs/date.js" }
+    },
     "./lib/*": {
       "import": { "types": "./lib/*.d.ts", "default": "./lib/*.js" },
       "require": { "types": "./cjs/lib/*.d.ts", "default": "./cjs/lib/*.js" }
