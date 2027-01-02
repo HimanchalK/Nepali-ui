@@ -40,7 +40,7 @@ export function GET() {
     `Source: ${GITHUB_URL}`,
     "## Set up the HTML tags",
     `Laravel, HTML or PHP, in the head of the page. Each tag has a script with its name, without \`nui-\`:\n\n${fence("html", loadScripts("date-picker"))}`,
-    `Or all tags at once, about 250 KB gzipped:\n\n${fence("html", LOAD_SCRIPT)}`,
+    `Or all tags at once, about 260 KB gzipped:\n\n${fence("html", LOAD_SCRIPT)}`,
     `Vue, or React without shadcn/ui:\n\n${fence("bash", packageCommand())}`,
     `Vue also needs this:\n\n${fence("js", VUE_CONFIG)}`,
     `Every field takes:\n\n${FIELD_ATTRIBUTES.map(([name, type, about]) => `- ${name} (${type}): ${about}`).join("\n")}`,
