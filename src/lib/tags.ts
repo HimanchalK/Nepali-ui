@@ -57,7 +57,7 @@ const EVENTS = `events='[{"id": "1", "title": "Exam", "from": "2027-04-20"}]'`
 
 /** Tags that only show something. */
 export const SHOWN_TAGS: Tag[] = [
-  shown("nui-date", "value", "A saved AD date in BS.", 'value="2026-04-14" locale="ne"'),
+  shown("nui-date", "value", "A saved date as BS text.", 'value="2026-04-14" locale="ne"'),
   shown("nui-amount", "value", "Rs. 12,34,567.50", 'value="1234567.5"'),
   shown("nui-relative-time", "value", "“3 days ago”, kept up to date.", 'value="2026-12-29"'),
   shown("nui-countdown", "until", "The time left until a date.", 'until="2027-04-02"'),

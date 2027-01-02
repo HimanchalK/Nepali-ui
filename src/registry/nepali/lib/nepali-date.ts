@@ -10,24 +10,48 @@ import {
   toDevanagariDigits,
 } from "@/registry/nepali/lib/nepali-digits"
 
+/** The calendar that a date is written in: "2026-04-14" in AD is "2083-01-01" in BS. */
+export type DateCalendar = "ad" | "bs"
+
 /**
  * The day of a date as "2026-12-29", in AD: what to save or send. In JSON a
- * `Date` itself turns into UTC, which in Nepal is the day before. Undefined for
- * no date, and for an invalid one, such as `new Date("")`.
+ * `Date` itself turns into UTC, which in Nepal is the day before. With "bs" it is
+ * the Nepali date, always in the digits 0 to 9. Undefined for no date, for an
+ * invalid one, such as `new Date("")`, and for one that the calendar lacks.
  */
-export const toDateText = (date?: Date) =>
-  date && !Number.isNaN(date.getTime())
-    ? formatGregorian(date, "yyyy-MM-dd")
-    : undefined
-
-/** Both ends of a range as text. An end that isn't chosen yet is undefined. */
-export const toRangeText = (range?: { from?: Date; to?: Date }) =>
-  range && { from: toDateText(range.from), to: toDateText(range.to) }
+export function toDateText(date?: Date): string | undefined
+export function toDateText(
+  date: Date | undefined,
+  calendar: DateCalendar | undefined
+): string | undefined
+export function toDateText(date?: Date, calendar?: DateCalendar) {
+  if (!date || Number.isNaN(date.getTime())) return undefined
+  return calendar === "bs"
+    ? formatBSDate(date, "yyyy-MM-dd") || undefined
+    : formatGregorian(date, "yyyy-MM-dd")
+}
 
 /** What `toRangeText` gives. */
 export interface DateRangeText {
   from?: string
   to?: string
+}
+
+type DateRange = { from?: Date; to?: Date }
+
+/** Both ends of a range as text. An end that isn't chosen yet is undefined. */
+export function toRangeText(range?: DateRange): DateRangeText | undefined
+export function toRangeText(
+  range: DateRange | undefined,
+  calendar: DateCalendar | undefined
+): DateRangeText | undefined
+export function toRangeText(range?: DateRange, calendar?: DateCalendar) {
+  return (
+    range && {
+      from: toDateText(range.from, calendar),
+      to: toDateText(range.to, calendar),
+    }
+  )
 }
 
 /** A Bikram Sambat calendar day. */

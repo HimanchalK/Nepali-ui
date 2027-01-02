@@ -15,6 +15,7 @@ export {
   toDateText,
   toRangeText,
   type BSDate,
+  type DateCalendar,
   type DateRangeText,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-date"

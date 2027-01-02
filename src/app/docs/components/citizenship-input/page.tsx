@@ -89,8 +89,9 @@ getCitizenshipDistrict("former-rukum")?.name.ne // "रुकुम"`} />
             <>
 <PropsTable label="NepaliCitizenshipInput props" rows={[
             ["value, defaultValue", "NepaliCitizenship", "{ number, district, issuedOn, type }. What is not filled in is left out."],
-            ["onValueChange", "(value: NepaliCitizenship, issuedOn?: string) => void", "Called on every change, so the value is incomplete at first. issuedOn is the AD date as text, to save."],
-            ["name", "string", "For a plain form, which gets name-number, name-district, name-issued-on and name-type. The date arrives in AD, as yyyy-MM-dd."],
+            ["onValueChange", "(value: NepaliCitizenship, issuedOn?: string) => void", "Called on every change, so the value is incomplete at first. issuedOn is the date as text, to save."],
+            ["name", "string", "For a plain form, which gets name-number, name-district, name-issued-on and name-type. The date arrives as yyyy-MM-dd."],
+            ["valueCalendar", '"ad" | "bs"', 'The calendar of the date as text, in a form and in onValueChange. "bs" makes it "2060-01-15", as on the paper. Defaults to "ad".'],
             ["required", "boolean", "Stops a form from submitting until all four are filled."],
             ["errors", "{ number?, district?, issuedOn?, type? }", "Your own messages, such as those of a server, each under its field."],
             ["legend", "string", "Heading of the group. “Citizenship certificate” by default."],

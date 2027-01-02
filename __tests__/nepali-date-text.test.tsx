@@ -35,6 +35,16 @@ describe("toDateText", () => {
     expect(toRangeText(undefined)).toBeUndefined()
     expect(JSON.stringify(toRangeText({ from: NEW_YEAR }))).toBe('{"from":"2026-04-14"}')
   })
+  it("writes the day in BS when asked, in the digits 0 to 9", () => {
+    expect(toDateText(NEW_YEAR, "bs")).toBe("2083-01-01")
+    // Asar 2083 has 32 days.
+    expect(toRangeText({ from: NEW_YEAR, to: new Date(2026, 6, 16) }, "bs")).toEqual({ from: "2083-01-01", to: "2083-03-32" })
+    expect([toDateText(undefined, "bs"), toDateText(new Date(""), "bs"), toDateText(new Date(1900, 0, 1), "bs")]).toEqual([undefined, undefined, undefined])
+  })
+  it("still goes into map, which passes an index too", () => {
+    expect([NEW_YEAR].map(toDateText)).toEqual(["2026-04-14"])
+    expect([{ from: NEW_YEAR }].map(toRangeText)).toEqual([{ from: "2026-04-14" }])
+  })
 })
 
 describe("dates as text, beside the Date", () => {

@@ -114,6 +114,12 @@ export function TagOptions({ tags }: { tags: Tag[] }) {
         headings={["Attribute", "Value", "What it does"]}
         rows={FIELD_ATTRIBUTES}
       />
+      {tags.some(({ name }) => /date-|wheel|fiscal|citizenship/.test(name)) && (
+        <Text>
+          The date is in AD. With <code>{'value-calendar="bs"'}</code> the tag reads and sends it in
+          BS, such as <code>2083-01-01</code>.
+        </Text>
+      )}
       {tags.some(({ name }) => /date-(range-)?picker|date-input|date-filter|wheel/.test(name)) && (
         <Text>The tag can’t limit which dates are picked. Check them on the server.</Text>
       )}

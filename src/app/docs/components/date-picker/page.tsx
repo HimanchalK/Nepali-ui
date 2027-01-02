@@ -86,6 +86,10 @@ const end = convertBSToAD({ year: 2083, month: 11, day: 30 })!
 />`}>
 <LimitsDemo />
 </Example>
+<Heading>Save the Nepali date</Heading>
+<Text>A form and <code>onValueChange</code> give the AD date as text, which a database can sort and count with. If yours keeps dates in BS, ask for that:</Text>
+<CodeBlock code={`<NepaliDatePicker name="date" valueCalendar="bs" /> // sends "2083-01-01"`} />
+<Text>The <code>Date</code> is the same for both. More in <Link href="/docs/forms#dates-in-bs">forms</Link>.</Text>
 <Heading>With a time</Heading>
 <Example code={`<NepaliDatePicker />
 <Input type="time" defaultValue="10:30" />`}>
@@ -116,7 +120,7 @@ const end = convertBSToAD({ year: 2083, month: 11, day: 30 })!
             [
               "onValueChange",
               "(value?, text?) => void",
-              "Called on every change, and with undefined when cleared. The text is the AD date, \"2024-04-27\", or { from, to }. Save the text.",
+              "Called on every change, and with undefined when cleared. The text is the date as \"2024-04-27\", or { from, to }. Save the text.",
             ],
             [
               "locale",
@@ -139,7 +143,12 @@ const end = convertBSToAD({ year: 2083, month: 11, day: 30 })!
             [
               "name",
               "string",
-              'Sends the AD date in a form, as "2024-04-27". A range sends name-from and name-to.',
+              'Sends the date in a form, as "2024-04-27". A range sends name-from and name-to.',
+            ],
+            [
+              "valueCalendar",
+              '"ad" | "bs"',
+              'The calendar of that text, in a form and in onValueChange. "bs" makes it "2081-01-15". Defaults to "ad".',
             ],
             [
               "required",

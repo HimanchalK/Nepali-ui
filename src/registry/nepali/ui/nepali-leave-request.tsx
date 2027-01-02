@@ -10,6 +10,7 @@ import {
   formatBSDate,
   toDayNumber,
   toDevanagariDigits,
+  type DateCalendar,
   type DateRangeText,
   type NepaliDayInfoOf,
   type NepaliLocale,
@@ -37,8 +38,8 @@ export interface NepaliLeaveRequestProps
   value?: DateRange | null
   defaultValue?: DateRange
   /**
-   * Called with the days, how many of them are leave, and the AD dates as text,
-   * to send to a server.
+   * Called with the days, how many of them are leave, and the dates as text, to
+   * send to a server.
    */
   onValueChange?: (
     range: DateRange | undefined,
@@ -46,10 +47,15 @@ export interface NepaliLeaveRequestProps
     text?: DateRangeText
   ) => void
   /**
-   * Name in a form, which receives `name-from` and `name-to` as AD dates, and
-   * `name-reason`.
+   * Name in a form, which receives the dates `name-from` and `name-to`, as
+   * "2024-04-27", and `name-reason`.
    */
   name?: string
+  /**
+   * The calendar of the text that a form and `onValueChange` get: "ad", as
+   * "2024-04-27", or "bs", as "2081-01-15". The `Date`s are the same for both.
+   */
+  valueCalendar?: DateCalendar
   required?: boolean
   /** Adds an optional field for the reason, or gives it props of its own. */
   reason?: boolean | React.ComponentProps<"textarea">
@@ -125,6 +131,7 @@ export function NepaliLeaveRequest(props: NepaliLeaveRequestProps) {
     defaultValue,
     onValueChange,
     name,
+    valueCalendar,
     required,
     reason = false,
     locale = "en",
@@ -164,6 +171,7 @@ export function NepaliLeaveRequest(props: NepaliLeaveRequestProps) {
           id={`${id}-dates`}
           aria-describedby={`${id}-count`}
           name={name}
+          valueCalendar={valueCalendar}
           required={required}
           value={range}
           onValueChange={(next, text) => {

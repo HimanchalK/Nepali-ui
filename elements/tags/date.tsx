@@ -1,11 +1,11 @@
 import { formatBSDate } from "@/registry/nepali/lib/nepali-date"
 
 import { dayOf } from "../day"
-import { BaseElement, define, localeOf, upgrade } from "../base"
+import { BaseElement, calendarOf, define, localeOf, upgrade } from "../base"
 
-/** A saved AD date, written in BS as text, in the page's own font. */
+/** A saved date, written in BS as text, in the page's own font. */
 class DateText extends BaseElement {
-  static observedAttributes = ["value", "locale", "format"]
+  static observedAttributes = ["value", "value-calendar", "locale", "format"]
 
   get value(): string {
     return this.getAttribute("value") ?? ""
@@ -27,7 +27,7 @@ class DateText extends BaseElement {
     const given = this.value
     let text = ""
     try {
-      text = formatBSDate(dayOf(given), this.getAttribute("format") || "PPP", localeOf(this))
+      text = formatBSDate(dayOf(given, calendarOf(this)), this.getAttribute("format") || "PPP", localeOf(this))
     } catch {
       // A format with a letter that means nothing.
     }

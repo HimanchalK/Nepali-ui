@@ -70,10 +70,11 @@ import { parseBSDate } from "@/lib/nepali-date"
 <Text>Also takes <code>id</code>, <code>disabled</code>, <code>className</code> and the <code>aria</code> props of a field.</Text>
 <PropsTable label="NepaliWheelPicker props" rows={[
             ["value, defaultValue", "Date", "The date, as an ordinary AD Date."],
-            ["onValueChange", "(date?: Date, text?: string) => void", "Called when a wheel stops, with the date and its AD text, \"2024-04-27\", and with undefined on “Clear”."],
+            ["onValueChange", "(date?: Date, text?: string) => void", "Called when a wheel stops, with the date, also as text, \"2024-04-27\", and with undefined on “Clear”."],
             ["min, max", "Date", "First and last date. The wheels turn back to them."],
             ["startAt", "Date", "Where the wheels stand while there is no date. 1 Baishakh 2060 by default."],
-            ["name", "string", "Sends the AD date in a form, as yyyy-MM-dd."],
+            ["name", "string", "Sends the date in a form, as yyyy-MM-dd."],
+            ["valueCalendar", '"ad" | "bs"', 'The calendar of the text, in a form and in onValueChange. "bs" makes it "2081-01-15". Defaults to "ad".'],
             ["required", "boolean", "Stops a form from submitting without a date, and removes “Clear”."],
             ["locale", '"en" | "ne"', "Language of the wheels. Defaults to English."],
           ]}

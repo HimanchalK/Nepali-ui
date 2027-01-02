@@ -65,7 +65,7 @@ export default function Page() {
             <>
               <Text><Link href="/docs/laravel">Laravel</Link>, <Link href="/docs/vue">Vue</Link> and <Link href="/docs/react">React</Link> have pages of their own. Anywhere else, this is all you need:</Text>
               <CodeBlock lang="html" code={html} />
-              <Text>The form sends the date as AD text, such as <code>2026-04-14</code>, and the address as JSON with ids. Tags act as inputs do, with <code>value</code>, <code>required</code>, <code>disabled</code>, labels, reset and the <code>input</code> and <code>change</code> events. For Nepali, add <code>{'locale="ne"'}</code>.</Text>
+              <Text>The form sends the date in AD, such as <code>2026-04-14</code>, or in BS with <code>{'value-calendar="bs"'}</code>, and the address as JSON with ids. Tags act as inputs do, with <code>value</code>, <code>required</code>, <code>disabled</code>, labels, reset and the <code>input</code> and <code>change</code> events. For Nepali, add <code>{'locale="ne"'}</code>.</Text>
               <AllTags />
             </>
           ),
@@ -75,7 +75,7 @@ export default function Page() {
           content: (
             <>
               <CodeBlock lang="php" code={php} />
-              <Text>The date is ready for a <code>DATE</code> column. PHP itself can’t convert it to BS, as the functions are JavaScript. On a page, <code>{"<nui-date>"}</code> does that.</Text>
+              <Text>The date is ready for a <code>DATE</code> column. On a page, <code>{"<nui-date>"}</code> shows it in BS. The functions are JavaScript; to convert in PHP itself, use <Link href="/docs/npm#the-data-for-any-language">the calendar as JSON</Link>.</Text>
               <Text>An address is one text for a <code>JSON</code> column. Save it as it came, and give it back as the <code>value</code> of the tag. To read it:</Text>
               <CodeBlock lang="php" code={phpAddress} />
             </>

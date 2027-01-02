@@ -2,7 +2,7 @@
 // disabled, labels and validity.
 import { options, render, type ComponentChild } from "preact"
 
-import { BaseElement, localeOf, upgrade } from "./base"
+import { BaseElement, calendarOf, localeOf, upgrade } from "./base"
 import { shadow } from "./shadow"
 
 // A component's effects run right after it draws, not after the next frame, so a
@@ -17,7 +17,7 @@ export interface Problem {
 /** A form field. The browser sends its value under `name`, as for an input. */
 export abstract class Field extends BaseElement {
   static formAssociated = true
-  static observedAttributes = ["value", "required", "locale", "aria-label", "aria-labelledby", "aria-describedby", "aria-invalid"]
+  static observedAttributes = ["value", "value-calendar", "required", "locale", "aria-label", "aria-labelledby", "aria-describedby", "aria-invalid"]
 
   /** Typed into: `change` comes when the field is left, not on each key. */
   protected typed = false
@@ -112,6 +112,10 @@ export abstract class Field extends BaseElement {
       "aria-invalid": this.getAttribute("aria-invalid") === "true",
     }
   }
+  /** What the dates in the value are written in. */
+  protected get calendar() {
+    return calendarOf(this)
+  }
   /** The text in the field inside, of a tag that is typed into. */
   protected get text() {
     return (this.typed && this.root.querySelector<HTMLInputElement>(TEXT_FIELD)?.value) || ""
@@ -134,8 +138,16 @@ export abstract class Field extends BaseElement {
   attributeChangedCallback(name: string) {
     // As on an input, the attribute is the default: it no longer shows once the
     // value was set by the user or by a script.
-    if (name !== "value") this.draw()
-    else if (!this.dirty) this.put(this.getAttribute("value") ?? "")
+    if (name === "value") {
+      if (!this.dirty) this.put(this.getAttribute("value") ?? "")
+      return
+    }
+    // A framework may set it after the value, which then means another day.
+    if (name === "value-calendar" && this.current) {
+      const next = this.read(this.current)
+      if (next !== this.current) this.current = this.committed = next
+    }
+    this.draw()
   }
 
   formDisabledCallback(disabled: boolean) {

@@ -38,6 +38,9 @@ Load the script **before** your app, so that a framework sees the tags' properti
 | `nui-bill-maker` (`vat-percent`) | `'{"items":[{"name":"Tea","rate":50,"quantity":2}],"discount":"5%","customer":{"name":"Sita"}}'` |
 | `nui-map-picker` | `'{"province":3,"district":27}'` |
 
+Dates are in AD. With `value-calendar="bs"`, a tag with a date reads and sends BS, `"2083-01-01"`.
+Nothing tells the two apart, so an AD date given to such a tag is read as BS.
+
 `value` is `""` for none. Several values are one JSON text with the component's own keys, so
 that it is one form field, one column, and `old()` puts it back with no more code.
 
@@ -82,7 +85,7 @@ In the page's own font, as text:
 
 | Tag | Attributes |
 |---|---|
-| `nui-date` | `value` (AD), `format` |
+| `nui-date` | `value` (AD, or BS with `value-calendar="bs"`), `format` |
 | `nui-amount` | `value` (`"1234567.5"`) |
 | `nui-relative-time` | `value` (`"2026-12-29"` or `"2026-12-29T10:00:00+05:45"`) |
 | `nui-countdown` | `until` (the same). Words only: `SEE in <nui-countdown until="2027-04-02">` |

@@ -1,4 +1,5 @@
 // What every tag needs, also one that writes plain text.
+import type { DateCalendar } from "@/registry/nepali/lib/nepali-date"
 
 /** Nuxt, SvelteKit and Next.js import the script on the server too, where it does nothing. */
 export const BaseElement = globalThis.HTMLElement ?? (class {} as typeof HTMLElement)
@@ -25,3 +26,7 @@ export function define(name: string, tag: CustomElementConstructor) {
 
 export const localeOf = (host: HTMLElement): "en" | "ne" =>
   host.getAttribute("locale") === "ne" ? "ne" : "en"
+
+/** What the dates in `value` are written in: AD, or BS with value-calendar="bs". */
+export const calendarOf = (host: HTMLElement): DateCalendar =>
+  host.getAttribute("value-calendar")?.toLowerCase() === "bs" ? "bs" : "ad"

@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/button"
 import {
   formatBSDate,
   toDateText,
+  type DateCalendar,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-date"
 import { useFormReset } from "@/registry/nepali/lib/use-form-reset"
@@ -84,8 +85,9 @@ export const showDate = (date: Date, format: string, locale: NepaliLocale) =>
   formatBSDate(date, format, locale) ||
   `${toDateText(date)} ${locale === "ne" ? "ई.सं." : "AD"}`
 
-/** What a form submits: the AD date, as a native date input would. */
-export const toFormValue = (date?: Date) => toDateText(date) ?? ""
+/** What a form submits: the AD date, as a native date input would, or the BS date. */
+export const toFormValue = (date?: Date, calendar?: DateCalendar) =>
+  toDateText(date, calendar) ?? ""
 
 /**
  * Carries a picker's value in a form. It is a real input, only out of sight,
@@ -95,12 +97,14 @@ export const toFormValue = (date?: Date) => toDateText(date) ?? ""
 export function FormValue({
   name,
   date,
+  calendar,
   required,
   disabled,
   triggerRef,
 }: {
   name?: string
   date?: Date
+  calendar?: DateCalendar
   required?: boolean
   disabled?: boolean
   triggerRef: React.RefObject<HTMLButtonElement | null>
@@ -113,7 +117,7 @@ export function FormValue({
       autoComplete="off"
       className="sr-only"
       name={name}
-      value={toFormValue(date)}
+      value={toFormValue(date, calendar)}
       onChange={() => {}}
       onFocus={() => triggerRef.current?.focus()}
       required={required}

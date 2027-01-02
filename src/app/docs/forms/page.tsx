@@ -103,6 +103,14 @@ export function JoinForm() {
   )
 }`
 
+const bs = `import { parseBSDate } from "@/lib/nepali-date"
+
+<NepaliDatePicker
+  name="date"
+  valueCalendar="bs" // sends "2083-01-01"
+  defaultValue={parseBSDate(booking.date) ?? undefined}
+/>`
+
 export default function Page() {
   return (
     <DocsPage
@@ -112,7 +120,7 @@ export default function Page() {
           title: "Plain form",
           content: (
             <>
-<Text>Give a field a <code>name</code> and the form receives its value. Dates are sent as AD. With <code>required</code>, the browser won&apos;t submit without one.</Text>
+<Text>Give a field a <code>name</code> and the form receives its value. Dates are sent in AD, or <Link href="#dates-in-bs">in BS</Link> if you ask for it. With <code>required</code>, the browser won&apos;t submit without one.</Text>
 <CodeBlock code={plainForm} />
 <Text>Resetting the form returns each field to its <code>defaultValue</code>. If you control a field with <code>value</code>, reset your own state. Text that is not finished, such as half a date, is not in that state, so a field that was empty keeps it. Give the field a new <code>key</code> at each reset to clear that too.</Text>
             </>
@@ -142,6 +150,16 @@ export default function Page() {
             <>
 <Text>A picked date is midnight in the user&apos;s time zone. <code>toISOString()</code> converts to UTC, which in Nepal gives the previous day, and so does JSON. Send the text that <code>onValueChange</code> also gives. A form with <code>name</code> sends it by itself. Read it back with <code>parseISO</code>: <code>new Date(&quot;2024-04-13&quot;)</code> is the day before in America.</Text>
 <CodeBlock code={api} />
+            </>
+          ),
+        },
+        {
+          title: "Dates in BS",
+          content: (
+            <>
+<Text>Does your database keep Nepali dates as text? With <code>{'valueCalendar="bs"'}</code>, a form and the text of <code>onValueChange</code> have the BS date, always in the digits 0 to 9. The <code>Date</code> stays what it was, so turn saved text into one with <code>parseBSDate</code>.</Text>
+<CodeBlock code={bs} />
+<Text>Every field with a date takes it. The <Link href="/docs/html-tags#attributes">HTML tags</Link> take <code>{'value-calendar="bs"'}</code>, and read their <code>value</code> in BS too. Keep the column as text: a <code>DATE</code> column refuses days such as 32 Asar. For a new database, <Link href="/docs/questions">AD is the better choice</Link>.</Text>
             </>
           ),
         },

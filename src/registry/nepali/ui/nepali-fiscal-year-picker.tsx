@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/popover"
 import {
   toRangeText,
+  type DateCalendar,
   type DateRangeText,
   type NepaliLocale,
 } from "@/registry/nepali/lib/nepali-date"
@@ -46,14 +47,19 @@ import {
 export interface NepaliFiscalYearPickerProps {
   /** Id of the trigger button, for a label's `htmlFor`. */
   id?: string
-  /** A form receives the AD dates `name-from` and `name-to`. */
+  /** A form receives the dates `name-from` and `name-to`, as "2024-04-27". */
   name?: string
+  /**
+   * The calendar of the text that a form and `onValueChange` get: "ad", as
+   * "2024-04-27", or "bs", as "2081-01-15". The `Date`s are the same for both.
+   */
+  valueCalendar?: DateCalendar
   /** Stops a form from submitting without a period, and removes "Clear". */
   required?: boolean
   /** Controls the picker. Pass undefined for "no period". */
   value?: FiscalPeriod | null
   defaultValue?: FiscalPeriod
-  /** Also gives the AD dates as text, "2024-04-27". Save or send the text. */
+  /** Also gives the dates as text, "2024-04-27". Save or send the text. */
   onValueChange?: (value: FiscalPeriod | undefined, text?: DateRangeText) => void
   /** Smallest period on offer: "year" lists only fiscal years. */
   smallest?: FiscalUnit
@@ -75,6 +81,7 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
   const {
     id,
     name,
+    valueCalendar,
     required,
     value,
     defaultValue,
@@ -99,7 +106,7 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
     "value" in props,
     isPeriod(value) ? value : undefined,
     isPeriod(defaultValue) ? defaultValue : undefined,
-    (next) => onValueChange?.(next, toRangeText(next)),
+    (next) => onValueChange?.(next, toRangeText(next, valueCalendar)),
     triggerRef
   )
 
@@ -144,6 +151,7 @@ export function NepaliFiscalYearPicker(props: NepaliFiscalYearPickerProps) {
           key={end}
           name={name && `${name}-${end}`}
           date={period?.[end]}
+          calendar={valueCalendar}
           required={required}
           disabled={disabled === true}
           triggerRef={triggerRef}
