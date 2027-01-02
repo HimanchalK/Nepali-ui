@@ -165,6 +165,7 @@ npm run check:laravel   # here, while `php artisan serve` runs in the app
 
 `check-tags.mjs` and `check-display.mjs` need no server. `BASE` sets the Laravel address, `BROWSER=firefox` another
 browser, `CHROME` a Chromium of your own.
+`check-dom.mjs` needs no browser: it uses every tag in jsdom and happy-dom, as apps do in their own tests.
 
 ## Tested
 

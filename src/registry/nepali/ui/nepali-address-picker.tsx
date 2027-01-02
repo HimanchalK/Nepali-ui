@@ -201,7 +201,7 @@ export function NepaliAddressPicker(props: NepaliAddressPickerProps) {
               ref={level === "province" ? firstRef : undefined}
               id={`${fieldId}-${level}`}
               name={name && `${name}-${level}`}
-              value={address[level] ?? ""}
+              value={String(address[level] ?? "")}
               onChange={(e) => choose(level, e.target.value)}
               required={required}
               disabled={disabled || options.length === 0}

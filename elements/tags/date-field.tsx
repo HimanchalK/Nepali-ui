@@ -9,6 +9,7 @@ import { isPaste, putBack } from "@/registry/nepali/lib/put-back"
 import { addBSDays, addBSMonths, getBSMonthWeeks, toAD, toBS } from "../../packages/nepali-ui/src/date"
 import { BaseElement, calendarOf, define, localeOf, upgrade } from "../base"
 import { dayOf } from "../day"
+import { internalsOf, sheetOf } from "../internals"
 import css from "./date-field.css"
 
 const WORDS = {
@@ -49,8 +50,7 @@ class DateField extends BaseElement {
   static formAssociated = true
   static observedAttributes = ["value", "value-calendar", "min", "max", "required", "locale", "aria-label", "aria-labelledby", "aria-describedby", "aria-invalid"]
 
-  /** Missing or incomplete in jsdom and happy-dom, where the apps that use it run their tests. */
-  private internals = this.attachInternals?.() as Partial<ElementInternals> | undefined
+  private internals = internalsOf(this)
   private root = this.attachShadow({ mode: "open", delegatesFocus: true })
   private input = el("input", { part: "input", inputmode: "numeric", autocomplete: "off" })
   private button = el("button", { part: "button", type: "button", "aria-haspopup": "dialog" })
@@ -66,8 +66,7 @@ class DateField extends BaseElement {
 
   constructor() {
     super()
-    if (!sheet) (sheet = new CSSStyleSheet()).replaceSync(css)
-    this.root.adoptedStyleSheets = [sheet]
+    this.root.adoptedStyleSheets = [(sheet ??= sheetOf(css))]
     this.button.innerHTML = LIFT
     if ("popover" in this.popup) this.popup.popover = "auto"
     this.root.append(el("div", { part: "field" }, this.input, this.button), this.popup)
@@ -134,11 +133,11 @@ class DateField extends BaseElement {
     if (text === this.current && (text || this.echo)) return
     this.put(text)
   }
-  get form() { return this.internals?.form ?? null }
-  get validity() { return this.internals?.validity }
-  get validationMessage() { return this.internals?.validationMessage ?? "" }
-  checkValidity() { return this.internals?.checkValidity?.() ?? true }
-  reportValidity() { return this.internals?.reportValidity?.() ?? true }
+  get form() { return this.internals.form }
+  get validity() { return this.internals.validity }
+  get validationMessage() { return this.internals.validationMessage }
+  checkValidity() { return this.internals.checkValidity() }
+  reportValidity() { return this.internals.reportValidity() }
   get name() { return this.getAttribute("name") ?? "" }
   set name(name: string) { this.setAttribute("name", name) }
   get min() { return this.getAttribute("min") ?? "" }
@@ -279,7 +278,7 @@ class DateField extends BaseElement {
   }
 
   private draw() {
-    this.internals?.setFormValue?.(this.current)
+    this.internals.setFormValue(this.current)
     const { input, button, popup, words } = this
     input.disabled = button.disabled = this.off
     input.required = this.required
@@ -293,7 +292,7 @@ class DateField extends BaseElement {
       Array.from(nodes, (node) => node?.textContent?.trim()).filter(Boolean).join(", ")
     const textOf = (name: string) =>
       texts((this.getAttribute(name)?.split(/\s+/) ?? []).map((id) => document.getElementById(id)))
-    const name = textOf("aria-labelledby") || this.getAttribute("aria-label") || texts(this.internals?.labels ?? [])
+    const name = textOf("aria-labelledby") || this.getAttribute("aria-label") || texts(this.internals.labels)
     input.setAttribute("aria-label", [name, textOf("aria-describedby")].filter(Boolean).join(", "))
     if (!input.ariaLabel) input.removeAttribute("aria-label")
     this.validate()
@@ -313,7 +312,7 @@ class DateField extends BaseElement {
             : this.required && !this.current
               ? [{ valueMissing: true }, words.missing]
               : [{}]
-    this.internals?.setValidity?.(problem[0], problem[1], input)
+    this.internals.setValidity(problem[0], problem[1], input)
     input.ariaInvalid = String(this.getAttribute("aria-invalid") === "true" || this.wrong)
   }
 

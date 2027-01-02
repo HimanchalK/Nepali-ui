@@ -3,6 +3,7 @@
 import { options, render, type ComponentChild } from "preact"
 
 import { BaseElement, calendarOf, localeOf, upgrade } from "./base"
+import { internalsOf } from "./internals"
 import { shadow } from "./shadow"
 
 // A component's effects run right after it draws, not after the next frame, so a
@@ -28,7 +29,7 @@ export abstract class Field extends BaseElement {
   /** The message of `required`, in English and Nepali. */
   protected messages: [string, string] = ["Please fill in this field.", "यो विवरण भर्नुहोस्"]
   private labelled = new WeakSet<Element>()
-  protected internals = this.attachInternals()
+  protected internals = internalsOf(this)
   protected root = shadow(this, { delegatesFocus: true })
   private current = ""
   /** The value at the last `change`. */

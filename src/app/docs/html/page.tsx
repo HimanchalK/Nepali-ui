@@ -10,6 +10,9 @@ import { loadScripts } from "@/lib/tag-code"
 
 export const metadata = docsMetadata("/docs/html")
 
+const jest = `// jest.config.js, with babel-jest
+transformIgnorePatterns: ["node_modules/(?!.*@himanchal)"]`
+
 const html = `${loadScripts("date-picker", "address-picker")}
 
 <form method="post">
@@ -84,6 +87,16 @@ export default function Page() {
         {
           title: "Show an address",
           content: <CodeBlock lang="html" code={address} />,
+        },
+        {
+          title: "In your own tests",
+          content: (
+            <>
+              <Text>The tags also work in Vitest and Jest, with jsdom or happy-dom: they show, take a value, open, and say what is wrong. Jest has to read the package as modules:</Text>
+              <CodeBlock code={jest} />
+              <Text>jsdom and happy-dom have no forms for tags of one’s own. So read <code>element.value</code> there, not <code>FormData</code>, and test <code>disabled</code>, reset and sending in a real browser, for example with Playwright.</Text>
+            </>
+          ),
         },
         {
           title: "Good to know",
