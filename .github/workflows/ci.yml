@@ -36,6 +36,11 @@ jobs:
   elements:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      # A fault in one browser should not hide what the other says.
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit] # webkit is the engine of Safari
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -52,7 +57,9 @@ jobs:
       # The npm package, with the tags in it.
       - run: node packages/nepali-ui/build.mjs
       - run: node --test packages/nepali-ui/check.mjs
-      - run: npx playwright-core install --with-deps chromium
+      - run: npx playwright-core install --with-deps ${{ matrix.browser }}
         working-directory: elements
       - run: npm run check
         working-directory: elements
+        env:
+          BROWSER: ${{ matrix.browser }}
