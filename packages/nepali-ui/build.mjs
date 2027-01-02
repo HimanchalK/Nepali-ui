@@ -1,8 +1,11 @@
 // Writes the package to build/nepali-ui, from the same files the registry copies.
 // One file per module, so that a bundler can leave out what a project doesn't use.
+// tsconfig.json says which: the logic in lib/, without what needs React.
 import { execFileSync } from "node:child_process"
-import { cpSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs"
+import { cpSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
+
+import { writeData } from "./data.mjs"
 
 const here = import.meta.dirname
 const root = path.join(here, "../..")
@@ -19,16 +22,18 @@ for (const [to, ...options] of [
     ["-p", here, "--outDir", raw, ...options],
     { stdio: "inherit" }
   )
-  // Side by side, with the import paths that Node needs.
+  mkdirSync(path.join(to, "lib"))
+  // The logic in lib, the rest beside it, with the import paths that Node needs.
   for (const file of readdirSync(raw, { recursive: true, withFileTypes: true })) {
     if (!file.isFile()) continue
     const from = path.join(file.parentPath, file.name)
+    const isLogic = file.parentPath.endsWith("lib")
     const code = readFileSync(from, "utf8")
-      .replace(/(["'])@\/registry\/nepali\/lib\/([\w-]+)\1/g, '"./$2.js"')
+      .replace(/(["'])@\/registry\/nepali\/lib\/([\w-]+)\1/g, isLogic ? '"./$2.js"' : '"./lib/$2.js"')
       .replace(/(["'])\.\/([\w-]+)\1/g, '"./$2.js"')
     if (code.includes("@/")) throw new Error(`${file.name} imports something that is not in the package`)
     writeFileSync(from, code)
-    renameSync(from, path.join(to, file.name))
+    renameSync(from, path.join(to, isLogic ? "lib" : "", file.name))
   }
   rmSync(raw, { recursive: true })
 }
@@ -41,3 +46,6 @@ cpSync(path.join(root, "elements/index.d.ts"), path.join(out, "elements/index.d.
 writeFileSync(path.join(out, "cjs/package.json"), '{ "type": "commonjs" }\n')
 for (const file of ["package.json", "README.md", "DATA-LICENSES.txt"]) cpSync(path.join(here, file), path.join(out, file))
 cpSync(path.join(root, "LICENSE"), path.join(out, "LICENSE"))
+
+// After package.json, which says what kind of modules they are.
+await writeData(out)

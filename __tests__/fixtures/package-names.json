@@ -1,0 +1,460 @@
+{
+ "index": [
+  "BSDate",
+  "BS_MAX_YEAR",
+  "BS_MIN_YEAR",
+  "BS_MONTHS",
+  "CITIZENSHIP_TYPES",
+  "DAY_PARTS",
+  "DISTRICTS",
+  "DateRangeText",
+  "DayPart",
+  "FiscalPeriod",
+  "LeavePolicy",
+  "MUNICIPALITIES",
+  "NepaliAddress",
+  "NepaliClock",
+  "NepaliLocale",
+  "NepaliTimeOptions",
+  "PROVINCES",
+  "RangePreset",
+  "amountInWords",
+  "compareNepali",
+  "convertADToBS",
+  "convertBSToAD",
+  "convertLandArea",
+  "convertPreeti",
+  "countLeaveDays",
+  "countSms",
+  "createSearchIndex",
+  "fetchExchangeRates",
+  "findLongWeekends",
+  "findNepaliTimes",
+  "findSmsUnicode",
+  "firstLetter",
+  "formatAmount",
+  "formatBSDate",
+  "formatCompactAmount",
+  "formatFiscalPeriod",
+  "formatFiscalYear",
+  "formatLandArea",
+  "formatNationalId",
+  "formatNepaliAddress",
+  "formatNepaliTime",
+  "formatPhone",
+  "formatRelativeTime",
+  "formatShortAddress",
+  "formatSquareFeet",
+  "formatSquareMetres",
+  "formatTithi",
+  "fromDevanagariDigits",
+  "fromRupees",
+  "getCitizenshipDistrict",
+  "getDayPart",
+  "getDaysInBSMonth",
+  "getFestivals",
+  "getFiscalDate",
+  "getFiscalPeriod",
+  "getHolidays",
+  "getInitials",
+  "getOpeningDays",
+  "getOpeningState",
+  "getPostalCode",
+  "getPresetRange",
+  "getReceiptTotals",
+  "getTithi",
+  "holidayStatus",
+  "inTimeZone",
+  "isCalculatedBSYear",
+  "isMobilePhone",
+  "joinLandArea",
+  "landAreaInWords",
+  "looksLikePreeti",
+  "maskNationalId",
+  "nepaliSlug",
+  "parseAmount",
+  "parseBSDate",
+  "parseNationalId",
+  "parseNepaliNumber",
+  "parseNepaliTime",
+  "parsePhone",
+  "parsePostalCode",
+  "preetiToUnicode",
+  "searchIndex",
+  "searchNepali",
+  "sortNepali",
+  "splitLandArea",
+  "tidyCitizenshipNumber",
+  "toAD",
+  "toBS",
+  "toDateText",
+  "toDevanagariDigits",
+  "toNepaliText",
+  "toPlainSms",
+  "toRangeText",
+  "toRomanNepali",
+  "toRupees",
+  "transliterate",
+  "unicodeToPreeti"
+ ],
+ "nepali-address-data": [
+  "DISTRICT_ROWS",
+  "MUNICIPALITY_ROWS",
+  "PROVINCE_ROWS"
+ ],
+ "nepali-address-search": [
+  "AddressMatch",
+  "searchAddress"
+ ],
+ "nepali-address": [
+  "DISTRICTS",
+  "District",
+  "MUNICIPALITIES",
+  "Municipality",
+  "NepaliAddress",
+  "NepaliLocale",
+  "PROVINCES",
+  "Place",
+  "formatNepaliAddress",
+  "formatShortAddress",
+  "formatWard"
+ ],
+ "nepali-amount": [
+  "MAX_AMOUNT",
+  "NepaliLocale",
+  "RUPEE_SIGN",
+  "amountInWords",
+  "cleanAmount",
+  "formatAmount",
+  "formatCompactAmount",
+  "groupDigits",
+  "parseAmount",
+  "roundAmount"
+ ],
+ "nepali-bill": [
+  "BillCustomer",
+  "NepaliBill",
+  "getItemProblem",
+  "isBillReady",
+  "isDiscountWrong",
+  "isPanFormat"
+ ],
+ "nepali-citizenship": [
+  "CITIZENSHIP_DISTRICTS",
+  "CITIZENSHIP_TYPES",
+  "CitizenshipDistrict",
+  "CitizenshipType",
+  "NepaliCitizenship",
+  "couldBeCitizenshipNumber",
+  "getCitizenshipDistrict",
+  "tidyCitizenshipNumber"
+ ],
+ "nepali-data-map": [
+  "MapLevel",
+  "MapValues",
+  "findMapPlace",
+  "getMapGroup",
+  "getMapLimits",
+  "getMapPlaces",
+  "readMapValues"
+ ],
+ "nepali-date-data": [
+  "BS_MIN_YEAR",
+  "BS_MONTH_DAYS",
+  "LAST_PUBLISHED_BS_YEAR"
+ ],
+ "nepali-date-ranges": [
+  "NepaliDateRange",
+  "RANGE_PRESETS",
+  "RangePreset",
+  "getPresetRange",
+  "trimRange"
+ ],
+ "nepali-date": [
+  "BSDate",
+  "BS_MAX_YEAR",
+  "BS_MIN_YEAR",
+  "BS_MONTHS",
+  "DateRangeText",
+  "LAST_PUBLISHED_BS_YEAR",
+  "NepaliDayInfo",
+  "NepaliDayInfoOf",
+  "NepaliDayNote",
+  "NepaliLocale",
+  "convertADToBS",
+  "convertBSToAD",
+  "formatBSDate",
+  "fromDevanagariDigits",
+  "getDaysInBSMonth",
+  "inTimeZone",
+  "isCalculatedBSYear",
+  "monthDayNumber",
+  "parseBSDate",
+  "toDateText",
+  "toDayNumber",
+  "toDevanagariDigits",
+  "toRangeText"
+ ],
+ "nepali-day-info": [
+  "joinDays",
+  "toDayInfo"
+ ],
+ "nepali-digits": [
+  "fromDevanagariDigits",
+  "parseNepaliNumber",
+  "toDevanagariDigits"
+ ],
+ "nepali-events": [
+  "EventBar",
+  "NepaliEvent",
+  "PlacedEvent",
+  "layoutWeek",
+  "placeEvents"
+ ],
+ "nepali-exchange-rates": [
+  "ExchangeRate",
+  "ExchangeRates",
+  "ExchangeSide",
+  "NRB_RATES_PAGE",
+  "fetchExchangeRates",
+  "fromRupees",
+  "getCurrencyName",
+  "getNepalDay",
+  "readExchangeRates",
+  "toRupees"
+ ],
+ "nepali-festivals": [
+  "Festival",
+  "festivalEvents",
+  "festivalInfo",
+  "getFestivals"
+ ],
+ "nepali-fiscal-year": [
+  "FIRST_FISCAL_YEAR",
+  "FiscalPeriod",
+  "FiscalUnit",
+  "LAST_FISCAL_YEAR",
+  "QUARTERS",
+  "fiscalMonthName",
+  "formatFiscalPeriod",
+  "formatFiscalYear",
+  "getFiscalDate",
+  "getFiscalPeriod",
+  "isPeriod",
+  "isSamePeriod"
+ ],
+ "nepali-holidays-data": [
+  "HOLIDAY_YEARS",
+  "HolidayAudience",
+  "HolidayEntry",
+  "HolidayYear"
+ ],
+ "nepali-holidays": [
+  "Holiday",
+  "HolidayAudience",
+  "HolidayChange",
+  "HolidayEntry",
+  "HolidayList",
+  "HolidayOptions",
+  "getHolidays",
+  "holidayAudience",
+  "holidayEvents",
+  "holidayInfo",
+  "holidayStatus"
+ ],
+ "nepali-initials": [
+  "firstLetter",
+  "getInitials"
+ ],
+ "nepali-land-area": [
+  "LAND_SYSTEMS",
+  "LAND_UNITS",
+  "LandParts",
+  "LandSystem",
+  "LandUnit",
+  "NepaliLocale",
+  "SQUARE_METRES_PER_SQUARE_FOOT",
+  "convertLandArea",
+  "formatLandArea",
+  "formatSquareFeet",
+  "formatSquareMetres",
+  "joinLandArea",
+  "landAreaInWords",
+  "splitLandArea"
+ ],
+ "nepali-layout": [
+  "ROMANIZED_LAYOUT",
+  "fromRomanizedLayout"
+ ],
+ "nepali-leave": [
+  "LeaveCount",
+  "LeaveDate",
+  "LeaveDayOff",
+  "LeaveHolidays",
+  "LeavePolicy",
+  "countLeaveDays",
+  "leaveHolidayOptions"
+ ],
+ "nepali-long-weekends": [
+  "GOVERNMENT_WEEKEND",
+  "LongWeekend",
+  "LongWeekendOptions",
+  "findLongWeekends"
+ ],
+ "nepali-map-data": [
+  "DISTRICT_SHAPES",
+  "MAP_HEIGHT",
+  "MAP_WIDTH",
+  "MapRow",
+  "PROVINCE_SHAPES"
+ ],
+ "nepali-national-id": [
+  "NATIONAL_ID_LENGTH",
+  "NepaliLocale",
+  "formatNationalId",
+  "groupNationalId",
+  "maskNationalId",
+  "parseNationalId"
+ ],
+ "nepali-opening-hours": [
+  "DayHours",
+  "OpeningDates",
+  "OpeningDay",
+  "OpeningOptions",
+  "OpeningSeason",
+  "OpeningSpan",
+  "OpeningState",
+  "SpecialDay",
+  "WEEKDAYS",
+  "WeekHours",
+  "getOpeningDays",
+  "getOpeningState",
+  "toNepalTime"
+ ],
+ "nepali-phone": [
+  "NepaliLocale",
+  "formatPhone",
+  "isMobilePhone",
+  "localizeDigits",
+  "parsePhone",
+  "toPlainDigits"
+ ],
+ "nepali-photo": [
+  "MAX_PHOTO_PIXELS",
+  "MAX_PHOTO_ZOOM",
+  "PHOTO_START",
+  "PhotoArea",
+  "PhotoError",
+  "PhotoFit",
+  "PhotoLimits",
+  "PhotoProblem",
+  "PhotoSize",
+  "PhotoView",
+  "clampPhotoView",
+  "explainPhotoError",
+  "fitPhoto",
+  "formatPhotoKB",
+  "formatPhotoLimits",
+  "formatPhotoNumber",
+  "formatPhotoPixels",
+  "getPhotoArea",
+  "getPhotoLimits",
+  "limitPhotoSize",
+  "movePhoto",
+  "toPhotoName",
+  "zoomPhoto"
+ ],
+ "nepali-postal-data": [
+  "OLD_POSTAL_DISTRICTS",
+  "POSTAL_ROWS"
+ ],
+ "nepali-postal": [
+  "getOldPostalDistricts",
+  "getPostalCode",
+  "parsePostalCode",
+  "toPostalDigits"
+ ],
+ "nepali-preeti-detect": [
+  "convertPreeti",
+  "looksLikePreeti"
+ ],
+ "nepali-preeti": [
+  "preetiToUnicode",
+  "unicodeToPreeti"
+ ],
+ "nepali-receipt-print": [
+  "printReceipt"
+ ],
+ "nepali-receipt": [
+  "ReceiptDiscount",
+  "ReceiptItem",
+  "ReceiptOptions",
+  "ReceiptTotals",
+  "getDiscountPercent",
+  "getReceiptTotals"
+ ],
+ "nepali-relative-time": [
+  "DateValue",
+  "NEPAL_TIME_ZONE",
+  "ReadDate",
+  "RelativeTimeOptions",
+  "formatRelativeTime",
+  "readDate"
+ ],
+ "nepali-search": [
+  "SearchIndex",
+  "SearchOption",
+  "createSearchIndex",
+  "searchIndex",
+  "searchNepali"
+ ],
+ "nepali-slug": [
+  "RomanOptions",
+  "nepaliSlug",
+  "toRomanNepali"
+ ],
+ "nepali-sms": [
+  "SmsCount",
+  "countSms",
+  "findSmsUnicode",
+  "toPlainSms"
+ ],
+ "nepali-sort": [
+  "compareNepali",
+  "sortNepali"
+ ],
+ "nepali-text": [
+  "createWordList",
+  "foldRoman",
+  "followText",
+  "romanSpellings",
+  "suggestWords",
+  "toNepaliText",
+  "transliterate"
+ ],
+ "nepali-time": [
+  "DAY_PARTS",
+  "DayPart",
+  "NepaliClock",
+  "NepaliLocale",
+  "NepaliTimeOptions",
+  "findNepaliTimes",
+  "formatNepaliTime",
+  "getDayPart",
+  "parseNepaliTime"
+ ],
+ "nepali-tithi": [
+  "Tithi",
+  "formatTithi",
+  "getTithi",
+  "tithiInfo",
+  "tithiName"
+ ],
+ "nepali-words": [
+  "WORDS"
+ ],
+ "put-back": [
+  "isPaste",
+  "putBack"
+ ]
+}

@@ -1,12 +1,29 @@
 # Changelog
 
-You copy these components into your project, so a fix reaches you only when you add the item again:
+New dates, holidays and fixes of the rules come with `npm update @himanchal/nepali-ui`. With shadcn/ui the components are copied into your project, so a fix in one of those reaches you only when you add the item again:
 
 ```bash
 npx shadcn@latest add @nepali/nepali-date-picker
 ```
 
 The CLI asks before it overwrites a file. If you have changed yours, commit it first and compare the two.
+
+## 0.2.2
+
+### With shadcn/ui: add your items once more
+
+- The calendar, holidays and rules that an item brought as a copy now come from npm. In their place each item has files of one line, with the same names, so your imports keep working. A new year then arrives with `npm update @himanchal/nepali-ui`, and none of your files change.
+- What you added before 0.2.2 still has its own copy. It works as before, but new dates don't reach it. Add the item once more and let the CLI overwrite the files in `lib`. If you have changed one of those, keep yours.
+
+### New
+
+- **npm**: every logic file is there by its own name, such as `@himanchal/nepali-ui/lib/nepali-date`.
+- **npm**: the calendar, public holidays and festivals as JSON, and dates to test a converter with, for any language: `data/calendar.json`, `holidays.json`, `festivals.json` and `cases.json`.
+- **`nepali-calendar`**, and so every picker with a calendar, and **`nepali-date-converter`** say “Estimated” (अनुमानित) for a year whose official calendar is not published yet. The HTML tags too.
+
+### Fixed
+
+- **`nepali-date-input`**, and so **`nepali-date-converter`** and **`nepali-citizenship-input`**: a whole date that is wrong or disabled, such as `2083-03-33`, clears the old date at once. Before, the old one stayed until you left the field, and the converter still showed its answer. Half a date changes nothing yet.
 
 ## 0.2.1, 30 December 2026
 

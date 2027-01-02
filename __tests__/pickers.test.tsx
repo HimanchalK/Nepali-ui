@@ -329,8 +329,11 @@ describe("NepaliDateInput", () => {
   it("marks unfinished, impossible and disabled dates invalid on blur", () => {
     const onValueChange = jest.fn()
     render(<NepaliDateInput defaultValue={bs(2081, 1, 10)} disabled={{ before: bs(2081, 1, 1) }} onValueChange={onValueChange} />)
-    for (const text of ["2081-0", "2081-01-32", "2080-12-30"]) type(text)
+    type("2081-0")
     expect(onValueChange).not.toHaveBeenCalled()
+    // A whole one clears the date at once, and is only marked later.
+    for (const text of ["2081-01-32", "2080-12-30"]) type(text)
+    expect(onValueChange.mock.calls).toEqual([[undefined]])
     const input = screen.getByRole("textbox")
     expect(input).toBeValid()
     fireEvent.blur(input)

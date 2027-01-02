@@ -10,7 +10,7 @@ Try every field at [nepali-ui.vercel.app](https://nepali-ui.vercel.app). Switch 
 
 The calendar is styled after the printed Nepali wall calendar. Saturdays are red, the AD date sits in small print beside each BS date, and the day you pick gets a pen ring.
 
-Everything works in English and Nepali. With shadcn/ui the source is copied into your project and uses your theme colours. Everywhere else the fields come as HTML tags from [npm](https://www.npmjs.com/package/@himanchal/nepali-ui).
+Everything works in English and Nepali. With shadcn/ui the source of the components is copied into your project and uses your theme colours, and the calendar and the rules under them come from npm. Everywhere else the fields come as HTML tags from [npm](https://www.npmjs.com/package/@himanchal/nepali-ui).
 
 ![The Nepali UI home page, with a Nepali membership form beside a morning sky](public/og-image.png)
 
@@ -38,10 +38,10 @@ For a page without a build step, in Laravel, PHP or HTML:
 
 Each tag has a script of its own. `elements/index.js` loads them all, about 250 KB gzipped, against 98 KB for the date picker.
 
-**Using it already?** 0.2.1 fixes many fields: dates typed with spaces, pasted amounts and codes, photos that were still opening, and more. The [changelog](CHANGELOG.md) names each one.
+**Using it already?** From 0.2.2 a new year's calendar and holidays reach you with an update of the npm package, also with shadcn/ui. The [changelog](CHANGELOG.md) names every change.
 
-- **shadcn/ui:** add the item again with the same command. It asks before it overwrites a file.
-- **npm:** `npm install @himanchal/nepali-ui@latest`
+- **shadcn/ui:** `npm update @himanchal/nepali-ui` for the calendar, holidays and rules. For a fix in a component, add the item again with the same command; it asks before it overwrites a file. Items you added before 0.2.2 need that once.
+- **npm:** `npm update @himanchal/nepali-ui`
 - **The script:** `@0.2` in the address gets it by itself, within about a week.
 
 The names below are for `shadcn add`. The tags have [a list of their own](https://nepali-ui.vercel.app/docs/html-tags).
@@ -272,17 +272,17 @@ parseBSDate("2081-01-15")                       // Date for 27 April 2024
 ```
 
 - Months count from 0, like `Date.getMonth()`.
-- 1975 to 2100 BS is supported. Conversions return `null` outside it. Years from 2084 are projections until the official calendar is published, and `isCalculatedBSYear(year)` is true for them.
+- 1975 to 2100 BS is supported. Conversions return `null` outside it. Years from 2084 are projections until the official calendar is published, and `isCalculatedBSYear(year)` is true for them. The calendar and the converter call them “Estimated”.
 - A picked date is local midnight. Save the text that `onValueChange(date, text)` also gives, such as `"2024-04-27"`, or `toDateText(date)`. `toISOString()` and JSON give the previous day in Nepal.
 - `NepaliDateInput` adds the dashes while you type: `20810115` becomes `2081-01-15`.
-- `NepaliDateInput` marks text that is not a valid, enabled date as invalid when it loses focus, and its value becomes `undefined`.
+- `NepaliDateInput` marks text that is not a valid, enabled date as invalid when it loses focus. Its value becomes `undefined` as soon as a whole date is wrong.
 - On a prerendered page without `cacheComponents`, an inline `NepaliCalendar` highlights the day of the build until it hydrates. Load it on the client only, or pass `today`. With `cacheComponents`, it appears once the page has loaded.
 
 ## What comes next
 
 More components will be added. Finance tools for Nepal are planned next.
 
-Each new item is added to the same registry, so you install it with the same command. What you have already copied into your project does not change until you add it again. The npm package updates as any other. The [changelog](CHANGELOG.md) says what is new and what was fixed.
+Each new item is added to the same registry, so you install it with the same command. A component you have copied does not change until you add it again. The calendar, holidays and rules update with the npm package, as any other. The [changelog](CHANGELOG.md) says what is new and what was fixed.
 
 Missing something, or found a mistake? [Open an issue](https://github.com/HimanchalK/Nepali-ui/issues).
 
@@ -298,7 +298,9 @@ pnpm lint
 pnpm exec shadcn registry validate
 ```
 
-To try an item in another project before pushing:
+`pnpm build` takes the logic out of the shadcn items and lets them import it from npm (`scripts/registry-from-npm.mjs`). So publish the npm package first, and push after that. `node scripts/rehearse-update.mjs` tries a release on this machine, in new apps and old ones.
+
+To try an item in another project before pushing, with its logic inside:
 
 ```bash
 pnpm exec shadcn build -o /tmp/r

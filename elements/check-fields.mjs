@@ -227,6 +227,28 @@ await probe("Enter, and text that is half typed", `<nui-date-input id="a" name="
   same("no errors", errors, [])
 })
 
+await probe("a whole date that is wrong", `<nui-date-input id="a" name="a" value="2026-04-14"></nui-date-input><nui-citizenship-input id="b" name="b" value='{"issuedOn":"2026-04-14"}'></nui-citizenship-input>`, async (page, errors) => {
+  const date = page.locator("#a input:not([type=hidden])")
+  await date.click()
+  await date.pressSequentially("2083-03-3")
+  await settle(page)
+  same("a day that may get a second digit is a date", [await prop(page, "a"), await sent(page, "a")], ["2026-06-17", "2026-06-17"])
+  await date.pressSequentially("3")
+  await settle(page)
+  same("no old date is left, before the field is", [await prop(page, "a"), (await sent(page, "a")) || "", await date.inputValue()], ["", "", "2083-03-33"])
+  await date.press("Enter")
+  await settle(page)
+  same("it is not sent, and says why", [await submitted(page), await prop(page, "a", "validationMessage")], [null, "Enter a valid date."])
+  await date.fill("2083-03-31")
+  await settle(page)
+  same("a good one counts at once", await prop(page, "a"), "2026-07-15")
+  const issued = page.locator("#b input").filter({ visible: true })
+  for (const input of await issued.all()) if ((await input.inputValue()) === "2083-01-01") await input.fill("2083-03-33")
+  await settle(page)
+  check("no old day of issue either", !JSON.stringify(await prop(page, "b")).includes("2026-04-14"), JSON.stringify(await prop(page, "b")))
+  same("no errors", errors, [])
+})
+
 await probe("code", `<nui-code-input id="a" name="a" length="4"></nui-code-input>`, async (page, errors) => {
   const input = page.locator("#a input")
   await input.pressSequentially("12")
