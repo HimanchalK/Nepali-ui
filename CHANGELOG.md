@@ -8,6 +8,12 @@ npx shadcn@latest add @nepali/nepali-date-picker
 
 The CLI asks before it overwrites a file. If you have changed yours, commit it first and compare the two.
 
+## 0.2.3, not released yet
+
+### New
+
+- **A light date field.** `<nui-date-field>` is one file of about 8 KB, typed or picked, for HTML, Laravel and Vue, and `NepaliDateField` from `@himanchal/nepali-ui/react` is the same for React 18 and 19, with types. It sends AD or BS, takes `min` and `max` (also `"today"`), follows the font, colours and dark mode of the page, and can be restyled with CSS. The other date fields stay as they are. [How to use it](https://nepali-ui.vercel.app/docs/date-field)
+
 ## 0.2.2, 2 January 2027
 
 ### With shadcn/ui: add your items once more

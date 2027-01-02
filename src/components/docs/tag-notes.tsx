@@ -7,9 +7,9 @@ export function TagNotes() {
   return (
     <>
       <Text>
-        The tags have their own look, which your CSS doesn’t change, and no dark
-        theme yet. They can’t limit which dates are picked, so check that on the
-        server. <Link href="/docs/html-tags#attributes">All attributes</Link>
+        The <Link href="/docs/date-field">light date field</Link> follows the look of
+        your page and takes a first and last date. The other tags have their own
+        look, which your CSS doesn’t change, and no dark theme yet. <Link href="/docs/html-tags#attributes">All attributes</Link>
       </Text>
       <Text>
         See <Link href="/docs/html-tags">all tags</Link>, or open a{" "}

@@ -17,6 +17,7 @@ Load the script **before** your app, so that a framework sees the tags' properti
 
 | Tag | `value` (text) |
 |---|---|
+| `nui-date-field` (`min`, `max`, `placeholder`) | `"2026-04-14"` (AD), typed or picked; light, see below |
 | `nui-date-picker` | `"2026-04-14"` (AD) |
 | `nui-amount-input` | `"1234567.5"` |
 | `nui-phone-input` | `"+9779841234567"` (mobile numbers; a saved landline is shown and kept) |
@@ -72,6 +73,10 @@ They act as inputs do:
 - Given text that can't be read (`"2026-02-30"`, a year the calendar lacks) shows as empty
   but is **kept and sent**, so that saving a form does not wipe stored data. Validate on the
   server.
+
+- **Light date field.** `nui-date-field` has no Preact and no Tailwind in it: one file that
+  shares nothing with the others. It is restyled with CSS variables and `::part()`, takes `min`
+  and `max` (a date or `"today"`), and has a React part, `@himanchal/nepali-ui/react`.
 
 ## Tags that only show something
 

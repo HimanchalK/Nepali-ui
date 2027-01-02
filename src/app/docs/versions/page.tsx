@@ -25,7 +25,7 @@ export default function Page() {
                   ["shadcn/ui: dates, holidays and rules", "npm update @himanchal/nepali-ui", "They come from npm, so no file of yours changes. Items you added before 0.2.2 have a copy inside: add them once more."],
                   ["shadcn/ui: a component", "add the item again", "Your copy never changes by itself. Commit first, then put your own changes back."],
                   ["npm", "npm update @himanchal/nepali-ui", "Within 0.2 there are fixes and small additions, and nothing you use is taken away. Read the changelog before you go to 0.3."],
-                  ["The script", "nothing", "@0.2 in the address gets fixes by itself, within about a week. Write @0.2.2 to stay on one version."],
+                  ["The script", "nothing", "@0.2 in the address gets fixes by itself, within about a week. Write @0.2.3 to stay on one version."],
                 ]}
               />
               <Text>The calendar and the public holidays of a BS year are published shortly before it starts, and come as an update. A project gets it only when someone runs it. A tool such as Dependabot can do that for you.</Text>

@@ -1,6 +1,6 @@
 {
   "name": "nepali-ui",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Form fields, calendars, tables and text functions for Nepal, with Bikram Sambat dates, distributed as a shadcn registry",
   "author": "Himanchal Khatiwada",
   "license": "MIT",
