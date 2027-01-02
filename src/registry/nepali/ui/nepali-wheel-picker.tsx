@@ -348,6 +348,7 @@ function Wheel({
 
   // It has no height in a closed tab or dialog, and could not be placed there.
   React.useEffect(() => {
+    if (!globalThis.ResizeObserver) return // jsdom
     let height = ref.current!.clientHeight
     const observer = new ResizeObserver(() => {
       if (!ref.current || ref.current.clientHeight === height) return

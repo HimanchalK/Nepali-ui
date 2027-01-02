@@ -4,13 +4,17 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "check": "node check-tags.mjs && node check-fields.mjs && node check-date-field.mjs && node check-react.mjs && node check-display.mjs",
+    "check": "node check-dom.mjs && node check-tags.mjs && node check-fields.mjs && node check-date-field.mjs && node check-react.mjs && node check-display.mjs",
     "check:laravel": "node check.mjs",
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
     "esbuild": "^0.27.7",
+    "happy-dom": "^21.0.4",
+    "jsdom": "^31.3.0",
+    "jsdom-jest29": "npm:jsdom@^20.0.3",
+    "jsdom-jest30": "npm:jsdom@^26.1.0",
     "playwright-core": "^1.66.1",
     "postcss": "^8.5.35",
     "preact": "^11.3.0"
