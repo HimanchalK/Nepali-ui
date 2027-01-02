@@ -222,7 +222,7 @@ One module for each tag, with what they share in files of their own. Gzipped, wi
 | `date-converter.js` | 102 KB |
 | `date-filter.js` | 99 KB |
 | `citizenship-input.js` | 140 KB |
-| `index.js`, all of them | 250 KB |
+| `index.js`, all of them | 260 KB |
 
 Each tag with a look of its own carries the CSS of all of them (12.7 KB), once for a page.
 
