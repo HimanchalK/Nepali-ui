@@ -15,6 +15,7 @@ import {
   formatBSDate,
   getDaysInBSMonth,
   inTimeZone,
+  isCalculatedBSYear,
   parseBSDate,
   toDateText,
   toDevanagariDigits,
@@ -43,6 +44,7 @@ const TEXT = {
     bs: "Date in BS",
     ad: "Date in AD",
     today: "Today",
+    estimated: "Estimated",
     empty: "Enter a date on either side.",
     wrong: (from: string, to: string) =>
       `There is no such day. Enter one from ${from} to ${to}.`,
@@ -52,6 +54,7 @@ const TEXT = {
     bs: "मिति (वि.सं.)",
     ad: "मिति (ई.सं.)",
     today: "आज",
+    estimated: "अनुमानित",
     empty: "कुनै एकतिर मिति लेख्नुहोस्।",
     wrong: (from: string, to: string) =>
       `यस्तो मिति छैन। ${from} देखि ${to} सम्मको मिति लेख्नुहोस्।`,
@@ -116,6 +119,8 @@ export function NepaliDateConverter(props: NepaliDateConverterProps) {
   // A year is typed digit by digit, and "0002" is not a mistake yet.
   const isWrongAD = Boolean(draft) && !typing && !date
   const isWrongBS = Boolean(leftBS.trim()) && !typing && !date
+  // The calendar of that year is not published, so its months may still change.
+  const isEstimated = Boolean(date && isCalculatedBSYear(convertADToBS(date)?.year ?? 0))
   const formatWrong = isWrongBS ? formatBS : formatAD
 
   // A new date takes the place of whatever could not be read, on both sides.
@@ -210,6 +215,11 @@ export function NepaliDateConverter(props: NepaliDateConverterProps) {
             <>
               <p className="text-lg leading-snug font-semibold">
                 {formatBS(date, locale)}
+                {isEstimated && (
+                  <span className="ml-2 text-sm font-normal text-muted-foreground">
+                    {text.estimated}
+                  </span>
+                )}
               </p>
               <p className="text-sm text-muted-foreground">
                 {formatAD(date, locale)}, {formatBSDate(date, "EEEE", locale)}

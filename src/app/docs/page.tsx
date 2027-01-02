@@ -34,7 +34,7 @@ export default function Page() {
 <Text>This is for React with <a href="https://ui.shadcn.com">shadcn/ui</a> and Tailwind CSS. No shadcn/ui yet? Run <code>npx shadcn@latest init</code> first. In a new Vite project, follow <a href="https://ui.shadcn.com/docs/installation/vite">its Vite guide</a>. To go without shadcn/ui, <Link href="/docs/react">use the npm package</Link>.</Text>
 <InstallCommand item="nepali-date-picker" />
 <Text>The source is now in your project, with the shadcn components it uses and one colour, <code>--saturday</code>. If the CLI offers to overwrite one of those that you have changed, such as your button, answer no.</Text>
-<Text>Your copy doesn&apos;t change by itself. To get a fix, commit your work, add the item again, let the CLI overwrite our files, and put your own changes back. The <a href={`${GITHUB_URL}/blob/main/CHANGELOG.md`}>changelog</a> says when.</Text>
+<Text>The calendar, holidays and rules come from npm: <code>npm update @himanchal/nepali-ui</code> brings the next year. The components are your copy, which doesn&apos;t change by itself. To get a fix for one, commit your work, add the item again, let the CLI overwrite our files, and put your own changes back. The <a href={`${GITHUB_URL}/blob/main/CHANGELOG.md`}>changelog</a> says when.</Text>
             </>
           ),
         },

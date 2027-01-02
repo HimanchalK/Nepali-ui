@@ -22,9 +22,11 @@ import { buttonVariants } from "@/components/ui/button"
 import {
   BS_MAX_YEAR,
   BS_MIN_YEAR,
+  convertADToBS,
   convertBSToAD,
   formatBSDate,
   inTimeZone,
+  isCalculatedBSYear,
   toDevanagariDigits,
   type NepaliDayInfoOf,
   type NepaliLocale,
@@ -291,23 +293,43 @@ const DayButton: CustomComponents["DayButton"] = ({
   )
 }
 
+const Actions = React.createContext<{
+  today: Date | null
+  locale: NepaliLocale
+  action?: React.ReactNode
+}>({ today: null, locale: "en" })
+
 const MonthCaption: CustomComponents["MonthCaption"] = ({
   calendarMonth,
   children,
   className,
-}) => (
-  <div className={className}>
-    <div>
-      {children}
-      <p
-        data-slot="gregorian-months"
-        className="text-xs text-muted-foreground group-data-[gregorian=false]/calendar:hidden"
-      >
-        {gregorianMonths(calendarMonth.date)}
-      </p>
+}) => {
+  const { locale } = React.useContext(Actions)
+  const year = convertADToBS(calendarMonth.date)?.year
+  return (
+    <div className={className}>
+      <div>
+        {children}
+        <p className="flex gap-1.5 text-xs text-muted-foreground">
+          <span
+            data-slot="gregorian-months"
+            className="group-data-[gregorian=false]/calendar:hidden"
+          >
+            {gregorianMonths(calendarMonth.date)}
+          </span>
+          {/* Always there, or screen readers would not say it when it changes. */}
+          <span data-slot="estimated" role="status">
+            {year && isCalculatedBSYear(year)
+              ? locale === "ne"
+                ? "अनुमानित"
+                : "Estimated"
+              : null}
+          </span>
+        </p>
+      </div>
     </div>
-  </div>
-)
+  )
+}
 
 const Chevron: CustomComponents["Chevron"] = ({ orientation, className }) => {
   const Icon =
@@ -322,12 +344,6 @@ const Chevron: CustomComponents["Chevron"] = ({ orientation, className }) => {
 const Select: CustomComponents["Select"] = (props) => (
   <select {...props} {...openOnClick} />
 )
-
-const Actions = React.createContext<{
-  today: Date | null
-  locale: NepaliLocale
-  action?: React.ReactNode
-}>({ today: null, locale: "en" })
 
 /** Goes to today. Where one day is picked, it picks it, if that is allowed. */
 function TodayButton({ today, locale }: { today: Date; locale: NepaliLocale }) {

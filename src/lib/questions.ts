@@ -56,7 +56,7 @@ toBS("2026-04-14", "PPP", "ne") // "२०८३ वैशाख १"`,
   {
     question: "Which years does the calendar cover?",
     answer:
-      "1975 to 2100 BS, which is April 1918 to April 2044. Dates from 2084 BS are worked out ahead, and may move by a day once the official calendar is out. The [sources](/docs/sources#dates) say how each year was checked.",
+      "1975 to 2100 BS, which is April 1918 to April 2044. Dates from 2084 BS are worked out ahead, and may move by a day once the official calendar is out. Until then the calendar and the converter call them “Estimated”. A new year comes with [an update](/docs/versions). The [sources](/docs/sources#dates) say how each year was checked.",
   },
   {
     question: "How do I convert Preeti to Unicode in code?",

@@ -49,8 +49,9 @@ jobs:
         working-directory: elements
       - run: npm run typecheck
         working-directory: elements
-      - run: npm run build
-        working-directory: elements
+      # The npm package, with the tags in it.
+      - run: node packages/nepali-ui/build.mjs
+      - run: node --test packages/nepali-ui/check.mjs
       - run: npx playwright-core install --with-deps chromium
         working-directory: elements
       - run: npm run check

@@ -31,7 +31,7 @@ nepaliSlug("मेरो नाम")         // "mero-naam"
 sortNepali(["ज्ञान", "कमल"])   // ["कमल", "ज्ञान"]
 ```
 
-And fiscal years, tithi, festivals, leave days, opening hours, land area, exchange rates, postal codes, citizenship and national ID numbers, search and SMS length. All of them are explained at [nepali-ui.vercel.app](https://nepali-ui.vercel.app/docs/text-functions). The documentation imports them from `@/lib/...`; here everything comes from `@himanchal/nepali-ui`.
+And fiscal years, tithi, festivals, leave days, opening hours, land area, exchange rates, postal codes, citizenship and national ID numbers, search and SMS length. All of them are explained at [nepali-ui.vercel.app](https://nepali-ui.vercel.app/docs/text-functions). The documentation imports them from `@/lib/...`; here everything comes from `@himanchal/nepali-ui`. What the main entry leaves out is under `@himanchal/nepali-ui/lib/...`, by the same file names.
 
 A bundler keeps only what you use: converting dates adds about 7 KB (gzipped), `convertADToBS` alone half a KB.
 
@@ -40,12 +40,33 @@ A bundler keeps only what you use: converting dates adds about 7 KB (gzipped), `
 Dates, rupees, phone numbers, addresses, names, receipts, tables and more, for Vue, Laravel, plain HTML and others. They act as inputs do: `value`, `required`, `change`, labels, sent with the form.
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/index.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/elements/date-picker.js"></script>
 
 <nui-date-picker name="date" value="2026-04-14" required></nui-date-picker>
 ```
 
-Or `import "@himanchal/nepali-ui/elements"`, or one tag, such as `import "@himanchal/nepali-ui/elements/date-picker"`. Step by step for [Laravel](https://nepali-ui.vercel.app/docs/laravel), [Vue](https://nepali-ui.vercel.app/docs/vue), [HTML and PHP](https://nepali-ui.vercel.app/docs/html) and [React without shadcn/ui](https://nepali-ui.vercel.app/docs/react), and [all tags](https://nepali-ui.vercel.app/docs/html-tags).
+Each tag has a script of its own, and `elements/index.js` loads them all. With a bundler, `import "@himanchal/nepali-ui/elements/date-picker"`, or `import "@himanchal/nepali-ui/elements"` for all. Step by step for [Laravel](https://nepali-ui.vercel.app/docs/laravel), [Vue](https://nepali-ui.vercel.app/docs/vue), [HTML and PHP](https://nepali-ui.vercel.app/docs/html) and [React without shadcn/ui](https://nepali-ui.vercel.app/docs/react), and [all tags](https://nepali-ui.vercel.app/docs/html-tags).
+
+## The data, for any language
+
+The calendar, public holidays and festivals are also there as JSON, for Python, PHP, Flutter or anything else that reads it:
+
+| File | What is in it |
+| --- | --- |
+| `data/calendar.json` | The length of every BS month from 1975 to 2100, and `firstDay`, the AD date of 1 Baishakh 1975. That is all a converter needs. After `lastPublishedYear` the months are estimated. |
+| `data/holidays.json` | Public holidays by BS year, whom each is for, and what has no date yet |
+| `data/festivals.json` | Festivals by BS year |
+| `data/cases.json` | Dates in BS and AD, and texts that are no date, to test your converter with |
+
+```
+https://cdn.jsdelivr.net/npm/@himanchal/nepali-ui@0.2/data/calendar.json
+```
+
+Dates are BS, as `2083-01-18`, with months from 1. A year that is missing from the holidays is not published yet, which is not the same as a year without holidays.
+
+## New years
+
+The government publishes the calendar and the holidays of a BS year shortly before it starts. They come as a patch: run `npm update @himanchal/nepali-ui`, or let a tool such as Dependabot do it. A page with the script from `@0.2` gets them by itself, within about a week.
 
 ## Good to know
 

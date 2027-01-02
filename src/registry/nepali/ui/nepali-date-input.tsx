@@ -60,11 +60,15 @@ function addDashes(text: string): string {
   return `${year}-${month.padStart(2, "0")}-${lastDay}`
 }
 
+/** Nothing is missing, so if this is no date, it is a mistake. "2081-01-3" may become the 30th. */
+const isWhole = (text: string) =>
+  /^\s*\d{4}\D+\d{1,2}\D+\d{2}|^(\D*\d){8}/.test(fromDevanagariDigits(text))
+
 /**
  * Date picker with a text field that accepts typed BS dates ("2081-01-15",
- * ASCII or Devanagari digits) and adds the dashes. Text that is not a valid, enabled date clears the
- * value and marks the field invalid when it loses focus. A form receives the AD
- * date, not the text.
+ * ASCII or Devanagari digits) and adds the dashes. A whole date that is not
+ * valid or not enabled clears the value at once, half a date when the field loses
+ * focus, which also marks it invalid. A form receives the AD date, not the text.
  */
 export function NepaliDateInput(props: NepaliDateInputProps) {
   const {
@@ -174,6 +178,8 @@ export function NepaliDateInput(props: NepaliDateInputProps) {
     setTyping(true)
     const typed = read(text)
     if (typed || !text.trim()) setDate(typed)
+    // The old date is no answer to a new one that is wrong.
+    else if (date && isWhole(text)) setDate(undefined)
   }
 
   function finishTyping() {
