@@ -36,7 +36,7 @@ export default function Page() {
           title: "Browsers",
           content: (
             <>
-              <Text>The HTML tags need Chrome 112, Firefox 113 or Safari 16.5, or newer, and were tested in Chrome and Firefox. The React components need what your Tailwind CSS needs: for version 4, Chrome 111, Firefox 128 or Safari 16.4.</Text>
+              <Text>The HTML tags need Chrome 112, Firefox 113 or Safari 16.5, or newer, and were tested in Chrome, Firefox and Safari’s engine. The React components need Tailwind CSS 4, which needs Chrome 111, Firefox 128 or Safari 16.4.</Text>
               <Text>Something wrong in Safari or on your phone? Please <a href={`${GITHUB_URL}/issues`}>report it</a>.</Text>
             </>
           ),
