@@ -126,7 +126,7 @@ export default function Page() {
           content: (
             <>
               <Text>The official calendar comes out year by year. From 2084 BS the dates are worked out ahead, and a month may still move by a day. See <Link href="/docs/sources#dates">the sources</Link>.</Text>
-              <Text>In React Native it builds with Expo, for Android and iOS, and its engine, Hermes, gives the same dates as Node.js. It has not been tried on a phone yet.</Text>
+              <Text>It also works in React Native: in an app made with Expo 58, every function gave the right answer on a phone.</Text>
             </>
           ),
         },
